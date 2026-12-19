@@ -112,12 +112,12 @@ burned, cut. All of it is derived from `ignition_time` and `cut_time`.
 
 **Done when**
 
-- [ ] Leak test: changing the world's future wind does not change the decision made now.
-- [ ] A decision takes under 2 seconds.
-- [ ] Tune on dev seeds only, then freeze `config.yaml`.
-- [ ] **GATE on test seeds 1000-1099, 6 units:** average burned area is lower than `nearest`, and the worst
+- [x] Leak test: changing the world's future wind does not change the decision made now.
+- [x] A decision takes under 2 seconds.
+- [x] Tune on dev seeds only, then freeze `config.yaml`.
+- [x] **GATE on test seeds 1000-1099, 6 units:** average burned area is lower than `nearest`, and the worst
       tenth is no worse. Give a 95% bootstrap range.
-- [ ] Repeat with 3 units, and with crews at half and double speed. Record all results, including losses.
+- [x] Repeat with 3 units, and with crews at half and double speed. Record all results, including losses.
 
 If the gate fails: report why, and make one improvement using dev seeds only. Then use fresh seeds 2000-2099.
 If that fails too, present Fireline as a tool that shows which tactic suits which fire.

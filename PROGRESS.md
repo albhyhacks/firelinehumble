@@ -4,10 +4,10 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 ## Now
 
-- **Current module:** 3 - Planner
-- **Last finished task:** 3.5 explanation
-- **Next step:** tune on dev seeds, freeze config, run the gate
-- **Tests:** 85 passed
+- **Current module:** 4 - Demo screen
+- **Last finished task:** Module 3 done, gate passed
+- **Next step:** 4.1 server
+- **Tests:** 86 passed
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/pytest -q` and `.venv/bin/python -m fireline.experiment --seeds 0-99`
 
 ## Modules
@@ -16,7 +16,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 |---|---|---|---|
 | 1 | Fire world | Done | All checks pass; 3,500 fires in 0.07 s (maps), 0.79 s (20 m/s storm) |
 | 2 | Crews and fair testing | Done | All checks pass; nearest 33.8 ha vs none 57.1 ha on dev fires |
-| 3 | Planner | In progress | Gate: pending |
+| 3 | Planner | Done | Gate: PASSED. 12.4 vs 16.0 ha, worst tenth 38.7 vs 58.4 ha |
 | 4 | Demo screen | Not started | |
 | 5 | Data and AI | Not started | Gate (self-correction): pending |
 | 6 | Win the room | Not started | |
@@ -34,6 +34,10 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-19 | 1 | Unfought fire size, 12 h | maps 0-99, fires 0-34 | mean 38 ha, median 12 ha; 40% stay at 5 ha or less | runs/module1_fire_sizes.txt |
 | 2026-12-19 | 2 | none vs nearest, mean burned (worst tenth) | dev 0-99: 69 compared, 31 died early | none 57.1 ha (201.3), nearest 33.8 ha (156.0); 55 wins, 0 losses, 14 ties; contained 18 vs 58 | runs/dev_baseline.csv, .json |
 | 2026-12-19 | 2 | nearest with safety margin 0 / 5 / 10 / 20 / 30 min | dev 0-99 (69 fires) | mean 29.3 / 31.5 / 33.8 / 36.2 / 38.4 ha; crews caught 14 / 0 / 0 / 0 / 0 | runs/safety_margin.jsonl |
+| 2026-12-19 | 3 | GATE, 6 crews: planner vs nearest | 1000-1099, 65 compared | mean 12.42 vs 16.03 ha (gain 95% range 1.51 to 6.6); worst tenth 38.71 vs 58.43; 29 wins, 11 losses, 25 ties | runs/gate_6_crews.csv, .json |
+| 2026-12-19 | 3 | 3 crews: planner vs nearest | 1000-1099, 65 compared | mean 16.57 vs 28.14 ha (gain 95% range 6.22 to 17.91); worst tenth 57.43 vs 117.57; 38 wins, 8 losses, 19 ties | runs/test_3_crews.csv, .json |
+| 2026-12-19 | 3 | 6 crews, half speed: planner vs nearest | 1000-1099, 65 compared | mean 29.03 vs 39.97 ha (gain 95% range 6.48 to 16.02); worst tenth 114.29 vs 150.29; 37 wins, 11 losses, 17 ties | runs/test_half_speed.csv, .json |
+| 2026-12-19 | 3 | 6 crews, double speed: planner vs nearest | 1000-1099, 65 compared | mean 8.17 vs 8.75 ha (gain 95% range 0.25 to 0.97); worst tenth 22.71 vs 25.14; 17 wins, 5 losses, 43 ties | runs/test_double_speed.csv, .json |
 
 ## Test seed log
 
@@ -64,6 +68,9 @@ Every use of seeds 1000 and above, with the reason.
   3.4 min. At 2 min or less crews get caught. Slope slowdown (2.0) is still an unchecked guess.
 - Overrun counter fixed: it only looked at step boundaries and missed crews caught mid-step (1 reported, 14 real, at
   margin 0). The dev baseline was rechecked and its rows did not change.
+- Planner scores lines with quick forecasts, then plays the best 8 and direct attack with a fast crew model. That model
+  is about 11% optimistic on area against the real world, for every choice alike.
+- Dev tuning: 3 single changes, all within 0.3 ha. Took late_quantile 0.25 for the best worst tenth. Config frozen.
 
 ## Blockers
 
@@ -76,3 +83,4 @@ One line per session: date, tasks done, what to do next.
 
 - 2026-12-19: Module 1 done (1.1-1.6). Next: Module 2.
 - 2026-12-19: Module 2 done (2.1-2.5). Next: Module 3.
+- 2026-12-19: Module 3 done, gate passed. Next: Module 4.
