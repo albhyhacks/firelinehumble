@@ -5,10 +5,9 @@ Update after every task, not only after every module. Keep it under 120 lines.
 ## Now
 
 - **Current module:** 6 - Win the room
-- **Last finished task:** 5.3 and 5.7, so Module 5 is done
-- **Next step:** 6.1: rerun `fireline/demo.py`, then commit it with its test. The uncommitted
-  `runs/demo_fire.json` was made with the old ignition model
-- **Tests:** 159 passed, without the uncommitted `tests/test_demo.py`
+- **Last finished task:** 6.1 demo fire, 6.5 3D view
+- **Next step:** 6.2 README and report, 6.6 answers, then 6.3 clean machine and 6.4 video
+- **Tests:** 160 passed
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
 ## Modules
@@ -52,6 +51,7 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-20 | 5 | More cautious planner (leave direct attack only for a clear gain), 3 versions | dev 0-99, 69 compared | WORSE: 17.0 to 17.8 vs 15.0 ha now. Dropped | runs/dev_cautious_planner.json |
 | 2026-12-20 | 5 | Map packages of Cell2Fire (outside project, real forests), settings only | 4, then 3 unseen | first try: fire start silently wrong in 2 of 4. Fixed, then 3 of 3 right | not in git, see Decisions |
 | 2026-12-20 | 5 | Five blind messy packages | script, hidden random choices | 5 of 5 match their answers at the first try | tests/test_messy.py |
+| 2026-12-20 | 6 | Demo fire 29, chosen to show the difference | dev 29, own wind and 64 wind changes | 43 vs 100 ha; less in 59, same 2, more 3; median 22 ha saved | runs/demo_fire.json |
 
 ## Test seed log
 

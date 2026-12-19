@@ -179,11 +179,11 @@ If that fails too, present Fireline as a tool that shows which tactic suits whic
 
 **Tasks**
 
-- [ ] 6.1 Pick and save the demo fire. Note that it was chosen to show the difference.
+- [x] 6.1 Pick and save the demo fire. Note that it was chosen to show the difference.
 - [ ] 6.2 README and technical report: method, assumptions, results, limits, credits and licences.
 - [ ] 6.3 Clean-machine test: fresh install, network off, full demo.
 - [ ] 6.4 Record a backup video of the full demo.
-- [ ] 6.5 Optional 3D view of the same state. The demo must still work with it switched off.
+- [x] 6.5 Optional 3D view of the same state. The demo must still work with it switched off.
 - [ ] 6.6 One-page answer sheet: What does the AI change? Where do crew numbers come from? How is this
       different from existing simulators? Was it tested on a real fire?
 
