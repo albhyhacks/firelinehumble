@@ -1,0 +1,21 @@
+# THE FIRELINE dataset reference
+
+THE FIRELINE is an offline scientific prototype for wildfire simulation, prediction and intervention comparison. It uses a 64 × 64 computational grid with 100 m cells, a 6.4 km × 6.4 km domain and 10-minute simulation steps. External observations have their own footprints, timestamps and uncertainty. The prototype’s results support simulated decisions and scientific evaluation. Operational certification is outside the project scope.
+
+## What to acquire for each component
+
+Start with the mandatory [organizer data](common/organizer_datasets.md) when released. Pilot the smallest subset that covers the project area and dates. The linked profiles give the download routes, formats, sizes, features and limitations.
+
+| Component | Download or request first | Generate locally |
+| --- | --- | --- |
+| [Common inputs](common/README.md) | Organizer core data, then select [Copernicus DEM](common/copernicus_dem.md), [WorldCover](common/esa_worldcover.md), [ERA5](common/era5.md), [Sentinel-2](common/sentinel2.md) and [OSM](common/openstreetmap.md) for gaps and supporting features. | Aligned terrain, land-cover, weather, imagery and vector inputs. |
+| [Ignition prediction](scenarios/ignition_prediction/README.md) | [Tamil Nadu–Karnataka GeoTIFFs](scenarios/ignition_prediction/tamil_nadu_karnataka.md) for a benchmark, [FIRMS](common/nasa_firms.md) detections and [VIIRS fire masks](common/viirs_fire_masks.md) where obtainable. | [Regional susceptibility dataset](scenarios/ignition_prediction/regional_ignition_dataset.md) with explicit detection and observation coverage. |
+| [Fire propagation](scenarios/fire_propagation/README.md) | One [Google Wildfire ConvLSTM](scenarios/fire_propagation/google_wildfire_convlstm.md) TFRecord shard and [Sim2Real-Fire mini](scenarios/fire_propagation/sim2real_fire.md) for complementary pretraining. | [FIRELINE synthetic sequences](scenarios/fire_propagation/fireline_synthetic_dataset.md) at 100 m and 10 minutes for target-domain training and fine-tuning. |
+| [Physics validation](scenarios/physics_validation/README.md) | [PT-FireSprd v2](scenarios/physics_validation/pt_firesprd.md) first. Add the [Canadian Fire Spread Dataset](scenarios/physics_validation/canadian_fire_spread.md) if its selected daily rasters can be acquired. | Matched simulation rollouts evaluated at the historical observation windows. |
+| [Vulnerability prediction](scenarios/vulnerability_prediction/README.md) | Organizer exposure layers, WorldCover and OSM. | [Vulnerability layer](scenarios/vulnerability_prediction/vulnerability_layer.md) from exposure, terrain and the ignition and spread outputs. |
+| [Multi-agent coordination](scenarios/multi_agent_coordination/README.md) | Organizer operational constraints, OSM routes and aligned environmental inputs. | [Agent scenarios](scenarios/multi_agent_coordination/generated_agent_scenarios.md) with simulated movement, actions, capacity and cooldown. |
+| [Resource optimization](scenarios/resource_optimization/README.md) | Reuse the accepted organizer resource and environmental inputs. | [Paired intervention runs](scenarios/resource_optimization/intervention_scenarios.md) with shared initial conditions and controlled randomness. |
+
+Use the [dataset registry](DATASET_REGISTRY.md) to browse all 31 profiles and the [acquisition guide](DATA_ACQUISITION.md) for sample-first intake and offline storage. The [selection](FINAL_SELECTION.md), [comparison](DATASET_COMPARISON.md) and [requirements](REQUIREMENT_MAPPING.md) explain where each candidate fits. The [alternatives](alternatives/README.md) describe 13 reserve or conditional datasets. Use the [dataset](templates/DATASET_TEMPLATE.md) and [scenario](templates/SCENARIO_TEMPLATE.md) templates to extend the reference.
+
+The organizer release is pending. Unavailable dataset details are marked **Not verified**. No dataset files were downloaded for this documentation. The [scientific limitations](DATASET_LIMITATIONS.md) explain why historical comparisons use the source observation windows and why synthetic labels cannot independently validate the simulator that generated them. FIRELINE has no independently verified 100 m, 10-minute historical wildfire truth.
