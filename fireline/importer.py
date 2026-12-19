@@ -1,4 +1,4 @@
-"""Turn outside files into a Snapshot, following a YAML settings file. See data/example_import.yaml.
+"""Turn outside files into a Snapshot, following a YAML settings file. See data/example/import.yaml.
 
 python -m fireline.importer settings.yaml --out data/my_map.npz
 python -m fireline.importer --peek some_file.csv      shows the columns and first rows
