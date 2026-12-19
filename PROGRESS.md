@@ -4,9 +4,9 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 ## Now
 
-- **Current module:** 5 - Data and AI (not started)
-- **Last finished task:** Module 4 done
-- **Next step:** first task of Module 5
+- **Current module:** 5 - Data and AI
+- **Last finished task:** 5.2 quality report
+- **Next step:** 5.4 ignition model. 5.3 needs a teammate, 5.7 needs the data package
 - **Tests:** 98 passed (4 timing checks run alone)
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
@@ -18,7 +18,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 | 2 | Crews and fair testing | Done | All checks pass; nearest 33.8 ha vs none 57.1 ha on dev fires |
 | 3 | Planner | Done | Gate: PASSED. 12.4 vs 16.0 ha, worst tenth 38.7 vs 58.4 ha |
 | 4 | Demo screen | Done | All checks pass; new plan about 0.8 s after a wind change (limit 3 s); full run with no network |
-| 5 | Data and AI | Not started | Gate (self-correction): pending |
+| 5 | Data and AI | In progress | Gate (self-correction): pending |
 | 6 | Win the room | Not started | |
 
 Status is one of: Not started, In progress, Done, Cut.

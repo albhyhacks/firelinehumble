@@ -1,0 +1,41 @@
+# Example import. Copy this file, change names and units, then run:
+#   python -m fireline.importer --peek data/example/cells.csv        (see the columns of any file)
+#   python -m fireline.importer data/example/import.yaml --out data/example_map.npz
+#   python -m fireline.experiment --map data/example_map.npz --seeds 0-19 --policies nearest planner none
+# Everything except 'files' is optional. Missing layers get declared defaults and a visible warning.
+
+grid:
+  first_index: 0          # 1 if rows and columns are counted from 1
+  first_row: north        # south if row 0 is at the bottom of the map
+  # For x/y, longitude/latitude or GeoTIFF: top left corner in metres, and the UTM zone
+  # xmin: 682300
+  # ymax: 1265100
+  # utm_zone: 43
+
+label: synthetic          # organiser, observed, modelled or synthetic
+missing_values: [-9999]   # besides blanks, NA, null, ? and -999
+
+files:
+  - path: cells.csv       # csv, json, npz or geotiff (column 'value'), told from the ending or 'type'
+    holds: cells          # cells, wind, ignition or units
+    # coordinates: lonlat   (rowcol is normal; xy and lonlat need the corner above)
+    columns:              # our name: their column. Layers: elevation fuel density moisture blocked value
+      row: grid_row
+      col: grid_col
+      elevation: {column: height, unit: m}               # m, km, ft. A unit written in the cell wins
+      fuel: {column: vegetation, map: {water: 0, grass: 1, shrub: 2, dry forest: 3, plantation: 4, shola: 5}}
+      density: {column: cover_pct, unit: percent}        # fraction or percent
+      moisture: {column: moisture, unit: fraction}
+  - path: weather.json
+    holds: wind
+    records: hourly       # which part of the JSON holds the rows
+    start: "2024-03-11T06:00Z"     # when the fire starts; default is the first reading
+    day_first: true       # 03/04/2024 is 3 April
+    wind_direction_means: from     # or to
+    columns:
+      time: time          # dates, or numbers with {column: t, unit: min}
+      speed: {column: wind_kmh, unit: km/h}              # m/s, km/h, mph, knots
+      direction: wind_from                               # degrees or N, NNE, ...  (or give u and v)
+
+ignition: [[20, 16]]
+units: [[18, 44], [47, 33], [30, 28], [59, 30], [54, 10], [19, 42]]

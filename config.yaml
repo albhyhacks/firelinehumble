@@ -90,3 +90,9 @@ demo:  # development maps only, never the test seeds
     - {seed: 8, name: "Fire 8, very large"}
     - {seed: 1, name: "Fire 1, medium"}
     - {seed: 55, name: "Fire 55, Fireline loses in tests"}
+
+importer:  # used only when a file does not provide the layer; every use is reported as a warning
+  defaults: {elevation: 0.0, fuel: 2, density: 0.75, moisture: 0.10, value: 1.0}
+  default_wind: {from_deg: 270.0, speed: 5.0}
+  default_units: [[8, 8], [8, 55], [55, 8], [55, 55]]
+  wind_gap_min: 180      # longer gaps between wind readings are reported

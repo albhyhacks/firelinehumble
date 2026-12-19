@@ -151,9 +151,9 @@ If that fails too, present Fireline as a tool that shows which tactic suits whic
 
 **Tasks**
 
-- [ ] 5.1 `importer.py` with a YAML settings file: column names, units, grid size, coordinates, file type
+- [x] 5.1 `importer.py` with a YAML settings file: column names, units, grid size, coordinates, file type
       (CSV, JSON, NPZ, GeoTIFF). Handles duplicates, gaps, mixed units and mixed date formats.
-- [ ] 5.2 Data quality report: what was wrong, what was fixed, what was assumed. Missing layers use declared
+- [x] 5.2 Data quality report: what was wrong, what was fixed, what was assumed. Missing layers use declared
       defaults with a visible warning.
 - [ ] 5.3 Five deliberately messy test files, made by a teammate who does not share the answers.
 - [ ] 5.4 `ai.py`: gradient-boosted ignition risk from weather, moisture, fuel, slope and roads.

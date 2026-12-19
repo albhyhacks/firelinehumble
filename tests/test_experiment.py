@@ -4,6 +4,8 @@ import json
 import numpy as np
 import pytest
 
+from fireline.snapshot import save
+from fireline.synthetic import make_map
 from fireline.experiment import FIELDS, bootstrap, main, parse_seeds, run_seed, summarise
 
 
@@ -62,3 +64,10 @@ def test_bootstrap_range():
     assert bootstrap([5.0] * 20) == [5.0, 5.0]
     lo, hi = bootstrap(np.random.default_rng(1).normal(3, 2, 400))
     assert 2.6 < lo < 3 < hi < 3.4 and hi - lo == pytest.approx(4 * 2 / 20, rel=0.2)
+
+
+def test_imported_map_runs(tmp_path):
+    save(make_map(8), tmp_path / "m.npz")
+    main(["--map", str(tmp_path / "m.npz"), "--seeds", "8", "--out", str(tmp_path / "x")])
+    with open(tmp_path / "x.csv") as f:
+        assert float(next(csv.DictReader(f))["burned_ha"]) == 278

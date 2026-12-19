@@ -15,6 +15,7 @@ import numpy as np
 
 from . import CONFIG, policies
 from .planner import Planner
+from .snapshot import load
 from .synthetic import make_map
 from .world import START, World
 
@@ -34,9 +35,9 @@ def set_speed(factor):
     CONFIG["crews"]["cut_min"] /= factor
 
 
-def run_seed(seed, names, crews=CONFIG["synthetic"]["units"]):
-    """One row of metrics per policy, all on the map and fire of this seed."""
-    snap = make_map(seed, crews)
+def run_seed(seed, names, crews=CONFIG["synthetic"]["units"], path=None):
+    """One row of metrics per policy, all on the same fire. An imported map replaces the synthetic one."""
+    snap = load(path) if path else make_map(seed, crews)
     plain = World(snap, seed).run(policies.none)
     late = (plain.ignition > START) & (plain.ignition < np.inf)
     rows = []
@@ -104,6 +105,7 @@ def main(argv=None):
     ap.add_argument("--seeds", default="0-99")
     ap.add_argument("--policies", nargs="+", default=["none", "nearest"])
     ap.add_argument("--crews", type=int, default=CONFIG["synthetic"]["units"])
+    ap.add_argument("--map", help="an imported map, such as data/my_map.npz; seeds then only vary the fire")
     ap.add_argument("--speed", type=float, default=1.0, help="crew walking and cutting speed factor")
     ap.add_argument("--out", default="runs/dev_baseline")
     ap.add_argument("--final", action="store_true", help="allow test seeds; log the use in PROGRESS.md")
@@ -113,7 +115,7 @@ def main(argv=None):
         raise SystemExit("these include test seeds (1000 and above): add --final and log it in PROGRESS.md")
 
     with ProcessPoolExecutor(initializer=set_speed, initargs=(a.speed,)) as pool:
-        rows = [r for rs in pool.map(partial(run_seed, names=a.policies, crews=a.crews), seeds) for r in rs]
+        rows = [r for rs in pool.map(partial(run_seed, names=a.policies, crews=a.crews, path=a.map), seeds) for r in rs]
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out.with_suffix(".csv"), "w", newline="") as f:
@@ -122,7 +124,7 @@ def main(argv=None):
         w.writerows(rows)
     commit = subprocess.run(["git", "describe", "--always", "--dirty"], capture_output=True, text=True,
                             cwd=Path(__file__).parent).stdout.strip()
-    summary = {"seeds": a.seeds, "crews": a.crews, "crew_speed": a.speed, "commit": commit, "config": CONFIG, **summarise(rows)}
+    summary = {"seeds": a.seeds, "map": a.map or "synthetic", "crews": len(load(a.map).units) if a.map else a.crews, "crew_speed": a.speed, "commit": commit, "config": CONFIG, **summarise(rows)}
     out.with_suffix(".json").write_text(json.dumps(summary, indent=1))
 
     print(f"{summary['fires']} fires compared, {summary['died_early']} left out (died before crews started). "
