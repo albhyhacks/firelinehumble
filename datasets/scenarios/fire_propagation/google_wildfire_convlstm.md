@@ -99,3 +99,11 @@ Source fire states are simulated and different from an observed historical burn.
 | --- | --- | --- | --- | --- | --- |
 | Simulation method, horizon, tensor and inputs | Burge et al. paper | [Source](https://arxiv.org/pdf/2210.16411) | Data, model and appendix | 2026-12-20 (IST) | Official publication — Verified from publication |
 | Cloud Storage access and TFRecord sharding | Google Research repository | [Source](https://github.com/google-research/google-research/tree/master/wildfire_conv_lstm) | Data and model checkpoints | 2026-12-20 (IST) | Author-maintained repository — Verified from repository |
+
+## Acquisition record — 2026-12-20
+
+The local pilot under **google_wildfire_convlstm/local/** contains eight temporal training shards and eight paired configuration/normalization files (**309,626,522 bytes**). Two training shards were selected in each of folds 00 and 01 for the California WindNinja and multiple-fuel variants, covering both geographic terrain and controlled fuel cases. Publisher MD5 and all TFRecord CRC32C checks passed. **428 windows** decoded into Float64 inputs [8,126,126,17] and labels [8,126,126,1]. All records carry the provider training tag. Retain variant, fold and fire ID, and group repeated fire IDs across folds within a variant. Input footprints and target intervals retain 30 m and 15-minute source support.
+
+Use this for a loader and synthetic pretraining pilot. Fine-tune on separately generated target-domain 100 m, 10-minute sequences. The [authors’ public download instructions](https://github.com/google-research/google-research/tree/master/wildfire_conv_lstm) describe access for the supplied workflow. Data redistribution rights remain unverified, so the original shards and metadata stay local.
+
+See the [acquisition inventory and file manifest](../../ACQUIRED_DATA.md#file-manifest) for per-file sizes and SHA-256 values.

@@ -101,3 +101,7 @@ Mini schema, byte count and actual access need confirmation. Source weather, bio
 | Mini archive link did not open; package access unverified | Author README mini access entry | [Source](https://github.com/TJU-IDVLab/Sim2Real-Fire#sim2real-fire-dataset) | OneDrive redirect attempt | — | Unverified external claim or inaccessible endpoint — Unverified; verification attempt 2026-12-20 (IST) |
 | Nominal spatial and temporal support, feature groups | NeurIPS paper | [Source](https://papers.nips.cc/paper_files/paper/2024/file/02e978a2cc9a1d0d4376a7deb01db612-Paper-Datasets_and_Benchmarks_Track.pdf) | Table 1 and Figures 1–2 | 2026-12-20 (IST) | Official publication — Verified from publication |
 | Data licence, training resize and source timing limits | NeurIPS supplement | [Source](https://papers.nips.cc/paper_files/paper/2024/file/02e978a2cc9a1d0d4376a7deb01db612-Supplemental-Datasets_and_Benchmarks_Track.pdf) | Opening note and sections A–C | 2026-12-20 (IST) | Official publication — Verified from publication |
+
+## Acquisition record — 2026-12-20
+
+The [author’s mini link](https://github.com/TJU-IDVLab/Sim2Real-Fire#sim2real-fire-dataset) resolved to a OneDrive HTML folder page in the HTTP check, without a verified file listing, actual package size or obtainable data payload. **No files retained.** Obtain a file-level link or an author mirror with sizes and terms for a simulated and historical sample before selecting the mini. The paper supplement's Apache-2.0 statement is separate from verification of the actual package and upstream assets.

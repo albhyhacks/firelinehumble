@@ -98,3 +98,7 @@ The mandatory requirement is clear. File types, counts, sizes, region, historic 
 | Claim | Supporting source | Exact URL via link | Section or record | Date accessed | Verification status |
 | --- | --- | --- | --- | --- | --- |
 | Requirements, scope and current dependency | FIRELINE requirement mapping | [Project requirements](../REQUIREMENT_MAPPING.md) | Project contract and organizer intake | — | Project specification and proposed design; provider files pending |
+
+## Acquisition record — 2026-12-20
+
+The official statement also promises supplementary historical wildfire data from the organizers. No organizer delivery manifest or core/historical assets were available in this acquisition pass. The Ooty/Nilgiris pilot is a working geography from the prior acquisition audit. Verify official AOI, historical labels, environment and operational rules when the package arrives.
