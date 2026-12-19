@@ -122,8 +122,11 @@ def main(argv=None):
         w = csv.DictWriter(f, FIELDS)
         w.writeheader()
         w.writerows(rows)
-    commit = subprocess.run(["git", "describe", "--always", "--dirty"], capture_output=True, text=True,
-                            cwd=Path(__file__).parent).stdout.strip()
+    try:
+        commit = subprocess.run(["git", "describe", "--always", "--dirty"], capture_output=True, text=True,
+                                cwd=Path(__file__).parent).stdout.strip() or "unknown"
+    except OSError:  # git is not installed
+        commit = "unknown"
     summary = {"seeds": a.seeds, "map": a.map or "synthetic", "crews": len(load(a.map).units) if a.map else a.crews, "crew_speed": a.speed, "commit": commit, "config": CONFIG, **summarise(rows)}
     out.with_suffix(".json").write_text(json.dumps(summary, indent=1))
 

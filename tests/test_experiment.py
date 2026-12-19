@@ -71,3 +71,9 @@ def test_imported_map_runs(tmp_path):
     main(["--map", str(tmp_path / "m.npz"), "--seeds", "8", "--out", str(tmp_path / "x")])
     with open(tmp_path / "x.csv") as f:
         assert float(next(csv.DictReader(f))["burned_ha"]) == 278
+
+
+def test_runs_without_git(tmp_path, monkeypatch):
+    monkeypatch.setenv("PATH", str(tmp_path))
+    main(["--seeds", "8", "--policies", "none", "--out", str(tmp_path / "x")])
+    assert json.loads((tmp_path / "x.json").read_text())["commit"] == "unknown"
