@@ -5,8 +5,8 @@ Update after every task, not only after every module. Keep it under 120 lines.
 ## Now
 
 - **Current module:** 2 - Crews and fair testing
-- **Last finished task:** 2.3 policies
-- **Next step:** 2.4 experiment
+- **Last finished task:** 2.5 metrics
+- **Next step:** save the dev baseline
 - **Tests:** 50 passed in 4.17s
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/pytest -q`
 
