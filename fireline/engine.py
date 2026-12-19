@@ -87,18 +87,18 @@ def _spread(start, now, elevation, fuel, density, moisture, burnable, wind, cut,
     return lit
 
 
-def _run(snap, start, now, wind, cut_time, seed, t_end, certain=False, speeds=1.0):
+def _run(snap, start, now, wind, cut_time, seed, t_end, certain=False):
     return _spread(start, now, snap.elevation, snap.fuel, snap.density, snap.moisture, snap.burnable,
                    np.ascontiguousarray(wind, dtype=np.float64), np.asarray(cut_time, dtype=np.float64),
-                   seed, float(t_end), PARAMS, BASE * speeds, CHANCE, CELL, STEP, certain)
+                   seed, float(t_end), PARAMS, BASE, CHANCE, CELL, STEP, certain)
 
 
-def simulate(snap, wind_by_step, cut_time, seed, t_end, speeds=1.0):
-    """Ignition time in minutes for every cell, inf where it never burns. `speeds` scales each fuel class."""
+def simulate(snap, wind_by_step, cut_time, seed, t_end):
+    """Ignition time in minutes for every cell, inf where it never burns."""
     start = np.full((N, N), np.inf)
     start[tuple(snap.ignition.T)] = 0.0
     start[np.asarray(cut_time) <= 0] = np.inf
-    return _run(snap, start, -1.0, wind_by_step, cut_time, seed, t_end, speeds=speeds)
+    return _run(snap, start, -1.0, wind_by_step, cut_time, seed, t_end)
 
 
 def forecast(snap, observed, now, wind_by_step, cut_time, seed, t_end):
@@ -110,7 +110,7 @@ def forecast(snap, observed, now, wind_by_step, cut_time, seed, t_end):
     return _run(snap, start, float(now), wind_by_step, cut_time, seed, t_end)
 
 
-def earliest(snap, observed, now, wind_by_step, cut_time, speeds=1.0):
+def earliest(snap, observed, now, wind_by_step, cut_time):
     """Earliest time each cell could ignite if every spread attempt succeeds. Uses no seed."""
     start = np.where(np.asarray(observed) <= now, observed, np.inf).astype(np.float64)
-    return _run(snap, start, float(now), wind_by_step, cut_time, 0, np.inf, True, speeds)
+    return _run(snap, start, float(now), wind_by_step, cut_time, 0, np.inf, certain=True)

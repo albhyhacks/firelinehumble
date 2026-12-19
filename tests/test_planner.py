@@ -10,8 +10,7 @@ from fireline import CONFIG
 from fireline.engine import earliest, forecast
 from fireline.planner import DIRECT, Crews, Planner, describe, lines, on_time, turned
 from fireline.policies import nearest
-from fireline.experiment import hidden_speeds
-from fireline.rollout import Forecast, learn_speeds
+from fireline.rollout import Forecast
 from fireline.snapshot import wind_by_step
 from fireline.synthetic import make_map
 from fireline.world import World, replay
@@ -217,32 +216,3 @@ def test_crews_wait_near_likely_new_fires_once_contained():
     assert len(set(planner.posts.values())) == len(planner.posts)
     for post in planner.posts.values():
         assert min(np.hypot(post[0] - r, post[1] - c) for r, c in ((11, 51), (51, 13))) < 12 and not snap.blocked[post]
-
-
-def test_learning_finds_hidden_fuel_speeds():
-    errors = []
-    for s in BIG:
-        speeds = hidden_speeds(s)
-        w = World(make_map(s, 6), s, speeds)
-        while w.now < 360:
-            w.step({})
-        obs = w.observe()
-        found = learn_speeds(obs, winds(obs))
-        told = found != 1
-        errors += list(np.abs(np.log(found[told] / speeds[told])))
-    print(np.round(np.exp(errors), 3))
-    assert len(errors) >= 10 and np.median(errors) < 0.03
-
-
-def test_learning_leaves_a_normal_world_alone():
-    for s in BIG[:3]:
-        obs = view(s, 300)
-        np.testing.assert_allclose(learn_speeds(obs, winds(obs)), 1, atol=0.03)
-
-
-def test_believed_speeds_change_nothing_and_hidden_ones_stay_hidden():
-    snap = make_map(29, 6)
-    a, b = World(snap, 29).run(nearest), World(snap, 29, np.ones(6)).run(nearest)
-    np.testing.assert_array_equal(a.ignition, b.ignition)
-    assert a.contained_at == b.contained_at
-    assert "hidden" not in vars(World(snap, 29, hidden_speeds(29)).observe())

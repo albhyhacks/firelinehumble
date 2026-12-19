@@ -27,6 +27,8 @@ SPEED = {"m/s": 1, "mps": 1, "km/h": 1 / 3.6, "kmh": 1 / 3.6, "kph": 1 / 3.6, "m
          "knots": 0.514444, "kt": 0.514444, "kn": 0.514444}
 UNITS = {"elevation": LENGTH, "density": SHARE, "moisture": SHARE, "value": {"score": 1}, "road_m": LENGTH, "speed": SPEED,
          "u": SPEED, "v": SPEED, "direction": {"deg": 1, "degrees": 1, "°": 1, "rad": 180 / np.pi}}
+WORDS = {"road_m": "road distance", "value": "land value", "density": "vegetation density"}
+UNIT_WORDS = {"road_m": " m", "elevation": " m"}
 EMPTY = {"", "na", "n/a", "nan", "null", "none", "missing", "?", "-", "--"}
 COMPASS = {p: k * 22.5 for k, p in enumerate(
     "n nne ne ene e ese se sse s ssw sw wsw w wnw nw nnw".split())}
@@ -485,7 +487,7 @@ def _finish(settings, layers, wind, fires, crews, label, report):
     for name, value in defaults.items():
         known = layers.get(name)
         if known is None or np.isnan(known).all():
-            report.add("default", name, f"no {name} data, using {value} everywhere")
+            report.add("default", name, f"no {WORDS.get(name, name)} data, using {value:g}{UNIT_WORDS.get(name, '')} everywhere")
             done[name], labels[name] = np.full((N, N), float(value)), "synthetic"
         else:
             done[name] = _fill(known, name, report)

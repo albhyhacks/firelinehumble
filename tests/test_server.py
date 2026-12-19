@@ -135,7 +135,7 @@ def test_imported_map_shows_its_warnings(client):
     found = [x for x in client.get("/api/scenarios").json() if x["seed"] < 0]
     assert any("example" in x["name"] for x in found)
     assert client.post("/api/scenario", json={"seed": found[0]["seed"]}).status_code == 200
-    assert any("no value data" in w for w in client.get("/api/map").json()["warnings"])
+    assert any("no land value data" in w for w in client.get("/api/map").json()["warnings"])
     client.post("/api/scenario", json={"seed": 8})
     assert client.get("/api/map").json()["warnings"] == []
 

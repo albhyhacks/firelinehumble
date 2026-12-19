@@ -158,7 +158,7 @@ def test_messy_5_npz_with_percent_and_flags(tmp_path):
         one("met.npz", holds="wind", columns={"time": {"column": "hour", "unit": "h"}, "u": "east", "v": "north"})]))
     np.testing.assert_allclose(snap.moisture, M.moisture)
     assert (snap.blocked == M.blocked).all() and snap.wind_time.tolist() == [0, 60, 120, 180, 240]
-    assert snap.labels["elevation"] == "modelled" and said(report, "no density data")
+    assert snap.labels["elevation"] == "modelled" and said(report, "no vegetation density data")
 
 
 # ---------- broken files give a message

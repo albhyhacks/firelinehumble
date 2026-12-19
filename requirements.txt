@@ -7,3 +7,5 @@ fastapi
 uvicorn
 websockets
 httpx
+pandas
+scikit-learn

@@ -50,13 +50,13 @@
  {
   "kind": "default",
   "layer": "value",
-  "text": "no value data, using 1.0 everywhere",
+  "text": "no land value data, using 1 everywhere",
   "count": null
  },
  {
   "kind": "default",
   "layer": "road_m",
-  "text": "no road_m data, using 1000.0 everywhere",
+  "text": "no road distance data, using 1000 m everywhere",
   "count": null
  },
  {

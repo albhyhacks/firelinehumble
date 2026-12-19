@@ -160,15 +160,15 @@ If that fails too, present Fireline as a tool that shows which tactic suits whic
       Split by event or year, never by random cell. Report precision-recall and calibration.
       Cells with no satellite detection are unlabelled, not safe. If only synthetic labels exist, say so on screen.
 - [x] 5.5 Vulnerable regions = chance of burning in 6 hours x cell value. Idle units wait near high ignition risk.
-- [ ] 5.6 **GATE, optional:** self-correcting forecast. Compare predicted and observed spread, then adjust speed per
+- [x] 5.6 **GATE, optional:** self-correcting forecast. Compare predicted and observed spread, then adjust speed per
       fuel (0.5x to 2x). Test in worlds whose true fuel speeds differ from the planner's. Keep it only if it wins.
 - [ ] 5.7 Nilgiris snapshot from the team's data package, if the files are ready.
 
 **Done when**
 
 - [ ] An unfamiliar file loads by editing the YAML only, in under 10 minutes.
-- [ ] A broken file gives a clear message, never a crash.
-- [ ] The ignition model runs offline and its held-out score is saved.
+- [x] A broken file gives a clear message, never a crash.
+- [x] The ignition model runs offline and its held-out score is saved.
 
 ---
 

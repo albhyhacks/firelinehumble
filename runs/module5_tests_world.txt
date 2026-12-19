@@ -20,4 +20,4 @@ tests/test_world.py::test_overrun_counts_a_crew_caught_mid_step_once PASSED [ 85
 tests/test_world.py::test_changed_wind_keeps_the_past_and_replays PASSED [ 92%]
 tests/test_world.py::test_waiting_crews_walk_there_and_the_run_replays PASSED [100%]
 
-============================= 14 passed in 14.52s ==============================
+============================= 14 passed in 15.14s ==============================

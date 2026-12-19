@@ -4,10 +4,10 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 ## Now
 
-- **Current module:** 5 - Data and AI
-- **Last finished task:** 5.5 vulnerable areas and waiting crews
-- **Next step:** 5.6 self-correction trial. Keep it only if its 95% gain range over the plain planner is above zero
-- **Tests:** 98 passed (4 timing checks run alone)
+- **Current module:** 6 - Win the room
+- **Last finished task:** 5.6 self-correction tried and dropped
+- **Next step:** 6.1 demo fire. Open from Module 5: 5.3 and 5.7 need the team
+- **Tests:** 141 passed (4 timing checks run alone)
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
 ## Modules
@@ -18,7 +18,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 | 2 | Crews and fair testing | Done | All checks pass; nearest 33.8 ha vs none 57.1 ha on dev fires |
 | 3 | Planner | Done | Gate: PASSED. 12.4 vs 16.0 ha, worst tenth 38.7 vs 58.4 ha |
 | 4 | Demo screen | Done | All checks pass; new plan about 0.8 s after a wind change (limit 3 s); full run with no network |
-| 5 | Data and AI | In progress | Gate (self-correction): pending |
+| 5 | Data and AI | Done except 5.3, 5.7 | Gate (self-correction): FAILED, dropped. Ignition model beats a simple one on held-out synthetic years |
 | 6 | Win the room | Not started | |
 
 Status is one of: Not started, In progress, Done, Cut.
@@ -40,6 +40,9 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-19 | 3 | 6 crews, double speed: planner vs nearest | 1000-1099, 65 compared | mean 8.17 vs 8.75 ha (gain 95% range 0.25 to 0.97); worst tenth 22.71 vs 25.14; 17 wins, 5 losses, 43 ties | runs/test_double_speed.csv, .json |
 | 2026-12-19 | 4 | New plan on screen after a wind change | dev maps 21, 72, 8 | 0.80 to 0.83 s in the browser, 0.75 to 1.02 s at the server | runs/module4_browser.txt, module4_timing.txt |
 | 2026-12-19 | 4 | Whole run with no network | dev map 21 | played to 12 h in a container without network | runs/module4_offline.txt |
+| 2026-12-20 | 5 | Ignition model, average precision | synthetic years 2022-2023 | 0.0047; simple model 0.0027; guessing 0.0003 | runs/ignition_model.json |
+| 2026-12-20 | 5 | Self-correcting planner vs planner, hidden fuel speeds 0.5x to 2x | dev 0-99, 69 compared | 18.9 vs 19.7 ha, gain 95% range -1.38 to 4.07; 10 wins, 11 losses | runs/dev_learning.csv, .json |
+| 2026-12-20 | 5 | Crews caught by fire in those worlds | same | planner 33, self-correcting 30, nearest 50 | runs/dev_learning.json |
 
 ## Test seed log
 
@@ -77,9 +80,16 @@ Every use of seeds 1000 and above, with the reason.
 - `demo` settings were added to `config.yaml` after the freeze. Planner, crew and fire settings are unchanged.
 - Editing a plan means picking another scored choice, not drawing a line by hand.
 - The gate average leans on a few big fires: one of the 65 gave 78 of the 235 ha saved. Say so if asked.
+- Self-correction dropped by the rule set before the run (95% range had to be above zero). Code is in commit fb3a2d0.
+- Crew safety relies on believed fuel speeds. When fuels burn faster than believed, crews do get caught.
+- GeoTIFFs use a small reader of our own, checked against files from tifffile. Positions checked against pyproj.
+- The ignition model has synthetic labels only. Cells under cloud are left out, undetected ones count as unlabelled.
+- pandas, scikit-learn and joblib (comes with it) are now installed.
 
 ## Blockers
 
+- 5.3: five messy files from a teammate. So far only tested on files made here, so "unfamiliar file" stays unticked.
+- 5.7: no Nilgiris data files exist yet, only the download plan (PDF).
 - Waiting on organisers: definition of "contained"; whether open-source libraries and AI coding tools are allowed;
   data column names.
 
@@ -91,3 +101,4 @@ One line per session: date, tasks done, what to do next.
 - 2026-12-19: Module 2 done (2.1-2.5). Next: Module 3.
 - 2026-12-19: Module 3 done, gate passed. Next: Module 4.
 - 2026-12-19: Module 4 done. Next: Module 5.
+- 2026-12-20: Module 5 done except 5.3 and 5.7. Next: Module 6.

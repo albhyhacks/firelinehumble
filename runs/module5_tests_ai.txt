@@ -11,4 +11,4 @@ tests/test_ai.py::test_saved_score_beats_the_simple_model_and_is_calibrated PASS
 tests/test_ai.py::test_prediction_reacts_the_right_way PASSED            [ 80%]
 tests/test_ai.py::test_training_is_repeatable PASSED                     [100%]
 
-============================== 5 passed in 4.45s ===============================
+============================== 5 passed in 4.63s ===============================

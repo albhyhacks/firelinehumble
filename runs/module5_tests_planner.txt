@@ -22,4 +22,4 @@ tests/test_planner.py::test_choices_in_plain_words PASSED                [ 87%]
 tests/test_planner.py::test_a_person_can_choose_another_option PASSED    [ 93%]
 tests/test_planner.py::test_crews_wait_near_likely_new_fires_once_contained PASSED [100%]
 
-================= 16 passed, 1 deselected in 77.78s (0:01:17) ==================
+================= 16 passed, 1 deselected in 79.04s (0:01:19) ==================

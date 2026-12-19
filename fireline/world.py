@@ -43,9 +43,8 @@ def _digest(snap):
 
 
 class World:
-    def __init__(self, snap, seed, hidden_speeds=None):
-        """`hidden_speeds` makes fuels burn faster or slower than everyone believes. It is never published."""
-        self.snap, self.seed, self.now, self.hidden = snap, seed, START, hidden_speeds
+    def __init__(self, snap, seed):
+        self.snap, self.seed, self.now = snap, seed, START
         self.cut_time = np.full((N, N), np.inf)
         self.wind = wind_by_step(snap, END)
         self.log = [{"type": "start", "seed": seed, "digest": _digest(snap)}]
@@ -56,10 +55,7 @@ class World:
         self._check_contained()
 
     def _burn_fire(self):
-        self.ignition = simulate(self.snap, self.wind, self.cut_time, self.seed, END,
-                                 1.0 if self.hidden is None else self.hidden)
-        if self.hidden is not None:
-            self.cut_time[self.ignition < self.cut_time] = np.inf  # fire came before the crew was done
+        self.ignition = simulate(self.snap, self.wind, self.cut_time, self.seed, END)
 
     def _look(self):
         """Work out what is visible at `now`, once per step."""
@@ -90,9 +86,7 @@ class World:
     def _check_contained(self):
         if self.contained_at is None:
             if RULE == "possible":
-                danger = self.view.danger if self.hidden is None else earliest(
-                    self.snap, self.view.ignition, self.now, self.wind[:self.now // STEP + 1], self.cut_time, self.hidden)
-                over = not (np.isfinite(danger) & (self.ignition > self.now)).any()
+                over = not np.isfinite(self.view.danger).any()
             else:
                 over = not ((self.ignition > self.now) & (self.ignition < np.inf)).any()
             if over:

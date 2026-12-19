@@ -108,4 +108,4 @@ tests/test_importer.py::test_random_damage_never_crashes
     out[r:r + h, c:c + w] = part[:high - r, :wide - c]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================ 91 passed, 2 deselected, 5 warnings in 11.28s =================
+================ 91 passed, 2 deselected, 5 warnings in 11.72s =================
