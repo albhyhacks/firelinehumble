@@ -85,8 +85,8 @@ demo:  # development maps only, never the test seeds
   crews: 6
   seconds_per_step: 1.0     # at speed 1, one step is 10 minutes of fire
   scenarios:
-    - {seed: 21, name: "Fast fire on a ridge"}
-    - {seed: 72, name: "Wind-driven run"}
-    - {seed: 8, name: "Large fire, long flank"}
-    - {seed: 1, name: "Medium fire"}
-    - {seed: 55, name: "A fire Fireline loses"}
+    - {seed: 21, name: "Fire 21, very large"}
+    - {seed: 72, name: "Fire 72, small start"}
+    - {seed: 8, name: "Fire 8, very large"}
+    - {seed: 1, name: "Fire 1, medium"}
+    - {seed: 55, name: "Fire 55, Fireline loses in tests"}

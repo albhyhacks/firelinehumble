@@ -1,0 +1,2 @@
+outside network: [Errno 101] Network is unreachable
+full run played offline: 161 ha nearest, 77 ha Fireline

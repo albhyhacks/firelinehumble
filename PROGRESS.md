@@ -4,11 +4,11 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 ## Now
 
-- **Current module:** 4 - Demo screen
-- **Last finished task:** 4.1 server
-- **Next step:** 4.2 to 4.5 web page
-- **Tests:** 86 passed
-- **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/pytest -q` and `.venv/bin/python -m fireline.experiment --seeds 0-99`
+- **Current module:** 5 - Data and AI (not started)
+- **Last finished task:** Module 4 done
+- **Next step:** first task of Module 5
+- **Tests:** 98 passed (4 timing checks run alone)
+- **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
 ## Modules
 
@@ -17,7 +17,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 | 1 | Fire world | Done | All checks pass; 3,500 fires in 0.07 s (maps), 0.79 s (20 m/s storm) |
 | 2 | Crews and fair testing | Done | All checks pass; nearest 33.8 ha vs none 57.1 ha on dev fires |
 | 3 | Planner | Done | Gate: PASSED. 12.4 vs 16.0 ha, worst tenth 38.7 vs 58.4 ha |
-| 4 | Demo screen | In progress | |
+| 4 | Demo screen | Done | All checks pass; new plan about 0.8 s after a wind change (limit 3 s); full run with no network |
 | 5 | Data and AI | Not started | Gate (self-correction): pending |
 | 6 | Win the room | Not started | |
 
@@ -38,6 +38,8 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-19 | 3 | 3 crews: planner vs nearest | 1000-1099, 65 compared | mean 16.57 vs 28.14 ha (gain 95% range 6.22 to 17.91); worst tenth 57.43 vs 117.57; 38 wins, 8 losses, 19 ties | runs/test_3_crews.csv, .json |
 | 2026-12-19 | 3 | 6 crews, half speed: planner vs nearest | 1000-1099, 65 compared | mean 29.03 vs 39.97 ha (gain 95% range 6.48 to 16.02); worst tenth 114.29 vs 150.29; 37 wins, 11 losses, 17 ties | runs/test_half_speed.csv, .json |
 | 2026-12-19 | 3 | 6 crews, double speed: planner vs nearest | 1000-1099, 65 compared | mean 8.17 vs 8.75 ha (gain 95% range 0.25 to 0.97); worst tenth 22.71 vs 25.14; 17 wins, 5 losses, 43 ties | runs/test_double_speed.csv, .json |
+| 2026-12-19 | 4 | New plan on screen after a wind change | dev maps 21, 72, 8 | 0.80 to 0.83 s in the browser, 0.75 to 1.02 s at the server | runs/module4_browser.txt, module4_timing.txt |
+| 2026-12-19 | 4 | Whole run with no network | dev map 21 | played to 12 h in a container without network | runs/module4_offline.txt |
 
 ## Test seed log
 
@@ -71,6 +73,10 @@ Every use of seeds 1000 and above, with the reason.
 - Planner scores lines with quick forecasts, then plays the best 8 and direct attack with a fast crew model. That model
   is about 11% optimistic on area against the real world, for every choice alike.
 - Dev tuning: 3 single changes, all within 0.3 ha. Took late_quantile 0.25 for the best worst tenth. Config frozen.
+- uvicorn and websockets added to serve FastAPI, httpx for its tests only.
+- `demo` settings were added to `config.yaml` after the freeze. Planner, crew and fire settings are unchanged.
+- Editing a plan means picking another scored choice, not drawing a line by hand.
+- The gate average leans on a few big fires: one of the 65 gave 78 of the 235 ha saved. Say so if asked.
 
 ## Blockers
 
@@ -84,3 +90,4 @@ One line per session: date, tasks done, what to do next.
 - 2026-12-19: Module 1 done (1.1-1.6). Next: Module 2.
 - 2026-12-19: Module 2 done (2.1-2.5). Next: Module 3.
 - 2026-12-19: Module 3 done, gate passed. Next: Module 4.
+- 2026-12-19: Module 4 done. Next: Module 5.

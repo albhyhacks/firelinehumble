@@ -1,1 +1,79 @@
-<!doctype html><title>Fireline</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fireline</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Fireline</h1>
+  <nav aria-label="Pages"><a href="#live" aria-current="page">Live fire</a><a href="#results">Test results</a></nav>
+  <label class="scenario">Scenario <select id="scenario"></select></label>
+  <output id="clock" aria-label="Time since the fire started">0 h 00</output>
+</header>
+
+<main id="live">
+  <div class="controls">
+    <button id="play" class="main">Play</button>
+    <label>Speed <select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Double</option><option value="4">4 times</option></select></label>
+    <fieldset id="wind"><legend class="hidden">Wind</legend>
+      <svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18"/><text y="-9.5">N</text><g id="arrow"><path d="M0 13V-8M-5 -2L0 -9L5 -2"/></g></svg>
+      <label>Wind from <output id="fromText"></output><input id="from" type="range" min="0" max="345" step="15"></label>
+      <label>Strength <output id="forceText"></output><input id="force" type="range" min="0" max="15" step="1"></label>
+    </fieldset>
+    <label class="check"><input id="auto" type="checkbox" checked> Auto mode</label>
+    <label class="check"><input id="risk" type="checkbox"> Show risk</label>
+  </div>
+
+  <div class="stage">
+    <section class="side" aria-labelledby="leftName">
+      <h2 id="leftName">Nearest crew <small>simple dispatch</small></h2>
+      <p class="burned"><b id="leftHa">0</b> ha burned</p>
+      <canvas id="left" width="896" height="896" role="img" aria-label="Map of the fire fought by simple dispatch"></canvas>
+      <p class="facts" id="leftFacts"></p>
+    </section>
+    <section class="side" aria-labelledby="rightName">
+      <h2 id="rightName">Fireline <small>same fire, same crews</small></h2>
+      <p class="burned"><b id="rightHa">0</b> ha burned</p>
+      <canvas id="right" width="896" height="896" role="img" aria-label="Map of the fire fought by Fireline"></canvas>
+      <p class="facts" id="rightFacts"></p>
+    </section>
+    <aside id="decision" aria-live="polite">
+      <p id="verdict"></p>
+      <p id="reason"></p>
+      <dl id="numbers"></dl>
+      <p id="runner"></p>
+      <div id="ask" hidden>
+        <p>This plan is waiting for you.</p>
+        <div class="row"><button id="approve" class="main">Approve</button><button id="reject">Reject</button></div>
+        <label>Or choose another plan <select id="options"></select></label>
+        <button id="edit">Use this plan</button>
+      </div>
+    </aside>
+  </div>
+  <ul class="legend">
+    <li><i class="burning"></i>Burning</li><li><i class="char"></i>Burned out</li><li><i class="cut"></i>Line cut</li>
+    <li><i class="plan"></i>Line planned</li><li><i class="crew"></i>Crew</li><li><i class="water"></i>Water</li>
+    <li id="riskKey" hidden><i class="risk"></i>Chance of burning in 6 h</li>
+    <li class="note">Synthetic map. Forecasts and risk are modelled.</li>
+  </ul>
+</main>
+
+<main id="results" hidden>
+  <h2 id="finding"></h2>
+  <p id="method"></p>
+  <div class="wide"><table id="summary"></table></div>
+  <h3 id="chartTitle"></h3>
+  <p class="row"><label>Test <select id="test"></select></label>
+    <span class="key"><i class="cut"></i>Less burned with Fireline</span><span class="key"><i class="burning"></i>More burned with Fireline</span></p>
+  <div id="chart"></div>
+  <details><summary>Every fire as a table</summary><div class="wide"><table id="each"></table></div></details>
+</main>
+<p id="status" role="status"></p>
+<div id="tip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+wind change 1: new plan on screen after 0.80 s
+wind change 2: new plan on screen after 0.83 s
+wind change 3: new plan on screen after 0.82 s
+after edit: FALL BACK | Fall back and cut a line 400 m out, on the north-west side: about 11 ha burned after 6 hours, against 17 ha with no action. You chose this plan.
+overflow at 1366: 1366,1366,768,768
+requests 21 hosts ['127.0.0.1:8000'] errors 0 []

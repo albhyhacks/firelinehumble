@@ -131,17 +131,17 @@ If that fails too, present Fireline as a tool that shows which tactic suits whic
 **Tasks**
 
 - [x] 4.1 `server.py`: FastAPI. REST for commands, WebSocket for numbered state updates.
-- [ ] 4.2 Two maps side by side with the same fire: `nearest` on the left, Fireline on the right.
+- [x] 4.2 Two maps side by side with the same fire: `nearest` on the left, Fireline on the right.
       Show terrain shading, fuel, fire, cut lines, units, and a risk overlay that can be switched on.
-- [ ] 4.3 Controls: scenario, play, pause, speed, change wind, approve, edit or reject a plan, auto mode.
-- [ ] 4.4 Decision panel: "ATTACK" or "FALL BACK", the reason in one sentence, runner-up, hectares saved, confidence.
-- [ ] 4.5 Live counters for each side, and a results page built from saved runs, losses included.
+- [x] 4.3 Controls: scenario, play, pause, speed, change wind, approve, edit or reject a plan, auto mode.
+- [x] 4.4 Decision panel: "ATTACK" or "FALL BACK", the reason in one sentence, runner-up, hectares saved, confidence.
+- [x] 4.5 Live counters for each side, and a results page built from saved runs, losses included.
 
 **Done when**
 
-- [ ] The whole demo runs with the network off, from one command.
-- [ ] Changing the wind while it plays triggers a new plan on screen within 3 seconds.
-- [ ] Readable on a projector: large text, and colours that work for colour-blind viewers.
+- [x] The whole demo runs with the network off, from one command.
+- [x] Changing the wind while it plays triggers a new plan on screen within 3 seconds.
+- [x] Readable on a projector: large text, and colours that work for colour-blind viewers.
 
 ---
 
