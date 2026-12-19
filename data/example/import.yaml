@@ -18,6 +18,7 @@ missing_values: [-9999]   # besides blanks, NA, null, ? and -999
 files:
   - path: cells.csv       # csv, json, npz or geotiff (column 'value'), told from the ending or 'type'
     holds: cells          # cells, wind, ignition or units
+    # label: observed     (for this file only, when the files come from different places)
     # coordinates: lonlat   (rowcol is normal; xy and lonlat need the corner above)
     columns:              # our name: their column. Layers: elevation fuel density moisture blocked value road_m
       row: grid_row
@@ -36,6 +37,9 @@ files:
       time: time          # dates, or numbers with {column: t, unit: min}
       speed: {column: wind_kmh, unit: km/h}              # m/s, km/h, mph, knots
       direction: wind_from                               # degrees or N, NNE, ...  (or give u and v)
+
+weather: {temp_c: 33, humidity: 25, dry_days: 20, height_m: 1283}   # of the day, for the new fire risk
+about: "Made-up example map."       # shown under the map: what it is and who to credit
 
 ignition: [[20, 16]]
 units: [[18, 44], [47, 33], [30, 28], [59, 30], [54, 10], [19, 42]]

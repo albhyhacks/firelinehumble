@@ -9,13 +9,13 @@ from fireline.snapshot import SnapshotError, load, save, wind_by_step
 
 
 def test_round_trip(tmp_path):
-    a = flat(wind=(3.0, -1.0))
+    a = replace(flat(wind=(3.0, -1.0)), about="Who to credit", weather={"temp_c": 30.0, "humidity": 25.0, "dry_days": 9, "height_m": 1300.0})
     save(a, tmp_path / "m.npz")
     b = load(tmp_path / "m.npz")
     for name in ("elevation", "fuel", "density", "moisture", "blocked", "value",
                  "wind_time", "wind_uv", "ignition"):
         np.testing.assert_array_equal(getattr(a, name), getattr(b, name))
-    assert (a.units, a.labels) == (b.units, b.labels)
+    assert (a.units, a.labels, a.weather, a.about) == (b.units, b.labels, b.weather, b.about)
 
 
 def bad(name, value, at=(3, 4)):

@@ -76,7 +76,7 @@ def read_geotiff(path, band=1):
         raise ValueError(f"the image is {wide} x {high} pixels, crop it to the map area first")
     bands, squeeze, predictor = tags.get(277, (1,))[0], tags.get(259, (1,))[0], tags.get(317, (1,))[0]
     kind = KINDS.get((tags.get(339, (1,))[0], tags.get(258, (1,))[0]))
-    if kind is None or squeeze not in (1, 5, 8, 32946) or predictor not in (1, 2) or not 1 <= band <= bands:
+    if kind is None or squeeze not in (1, 5, 8, 32946) or predictor not in (1, 2, 3) or not 1 <= band <= bands:
         raise ValueError("this kind of GeoTIFF is not supported, save it uncompressed or with DEFLATE and no predictor")
     split = tags.get(284, (1,))[0] == 2  # bands stored one after another
     inside = 1 if split else bands
@@ -91,7 +91,13 @@ def read_geotiff(path, band=1):
         block = _lzw(block) if squeeze == 5 else zlib.decompress(block) if squeeze != 1 else block
         r, c = k // across * h, k % across * w
         rows = h if tiled else min(h, high - r)
-        part = np.frombuffer(block, e + kind, rows * w * inside).reshape(rows, w, inside)
+        if predictor == 3:  # decimals: high bytes of a line first, then differences
+            deep = np.dtype(kind).itemsize
+            split_up = np.frombuffer(block, "u1", rows * w * inside * deep).reshape(rows, w * deep, inside)
+            split_up = np.cumsum(split_up, axis=1, dtype="u1").reshape(rows, deep, w * inside)
+            part = np.ascontiguousarray(split_up.transpose(0, 2, 1)).view(">" + kind).reshape(rows, w, inside)
+        else:
+            part = np.frombuffer(block, e + kind, rows * w * inside).reshape(rows, w, inside)
         if predictor == 2:
             part = np.cumsum(part, axis=1, dtype=part.dtype)
         part = part[:, :, 0 if split else band - 1]

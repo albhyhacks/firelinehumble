@@ -35,6 +35,7 @@ input[type=range] { display: block; width: 9.5rem; accent-color: var(--line); }
 .burned { margin: 0; }
 .burned b { font-size: 2.3rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
 canvas { grid-column: 1 / -1; width: 100%; display: block; border: 2px solid var(--ink); }
+.relief { aspect-ratio: 1; cursor: grab; touch-action: none; }
 .facts { grid-column: 1 / -1; margin: .35rem 0; }
 #decision { background: var(--panel); padding: 1rem 1.2rem; align-self: start; min-height: var(--map); }
 #decision p { margin: 0 0 .8rem; }
@@ -52,7 +53,7 @@ canvas { grid-column: 1 / -1; width: 100%; display: block; border: 2px solid var
 #model { max-width: 75ch; }
 i { display: inline-block; width: 1rem; height: 1rem; margin-right: .4rem; vertical-align: -.12rem; }
 .burning { background: var(--fire); } .char { background: var(--char); }
-.cut { background: var(--line); } .plan { border: 3px dashed var(--line); } .water { background: var(--water); }
+.cut { background: var(--line); } .plan { border: 3px dashed var(--line); } .water { background: var(--water); } .town { background: #c8bfb8; }
 .crew { background: #fff; border: 3px solid var(--ink); border-radius: 50%; }
 .risk { background: linear-gradient(90deg, #7a2a8c22, #7a2a8cdd); width: 2.4rem; }
 #status { position: fixed; left: 1.4rem; bottom: .6rem; margin: 0; background: var(--ink); color: #fff; padding: .4rem .9rem; border-radius: 4px; }

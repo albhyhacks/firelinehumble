@@ -15,6 +15,7 @@ SOURCES = ("organiser", "observed", "modelled", "synthetic")
 LAYERS = {"elevation": "m", "fuel": "class", "density": "fraction", "moisture": "fraction",
           "blocked": "bool", "value": "score", "road_m": "m", "wind_time": "min", "wind_uv": "m/s",
           "ignition": "cell", "units": "cell"}
+WEATHER = {"temp_c": (-40, 60), "humidity": (0, 100), "dry_days": (0, 400), "height_m": (-500, 9000)}
 ARRAYS = [k for k in LAYERS if k != "units"]
 
 
@@ -41,6 +42,8 @@ class Snapshot:
     units: list            # dicts with at least id, row, col
     labels: dict           # layer -> one of SOURCES
     road_m: np.ndarray = None  # distance to the nearest road
+    weather: dict = None   # afternoon temp_c, humidity (%), dry_days before, and the height_m these hold for
+    about: str = ""        # shown with the map: what it is and who to credit
 
     def __post_init__(self):
         if self.road_m is None:
@@ -84,6 +87,11 @@ class Snapshot:
             _need(all(isinstance(u[k], int) and 0 <= u[k] < N for k in ("row", "col")),
                   f"units: {u['id']} must be on a whole cell inside the map")
         _need(len({u["id"] for u in self.units}) == len(self.units), "units: ids must be unique")
+        if self.weather is not None:
+            _need(set(self.weather) == set(WEATHER), f"weather: needs exactly {', '.join(WEATHER)}")
+            for name, (lo, hi) in WEATHER.items():
+                x = self.weather[name]
+                _need(isinstance(x, (int, float)) and lo <= x <= hi, f"weather: {name} must be {lo} to {hi}, got {x}")
         for name in LAYERS:
             _need(self.labels.get(name) in SOURCES, f"{name}: label must be one of {SOURCES}")
 
@@ -95,7 +103,7 @@ class Snapshot:
 def save(snap, path):
     path = Path(path)
     np.savez_compressed(path, **{k: getattr(snap, k) for k in ARRAYS})
-    meta = {"measures": LAYERS, "units": snap.units, "labels": snap.labels}
+    meta = {"measures": LAYERS, "units": snap.units, "labels": snap.labels, "weather": snap.weather, "about": snap.about}
     path.with_suffix(".json").write_text(json.dumps(meta, indent=1))
 
 
@@ -110,7 +118,7 @@ def load(path):
         raise SnapshotError(f"cannot read {path.name}: {e}") from e
     for name, unit in LAYERS.items():
         _need(measures.get(name) == unit, f"{name}: must be in {unit}, file says {measures.get(name)}")
-    return Snapshot(**arrays, units=units, labels=labels)
+    return Snapshot(**arrays, units=units, labels=labels, weather=meta.get("weather"), about=meta.get("about", ""))
 
 
 def wind_by_step(snap, t_end):

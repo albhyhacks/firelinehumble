@@ -85,7 +85,8 @@ planner:
 demo:  # development maps only, never the test seeds
   crews: 6
   seconds_per_step: 1.0     # at speed 1, one step is 10 minutes of fire
-  scenarios:
+  scenarios:  # the first one is the demo fire
+    - {seed: 29, name: "Fire 29, the demo fire", note: "This fire was chosen to show the difference. The average over unseen fires is under Test results."}
     - {seed: 21, name: "Fire 21, very large"}
     - {seed: 72, name: "Fire 72, small start"}
     - {seed: 8, name: "Fire 8, very large"}
@@ -98,12 +99,16 @@ importer:  # used only when a file does not provide the layer; every use is repo
   default_units: [[8, 8], [8, 55], [55, 8], [55, 55]]
   wind_gap_min: 180      # longer gaps between wind readings are reported
 
-ai:  # ignition model, trained on synthetic fires only
-  years: {train: [2012, 2019], check: [2020, 2021], test: [2022, 2023]}
-  maps_per_year: 6
-  days_per_year: 40
-  keep_unlabelled: 0.05    # share of cells without a detection used, with matching weights
-  detect_chance: 0.6       # share of synthetic ignitions the pretend satellite sees
-  cloud_share: 0.25        # cells it could not look at, left out completely
-  weather: {temp_c: 30.0, humidity: 25.0, dry_days: 12.0}   # assumed for the demo day
-  post_gap_cells: 10       # least distance between waiting crews
+ai:  # ignition model, trained on satellite fire detections around the Nilgiris
+  years: {train: [2012, 2021], check: [2022, 2023], test: [2024, 2025]}
+  months: [1, 5]                 # January to May, the dry season
+  cell_days_per_detection: 50    # random cells and days without a detection, for every detected fire
+  around_cells: 5                # layers are averaged over this many cells, about one satellite pixel
+  same_fire: {km: 1.0, days: 2.0}    # detections closer than this belong to one fire
+  keep_away: {km: 2.0, days: 3.0}    # no random cell-day this close to a detection
+  cloud_max: 90.0                # days with more cloud than this count as not seen (percent)
+  rain_mm: 1.0                   # a day with less rain than this is a dry day
+  lapse_c_per_km: 6.5            # standard atmosphere
+  redraws: 500                   # for the 95% ranges
+  weather: {temp_c: 33.0, humidity: 25.0, dry_days: 20.0, height_m: 1283.0}   # assumed when a map brings none
+  post_gap_cells: 10             # least distance between waiting crews

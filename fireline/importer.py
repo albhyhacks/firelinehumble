@@ -17,13 +17,14 @@ from scipy.ndimage import distance_transform_edt
 
 from . import CONFIG
 from .geo import read_geotiff, to_utm
-from .snapshot import LAYERS, N, Snapshot, SnapshotError, save
+from .snapshot import LAYERS, N, WEATHER, Snapshot, SnapshotError, save
 
-D = CONFIG["importer"]
+D, CELL = CONFIG["importer"], CONFIG["grid"]["cell_m"]
 LIMITS = CONFIG["limits"]
-LENGTH = {"m": 1, "metre": 1, "metres": 1, "meter": 1, "meters": 1, "km": 1000, "ft": 0.3048, "feet": 0.3048}
-SHARE = {"fraction": 1, "percent": 0.01, "%": 0.01}
-SPEED = {"m/s": 1, "mps": 1, "km/h": 1 / 3.6, "kmh": 1 / 3.6, "kph": 1 / 3.6, "mph": 0.44704,
+LENGTH = {"m": 1, "metre": 1, "metres": 1, "meter": 1, "meters": 1, "km": 1000, "ft": 0.3048, "feet": 0.3048, "masl": 1}
+SHARE = {"fraction": 1, "percent": 0.01, "%": 0.01, "pct": 0.01}
+SPEED = {"m/s": 1, "mps": 1, "m/sec": 1, "ms-1": 1, "m s-1": 1, "m s**-1": 1, "km/h": 1 / 3.6, "kmh": 1 / 3.6, "kph": 1 / 3.6,
+         "kmph": 1 / 3.6, "km/hr": 1 / 3.6, "mph": 0.44704,
          "knots": 0.514444, "kt": 0.514444, "kn": 0.514444}
 UNITS = {"elevation": LENGTH, "density": SHARE, "moisture": SHARE, "value": {"score": 1}, "road_m": LENGTH, "speed": SPEED,
          "u": SPEED, "v": SPEED, "direction": {"deg": 1, "degrees": 1, "°": 1, "rad": 180 / np.pi}}
@@ -33,9 +34,9 @@ EMPTY = {"", "na", "n/a", "nan", "null", "none", "missing", "?", "-", "--"}
 COMPASS = {p: k * 22.5 for k, p in enumerate(
     "n nne ne ene e ese se sse s ssw sw wsw w wnw nw nnw".split())}
 YES, NO = {"1", "1.0", "true", "yes", "y", "t"}, {"0", "0.0", "false", "no", "n", "f"}
-KEYS = {"": {"grid", "missing_values", "label", "files", "ignition", "units", "defaults"},
-        "grid": {"xmin", "ymax", "utm_zone", "first_row", "first_index"},
-        "file": {"path", "type", "holds", "separator", "records", "band", "coordinates", "columns", "start",
+KEYS = {"": {"grid", "missing_values", "label", "files", "ignition", "units", "defaults", "weather", "about"},
+        "grid": {"xmin", "ymax", "utm_zone", "first_row", "first_index", "cell_m", "cols"},
+        "file": {"path", "type", "holds", "label", "grid", "layout", "skip_lines", "average", "separator", "records", "band", "coordinates", "columns", "start",
                  "day_first", "wind_direction_means"},
         "column": {"column", "unit", "unit_column", "map"}}
 
@@ -73,13 +74,24 @@ class Report:
 
 def _records(found, where):
     """Rows or columns hidden in JSON, as a table."""
-    if isinstance(found, list) and found and all(isinstance(x, list) for x in found):
-        a = np.array(found, dtype=object)
-        if a.ndim == 2:
-            return _grid_rows({"value": a})
-    if isinstance(found, (list, dict)):
-        return pd.json_normalize(found) if isinstance(found, list) else pd.DataFrame(found)
-    raise ImportProblem(f"{where}: no table found here. Use 'records' to name the part that holds the rows")
+    flat = lambda x: np.array(x, dtype=object) if isinstance(x, list) and x and all(isinstance(y, list) for y in x) else np.empty(0)
+    if flat(found).ndim == 2:
+        return _grid_rows({"value": flat(found)})
+    if isinstance(found, dict) and found:
+        parts = list(found.values())
+        if all(flat(x).ndim == 2 for x in parts) and len({flat(x).shape for x in parts}) == 1:
+            return _grid_rows({k: flat(x) for k, x in found.items()})
+        if all(isinstance(x, list) for x in parts):
+            return pd.DataFrame(found)
+        # {"0,1": {...}, "0,2": {...}} names its rows; anything else is one single row
+        found = [{"key": k, **x} for k, x in found.items()] if all(isinstance(x, dict) for x in parts) and len(parts) > 3 else [found]
+    if not isinstance(found, list) or not found:
+        raise ImportProblem(f"{where}: no table found here. Use 'records' to name the part that holds the rows")
+    table = pd.json_normalize(found)
+    for name in list(table):  # a position written as [12, 40] becomes name.0 and name.1
+        if table[name].map(lambda x: isinstance(x, list) and 1 < len(x) < 4).all():
+            table = table.join(pd.DataFrame(table[name].tolist(), index=table.index).add_prefix(f"{name}."))
+    return table
 
 
 def _grid_rows(arrays):
@@ -88,21 +100,38 @@ def _grid_rows(arrays):
     return pd.DataFrame({"row": rows.ravel(), "col": cols.ravel(), **{k: a.ravel() for k, a in arrays.items()}})
 
 
+def _bare_grid(table, name, report):
+    """A text file that is just the map. Leaves out a first line or column that only names or counts the cells."""
+    a = table.to_numpy()
+    number = lambda line: pd.to_numeric(pd.Series(line), errors="coerce").to_numpy(float)
+    names = lambda line, inner: (np.diff(number(line)) == 1).all() or (np.isnan(number(line)).all() and not np.isnan(number(inner)).all())
+    top, side = names(a[0, 1:], a[1, 1:]), names(a[1:, 0], a[1:, 1])
+    a = a[int(top):, int(side):]
+    report.add("assumed", name, f"read as a plain grid of {a.shape[0]} x {a.shape[1]} cells" + (", without its first line" if top else "")
+               + (", without its first column" if side else ""))
+    return _grid_rows({"value": a})
+
+
 def read_table(path, f, report):
-    kind = f.get("type") or {".csv": "csv", ".txt": "csv", ".tsv": "csv", ".json": "json", ".npz": "npz",
+    kind = f.get("type") or {".csv": "csv", ".txt": "csv", ".tsv": "csv", ".json": "json", ".geojson": "json", ".npz": "npz", ".npy": "npz",
                              ".tif": "geotiff", ".tiff": "geotiff"}.get(path.suffix.lower())
     if kind == "csv":
         options = {"sep": f.get("separator"), "engine": "python", "dtype": str, "keep_default_na": False,
-                   "skipinitialspace": True, "on_bad_lines": lambda bad: lost.append(bad)}
+                   "skipinitialspace": True, "on_bad_lines": lambda bad: lost.append(bad),
+                   "skiprows": int(f.get("skip_lines") or 0), "header": None if f.get("layout") == "grid" else 0}
         lost = []
+        with open(path, "rb") as start:
+            wide = start.read(2) in (b"\xff\xfe", b"\xfe\xff")  # how Excel saves "Unicode text"
         try:
-            table = pd.read_csv(path, encoding="utf-8-sig", **options)
+            table = pd.read_csv(path, encoding="utf-16" if wide else "utf-8-sig", **options)
         except UnicodeDecodeError:
             lost.clear()
             table = pd.read_csv(path, encoding="latin-1", **options)
             report.add("assumed", path.name, "text is not UTF-8, read as Latin-1")
         if lost:
             report.add("wrong", path.name, f"{len(lost)} rows had too many fields and were left out", len(lost))
+        if f.get("layout") == "grid":
+            return _bare_grid(table, path.name, report)
         table.columns = [str(c).strip() for c in table.columns]
         return table
     if kind == "json":
@@ -114,8 +143,8 @@ def read_table(path, f, report):
             found = found[part]
         return _records(found, path.name)
     if kind == "npz":
-        with np.load(path, allow_pickle=False) as z:
-            arrays = {k: z[k] for k in z.files}
+        z = np.load(path, allow_pickle=False)
+        arrays = {"value": z} if isinstance(z, np.ndarray) else {k: z[k] for k in z.files}
         if not arrays:
             raise ImportProblem(f"{path.name}: the file is empty")
         wanted = {c["column"] for c in _columns(f).values()} & set(arrays) or set(arrays)
@@ -161,23 +190,28 @@ class Cleaner:
     def text(self, layer, column=None):
         column = column or self.columns[layer]["column"]
         if column not in self.table.columns:
-            raise ImportProblem(f"{self.name}: no column '{column}' for {layer}. "
-                                f"It has: {', '.join(map(str, self.table.columns))}")
+            has = ", ".join(map(str, self.table.columns[:30]))
+            raise ImportProblem(f"{self.name}: no column '{column}' for {layer}. It has: {has}. If the file is only the map, "
+                                "set 'layout: grid'. If titles stand above the column names, set 'skip_lines'")
         s = self.table[column].map(lambda x: "" if x is None else str(x).strip())
         return s.mask(s.str.lower().isin(EMPTY) | s.isin(self.missing), None)
 
     def numbers(self, layer, units=None):
         c, s = self.columns[layer], self.text(layer)
-        # "12,5" is a decimal comma, "1,250" is a thousands mark.
-        comma = s.str.match(r"^[-+]?\d+,(?:\d{1,2}|\d{4,})(?:\D|$)").fillna(False).astype(bool)
-        if comma.any():
+        # "12,5", "0,084" and "2335,125" have a decimal comma, "1,250" a thousands mark. One clear case settles the column.
+        looks = lambda pattern: s.str.match(pattern).fillna(False).astype(bool)
+        if looks(r"^[-+]?(?:0,\d+|\d{4,},\d+|\d+,(?:\d{1,2}|\d{4,}))(?:[^\d,.]|$)").any():
+            comma = looks(r"^[-+]?\d+,\d+(?:[^\d,.]|$)")
             s = s.where(~comma, s.str.replace(",", ".", n=1, regex=False))
             self.report.add("fixed", layer, f"{comma.sum()} values in {self.name} use a decimal comma", comma.sum())
         parts = s.str.extract(r"^([-+]?(?:\d[\d,]*\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*(.*)$")
         value = pd.to_numeric(parts[0].str.replace(",", "", regex=False), errors="coerce")
         bad = s.notna() & value.isna()
         if layer == "direction":
-            points = s.str.lower().map(COMPASS)
+            short = s.str.lower().str.replace(r"[\s-]", "", regex=True)
+            for word in ("north", "south", "east", "west"):
+                short = short.str.replace(word, word[0], regex=False)
+            points = short.map(COMPASS)
             value, bad = value.fillna(points), bad & points.isna()
             parts[1] = parts[1].where(points.isna(), "")
         if bad.any():
@@ -255,7 +289,7 @@ class Cleaner:
             return None
 
     def cells(self, grid):
-        """Row and column on our grid for every line; nan when it has no usable place."""
+        """Where the middle of every line's cell lies on our grid, counted in our cells; nan without a usable place."""
         where, raster = self.where, "x" in self.table.columns and "epsg" in self.table.attrs
         if not where and raster and grid.get("xmin") is not None:
             epsg = self.table.attrs["epsg"]
@@ -266,15 +300,21 @@ class Cleaner:
             x, y = self.table["x"], self.table["y"]
         elif not where:
             where = "rowcol"
-            for k in ("row", "col"):
+            for k in () if self.has("cell") else ("row", "col"):
                 self.columns.setdefault(k, {"column": k})
         if where == "rowcol":
             first = grid.get("first_index", 0)
-            first = 0 if "epsg" in self.table.attrs or not self._given_cells else first
-            r, c = self.numbers("row") - first, self.numbers("col") - first
-            if grid.get("first_row", "north") == "south":
-                r = N - 1 - r
-            return r, c
+            if not isinstance(first, list):  # arrays and images always count from 0
+                first = [first, first] if self._given_cells and "epsg" not in self.table.attrs else [0, 0]
+            if self.has("cell"):  # "R12C40", "12_40" or a running number
+                both = self.text("cell").str.replace(r"\.0$", "", regex=True).str.extract(r"(\d+)(?:\D+(\d+))?").astype(float)
+                r, c = both[0] - first[0], both[1] - first[1]
+                if c.isna().all():
+                    r, c = divmod(r, grid.get("cols") or round(N / self.size))
+            else:
+                r, c = self.numbers("row") - first[0], self.numbers("col") - first[1]
+            r, c = ((k.where(k % 1 == 0) + 0.5) * self.size for k in (r, c))
+            return (N - r if grid.get("first_row", "north") == "south" else r), c
         if grid.get("xmin") is None or grid.get("ymax") is None:
             raise ImportProblem(f"{self.name}: to place coordinates, set xmin and ymax under 'grid'")
         if where == "lonlat":
@@ -285,17 +325,22 @@ class Cleaner:
             x, y = to_utm(x, y, grid["utm_zone"])
         elif not raster:
             x, y = self.numbers("x"), self.numbers("y")
-        size = CONFIG["grid"]["cell_m"]
-        return np.floor((grid["ymax"] - y) / size), np.floor((x - grid["xmin"]) / size)
+        return (grid["ymax"] - y) / CELL, (x - grid["xmin"]) / CELL
 
     def place(self, f, grid):
         self.where = f.get("coordinates")
         if self.where not in (None, "rowcol", "xy", "lonlat"):
             raise ImportProblem(f"{self.name}: coordinates must be rowcol, xy or lonlat")
-        self._given_cells = self.has("row") or self.has("col")
+        self._given_cells = self.has("row") or self.has("col") or self.has("cell")
+        number, first = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool), grid.get("first_index", 0)
+        if not number(grid.get("cell_m", CELL)) or not 0 < grid.get("cell_m", CELL) < np.inf:
+            raise ImportProblem("grid: cell_m is the width of one cell in metres, above 0")
+        if not (number(first) or isinstance(first, list) and len(first) == 2 and all(map(number, first))):
+            raise ImportProblem("grid: first_index is one number, or [row, col] of the cell that becomes our top left one")
+        self.size = grid.get("cell_m", CELL) / CELL  # the file's cells, measured in ours
         r, c = self.cells(grid)
-        lost = r.isna() | c.isna() | (r % 1 != 0) | (c % 1 != 0)
-        out = ~lost & ~(r.between(0, N - 1) & c.between(0, N - 1))
+        lost = r.isna() | c.isna()
+        out = ~lost & ~(r.between(0, N, inclusive="left") & c.between(0, N, inclusive="left"))
         if lost.any():
             self.report.add("wrong", self.name, f"{lost.sum()} rows have no usable position, left out", lost.sum())
         if out.any():
@@ -329,16 +374,25 @@ def _layer(cleaner, name, r, c, keep, report):
     ok = keep & v.notna()
     if not ok.any():
         return np.full((N, N), np.nan)
-    cell = (r[ok] * N + c[ok]).astype(int)
-    groups = v[ok].groupby(cell)
+    v, r, c, resampled = v[ok], r[ok], c[ok], "epsg" in cleaner.table.attrs or cleaner.size != 1
+    if cleaner.size > 1:  # bigger cells than ours: look at several points inside each
+        n = int(np.ceil(cleaner.size))
+        apart = ((np.arange(n) + 0.5) / n - 0.5) * cleaner.size
+        down, along = (x.ravel() for x in np.meshgrid(apart, apart, indexing="ij"))
+        v = pd.Series(np.repeat(v.to_numpy(), n * n))
+        r, c = pd.Series((r.to_numpy()[:, None] + down).ravel()), pd.Series((c.to_numpy()[:, None] + along).ravel())
+        here = r.between(0, N, inclusive="left") & c.between(0, N, inclusive="left")
+        v, r, c = v[here], r[here], c[here]
+    cell = np.floor(r).astype(int) * N + np.floor(c).astype(int)
+    groups = v.groupby(cell)
     many = groups.size()
-    if (many > 1).any() and "epsg" not in cleaner.table.attrs:
+    if (many > 1).any() and not resampled:
         clash = int((groups.nunique() > 1).sum())
         how = "the most common value" if name in ("fuel", "blocked") else "the median"
         report.add("fixed", name, f"{int((many - 1).sum())} repeated rows in {cleaner.name}"
                    + (f", {clash} cells disagreed and got {how}" if clash else ", all agreed"), (many - 1).sum())
     one = groups.agg(lambda x: x.mode().iloc[0]) if name in ("fuel", "blocked") else \
-        groups.mean() if "epsg" in cleaner.table.attrs else groups.median()
+        groups.mean() if resampled else groups.median()
     grid = np.full(N * N, np.nan)
     grid[one.index] = one.to_numpy(float)
     return grid.reshape(N, N)
@@ -376,9 +430,14 @@ def _fill(grid, name, report):
 
 
 def _wind(cleaner, f, report):
-    if not cleaner.has("time"):
-        raise ImportProblem(f"{cleaner.name}: wind needs a 'time' column")
-    minute, _ = cleaner.minutes(f.get("start"))
+    if cleaner.has("time"):
+        minute, _ = cleaner.minutes(f.get("start"))
+    elif len(cleaner.table) == 1 or f.get("average"):
+        minute = pd.Series(0.0, index=cleaner.table.index)
+        report.add("assumed", "wind", f"no times in {cleaner.name}, one wind is held for the whole run"
+                   + (f", the average of {len(minute)} rows" if len(minute) > 1 else ""))
+    else:
+        raise ImportProblem(f"{cleaner.name}: wind needs a 'time' column, or 'average: true' when each row is a place")
     if cleaner.has("u") and cleaner.has("v"):
         u, v = cleaner.numbers("u", SPEED), cleaner.numbers("v", SPEED)
     elif cleaner.has("speed") and cleaner.has("direction"):
@@ -405,7 +464,7 @@ def _wind(cleaner, f, report):
     t = t[~fast & ~gone]
     if t.empty:
         raise ImportProblem(f"{cleaner.name}: no usable wind readings")
-    if t["minute"].duplicated().any():
+    if t["minute"].duplicated().any() and cleaner.has("time"):
         n = t["minute"].duplicated().sum()
         report.add("fixed", "wind", f"{n} repeated wind times averaged", n)
     if not t["minute"].is_monotonic_increasing:
@@ -435,7 +494,7 @@ def _build(settings, folder):
     grid = settings.get("grid") or {}
     _check(grid, KEYS["grid"], "grid")
     missing = {str(x) for x in settings.get("missing_values") or ()} | {"-9999", "-9999.0", "-999", "-999.0"}
-    label = settings.get("label", "organiser")
+    labels = {k: settings.get("label", "organiser") for k in LAYERS}
     layers, wind, fires, crews = {}, None, [], []
     files = settings.get("files") or []
     if not isinstance(files, list) or not files:
@@ -455,12 +514,17 @@ def _build(settings, folder):
             if not len(table):
                 raise ImportProblem(f"{f['path']}: the file has no rows")
             cleaner = Cleaner(table, f, missing, report)
+            for name in {"wind": ("wind_time", "wind_uv"), "cells": cleaner.columns}.get(holds, (holds,)):
+                if name in labels and "label" in f:
+                    labels[name] = f["label"]
             if holds == "wind":
                 wind = _wind(cleaner, f, report)
                 continue
-            places = cleaner.place(f, grid)
+            own = f.get("grid") or {}
+            _check(own, KEYS["grid"], f"{f['path']}, grid")
+            places = cleaner.place(f, {**grid, **own})
             if holds == "cells":
-                names = [n for n in cleaner.columns if n not in ("row", "col", "x", "y", "lon", "lat")]
+                names = [n for n in cleaner.columns if n not in ("row", "col", "cell", "x", "y", "lon", "lat")]
                 if not names:
                     raise ImportProblem(f"{f['path']}: say which map layers it has under 'columns'")
                 for name in names:
@@ -477,13 +541,13 @@ def _build(settings, folder):
             raise ImportProblem(f"{f['path']}: cannot read this file ({e or type(e).__name__})") from e
         except Exception as e:  # zlib, struct and csv raise their own kinds
             raise ImportProblem(f"{f['path']}: the file looks damaged ({e or type(e).__name__})") from e
-    return _finish(settings, layers, wind, fires, crews, label, report), report
+    return _finish(settings, layers, wind, fires, crews, labels, report), report
 
 
-def _finish(settings, layers, wind, fires, crews, label, report):
+def _finish(settings, layers, wind, fires, crews, labels, report):
     defaults = {**D["defaults"], **(settings.get("defaults") or {})}
     _check(defaults, set(D["defaults"]), "defaults")
-    labels, done = {k: label for k in LAYERS}, {}
+    done = {}
     for name, value in defaults.items():
         known = layers.get(name)
         if known is None or np.isnan(known).all():
@@ -498,7 +562,17 @@ def _finish(settings, layers, wind, fires, crews, label, report):
         blocked = np.nan_to_num(layers["blocked"]) > 0
     else:
         blocked = done["fuel"] == 0
+        labels["blocked"] = labels["fuel"]
         report.add("assumed", "blocked", "no water layer, cells with fuel class 0 are taken as water")
+    known = [~np.isnan(a) for a in layers.values() if not np.isnan(a).all()]
+    if known:  # a smaller area than our map: what lies around it is unknown, so nothing burns there
+        rows, cols = (np.flatnonzero(np.any(known, axis=(0, k))) for k in (2, 1))
+        around = np.ones((N, N), bool)
+        around[rows[0]:rows[-1] + 1, cols[0]:cols[-1] + 1] = False
+        if around.any():
+            blocked = blocked | around
+            report.add("default", "map", f"the data covers {rows[-1] - rows[0] + 1} x {cols[-1] - cols[0] + 1} of the {N} x {N} cells, "
+                                         "nothing burns around it")
     if wind is None:
         w = D["default_wind"]
         a = np.radians(w["from_deg"])
@@ -531,16 +605,26 @@ def _finish(settings, layers, wind, fires, crews, label, report):
     if not crews:
         crews, labels["units"] = [(None, r, c) for r, c in D["default_units"]], "synthetic"
         report.add("default", "units", f"no crew positions, using {len(crews)} crews near the corners")
-    units, seen = [], set()
+    weather = settings.get("weather")
+    if weather is None:
+        w = CONFIG["ai"]["weather"]
+        report.add("default", "weather", f"no weather for the day, new fire risk assumes {w['temp_c']:g} C, "
+                                         f"{w['humidity']:g}% humidity and {w['dry_days']:g} dry days")
+    else:
+        _check(weather, set(WEATHER), "weather")
+    units, seen, dry = [], set(), distance_transform_edt(blocked, return_distances=False, return_indices=True)
     for k, (uid, r, c) in enumerate(crews):
         uid = uid or f"unit-{k + 1}"
         if uid in seen:
             report.add("fixed", "units", f"crew {uid} is listed twice, kept the first")
             continue
         seen.add(uid)
-        units.append({"id": uid, "row": r, "col": c})
+        a, b = int(dry[0, r, c]), int(dry[1, r, c])
+        if (a, b) != (r, c):
+            report.add("fixed", "units", f"crew {uid} stood at ({r}, {c}), where nobody can walk, moved to ({a}, {b})")
+        units.append({"id": uid, "row": a, "col": b})
     return Snapshot(**done, blocked=blocked, wind_time=wind[0], wind_uv=wind[1], ignition=np.array(spots),
-                    units=units, labels=labels)
+                    units=units, labels=labels, weather=weather, about=str(settings.get("about") or ""))
 
 
 def load_outside(settings_path):
@@ -553,18 +637,34 @@ def load_outside(settings_path):
     return _build(settings or {}, path.parent)
 
 
+def _peek(path, f):
+    """Show what is in a file: the parts of a JSON file, else the columns, first rows and the values of short lists."""
+    if path.suffix.lower() in (".json", ".geojson") and not f["records"]:
+        found = json.loads(path.read_text(encoding="utf-8-sig"))
+        if isinstance(found, dict):
+            for name, x in found.items():
+                print(f"{name}: " + (f"list of {len(x)}" if isinstance(x, list) else f"has {', '.join(x)}" if isinstance(x, dict) else repr(x)))
+            return print("Look inside one with --records NAME")
+    table = read_table(path, f, Report())
+    print(f"{len(table)} rows. Columns: {', '.join(map(str, table.columns))}\n{table.head().to_string()}")
+    for name in table:
+        kinds = table[name].astype(str).value_counts()
+        if len(kinds) <= 20 < len(table):
+            print(f"{name} holds only: {', '.join(f'{k} ({n})' for k, n in kinds.items())}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Import outside data as a Fireline map.")
     ap.add_argument("settings", nargs="?")
     ap.add_argument("--out", help="where to save the map, such as data/my_map.npz")
     ap.add_argument("--peek", help="show the columns of a file and stop")
     ap.add_argument("--records", help="with --peek: the part of a JSON file that holds the rows")
+    ap.add_argument("--layout", choices=["grid"], help="with --peek: the text file is just the map, without names")
+    ap.add_argument("--skip-lines", type=int, help="with --peek: lines above the header")
     a = ap.parse_args(argv)
     try:
         if a.peek:
-            table = read_table(Path(a.peek), {"path": a.peek, "records": a.records}, Report())
-            print(f"{len(table)} rows. Columns: {', '.join(map(str, table.columns))}\n{table.head().to_string()}")
-            return
+            return _peek(Path(a.peek), {"path": a.peek, "records": a.records, "layout": a.layout, "skip_lines": a.skip_lines})
         if not a.settings:
             ap.error("give a settings file, or --peek a data file")
         snap, report = load_outside(a.settings)

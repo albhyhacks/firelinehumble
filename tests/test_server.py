@@ -141,4 +141,4 @@ def test_imported_map_shows_its_warnings(client):
 
 
 def test_ignition_score_is_served(client):
-    assert client.get("/api/ignition").json()["labels"] == "synthetic only"
+    assert "satellite" in client.get("/api/ignition").json()["labels"]

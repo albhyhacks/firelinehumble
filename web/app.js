@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const FUEL = ["#8fb6cf", "#e4e6c6", "#cfd8b2", "#b7c9a6", "#a3bda0", "#86a892"]; // water, then classes 1 to 5
+const FUEL = ["#8fb6cf", "#e4e6c6", "#cfd8b2", "#b7c9a6", "#a3bda0", "#86a892", "#c8bfb8"]; // water, classes 1 to 5, town or bare ground
 const CSS = getComputedStyle(document.documentElement);
 const ink = CSS.getPropertyValue("--ink").trim(), blue = CSS.getPropertyValue("--line").trim();
 const SIDES = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"];
@@ -38,7 +38,8 @@ async function receive(next) {
     map = loaded;
     map.picture = terrain();
     const made = Object.values(map.labels).every(x => x === "synthetic");
-    $("source").textContent = (made ? "Synthetic map." : "Imported map.") + " Forecasts and risk are modelled. New fire risk learned from synthetic fires only.";
+    $("source").textContent = (made ? "Synthetic map." : "Imported map.") + " Forecasts and risk are modelled. New fire risk learned from satellite fire detections around the Nilgiris. " + map.note;
+    $("townKey").hidden = !map.fuel.includes(6);
     $("warnings").hidden = !map.warnings.length;
     $("warnings").textContent = "Missing data: " + map.warnings.join("; ") + ".";
     before = null;
@@ -155,10 +156,13 @@ function frame() {
     minute = before.now + (state.now - before.now) * f;
   }
   const chosen = state.pending && state.options.find(o => o.name === $("options").value);
-  const look = [state.seq, minute, $("risk").value, chosen && chosen.name].join();
+  const look = [state.seq, minute, $("risk").value, chosen && chosen.name, $("relief").checked, camera.turn, camera.tilt].join();
   if (look === drawn) return;
   drawn = look;
-  for (const name of ["left", "right"]) draw(name, minute, chosen && chosen.cells);
+  for (const name of ["left", "right"]) {
+    draw(name, minute, chosen && chosen.cells);
+    if ($("relief").checked && reliefs[name]) drawRelief(name);
+  }
   $("clock").textContent = hours(minute);
 }
 
@@ -239,6 +243,10 @@ $("risk").onchange = e => {
   $("riskKey").hidden = !e.target.value;
   $("riskText").textContent = { risk: "Chance of burning in 6 h", vulnerable: "Chance of burning in 6 h times land value", new_fire: "Where a new fire is most likely, strongest shade is the highest on this map" }[e.target.value];
 };
+$("relief").onchange = e => {
+  if (e.target.checked && !show3d(true)) say("This browser cannot draw in 3D. The flat maps show the same thing.");
+  else if (!e.target.checked) show3d(false);
+};
 $("scenario").onchange = e => send("scenario", { seed: +e.target.value });
 $("approve").onclick = () => send("plan", { action: "approve" });
 $("reject").onclick = () => send("plan", { action: "reject" });
@@ -286,12 +294,15 @@ async function results() {
 async function model() {
   const reply = await fetch("/api/ignition"), m = reply.ok ? await reply.json() : null;
   if (!m) { $("model").textContent = "No saved score. Run python -m fireline.ai first."; return; }
-  $("model").textContent = `Trained and tested on synthetic fires only, so this shows the method works, not how well it predicts in the Nilgiris. `
-    + `Tested on years it never saw (${m.years.test.join(" to ")}): average precision ${m.average_precision.toFixed(4)}, `
-    + `against ${m.logistic_average_precision.toFixed(4)} for a simple model and ${m.detected_share.toFixed(4)} for guessing. `
-    + `It predicts fires a satellite would detect. Cells without a detection are unlabelled, not safe.`;
-  fill($("calibration"), ["Predicted risk group", "Predicted, per 10,000 cells a day", "Detected, per 10,000 cells a day"],
-    m.calibration.map(c => [c.group, (1e4 * c.predicted).toFixed(2), (1e4 * c.detected).toFixed(2)]));
+  const share = x => Math.round(100 * x) + "%", range = r => r.map(x => x.toFixed(3)).join(" to ");
+  $("model").textContent = `Learned from ${m.train_detections} fires that a satellite detected around the Nilgiris from ${m.years.train.join(" to ")}. `
+    + `Tested on ${m.test_detections} fires from ${m.years.test.join(" and ")}, which it never saw: the riskiest 5% of places and days held ${share(m.caught_in_riskiest_5_percent)} of them `
+    + `(${share(m.simple_caught_in_riskiest_5_percent)} with a simple model, 5% by guessing). `
+    + `Average precision ${m.average_precision.toFixed(3)} (95% range ${range(m.average_precision_95_range)}), simple model ${m.simple_average_precision.toFixed(3)}, guessing ${m.guessing.toFixed(3)}, `
+    + `with ${m.cell_days_per_detection} random places and days for every fire. `
+    + `A detection is when a satellite first saw a fire, not where it started. Places without one are unlabelled, not safe.`;
+  fill($("calibration"), ["Predicted risk group", "Predicted, per million cells a day", "Detected, per million cells a day", "Fires detected"],
+    m.calibration.map(c => [c.group, c.predicted_per_million.toFixed(2), c.detected_per_million.toFixed(2), c.detections]));
 }
 
 function chart(t) {
