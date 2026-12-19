@@ -73,7 +73,7 @@ burned, cut. All of it is derived from `ignition_time` and `cut_time`.
       Units route around water, burning cells and cells about to burn.
 - [x] 2.2 `world.py`: 10-minute loop that applies wind, publishes a read-only observation, takes orders,
       moves units, records `cut_time`, and writes an append-only log.
-- [ ] 2.3 `policies.py`: `none` and `nearest` (each free unit cuts the nearest unclaimed cell next to the fire).
+- [x] 2.3 `policies.py`: `none` and `nearest` (each free unit cuts the nearest unclaimed cell next to the fire).
 - [ ] 2.4 `experiment.py`: run policies over seeds in parallel; save CSV and JSON.
       Crews start 120 min after ignition. Runs end at 720 min.
 - [ ] 2.5 Metrics: burned ha, containment time, cells cut, distance, prevented ha, edge reached.
