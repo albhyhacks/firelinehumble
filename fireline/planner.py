@@ -3,7 +3,7 @@ import re
 from dataclasses import replace
 
 import numpy as np
-from scipy.ndimage import binary_dilation, binary_fill_holes, distance_transform_edt, label
+from scipy.ndimage import binary_dilation, binary_fill_holes, distance_transform_edt, gaussian_filter, label
 from scipy.optimize import linear_sum_assignment
 
 from . import CONFIG
@@ -122,7 +122,8 @@ def describe(name):
 class Planner:
     """A policy with memory: its present plan, and why it was chosen."""
 
-    def __init__(self):
+    def __init__(self, ignition=None):
+        self.ignition, self.posts = ignition, None  # chance of a new fire per cell, and where crews wait for one
         self.name, self.queues = None, None  # queues: cells still to cut per crew, None for direct attack
         self.planned_at, self.wind = None, None
         self.decisions = []
@@ -132,6 +133,23 @@ class Planner:
             return {}  # nothing can ignite any more
         switched = self.due(obs) and self.decide(obs)
         return self.orders(obs, switched)
+
+    def waits(self, obs):
+        """Once the fire is contained: a waiting place per crew, near likely new fires and valuable land."""
+        if self.ignition is None or self.posts is not None:
+            return {}
+        open_land = obs.snap.burnable & (obs.ignition == np.inf) & (obs.cut_time == np.inf)
+        worth = gaussian_filter(np.where(open_land, self.ignition * obs.snap.value, 0.0), 2, mode="constant")
+        worth[obs.snap.blocked] = 0
+        rows, cols = np.mgrid[:N, :N]
+        posts = []
+        while len(posts) < len(obs.units) and worth.max() > 0:
+            r, c = (int(x) for x in np.unravel_index(worth.argmax(), worth.shape))
+            posts.append((r, c))
+            worth[np.hypot(rows - r, cols - c) < CONFIG["ai"]["post_gap_cells"]] = 0
+        far = np.array([[np.hypot(u.row - r, u.col - c) for r, c in posts] for u in obs.units]).reshape(-1, len(posts))
+        self.posts = {obs.units[i].id: posts[j] for i, j in zip(*linear_sum_assignment(far))}
+        return self.posts
 
     def due(self, obs):
         if self.planned_at is None or obs.now - self.planned_at >= P["replan_min"]:

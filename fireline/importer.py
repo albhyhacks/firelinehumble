@@ -25,7 +25,7 @@ LENGTH = {"m": 1, "metre": 1, "metres": 1, "meter": 1, "meters": 1, "km": 1000, 
 SHARE = {"fraction": 1, "percent": 0.01, "%": 0.01}
 SPEED = {"m/s": 1, "mps": 1, "km/h": 1 / 3.6, "kmh": 1 / 3.6, "kph": 1 / 3.6, "mph": 0.44704,
          "knots": 0.514444, "kt": 0.514444, "kn": 0.514444}
-UNITS = {"elevation": LENGTH, "density": SHARE, "moisture": SHARE, "value": {"score": 1}, "speed": SPEED,
+UNITS = {"elevation": LENGTH, "density": SHARE, "moisture": SHARE, "value": {"score": 1}, "road_m": LENGTH, "speed": SPEED,
          "u": SPEED, "v": SPEED, "direction": {"deg": 1, "degrees": 1, "°": 1, "rad": 180 / np.pi}}
 EMPTY = {"", "na", "n/a", "nan", "null", "none", "missing", "?", "-", "--"}
 COMPASS = {p: k * 22.5 for k, p in enumerate(
@@ -462,9 +462,9 @@ def _build(settings, folder):
                 if not names:
                     raise ImportProblem(f"{f['path']}: say which map layers it has under 'columns'")
                 for name in names:
-                    if name not in ("elevation", "fuel", "density", "moisture", "blocked", "value"):
+                    if name not in ("elevation", "fuel", "density", "moisture", "blocked", "value", "road_m"):
                         raise ImportProblem(f"{f['path']}: unknown layer '{name}'. Known: elevation, fuel, density, "
-                                            "moisture, blocked, value")
+                                            "moisture, blocked, value, road_m")
                     layers[name] = _layer(cleaner, name, *places, report)
             else:
                 (fires if holds == "ignition" else crews).extend(_points(cleaner, *places))

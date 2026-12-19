@@ -1,0 +1,60 @@
+{
+ "measures": {
+  "elevation": "m",
+  "fuel": "class",
+  "density": "fraction",
+  "moisture": "fraction",
+  "blocked": "bool",
+  "value": "score",
+  "road_m": "m",
+  "wind_time": "min",
+  "wind_uv": "m/s",
+  "ignition": "cell",
+  "units": "cell"
+ },
+ "units": [
+  {
+   "id": "unit-1",
+   "row": 18,
+   "col": 44
+  },
+  {
+   "id": "unit-2",
+   "row": 47,
+   "col": 33
+  },
+  {
+   "id": "unit-3",
+   "row": 30,
+   "col": 28
+  },
+  {
+   "id": "unit-4",
+   "row": 59,
+   "col": 30
+  },
+  {
+   "id": "unit-5",
+   "row": 54,
+   "col": 10
+  },
+  {
+   "id": "unit-6",
+   "row": 19,
+   "col": 42
+  }
+ ],
+ "labels": {
+  "elevation": "synthetic",
+  "fuel": "synthetic",
+  "density": "synthetic",
+  "moisture": "synthetic",
+  "blocked": "synthetic",
+  "value": "synthetic",
+  "road_m": "synthetic",
+  "wind_time": "synthetic",
+  "wind_uv": "synthetic",
+  "ignition": "synthetic",
+  "units": "synthetic"
+ }
+}

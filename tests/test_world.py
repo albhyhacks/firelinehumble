@@ -159,3 +159,16 @@ def test_changed_wind_keeps_the_past_and_replays():
     again = replay(snap, w.log)
     np.testing.assert_array_equal(again.ignition, w.ignition)
     assert again.log == w.log
+
+
+def test_waiting_crews_walk_there_and_the_run_replays():
+    snap = make_map(8)
+    w = World(snap, 8)
+    open_cells = np.argwhere(~snap.blocked & (np.hypot(*np.ogrid[-60:4, -60:4]) < 8))
+    cell = tuple(int(x) for x in open_cells[0])
+    w.step({}, {"unit-1": cell})
+    w.run(none)
+    assert w.units[0].cell == cell and w.units[0].distance_m > 0
+    assert replay(snap, w.log).log == w.log
+    with pytest.raises(ValueError, match="wait"):
+        World(snap, 8).step({}, {"unit-1": (99, 0)})

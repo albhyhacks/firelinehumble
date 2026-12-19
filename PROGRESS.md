@@ -5,8 +5,8 @@ Update after every task, not only after every module. Keep it under 120 lines.
 ## Now
 
 - **Current module:** 5 - Data and AI
-- **Last finished task:** 5.2 quality report
-- **Next step:** 5.4 ignition model. 5.3 needs a teammate, 5.7 needs the data package
+- **Last finished task:** 5.5 vulnerable areas and waiting crews
+- **Next step:** 5.6 self-correction trial. Keep it only if its 95% gain range over the plain planner is above zero
 - **Tests:** 98 passed (4 timing checks run alone)
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 

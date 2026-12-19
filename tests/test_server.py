@@ -118,3 +118,27 @@ def test_page_uses_nothing_from_the_network(client):
     for f in WEB.iterdir():
         links = re.findall(r"https?://[^\s\"')]+", f.read_text())
         assert all(link.startswith("http://www.w3.org/") for link in links), (f.name, links)
+
+
+def test_risk_layers_and_waiting_crews():
+    s = Session(72)
+    state = s.state()
+    assert len(state["new_fire"]) == len(state["right"]["vulnerable"]) == 4096
+    assert max(state["new_fire"]) == 100
+    assert all(v <= r for v, r in zip(state["right"]["vulnerable"], state["right"]["risk"]))
+    while s.right.now < 720:
+        s.tick()
+    assert s.state()["posted"]
+
+
+def test_imported_map_shows_its_warnings(client):
+    found = [x for x in client.get("/api/scenarios").json() if x["seed"] < 0]
+    assert any("example" in x["name"] for x in found)
+    assert client.post("/api/scenario", json={"seed": found[0]["seed"]}).status_code == 200
+    assert any("no value data" in w for w in client.get("/api/map").json()["warnings"])
+    client.post("/api/scenario", json={"seed": 8})
+    assert client.get("/api/map").json()["warnings"] == []
+
+
+def test_ignition_score_is_served(client):
+    assert client.get("/api/ignition").json()["labels"] == "synthetic only"

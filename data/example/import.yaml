@@ -19,7 +19,7 @@ files:
   - path: cells.csv       # csv, json, npz or geotiff (column 'value'), told from the ending or 'type'
     holds: cells          # cells, wind, ignition or units
     # coordinates: lonlat   (rowcol is normal; xy and lonlat need the corner above)
-    columns:              # our name: their column. Layers: elevation fuel density moisture blocked value
+    columns:              # our name: their column. Layers: elevation fuel density moisture blocked value road_m
       row: grid_row
       col: grid_col
       elevation: {column: height, unit: m}               # m, km, ft. A unit written in the cell wins

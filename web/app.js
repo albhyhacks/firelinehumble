@@ -37,6 +37,10 @@ async function receive(next) {
     if (loaded.seed !== next.seed) return; // a newer scenario is on its way
     map = loaded;
     map.picture = terrain();
+    const made = Object.values(map.labels).every(x => x === "synthetic");
+    $("source").textContent = (made ? "Synthetic map." : "Imported map.") + " Forecasts and risk are modelled. New fire risk learned from synthetic fires only.";
+    $("warnings").hidden = !map.warnings.length;
+    $("warnings").textContent = "Missing data: " + map.warnings.join("; ") + ".";
     before = null;
   } else if (state && next.now > state.now) before = state;
   else before = null;
@@ -115,8 +119,9 @@ function draw(name, minute, preview) {
     g.fillStyle = minute - t < map.burn_min[map.fuel[k]] ? fireColour(minute - t) : "#4b4341";
     g.fillRect((k % n) * CELL, Math.floor(k / n) * CELL, CELL, CELL);
   });
-  if ($("risk").checked) side.risk.forEach((p, k) => {
-    if (!p) return;
+  const over = $("risk").value, shown = over === "new_fire" ? state.new_fire : side[over];
+  if (over) shown.forEach((p, k) => {
+    if (!p || (over === "new_fire" && side.ignition[k] >= 0)) return;
     g.fillStyle = `rgba(122,42,140,${.12 + .7 * p / 100})`;
     g.fillRect((k % n) * CELL, Math.floor(k / n) * CELL, CELL, CELL);
   });
@@ -150,7 +155,7 @@ function frame() {
     minute = before.now + (state.now - before.now) * f;
   }
   const chosen = state.pending && state.options.find(o => o.name === $("options").value);
-  const look = [state.seq, minute, $("risk").checked, chosen && chosen.name].join();
+  const look = [state.seq, minute, $("risk").value, chosen && chosen.name].join();
   if (look === drawn) return;
   drawn = look;
   for (const name of ["left", "right"]) draw(name, minute, chosen && chosen.cells);
@@ -199,7 +204,8 @@ function show() {
   $("numbers").replaceChildren();
   $("runner").textContent = "";
   if (safe) {
-    $("reason").textContent = `Nothing can spread any further. Contained at ${hours(state.right.contained_at)}.`;
+    $("reason").textContent = `Nothing can spread any further. Contained at ${hours(state.right.contained_at)}.`
+      + (state.posted ? " Crews now wait where a new fire is most likely to cost the most." : "");
   } else if (d) {
     $("reason").textContent = d.text + (d.chosen_by_person ? " You chose this plan." : "");
     pair($("numbers"), `${Math.round(d.saved_ha)} ha`, "saved against no action");
@@ -229,7 +235,10 @@ $("play").onclick = async () => {
 };
 $("speed").onchange = e => send("run", { speed: +e.target.value });
 $("auto").onchange = e => send("run", { auto: e.target.checked });
-$("risk").onchange = e => { $("riskKey").hidden = !e.target.checked; };
+$("risk").onchange = e => {
+  $("riskKey").hidden = !e.target.value;
+  $("riskText").textContent = { risk: "Chance of burning in 6 h", vulnerable: "Chance of burning in 6 h times land value", new_fire: "Where a new fire is most likely, strongest shade is the highest on this map" }[e.target.value];
+};
 $("scenario").onchange = e => send("scenario", { seed: +e.target.value });
 $("approve").onclick = () => send("plan", { action: "approve" });
 $("reject").onclick = () => send("plan", { action: "reject" });
@@ -274,6 +283,17 @@ async function results() {
   chart(tests[$("test").value || 0]);
 }
 
+async function model() {
+  const reply = await fetch("/api/ignition"), m = reply.ok ? await reply.json() : null;
+  if (!m) { $("model").textContent = "No saved score. Run python -m fireline.ai first."; return; }
+  $("model").textContent = `Trained and tested on synthetic fires only, so this shows the method works, not how well it predicts in the Nilgiris. `
+    + `Tested on years it never saw (${m.years.test.join(" to ")}): average precision ${m.average_precision.toFixed(4)}, `
+    + `against ${m.logistic_average_precision.toFixed(4)} for a simple model and ${m.detected_share.toFixed(4)} for guessing. `
+    + `It predicts fires a satellite would detect. Cells without a detection are unlabelled, not safe.`;
+  fill($("calibration"), ["Predicted risk group", "Predicted, per 10,000 cells a day", "Detected, per 10,000 cells a day"],
+    m.calibration.map(c => [c.group, (1e4 * c.predicted).toFixed(2), (1e4 * c.detected).toFixed(2)]));
+}
+
 function chart(t) {
   $("chartTitle").textContent = `Hectares saved on each of the ${t.fires} fires`;
   const fires = t.each.map(f => ({ ...f, saved: f.nearest - f.planner })).sort((a, b) => b.saved - a.saved);
@@ -315,7 +335,7 @@ function page() {
   document.querySelectorAll("nav a").forEach(a => a.hash === "#" + name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   $("clock").hidden = document.querySelector(".scenario").hidden = name === "results";
   scrollTo(0, 0);
-  if (name === "results") results();
+  if (name === "results") { results(); model(); }
 }
 addEventListener("hashchange", page);
 addEventListener("resize", () => { if (tests && !$("results").hidden) results(); });

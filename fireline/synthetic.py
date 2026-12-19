@@ -1,6 +1,6 @@
 """Made-up maps from a seed: hills, mixed fuels, a wind shift and one ignition point."""
 import numpy as np
-from scipy.ndimage import gaussian_filter
+from scipy.ndimage import distance_transform_edt, gaussian_filter
 
 from . import CONFIG
 from .snapshot import LAYERS, N, STEP, Snapshot
@@ -34,6 +34,12 @@ def make_map(seed, crews=C["units"]):
     speed = rng.uniform(*C["wind_speed"])
     wind_uv = np.stack([-speed * np.sin(wind_from), -speed * np.cos(wind_from)], axis=1)
 
+    # Two roads crossing the map, from their own random numbers so the fire stays the same.
+    walk, road = np.random.default_rng([seed, 2]), np.zeros((N, N), bool)
+    for across in (False, True):
+        line = np.clip(walk.integers(N // 4, 3 * N // 4) + np.cumsum(walk.integers(-1, 2, N)), 0, N - 1)
+        road[(np.arange(N), line) if across else (line, np.arange(N))] = True
+
     middle = np.argwhere((fuel > 0) & ~blocked)
     middle = middle[((middle >= N // 4) & (middle < 3 * N // 4)).all(axis=1)]
     starts = np.concatenate([rng.integers(0, N, (4, 2)),  # always 4 draws here, so the rest of the map is fixed
@@ -43,4 +49,5 @@ def make_map(seed, crews=C["units"]):
         elevation=elevation, fuel=fuel, density=between(C["density"], noise(C["patch_cells"])),
         moisture=moisture, blocked=blocked, value=between(C["value"], noise(C["hill_cells"])),
         wind_time=t, wind_uv=wind_uv, ignition=rng.choice(middle, 1), units=units,
+        road_m=distance_transform_edt(~road) * CONFIG["grid"]["cell_m"],
         labels={k: "synthetic" for k in LAYERS})

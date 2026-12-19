@@ -48,6 +48,8 @@ canvas { grid-column: 1 / -1; width: 100%; display: block; border: 2px solid var
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-bottom: .8rem; }
 .legend { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; list-style: none; margin: 0; padding: .3rem 1.4rem .6rem; }
 .note { color: var(--quiet); }
+#warnings { margin: 0 1.4rem .8rem; padding: .5rem .9rem; background: #fff1c9; border-left: 6px solid #b36b00; }
+#model { max-width: 75ch; }
 i { display: inline-block; width: 1rem; height: 1rem; margin-right: .4rem; vertical-align: -.12rem; }
 .burning { background: var(--fire); } .char { background: var(--char); }
 .cut { background: var(--line); } .plan { border: 3px dashed var(--line); } .water { background: var(--water); }

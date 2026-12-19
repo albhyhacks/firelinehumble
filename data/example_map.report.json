@@ -1,0 +1,68 @@
+[
+ {
+  "kind": "fixed",
+  "layer": "elevation",
+  "text": "196 values in cells.csv were in other units than m, converted",
+  "count": 196
+ },
+ {
+  "kind": "fixed",
+  "layer": "elevation",
+  "text": "20 repeated rows in cells.csv, all agreed",
+  "count": 20
+ },
+ {
+  "kind": "fixed",
+  "layer": "fuel",
+  "text": "20 repeated rows in cells.csv, all agreed",
+  "count": 20
+ },
+ {
+  "kind": "fixed",
+  "layer": "density",
+  "text": "20 repeated rows in cells.csv, all agreed",
+  "count": 20
+ },
+ {
+  "kind": "fixed",
+  "layer": "moisture",
+  "text": "20 repeated rows in cells.csv, all agreed",
+  "count": 20
+ },
+ {
+  "kind": "fixed",
+  "layer": "time",
+  "text": "2 different date formats in weather.json brought together",
+  "count": null
+ },
+ {
+  "kind": "assumed",
+  "layer": "direction",
+  "text": "no unit given for weather.json, taken as deg",
+  "count": null
+ },
+ {
+  "kind": "fixed",
+  "layer": "moisture",
+  "text": "83 empty cells (2%) filled from the nearest known cell",
+  "count": 83
+ },
+ {
+  "kind": "default",
+  "layer": "value",
+  "text": "no value data, using 1.0 everywhere",
+  "count": null
+ },
+ {
+  "kind": "default",
+  "layer": "road_m",
+  "text": "no road_m data, using 1000.0 everywhere",
+  "count": null
+ },
+ {
+  "kind": "assumed",
+  "layer": "blocked",
+  "text": "no water layer, cells with fuel class 0 are taken as water",
+  "count": null
+ }
+]

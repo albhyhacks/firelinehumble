@@ -198,3 +198,21 @@ def test_a_person_can_choose_another_option():
     assert planner.name == d["choice"] == other and d["chosen_by_person"]
     assert d["forecast_ha"] == planner.options[other]["forecast_ha"]
     planner.orders(obs, True)
+
+
+def test_crews_wait_near_likely_new_fires_once_contained():
+    snap = make_map(72, 6)
+    chance = np.zeros((64, 64))
+    chance[10:13, 50:53] = chance[50:53, 12:15] = 1
+    w, planner = World(snap, 72), Planner(chance)
+    plain = World(snap, 72).run(Planner())
+    while w.now < 720:
+        obs = w.observe()
+        live = np.isfinite(obs.danger).any()
+        assert live or w.contained_at is not None
+        w.step(planner(obs), None if live else planner.waits(obs))
+    assert w.contained_at is not None and len(planner.posts) >= 2
+    assert (w.ignition == plain.ignition).all() and w.overrun == 0  # waiting changes nothing about the fire
+    assert len(set(planner.posts.values())) == len(planner.posts)
+    for post in planner.posts.values():
+        assert min(np.hypot(post[0] - r, post[1] - c) for r, c in ((11, 51), (51, 13))) < 12 and not snap.blocked[post]

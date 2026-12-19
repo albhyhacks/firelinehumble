@@ -1,0 +1,66 @@
+{
+ "labels": "synthetic only",
+ "years": {
+  "train": [
+   2012,
+   2019
+  ],
+  "check": [
+   2020,
+   2021
+  ],
+  "test": [
+   2022,
+   2023
+  ]
+ },
+ "split": "by whole year",
+ "size": {
+  "max_leaf_nodes": 4,
+  "max_iter": 150
+ },
+ "test_detections": 410,
+ "average_precision": 0.004731620231392583,
+ "logistic_average_precision": 0.0027088466997010293,
+ "detected_share": 0.00028657100320819733,
+ "predicted_share": 0.00024131420195062534,
+ "detections_in_top_5_percent": 0.348780487804878,
+ "calibration": [
+  {
+   "group": "Lowest 50%",
+   "predicted": 6.70710640403981e-05,
+   "detected": 6.29067093500339e-05,
+   "detections": 45
+  },
+  {
+   "group": "From 50% to 80%",
+   "predicted": 0.0002005418433149681,
+   "detected": 0.00020269939679455368,
+   "detections": 87
+  },
+  {
+   "group": "From 80% to 90%",
+   "predicted": 0.00039323881799536975,
+   "detected": 0.0005591277606933184,
+   "detections": 80
+  },
+  {
+   "group": "From 90% to 95%",
+   "predicted": 0.0006314023054526502,
+   "detected": 0.0007688544069336689,
+   "detections": 55
+  },
+  {
+   "group": "From 95% to 99%",
+   "predicted": 0.0011452174090420615,
+   "detected": 0.0017650862445605633,
+   "detections": 101
+  },
+  {
+   "group": "Highest 1%",
+   "predicted": 0.003088623743959253,
+   "detected": 0.002932551319648094,
+   "detections": 42
+  }
+ ]
+}

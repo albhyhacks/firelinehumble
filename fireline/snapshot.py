@@ -13,7 +13,7 @@ STEP = CONFIG["grid"]["step_min"]
 SOURCES = ("organiser", "observed", "modelled", "synthetic")
 # Physical unit of each layer. Files must declare the same ones.
 LAYERS = {"elevation": "m", "fuel": "class", "density": "fraction", "moisture": "fraction",
-          "blocked": "bool", "value": "score", "wind_time": "min", "wind_uv": "m/s",
+          "blocked": "bool", "value": "score", "road_m": "m", "wind_time": "min", "wind_uv": "m/s",
           "ignition": "cell", "units": "cell"}
 ARRAYS = [k for k in LAYERS if k != "units"]
 
@@ -40,8 +40,11 @@ class Snapshot:
     ignition: np.ndarray   # [k, (row, col)], burning at minute 0
     units: list            # dicts with at least id, row, col
     labels: dict           # layer -> one of SOURCES
+    road_m: np.ndarray = None  # distance to the nearest road
 
     def __post_init__(self):
+        if self.road_m is None:
+            object.__setattr__(self, "road_m", np.full((N, N), CONFIG["importer"]["defaults"]["road_m"]))
         for name in ARRAYS:
             a = np.asarray(getattr(self, name))
             _need(a.dtype.kind in "biuf", f"{name}: must be numeric, got {a.dtype}")
@@ -53,10 +56,10 @@ class Snapshot:
                 a = a.astype(np.float64)
             a.flags.writeable = False  # astype copied it, so the caller's array is untouched
             object.__setattr__(self, name, a)
-        for name in ("elevation", "fuel", "density", "moisture", "blocked", "value"):
+        for name in ("elevation", "fuel", "density", "moisture", "blocked", "value", "road_m"):
             shape = getattr(self, name).shape
             _need(shape == (N, N), f"{name}: shape must be ({N}, {N}), got {shape}")
-        for name in ("elevation", "density", "moisture", "value"):
+        for name in ("elevation", "density", "moisture", "value", "road_m"):
             a, (lo, hi) = getattr(self, name), CONFIG["limits"][name]
             _need(lo <= a.min() and a.max() <= hi,
                   f"{name}: range must be {lo} to {hi} {LAYERS[name]}, got {a.min():g} to {a.max():g}")

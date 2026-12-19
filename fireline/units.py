@@ -24,6 +24,7 @@ class Unit:
     col: int
     state: str = IDLE
     target: tuple = None     # cell to cut
+    wait: tuple = None       # place to wait when there is nothing to cut
     worked: float = 0.0      # minutes already spent cutting the target
     heading: tuple = None    # next cell on the way, and minutes already spent walking to it
     walked: float = 0.0
@@ -146,4 +147,8 @@ def advance(unit, snap, danger, now):
             goal = tuple(int(x) for x in np.unravel_index(haven.argmin(), haven.shape))
             unit, t, more = _walk(unit, arrive, parent, goal, t, end)
             trail += more
+    if unit.state == IDLE and not unit.target and not cut and not trail and unit.wait not in (None, unit.cell):
+        arrive, parent = route(snap, danger, unit.cell, t)
+        if np.isfinite(arrive[unit.wait]):
+            unit, t, trail = _walk(unit, arrive, parent, unit.wait, t, end)
     return unit, cut, trail

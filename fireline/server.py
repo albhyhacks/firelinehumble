@@ -14,17 +14,20 @@ from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import CONFIG
+from . import CONFIG, ai
 from .planner import P, Planner, describe
 from .policies import nearest
 from .rollout import Forecast
-from .snapshot import wind_by_step
+from .snapshot import load, wind_by_step
 from .synthetic import make_map
 from .world import END, World
 
 ROOT = Path(__file__).parent.parent
 DEMO = CONFIG["demo"]
 NAMES = {s["seed"]: s["name"] for s in DEMO["scenarios"]}
+MAPS = {}  # imported maps in data/, numbered -1, -2 and so on
+for k, path in enumerate(sorted((ROOT / "data").glob("*.npz"))):
+    MAPS[-1 - k], NAMES[-1 - k] = path, f"Imported map: {path.stem.replace('_', ' ')}"
 
 
 def risk(obs):
@@ -41,9 +44,17 @@ class Session:
 
     def __init__(self, seed, auto=True):
         self.seed, self.auto, self.playing, self.speed = seed, auto, False, 1.0
-        self.snap = make_map(seed, DEMO["crews"])
-        self.left, self.right = World(self.snap, seed), World(self.snap, seed)
-        self.planner, self.pending, self.switched, self.decision = Planner(), False, False, None
+        self.warnings = []
+        if seed in MAPS:
+            self.snap = load(MAPS[seed])
+            report = MAPS[seed].with_suffix(".report.json")
+            self.warnings = [r["text"] for r in json.loads(report.read_text()) if r["kind"] == "default"] \
+                if report.exists() else ["No quality report for this map"]
+        else:
+            self.snap = make_map(seed, DEMO["crews"])
+        self.new_fire = ai.predict(self.snap, self.snap.wind_uv[0])
+        self.left, self.right = World(self.snap, abs(seed)), World(self.snap, abs(seed))
+        self.planner, self.pending, self.switched, self.decision = Planner(self.new_fire), False, False, None
         self.trails = {"left": {}, "right": {}}
         self.think()
 
@@ -65,7 +76,7 @@ class Session:
         self.left.step(nearest(self.left.observe()))
         obs = self.right.observe()
         live = np.isfinite(obs.danger).any()
-        self.right.step(self.planner.orders(obs, self.switched) if live else {})
+        self.right.step(self.planner.orders(obs, self.switched) if live else {}, None if live else self.planner.waits(obs))
         self.switched = False
         self.trails = {side: {e["unit"]: e["trail"] for e in getattr(self, side).log[mark:] if e["type"] == "moved"}
                        for side, mark in marks.items()}
@@ -77,6 +88,8 @@ class Session:
         a = np.radians(from_deg)
         for world in (self.left, self.right):
             world.change_wind(-speed * np.sin(a), -speed * np.cos(a))
+        self.new_fire = self.planner.ignition = ai.predict(self.snap, self.right.snap.wind_uv[-1])
+        self.planner.posts = None
         if not self.pending:
             self.think()
         else:  # the waiting plan was made for the old wind
@@ -101,8 +114,10 @@ class Session:
         world = getattr(self, name)
         obs = world.observe()
         seen = np.where(np.isfinite(obs.ignition), np.round(obs.ignition, 1), -1)
-        return {"ignition": seen.ravel().tolist(), "cut": np.flatnonzero(np.isfinite(obs.cut_time)).tolist(),
-                "risk": risk(obs), "trails": self.trails[name],
+        chance = risk(obs)
+        worth = np.array(chance) * obs.snap.value.ravel() / obs.snap.value.max() if chance else np.zeros(0)
+        return {"vulnerable": np.rint(worth).astype(int).tolist(), "ignition": seen.ravel().tolist(), "cut": np.flatnonzero(np.isfinite(obs.cut_time)).tolist(),
+                "risk": chance, "trails": self.trails[name],
                 "units": [{"id": u.id, "row": u.row, "col": u.col, "state": u.state, "target": u.target}
                           for u in world.units],
                 "burned_ha": int(np.isfinite(obs.ignition).sum()), "contained_at": world.contained_at,
@@ -116,7 +131,8 @@ class Session:
         return {"seed": self.seed, "name": NAMES[self.seed], "now": self.right.now, "end": END,
                 "playing": self.playing, "speed": self.speed, "auto": self.auto, "pending": self.pending,
                 "wind": {"from_deg": round(float(np.degrees(np.arctan2(-u, -v))) % 360), "speed": round(float(np.hypot(u, v)), 1)},
-                "decision": self.decision, "line": line,
+                "decision": self.decision, "line": line, "posted": bool(p.posts),
+                "new_fire": np.rint(100 * self.new_fire / max(self.new_fire.max(), 1e-12)).astype(int).ravel().tolist(),
                 "options": [{"name": n, "headline": describe(n)[0], "text": describe(n)[1],
                              "forecast_ha": o["forecast_ha"], "held_share": o["held_share"], "cells": o["cells"]}
                             for n, o in getattr(p, "options", {}).items()] if self.pending else [],
@@ -126,7 +142,7 @@ class Session:
         s = self.snap
         return {"seed": self.seed, "size": len(s.fuel), "elevation": np.rint(s.elevation).astype(int).ravel().tolist(),
                 "fuel": np.where(s.burnable, s.fuel, 0).ravel().tolist(), "ignition": s.ignition.tolist(),
-                "burn_min": [f["burn_min"] for _, f in sorted(CONFIG["fuels"].items())], "labels": s.labels}
+                "burn_min": [f["burn_min"] for _, f in sorted(CONFIG["fuels"].items())], "labels": s.labels, "warnings": self.warnings}
 
 
 class Hub:
@@ -207,7 +223,7 @@ class Answer(BaseModel):
 
 @app.get("/api/scenarios")
 def scenarios():
-    return DEMO["scenarios"]
+    return [{"seed": s, "name": n} for s, n in NAMES.items()]
 
 
 @app.get("/api/map")
@@ -280,6 +296,12 @@ def results():
                     "fires": summary["fires"], "died_early": summary["died_early"], "policies": summary["policies"],
                     "each": [{"seed": s, **v} for s, v in sorted(fires.items())]})
     return out
+
+
+@app.get("/api/ignition")
+def ignition_score():
+    """The saved held-out score of the ignition model."""
+    return ai.saved_score()
 
 
 @app.websocket("/ws")

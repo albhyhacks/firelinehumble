@@ -126,11 +126,17 @@ class World:
         self._burn_fire()
         self._look()
 
-    def step(self, orders):
-        """Apply orders and play the next 10 minutes."""
+    def step(self, orders, waits=None):
+        """Apply orders and play the next 10 minutes. `waits` sends crews without work to a place."""
         if self.now >= END:
             raise ValueError("the run is over")
-        self._note("orders", orders={k: list(v) for k, v in orders.items()})
+        waits = {k: tuple(v) for k, v in (waits or {}).items()}
+        for uid, cell in waits.items():
+            if uid not in {u.id for u in self.units} or not all(0 <= x < N for x in cell) or self.snap.blocked[cell]:
+                raise ValueError(f"{uid} cannot wait at {cell}")
+        self._note("orders", orders={k: list(v) for k, v in orders.items()},
+                   **({"waits": {k: list(v) for k, v in waits.items()}} if waits else {}))
+        self.units = [replace(u, wait=waits.get(u.id, u.wait)) for u in self.units]
         self._give(orders)
         danger = self.view.danger
         stays = []
@@ -178,7 +184,7 @@ def replay(snap, log):
     world = World(snap, log[0]["seed"])
     for event in log:
         if event["type"] == "orders":
-            world.step(event["orders"])
+            world.step(event["orders"], event.get("waits"))
         elif event["type"] == "wind":
             world.change_wind(*event["uv"])
     return world

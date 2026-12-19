@@ -25,7 +25,7 @@
       <label>Strength <output id="forceText"></output><input id="force" type="range" min="0" max="15" step="1"></label>
     </fieldset>
     <label class="check"><input id="auto" type="checkbox" checked> Auto mode</label>
-    <label class="check"><input id="risk" type="checkbox"> Show risk</label>
+    <label>Show <select id="risk"><option value="">Fire only</option><option value="risk">Chance of burning</option><option value="vulnerable">Vulnerable areas</option><option value="new_fire">New fire risk</option></select></label>
   </div>
 
   <div class="stage">
@@ -57,9 +57,10 @@
   <ul class="legend">
     <li><i class="burning"></i>Burning</li><li><i class="char"></i>Burned out</li><li><i class="cut"></i>Line cut</li>
     <li><i class="plan"></i>Line planned</li><li><i class="crew"></i>Crew</li><li><i class="water"></i>Water</li>
-    <li id="riskKey" hidden><i class="risk"></i>Chance of burning in 6 h</li>
-    <li class="note">Synthetic map. Forecasts and risk are modelled.</li>
+    <li id="riskKey" hidden><i class="risk"></i><span id="riskText"></span></li>
+    <li class="note" id="source"></li>
   </ul>
+  <p id="warnings" hidden></p>
 </main>
 
 <main id="results" hidden>
@@ -71,6 +72,9 @@
     <span class="key"><i class="cut"></i>Less burned with Fireline</span><span class="key"><i class="burning"></i>More burned with Fireline</span></p>
   <div id="chart"></div>
   <details><summary>Every fire as a table</summary><div class="wide"><table id="each"></table></div></details>
+  <h3>Where a new fire may start</h3>
+  <p id="model"></p>
+  <div class="wide"><table id="calibration"></table></div>
 </main>
 <p id="status" role="status"></p>
 <div id="tip" hidden></div>
