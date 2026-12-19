@@ -155,6 +155,44 @@ def test_single_values_and_points_in_json(tmp_path):
         assert said(report, "assumed", "wind", "held for the whole run")
 
 
+def test_esri_text_grid_by_position_and_by_coordinates(tmp_path):
+    big = np.pad(np.round(M.elevation, 1), ((10, 26), (20, 16)), constant_values=-9999)
+    text = "\n".join(" ".join(map(str, r)) for r in big)
+    head = "ncols 100\nNROWS 100\nxllcorner 680300\nyllcorner 1256100\ncellsize 100\nNODATA_value -9999\n"
+    (tmp_path / "a.asc").write_text(head + text)
+    f = one("a.asc", columns=BARE)
+    for grid in ({"first_index": [10, 20]}, UTM):
+        snap, report = load_outside(settings(tmp_path, files=[f], grid=grid))
+        assert np.abs(snap.elevation - M.elevation).max() < 0.06 and not said(report, "empty cells")
+    (tmp_path / "a.asc").write_text("ncols 16\nnrows 16\ncellsize 400\n" + "\n".join(" ".join(map(str, r)) for r in M.elevation[::4, ::4]))
+    snap, _ = load_outside(settings(tmp_path, files=[f]))
+    np.testing.assert_allclose(snap.elevation, np.kron(M.elevation[::4, ::4], np.ones((4, 4))))
+    for bad, words in (("ncols 3\nnrows 3\n1 2 3 4", "header says 3 x 3"), ("1 2 3", "begin with ncols"), ("ncols 2\nnrows 1\n5 x", "cannot read")):
+        (tmp_path / "a.asc").write_text(bad)
+        with pytest.raises(ImportProblem, match=words):
+            load_outside(settings(tmp_path, files=[f]))
+
+
+def test_fire_start_numbered_on_a_bigger_map(tmp_path):
+    """Found with files from another project: cells numbered from 1 on a 75-wide map, of which ours is a part."""
+    cells(tmp_path)
+    (tmp_path / "start.csv").write_text("Year,Ncell\n1,4138\n")
+    fire = one("start.csv", holds="ignition", columns={"cell": "Ncell"}, grid={"cols": 75, "first_cell": 1, "first_index": [13, 0]})
+    snap, _ = load_outside(settings(tmp_path, files=[one("cells.csv", columns=COLUMNS), fire]))
+    assert snap.ignition.tolist() == [[42, 12]]
+
+
+def test_one_map_out_of_a_stack(tmp_path):
+    np.savez(tmp_path / "cube.npz", static=np.stack([M.moisture, M.elevation], axis=-1), hourly=np.stack([[M.elevation, M.moisture]] * 3))
+    z = lambda name: {"elevation": {"column": name, "unit": "m"}}
+    for name, pick in (("static", ["all", "all", 1]), ("hourly", [2, 0, "all", "all"])):
+        snap, _ = load_outside(settings(tmp_path, files=[one("cube.npz", columns=z(name), pick=pick)]))
+        np.testing.assert_allclose(snap.elevation, M.elevation)
+    for extra, words in (({}, "pick"), ({"pick": ["all", "all", 9]}, "outside the array"), ({"pick": "all"}, "two directions")):
+        with pytest.raises(ImportProblem, match=words):
+            load_outside(settings(tmp_path, files=[one("cube.npz", columns=z("static"), **extra)]))
+
+
 def test_wind_written_in_every_cell_is_averaged_only_when_asked(tmp_path):
     rows = [f"{r},{c},{4 + 2 * (c % 2)},90" for r in range(64) for c in range(64)]
     cells(tmp_path, rows=rows, head="row,col,speed,dir")

@@ -35,8 +35,8 @@ COMPASS = {p: k * 22.5 for k, p in enumerate(
     "n nne ne ene e ese se sse s ssw sw wsw w wnw nw nnw".split())}
 YES, NO = {"1", "1.0", "true", "yes", "y", "t"}, {"0", "0.0", "false", "no", "n", "f"}
 KEYS = {"": {"grid", "missing_values", "label", "files", "ignition", "units", "defaults", "weather", "about"},
-        "grid": {"xmin", "ymax", "utm_zone", "first_row", "first_index", "cell_m", "cols"},
-        "file": {"path", "type", "holds", "label", "grid", "layout", "skip_lines", "average", "separator", "records", "band", "coordinates", "columns", "start",
+        "grid": {"xmin", "ymax", "utm_zone", "first_row", "first_index", "first_cell", "cell_m", "cols"},
+        "file": {"path", "type", "holds", "label", "grid", "layout", "skip_lines", "average", "pick", "separator", "records", "band", "coordinates", "columns", "start",
                  "day_first", "wind_direction_means"},
         "column": {"column", "unit", "unit_column", "map"}}
 
@@ -112,8 +112,31 @@ def _bare_grid(table, name, report):
     return _grid_rows({"value": a})
 
 
+def _read_asc(path):
+    """Esri text grid: a few 'name value' lines, then the numbers row by row from the north."""
+    words, head = path.read_text(encoding="utf-8-sig").split(), {}
+    while len(words) > 1 and re.match(r"[A-Za-z_]", words[2 * len(head)]) and words[2 * len(head)].lower() != "nan":
+        k = 2 * len(head)
+        head[words[k].lower()] = float(words[k + 1])
+    if not {"ncols", "nrows"} <= set(head):
+        raise ImportProblem(f"{path.name}: an .asc grid must begin with ncols and nrows")
+    high, wide = int(head["nrows"]), int(head["ncols"])
+    a = np.array(words[2 * len(head):], float)
+    if high < 1 or wide < 1 or a.size != high * wide:
+        raise ImportProblem(f"{path.name}: its header says {high} x {wide} numbers, but it has {a.size}")
+    a[a == head.get("nodata_value", -9999)] = np.nan
+    table, size = _grid_rows({"value": a.reshape(high, wide)}), head.get("cellsize", 0)
+    x, y = (head.get(f"{k}llcorner", head.get(f"{k}llcenter", np.nan) - size / 2) for k in "xy")
+    if size > 0 and np.isfinite([x, y]).all():
+        table["x"], table["y"] = x + (table["col"] + 0.5) * size, y + (high - table["row"] - 0.5) * size
+    table.attrs["epsg"] = None
+    if size >= 1:  # smaller ones are degrees
+        table.attrs["cell_m"] = size
+    return table
+
+
 def read_table(path, f, report):
-    kind = f.get("type") or {".csv": "csv", ".txt": "csv", ".tsv": "csv", ".json": "json", ".geojson": "json", ".npz": "npz", ".npy": "npz",
+    kind = f.get("type") or {".csv": "csv", ".txt": "csv", ".tsv": "csv", ".json": "json", ".geojson": "json", ".npz": "npz", ".npy": "npz", ".asc": "asc",
                              ".tif": "geotiff", ".tiff": "geotiff"}.get(path.suffix.lower())
     if kind == "csv":
         options = {"sep": f.get("separator"), "engine": "python", "dtype": str, "keep_default_na": False,
@@ -147,12 +170,26 @@ def read_table(path, f, report):
         arrays = {"value": z} if isinstance(z, np.ndarray) else {k: z[k] for k in z.files}
         if not arrays:
             raise ImportProblem(f"{path.name}: the file is empty")
+        pick = f.get("pick")
+        if pick is not None:  # one sheet of a stack, such as [all, all, 2]
+            if not isinstance(pick, list) or not all(p == "all" or type(p) is int for p in pick) or pick.count("all") != 2:
+                raise ImportProblem(f"{path.name}: 'pick' names two directions as all and a number for each other one, such as [all, all, 2]")
+            at = tuple(slice(None) if p == "all" else p for p in pick)
+            try:
+                arrays = {k: a[at] for k, a in arrays.items() if a.ndim == len(pick)}
+            except IndexError as e:
+                raise ImportProblem(f"{path.name}: 'pick' {pick} lies outside the array ({e})") from e
         wanted = {c["column"] for c in _columns(f).values()} & set(arrays) or set(arrays)
         shapes = {arrays[k].shape for k in wanted}
         if len(shapes) > 1:
             raise ImportProblem(f"{path.name}: arrays have different shapes {sorted(shapes)}. List them as separate files")
+        if shapes and len(next(iter(shapes))) not in (1, 2):
+            raise ImportProblem(f"{path.name}: {', '.join(sorted(wanted))} has shape {next(iter(shapes))}. Choose one map from the stack "
+                                "with 'pick', such as [all, all, 2]")
         arrays = {k: arrays[k] for k in arrays if k in wanted or arrays[k].shape in shapes}
         return _grid_rows(arrays) if len(next(iter(shapes))) == 2 else pd.DataFrame(arrays)
+    if kind == "asc":
+        return _read_asc(path)
     if kind == "geotiff":
         a, x0, y0, sx, sy, epsg = read_geotiff(path, f.get("band", 1))
         table = _grid_rows({"value": a})
@@ -160,7 +197,8 @@ def read_table(path, f, report):
             table["x"], table["y"] = x0 + (table["col"] + 0.5) * sx, y0 - (table["row"] + 0.5) * sy
             table.attrs["epsg"] = epsg
         return table
-    raise ImportProblem(f"{path.name}: cannot tell the file type. Set 'type' to csv, json, npz or geotiff")
+    raise ImportProblem(f"{path.name}: cannot tell the file type. Set 'type' to csv, json, npz, asc or geotiff. "
+                        "Save Excel sheets as CSV, and NetCDF or HDF5 as GeoTIFF or NPZ")
 
 
 # ---------- cleaning columns
@@ -308,9 +346,12 @@ class Cleaner:
                 first = [first, first] if self._given_cells and "epsg" not in self.table.attrs else [0, 0]
             if self.has("cell"):  # "R12C40", "12_40" or a running number
                 both = self.text("cell").str.replace(r"\.0$", "", regex=True).str.extract(r"(\d+)(?:\D+(\d+))?").astype(float)
+                if both[1].isna().all():  # numbers run along the whole map of the file, which may be wider than ours
+                    cols = grid.get("cols") or round(N / self.size)
+                    whole = grid.get("first_index", 0)
+                    both[0], both[1] = divmod(both[0] - grid.get("first_cell", 0 if isinstance(whole, list) else whole), cols)
+                    first = first if isinstance(whole, list) else [0, 0]
                 r, c = both[0] - first[0], both[1] - first[1]
-                if c.isna().all():
-                    r, c = divmod(r, grid.get("cols") or round(N / self.size))
             else:
                 r, c = self.numbers("row") - first[0], self.numbers("col") - first[1]
             r, c = ((k.where(k % 1 == 0) + 0.5) * self.size for k in (r, c))
@@ -337,7 +378,7 @@ class Cleaner:
             raise ImportProblem("grid: cell_m is the width of one cell in metres, above 0")
         if not (number(first) or isinstance(first, list) and len(first) == 2 and all(map(number, first))):
             raise ImportProblem("grid: first_index is one number, or [row, col] of the cell that becomes our top left one")
-        self.size = grid.get("cell_m", CELL) / CELL  # the file's cells, measured in ours
+        self.size = grid.get("cell_m", self.table.attrs.get("cell_m", CELL)) / CELL  # the file's cells, measured in ours
         r, c = self.cells(grid)
         lost = r.isna() | c.isna()
         out = ~lost & ~(r.between(0, N, inclusive="left") & c.between(0, N, inclusive="left"))

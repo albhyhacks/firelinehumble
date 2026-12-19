@@ -7,6 +7,8 @@
 grid:
   first_index: 0          # 1 if rows and columns are counted from 1
   first_row: north        # south if row 0 is at the bottom of the map
+  # first_index: [10, 20]  (a bigger map: the row and column that become our top left cell)
+  # cols: 75, first_cell: 1  (cells given as one running number: cells per row, and the first number)
   # For x/y, longitude/latitude or GeoTIFF: top left corner in metres, and the UTM zone
   # xmin: 682300
   # ymax: 1265100
@@ -16,7 +18,8 @@ label: synthetic          # organiser, observed, modelled or synthetic
 missing_values: [-9999]   # besides blanks, NA, null, ? and -999
 
 files:
-  - path: cells.csv       # csv, json, npz or geotiff (column 'value'), told from the ending or 'type'
+  - path: cells.csv       # csv, json, npz, asc or geotiff (column 'value'), told from the ending or 'type'
+    # pick: [all, all, 2]  (npz with a stack of maps: which one)
     holds: cells          # cells, wind, ignition or units
     # label: observed     (for this file only, when the files come from different places)
     # coordinates: lonlat   (rowcol is normal; xy and lonlat need the corner above)

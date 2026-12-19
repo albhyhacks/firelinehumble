@@ -8,7 +8,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 - **Last finished task:** 5.3 and 5.7, so Module 5 is done
 - **Next step:** 6.1: rerun `fireline/demo.py`, then commit it with its test. The uncommitted
   `runs/demo_fire.json` was made with the old ignition model
-- **Tests:** 156 passed, without the uncommitted `tests/test_demo.py`
+- **Tests:** 159 passed, without the uncommitted `tests/test_demo.py`
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
 ## Modules
@@ -47,6 +47,10 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-20 | 5 | Self-correcting planner vs planner, hidden fuel speeds 0.5x to 2x | dev 0-99, 69 compared | 18.9 vs 19.7 ha, gain 95% range -1.38 to 4.07; 10 wins, 11 losses | runs/dev_learning.csv, .json |
 | 2026-12-20 | 5 | Crews caught by fire in those worlds | same | planner 33, self-correcting 30, nearest 50 | runs/dev_learning.json |
 | 2026-12-20 | 5 | LOSS on the Ooty map, 6 crews: planner vs nearest | 0-99, 80 compared | 5.56 vs 5.36 ha (gain 95% range -0.41 to -0.01); 8 wins, 14 losses, 58 ties; both contained all 80 | runs/ooty.csv, .json |
+| 2026-12-20 | 5 | Ooty again, other fires: planner vs nearest | 100-199, 82 compared | 5.67 vs 5.68 ha, a tie. Both Ooty runs together: gain -0.09 (95% range -0.22 to 0.04) | runs/ooty_harder.json |
+| 2026-12-20 | 5 | Ooty, 3 crews; windiest day (5.5 m/s); both | same fires | 7.38 vs 7.82 (0.09 to 0.84); 5.60 vs 6.22 (0.17 to 1.2); 6.80 vs 7.46 ha (-0.06 to 1.5, not clear) | runs/ooty_harder.json |
+| 2026-12-20 | 5 | More cautious planner (leave direct attack only for a clear gain), 3 versions | dev 0-99, 69 compared | WORSE: 17.0 to 17.8 vs 15.0 ha now. Dropped | runs/dev_cautious_planner.json |
+| 2026-12-20 | 5 | Map packages of Cell2Fire (outside project, real forests), settings only | 4, then 3 unseen | first try: fire start silently wrong in 2 of 4. Fixed, then 3 of 3 right | not in git, see Decisions |
 | 2026-12-20 | 5 | Five blind messy packages | script, hidden random choices | 5 of 5 match their answers at the first try | tests/test_messy.py |
 
 ## Test seed log
@@ -98,7 +102,8 @@ Every use of seeds 1000 and above, with the reason.
 ## Blockers
 
 - 5.3 was not done by a teammate: the same author wrote the importer and the file maker, so only the choices were hidden.
-  A real outsider's file is still worth trying.
+  So real outside files were tried too (github.com/cell2fire/Cell2Fire, data/*/Fire1, Fire2, Harvest40x40; not copied here).
+  Organisers' own format is still unknown. Excel and NetCDF files must be saved as CSV, GeoTIFF or NPZ first.
 - Ooty map: real ground, invented fire and crews, placed by rules fixed before any run. Wind there is 2 m/s, from a 25 km weather
   model cell, so fires stay small and simple dispatch is enough. Not tuned afterwards.
 - Waiting on organisers: definition of "contained"; whether open-source libraries and AI coding tools are allowed;
@@ -108,11 +113,7 @@ Every use of seeds 1000 and above, with the reason.
 
 One line per session: date, tasks done, what to do next.
 
-- 2026-12-19: Module 1 done (1.1-1.6). Next: Module 2.
-- 2026-12-19: Module 2 done (2.1-2.5). Next: Module 3.
-- 2026-12-19: Module 3 done, gate passed. Next: Module 4.
-- 2026-12-19: Module 4 done. Next: Module 5.
-- 2026-12-20: Module 5 done except 5.3 and 5.7. Next: Module 6.
+- 2026-12-19: Modules 1 to 4 done, gate passed. Next: Module 5.
 - 2026-12-20: Rechecked Module 5, 141 tests pass, importer help path fixed. 5.3 and 5.7 still wait on team files.
 - 2026-12-20: Real Nilgiris data downloaded, ignition model retrained, importer gaps closed, 3D view works. Next: Ooty map.
-- 2026-12-20: Module 5 done (5.3, 5.7). Next: 6.1.
+- 2026-12-20: Module 5 done (5.3, 5.7), then its two weak points studied. Next: 6.1.
