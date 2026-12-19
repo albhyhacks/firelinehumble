@@ -1,0 +1,89 @@
+"""Fire spread. Stateless: the same inputs always give the same ignition times."""
+import heapq
+from collections import namedtuple
+
+import numpy as np
+from numba import njit
+
+from . import CONFIG
+from .snapshot import N, STEP
+
+CELL = CONFIG["grid"]["cell_m"]
+Params = namedtuple("Params", CONFIG["spread"])
+PARAMS = Params(**CONFIG["spread"])
+_fuels = [CONFIG["fuels"][k] for k in sorted(CONFIG["fuels"])]
+BASE = np.array([f["base"] for f in _fuels], float)
+CHANCE = np.array([f["p"] for f in _fuels], float)
+
+
+@njit(cache=True)
+def _random(seed, cell, neighbour):
+    """Number in 0-1 fixed by (seed, cell, neighbour), from the splitmix64 mixer."""
+    x = np.uint64(seed)
+    for part in (cell, neighbour):
+        x = (x ^ np.uint64(part)) + np.uint64(0x9E3779B97F4A7C15)
+        x = (x ^ (x >> np.uint64(30))) * np.uint64(0xBF58476D1CE4E5B9)
+        x = (x ^ (x >> np.uint64(27))) * np.uint64(0x94D049BB133111EB)
+        x = x ^ (x >> np.uint64(31))
+    return (x >> np.uint64(11)) * (1.0 / (1 << 53))
+
+
+@njit(cache=True)
+def _spread(start, now, elevation, fuel, density, moisture, burnable, wind, cut, seed, t_end,
+            p, base, chance, cell_m, step_min):
+    """Grow the fire from cells already lit in `start`. Arrivals at or before `now` have failed."""
+    n = start.shape[0]
+    lit = start.copy()
+    queue = [(0.0, 0) for _ in range(0)]
+    for k in range(n * n):
+        if lit[k // n, k % n] < np.inf:
+            heapq.heappush(queue, (lit[k // n, k % n], k))
+    while queue:
+        t, k = heapq.heappop(queue)
+        r, c = k // n, k % n
+        if start[r, c] == np.inf:
+            if lit[r, c] <= t or cut[r, c] <= t:
+                continue
+            lit[r, c] = t
+        u, v = wind[min(int(t // step_min), len(wind) - 1)]
+        for dr in range(-1, 2):
+            for dc in range(-1, 2):
+                a, b = r + dr, c + dc
+                if (dr == 0 and dc == 0) or a < 0 or b < 0 or a >= n or b >= n:
+                    continue
+                if not burnable[a, b] or lit[a, b] < np.inf:
+                    continue
+                wet = moisture[a, b] / p.moisture_extinction
+                if wet >= 1:
+                    continue
+                damping = 1 + p.damp_1 * wet + p.damp_2 * wet**2 + p.damp_3 * wet**3
+                damping = min(max(damping, 0.0), 1.0)
+                distance = cell_m * np.sqrt(dr * dr + dc * dc)
+                along = (u * dc - v * dr) * cell_m / distance  # row 0 is north
+                wind_factor = min(max(np.exp(p.wind_coef * along), p.factor_min), p.factor_max)
+                tan = (elevation[a, b] - elevation[r, c]) / distance
+                slope = np.exp(np.sign(tan) * p.slope_coef * abs(tan) ** p.slope_power)
+                slope = min(max(slope, p.factor_min), p.factor_max)
+                gain = min(max(wind_factor * slope, p.gain_min), p.gain_max)
+                odds = (1 - (1 - chance[fuel[a, b]] * density[a, b]) ** gain) * damping
+                if _random(seed, k, a * n + b) >= odds:
+                    continue
+                speed = base[fuel[r, c]] * wind_factor * slope * damping
+                arrival = t + distance / min(max(speed, p.speed_min), p.speed_max)
+                if now < arrival <= t_end:
+                    heapq.heappush(queue, (arrival, a * n + b))
+    return lit
+
+
+def _run(snap, start, now, wind, cut_time, seed, t_end):
+    return _spread(start, now, snap.elevation, snap.fuel, snap.density, snap.moisture, snap.burnable,
+                   np.ascontiguousarray(wind, dtype=np.float64), np.asarray(cut_time, dtype=np.float64),
+                   seed, float(t_end), PARAMS, BASE, CHANCE, CELL, STEP)
+
+
+def simulate(snap, wind_by_step, cut_time, seed, t_end):
+    """Ignition time in minutes for every cell, inf where it never burns."""
+    start = np.full((N, N), np.inf)
+    start[tuple(snap.ignition.T)] = 0.0
+    start[np.asarray(cut_time) <= 0] = np.inf
+    return _run(snap, start, -1.0, wind_by_step, cut_time, seed, t_end)

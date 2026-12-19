@@ -19,7 +19,7 @@ Never cut: the planner test, the importer, the ignition model, the offline check
       moisture, water/non-burnable mask, cell value, wind by time, unit start positions, label per layer.
       Validate shape, range, units, finite values and time order. Reject bad files with a clear message.
 - [x] 1.3 Synthetic map generator from a seed: hills, mixed fuels, changing wind, ignition point.
-- [ ] 1.4 `engine.py`: Numba function, stateless:
+- [x] 1.4 `engine.py`: Numba function, stateless:
       `simulate(snapshot, wind_by_step, cut_time, seed, t_end) -> ignition_time[64,64]`
 - [ ] 1.5 `forecast(...)`: same engine, but starts from observed ignition times at `now`.
       Neighbours that should already have ignited but did not are treated as failed attempts.
