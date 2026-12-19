@@ -1,0 +1,67 @@
+{
+ "measures": {
+  "elevation": "m",
+  "fuel": "class",
+  "density": "fraction",
+  "moisture": "fraction",
+  "blocked": "bool",
+  "value": "score",
+  "road_m": "m",
+  "wind_time": "min",
+  "wind_uv": "m/s",
+  "ignition": "cell",
+  "units": "cell"
+ },
+ "units": [
+  {
+   "id": "unit-1",
+   "row": 29,
+   "col": 15
+  },
+  {
+   "id": "unit-2",
+   "row": 34,
+   "col": 36
+  },
+  {
+   "id": "unit-3",
+   "row": 36,
+   "col": 31
+  },
+  {
+   "id": "unit-4",
+   "row": 26,
+   "col": 40
+  },
+  {
+   "id": "unit-5",
+   "row": 30,
+   "col": 41
+  },
+  {
+   "id": "unit-6",
+   "row": 34,
+   "col": 27
+  }
+ ],
+ "labels": {
+  "elevation": "observed",
+  "fuel": "modelled",
+  "density": "observed",
+  "moisture": "modelled",
+  "blocked": "observed",
+  "value": "modelled",
+  "road_m": "observed",
+  "wind_time": "modelled",
+  "wind_uv": "modelled",
+  "ignition": "synthetic",
+  "units": "synthetic"
+ },
+ "weather": {
+  "temp_c": 29.9,
+  "humidity": 28.2,
+  "dry_days": 22,
+  "height_m": 1283
+ },
+ "about": "Ooty: real ground and modelled weather of 31 March 2024, invented fire and crews. Contains modified Copernicus data (Copernicus DEM (c) DLR, Airbus; ERA5 through Open-Meteo), ESA WorldCover 2021, (c) OpenStreetMap contributors, NASA FIRMS."
+}

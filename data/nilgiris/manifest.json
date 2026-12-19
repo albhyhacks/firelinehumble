@@ -123,6 +123,13 @@
   "steps": "cropped",
   "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E075_Map.tif"
  },
+ "layers.tif": {
+  "acquired_utc": "2026-12-19 20:16",
+  "licence": "as for the sources, road distance ODbL",
+  "producer": "made by this script from the files above",
+  "sha256": "412c1658b57775cf3e220ae667864bc4ca547dd77b71e8f81bac48f607d87cf2",
+  "steps": "1 plant cover, 2 equilibrium dead fuel moisture, 3 land value = 1 + 9 x built-up share (assumed), 4 metres to a road, 5 fuel class"
+ },
  "region/land.npz": {
   "acquired_utc": "2026-12-19 19:32",
   "licence": "as for the crops; Copernicus open data",

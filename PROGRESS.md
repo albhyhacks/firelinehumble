@@ -4,11 +4,11 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 ## Now
 
-- **Current module:** 5 again (5.3 and 5.7, on real data), then back to 6. One session is already on it: do not start it twice
-- **Last finished task:** 5.4 redone: ignition model trained on real satellite detections
-- **Next step:** 5.7: `tools/get_nilgiris.py layers`, write `data/nilgiris/import.yaml`, import, play. Then 5.3 blind files.
-  Then rerun `fireline/demo.py`: `runs/demo_fire.json` (not committed) was made with the old ignition model
-- **Tests:** 151 passed
+- **Current module:** 6 - Win the room
+- **Last finished task:** 5.3 and 5.7, so Module 5 is done
+- **Next step:** 6.1: rerun `fireline/demo.py`, then commit it with its test. The uncommitted
+  `runs/demo_fire.json` was made with the old ignition model
+- **Tests:** 156 passed, without the uncommitted `tests/test_demo.py`
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
 ## Modules
@@ -19,7 +19,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 | 2 | Crews and fair testing | Done | All checks pass; nearest 33.8 ha vs none 57.1 ha on dev fires |
 | 3 | Planner | Done | Gate: PASSED. 12.4 vs 16.0 ha, worst tenth 38.7 vs 58.4 ha |
 | 4 | Demo screen | Done | All checks pass; new plan about 0.8 s after a wind change (limit 3 s); full run with no network |
-| 5 | Data and AI | Done except 5.3, 5.7 | Gate (self-correction): FAILED, dropped. Ignition model: 0.0492 vs 0.0422 for a simple one on real held-out fires |
+| 5 | Data and AI | Done | Gate (self-correction): FAILED, dropped. Ignition model: 0.0492 vs 0.0422 for a simple one on real held-out fires |
 | 6 | Win the room | In progress | |
 
 Status is one of: Not started, In progress, Done, Cut.
@@ -46,6 +46,8 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-20 | 5 | Same, fires in the riskiest 5% of places and days | same | 19%; simple model 15%. Per million cells a day: predicted 1.52, detected 2.29 | same |
 | 2026-12-20 | 5 | Self-correcting planner vs planner, hidden fuel speeds 0.5x to 2x | dev 0-99, 69 compared | 18.9 vs 19.7 ha, gain 95% range -1.38 to 4.07; 10 wins, 11 losses | runs/dev_learning.csv, .json |
 | 2026-12-20 | 5 | Crews caught by fire in those worlds | same | planner 33, self-correcting 30, nearest 50 | runs/dev_learning.json |
+| 2026-12-20 | 5 | LOSS on the Ooty map, 6 crews: planner vs nearest | 0-99, 80 compared | 5.56 vs 5.36 ha (gain 95% range -0.41 to -0.01); 8 wins, 14 losses, 58 ties; both contained all 80 | runs/ooty.csv, .json |
+| 2026-12-20 | 5 | Five blind messy packages | script, hidden random choices | 5 of 5 match their answers at the first try | tests/test_messy.py |
 
 ## Test seed log
 
@@ -95,8 +97,10 @@ Every use of seeds 1000 and above, with the reason.
 
 ## Blockers
 
-- 5.3: no teammate files, so the user asked for them to be made here. Still to do, blind, and weaker than a real teammate.
-- 5.7: the real data is in `data/nilgiris`. The Ooty map itself is not built yet.
+- 5.3 was not done by a teammate: the same author wrote the importer and the file maker, so only the choices were hidden.
+  A real outsider's file is still worth trying.
+- Ooty map: real ground, invented fire and crews, placed by rules fixed before any run. Wind there is 2 m/s, from a 25 km weather
+  model cell, so fires stay small and simple dispatch is enough. Not tuned afterwards.
 - Waiting on organisers: definition of "contained"; whether open-source libraries and AI coding tools are allowed;
   data column names.
 
@@ -111,3 +115,4 @@ One line per session: date, tasks done, what to do next.
 - 2026-12-20: Module 5 done except 5.3 and 5.7. Next: Module 6.
 - 2026-12-20: Rechecked Module 5, 141 tests pass, importer help path fixed. 5.3 and 5.7 still wait on team files.
 - 2026-12-20: Real Nilgiris data downloaded, ignition model retrained, importer gaps closed, 3D view works. Next: Ooty map.
+- 2026-12-20: Module 5 done (5.3, 5.7). Next: 6.1.

@@ -1,0 +1,7 @@
+grid: {first_index: 1, first_row: north}
+files:
+  - {path: terrain.csv, columns: {row: zeile, col: sample_no, elevation: {column: z, unit: m}, fuel: {column: lulc, map: {80: 0, 30: 1, 20: 2, 11: 3, 12: 4, 13: 5}}}}
+  - {path: state.csv, columns: {row: zeile, col: sample_no, density: {column: ndens, unit: percent}, moisture: {column: fmc, unit: fraction}}}
+  - {path: wind.json, records: readings, holds: wind, start: "2024-03-10T06:00Z", day_first: true, wind_direction_means: from, columns: {time: timestamp, speed: {column: ff, unit: mph}, direction: {column: dd, unit: deg}}}
+  - {path: origin.csv, holds: ignition, columns: {row: ROW, col: COL}}
+  - {path: teams.csv, holds: units, columns: {id: team, row: ROW, col: COL}}

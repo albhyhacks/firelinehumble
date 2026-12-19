@@ -1,0 +1,20 @@
+[
+ {
+  "kind": "wrong",
+  "layer": "elevation.tif",
+  "text": "85630 rows lie outside the map, left out",
+  "count": 85630
+ },
+ {
+  "kind": "wrong",
+  "layer": "landcover.tif",
+  "text": "951443 rows lie outside the map, left out",
+  "count": 951443
+ },
+ {
+  "kind": "assumed",
+  "layer": "direction",
+  "text": "no unit given for weather_march_2024.json, taken as deg",
+  "count": null
+ }
+]

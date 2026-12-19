@@ -155,18 +155,19 @@ If that fails too, present Fireline as a tool that shows which tactic suits whic
       (CSV, JSON, NPZ, GeoTIFF). Handles duplicates, gaps, mixed units and mixed date formats.
 - [x] 5.2 Data quality report: what was wrong, what was fixed, what was assumed. Missing layers use declared
       defaults with a visible warning.
-- [ ] 5.3 Five deliberately messy test files, made by a teammate who does not share the answers.
+- [x] 5.3 Five deliberately messy test files, made by a teammate who does not share the answers.
+      (Made by a script with hidden random choices instead, at the user's request. Weaker, see `PROGRESS.md`.)
 - [x] 5.4 `ai.py`: gradient-boosted ignition risk from weather, moisture, fuel, slope and roads.
       Split by event or year, never by random cell. Report precision-recall and calibration.
       Cells with no satellite detection are unlabelled, not safe. If only synthetic labels exist, say so on screen.
 - [x] 5.5 Vulnerable regions = chance of burning in 6 hours x cell value. Idle units wait near high ignition risk.
 - [x] 5.6 **GATE, optional:** self-correcting forecast. Compare predicted and observed spread, then adjust speed per
       fuel (0.5x to 2x). Test in worlds whose true fuel speeds differ from the planner's. Keep it only if it wins.
-- [ ] 5.7 Nilgiris snapshot from the team's data package, if the files are ready.
+- [x] 5.7 Nilgiris snapshot from the team's data package, if the files are ready.
 
 **Done when**
 
-- [ ] An unfamiliar file loads by editing the YAML only, in under 10 minutes.
+- [x] An unfamiliar file loads by editing the YAML only, in under 10 minutes.
 - [x] A broken file gives a clear message, never a crash.
 - [x] The ignition model runs offline and its held-out score is saved.
 

@@ -379,7 +379,8 @@ def layers():
 
     _, _, moisture = air(temp, humid, month["elevation"], cut(land["height_m"]))
     cover = np.clip(sum(cut(land[k]) for k in ("tree", "shrub", "grass", "crop")) / 100, 0, 1)
-    bands = {"density": cover, "moisture": moisture, "value": 1 + 9 * cut(land["built"]) / 100, "road_m": cut(roads["road_m"])}
+    fuel = fuel_classes({k: land[k][r0:r0 + n, c0:c0 + n] for k in ("built", "bare", "water", "grass", "shrub", "tree", "crop", "greenness")})
+    bands = {"density": cover, "moisture": moisture, "value": 1 + 9 * cut(land["built"]) / 100, "road_m": cut(roads["road_m"]), "fuel": fuel}
     with rasterio.open(OUT / "layers.tif", "w", driver="GTiff", width=n, height=n, count=len(bands), dtype="float32", crs="EPSG:32643",
                        transform=from_origin(GRID[0], GRID[3], 100, 100), compress="deflate", interleave="band") as out:
         for k, (name, a) in enumerate(bands.items(), 1):
@@ -387,8 +388,7 @@ def layers():
             out.set_band_description(k, name)
             print(f"  band {k} {name}: {a.min():.3g} to {a.max():.3g}, mean {a.mean():.3g}")
     note("layers.tif", producer="made by this script from the files above", licence="as for the sources, road distance ODbL",
-         steps="1 plant cover, 2 equilibrium dead fuel moisture, 3 land value = 1 + 9 x built-up share (assumed), 4 metres to a road")
-    fuel = fuel_classes({k: land[k][r0:r0 + n, c0:c0 + n] for k in ("built", "bare", "water", "grass", "shrub", "tree", "crop", "greenness")})
+         steps="1 plant cover, 2 equilibrium dead fuel moisture, 3 land value = 1 + 9 x built-up share (assumed), 4 metres to a road, 5 fuel class")
     print(f"  start {day} 11:00 local time; weather: {{temp_c: {temp}, humidity: {humid}, dry_days: {dry}, height_m: {month['elevation']}}}")
     print("  share of each fuel class on the map:", {int(k): round(float((fuel == k).mean()), 3) for k in np.unique(fuel)},
           "| heights", cut(land["height_m"]).min(), "to", cut(land["height_m"]).max())
@@ -398,6 +398,16 @@ def layers():
     f["row"], f["col"] = np.floor((GRID[3] - y) / 100), np.floor((x - GRID[0]) / 100)
     here = f[f["row"].between(0, n - 1) & f["col"].between(0, n - 1)]
     print(f"  {len(here)} satellite detections inside the map")
+    inner = here[here["row"].between(10, n - 11) & here["col"].between(10, n - 11) & (here["confidence"] != "l")]
+    last = inner.sort_values(["acq_date", "acq_time", "frp"]).iloc[-1]
+    print(f"  ignition: [[{last['row']:.0f}, {last['col']:.0f}]], the latest detection 1 km or more from the edge, {last['acq_date']}")
+    from scipy.ndimage import uniform_filter
+    town, crews = uniform_filter(cut(land["built"]), 5), []
+    for k in np.argsort(-town.ravel(), kind="stable"):
+        r, c = divmod(int(k), n)
+        if len(crews) < 6 and all(max(abs(r - a), abs(c - b)) >= 4 for a, b in crews):
+            crews.append([r, c])
+    print(f"  units: {crews}, the most built-up places, 400 m or more apart")
     print(here[["acq_date", "acq_time", "confidence", "frp", "type", "row", "col"]].to_string(index=False))
 
 

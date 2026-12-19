@@ -1,0 +1,35 @@
+# Ooty and its surroundings, 6.4 x 6.4 km, from the files tools/get_nilgiris.py made.
+#   python -m fireline.importer data/nilgiris/import.yaml --out data/ooty.npz
+# This is an invented fire on real ground, not a replay: no such fire is known to have happened that day.
+
+grid: {xmin: 682300, ymax: 1265100, utm_zone: 43}
+label: synthetic                 # for what is written in this file itself: the fire and the crews
+
+files:
+  - path: elevation.tif          # Copernicus heights, 30 m
+    holds: cells
+    label: observed
+    columns: {elevation: {column: value, unit: m}}
+  - path: landcover.tif          # ESA WorldCover, 10 m. Only water stops crews
+    holds: cells
+    label: observed
+    columns: {blocked: {column: value, map: {10: 0, 20: 0, 30: 0, 40: 0, 50: 0, 60: 0, 70: 0, 80: 1, 90: 0, 95: 0, 100: 0}}}
+  - {path: layers.tif, band: 1, holds: cells, label: observed, columns: {density: {column: value, unit: fraction}}}
+  - {path: layers.tif, band: 2, holds: cells, label: modelled, columns: {moisture: {column: value, unit: fraction}}}
+  - {path: layers.tif, band: 3, holds: cells, label: modelled, columns: {value: {column: value, unit: score}}}
+  - {path: layers.tif, band: 4, holds: cells, label: observed, columns: {road_m: {column: value, unit: m}}}
+  - {path: layers.tif, band: 5, holds: cells, label: modelled, columns: {fuel: value}}
+  - path: weather_march_2024.json
+    holds: wind
+    label: modelled
+    records: hourly
+    start: "2024-03-31T11:00"    # the driest afternoon of March 2024, local time
+    wind_direction_means: from
+    columns: {time: time, speed: {column: wind_speed_10m, unit: m/s}, direction: wind_direction_10m}
+
+weather: {temp_c: 29.9, humidity: 28.2, dry_days: 22, height_m: 1283}
+ignition: [[43, 53]]             # latest satellite detection 1 km or more from the edge, 14 January 2020
+units: [[29, 15], [34, 36], [36, 31], [26, 40], [30, 41], [34, 27]]   # invented: six crews in the most built-up places
+
+about: "Ooty: real ground and modelled weather of 31 March 2024, invented fire and crews. Contains modified Copernicus data
+  (Copernicus DEM (c) DLR, Airbus; ERA5 through Open-Meteo), ESA WorldCover 2021, (c) OpenStreetMap contributors, NASA FIRMS."
