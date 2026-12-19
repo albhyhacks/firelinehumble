@@ -41,6 +41,8 @@ Every use of seeds 1000 and above, with the reason.
 
 | Date | Seeds | Config commit | Reason |
 |---|---|---|---|
+| 2026-12-19 | 1000-1099 | 7a27caa | Module 3 gate, 6 crews. One run. |
+| 2026-12-19 | 1000-1099 | 7a27caa | Planned repeats, same frozen config: 3 crews; 6 crews at half and double speed |
 
 ## Decisions
 
