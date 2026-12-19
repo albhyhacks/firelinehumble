@@ -71,7 +71,7 @@ burned, cut. All of it is derived from `ignition_time` and `cut_time`.
 - [x] 2.1 `units.py`: states idle, travelling, cutting, resting. Start values: 2.4 km/h travel,
       10 min per 100 m cell cut, rest 30 min after 8 cells. Steeper ground is slower.
       Units route around water, burning cells and cells about to burn.
-- [ ] 2.2 `world.py`: 10-minute loop that applies wind, publishes a read-only observation, takes orders,
+- [x] 2.2 `world.py`: 10-minute loop that applies wind, publishes a read-only observation, takes orders,
       moves units, records `cut_time`, and writes an append-only log.
 - [ ] 2.3 `policies.py`: `none` and `nearest` (each free unit cuts the nearest unclaimed cell next to the fire).
 - [ ] 2.4 `experiment.py`: run policies over seeds in parallel; save CSV and JSON.

@@ -4,9 +4,9 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 ## Now
 
-- **Current module:** 2 - Crews and fair testing (not started)
-- **Last finished task:** 2.1 Crew movement, cutting and rest
-- **Next step:** 2.2 world loop, observation and log
+- **Current module:** 2 - Crews and fair testing
+- **Last finished task:** 2.2 world loop
+- **Next step:** 2.3 policies
 - **Tests:** 50 passed in 4.17s
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/pytest -q`
 
@@ -15,7 +15,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 | # | Module | Status | Result |
 |---|---|---|---|
 | 1 | Fire world | Done | All checks pass; 3,500 fires in 0.07 s (maps), 0.79 s (20 m/s storm) |
-| 2 | Crews and fair testing | Not started | |
+| 2 | Crews and fair testing | In progress | |
 | 3 | Planner | Not started | Gate: pending |
 | 4 | Demo screen | Not started | |
 | 5 | Data and AI | Not started | Gate (self-correction): pending |
