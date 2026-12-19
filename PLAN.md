@@ -15,7 +15,7 @@ Never cut: the planner test, the importer, the ignition model, the offline check
 **Tasks**
 
 - [x] 1.1 `config.yaml`, project skeleton, `pytest` running.
-- [ ] 1.2 `snapshot.py`: one `.npz` + JSON format. Layers: elevation, fuel class, vegetation density (0-1),
+- [x] 1.2 `snapshot.py`: one `.npz` + JSON format. Layers: elevation, fuel class, vegetation density (0-1),
       moisture, water/non-burnable mask, cell value, wind by time, unit start positions, label per layer.
       Validate shape, range, units, finite values and time order. Reject bad files with a clear message.
 - [ ] 1.3 Synthetic map generator from a seed: hills, mixed fuels, changing wind, ignition point.
