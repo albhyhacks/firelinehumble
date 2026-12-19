@@ -85,9 +85,9 @@ burned, cut. All of it is derived from `ignition_time` and `cut_time`.
 
 **Done when**
 
-- [ ] Two units never take the same cell, never enter fire, and always respect rest and capacity.
-- [ ] A run can be replayed exactly from its log.
-- [ ] `none` vs `nearest` on dev seeds produces a table of average, worst tenth, wins, losses and contained.
+- [x] Two units never take the same cell, never enter fire, and always respect rest and capacity.
+- [x] A run can be replayed exactly from its log.
+- [x] `none` vs `nearest` on dev seeds produces a table of average, worst tenth, wins, losses and contained.
 
 ---
 
