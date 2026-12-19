@@ -8,11 +8,13 @@ from copy import copy
 import numpy as np
 from numba import njit
 
+from . import CONFIG
 from .engine import BASE, CELL, CHANCE, PARAMS, _random, cross
 from .snapshot import N, STEP
 from .units import CUTTING, TRAVELLING, C, cut_minutes, route
 from .world import BURN
 
+LEARN = CONFIG["learning"]
 MOVES = np.array([(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if (a, b) != (0, 0)])
 
 
@@ -40,18 +42,18 @@ def _tables(elevation, fuel, density, moisture, burnable, blocked, u, v, p, base
     return near, odds, minutes, walk
 
 
-def tables(snap, wind):
+def tables(snap, wind, speeds=1.0):
     return _tables(snap.elevation, snap.fuel, snap.density, snap.moisture, snap.burnable, snap.blocked,
-                   float(wind[0]), float(wind[1]), PARAMS, BASE, CHANCE, CELL, MOVES,
+                   float(wind[0]), float(wind[1]), PARAMS, BASE * speeds, CHANCE, CELL, MOVES,
                    float(C["travel_m_per_min"]), float(C["slope_slowdown"]))
 
 
-def opening(obs, wind_by_step):
+def opening(obs, wind_by_step, speeds=1.0):
     """Spread already under way at `now`, with the wind that was blowing when each cell lit.
 
     Columns: arrival minute, source, target, chance.
     """
-    snap, rows = obs.snap, []
+    snap, rows, base = obs.snap, [], BASE * speeds
     for r, c in np.argwhere(obs.ignition < np.inf):
         t = obs.ignition[r, c]
         u, v = wind_by_step[min(int(t // STEP), len(wind_by_step) - 1)]
@@ -60,7 +62,7 @@ def opening(obs, wind_by_step):
             if 0 <= a < N and 0 <= b < N and snap.burnable[a, b] and obs.ignition[a, b] == np.inf \
                     and obs.cut_time[a, b] == np.inf:
                 odds, minutes = cross(snap.elevation, snap.fuel, snap.density, snap.moisture, r, c, dr, dc,
-                                      u, v, PARAMS, BASE, CHANCE, CELL)
+                                      u, v, PARAMS, base, CHANCE, CELL)
                 if odds > 0 and t + minutes > obs.now:
                     rows.append((t + minutes, r * N + c, a * N + b, odds))
     return np.array(rows, float).reshape(-1, 4)
@@ -302,21 +304,49 @@ def _rollout(lit0, cut0, spread, now, t_end, seed, near, odds, minutes, walk, cu
     return lit, cut, True
 
 
+def learn_speeds(obs, wind_by_step):
+    """Speed factor per fuel class that best explains when cells lit, 1 where the fire says too little.
+
+    A lit cell may have caught from any burning neighbour. The right neighbours all give the same factor
+    and the wrong ones scatter, so the factor with the most votes wins.
+    """
+    snap, votes = obs.snap, {}
+    for a, b in np.argwhere((obs.ignition > 0) & (obs.ignition < np.inf)):
+        for dr, dc in MOVES:
+            r, c = a - dr, b - dc
+            if 0 <= r < N and 0 <= c < N and obs.ignition[r, c] < obs.ignition[a, b]:
+                u, v = wind_by_step[min(int(obs.ignition[r, c] // STEP), len(wind_by_step) - 1)]
+                _, minutes = cross(snap.elevation, snap.fuel, snap.density, snap.moisture, r, c, dr, dc, u, v,
+                                   PARAMS, BASE, CHANCE, CELL)
+                votes.setdefault(int(snap.fuel[r, c]), []).append(minutes / (obs.ignition[a, b] - obs.ignition[r, c]))
+    speeds, width = np.ones(len(BASE)), LEARN["width"]
+    for fuel, ratio in votes.items():
+        ratio = np.log(ratio)
+        ratio = ratio[np.abs(ratio) <= np.log(LEARN["limit"]) + width]
+        if len(ratio):
+            near = np.abs(ratio[:, None] - ratio) < width
+            best = near.sum(axis=1).argmax()
+            if near[best].sum() >= LEARN["votes"]:
+                speeds[fuel] = np.clip(np.exp(np.median(ratio[near[best]])), 1 / LEARN["limit"], LEARN["limit"])
+    return speeds
+
+
 class Forecast:
     """Everything about one moment that all choices share. Wind is held at its latest reading."""
 
-    def __init__(self, obs, wind_by_step, horizon, look):
+    def __init__(self, obs, wind_by_step, horizon, look, speeds=1.0):
         snap = obs.snap
         self.obs, self.t_end, self.look = obs, float(obs.now + horizon), float(look)
+        self.speeds = speeds
         self._blow(wind_by_step[-1])
-        self.spread = opening(obs, wind_by_step)
+        self.spread = opening(obs, wind_by_step, speeds)
         self.lit, self.cut = np.array(obs.ignition).ravel(), np.array(obs.cut_time).ravel()
         self.cut_min = np.array([cut_minutes(snap, (r, c)) for r in range(N) for c in range(N)])
         self.burn = BURN[snap.fuel].ravel()
 
     def _blow(self, wind):
         self.wind = wind
-        self.near, self.odds, self.minutes, self.walk = tables(self.obs.snap, wind)
+        self.near, self.odds, self.minutes, self.walk = tables(self.obs.snap, wind, self.speeds)
 
     def with_wind(self, wind):
         """The same moment with a different wind from now on."""

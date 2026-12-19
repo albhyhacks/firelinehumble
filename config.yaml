@@ -107,3 +107,8 @@ ai:  # ignition model, trained on synthetic fires only
   cloud_share: 0.25        # cells it could not look at, left out completely
   weather: {temp_c: 30.0, humidity: 25.0, dry_days: 12.0}   # assumed for the demo day
   post_gap_cells: 10       # least distance between waiting crews
+
+learning:  # self-correcting forecast: fuel speeds read from the observed fire
+  limit: 2.0       # factors stay between 1/2 and 2
+  width: 0.03      # votes this close (log scale) count as the same factor
+  votes: 6         # fewer agreeing votes leave the factor at 1

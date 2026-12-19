@@ -8,7 +8,7 @@ from scipy.optimize import linear_sum_assignment
 
 from . import CONFIG
 from .policies import nearest
-from .rollout import Forecast
+from .rollout import Forecast, learn_speeds
 from .snapshot import N, STEP, wind_by_step
 from .units import IDLE, TRAVELLING, C, can_finish, route
 
@@ -122,7 +122,8 @@ def describe(name):
 class Planner:
     """A policy with memory: its present plan, and why it was chosen."""
 
-    def __init__(self, ignition=None):
+    def __init__(self, ignition=None, learn=False):
+        self.learn, self.speeds = learn, np.ones(len(CONFIG["fuels"]))  # forecast speed factor per fuel
         self.ignition, self.posts = ignition, None  # chance of a new fire per cell, and where crews wait for one
         self.name, self.queues = None, None  # queues: cells still to cut per crew, None for direct attack
         self.planned_at, self.wind = None, None
@@ -164,7 +165,10 @@ class Planner:
 
     def decide(self, obs):
         """Score every choice on the same random fires. Returns True if the plan changed."""
-        f = Forecast(obs, wind_by_step(obs.snap, obs.now + 1), P["horizon_min"], P["danger_min"])
+        winds = wind_by_step(obs.snap, obs.now + 1)
+        if self.learn:
+            self.speeds = learn_speeds(obs, winds)
+        f = Forecast(obs, winds, P["horizon_min"], P["danger_min"], self.speeds)
         seeds = [P["forecast_seed"] + k for k in range(P["fires"])]
         value = obs.snap.value / obs.snap.value.mean()
         weight = (1 - P["value_weight"] + P["value_weight"] * value).ravel() * (f.lit == np.inf)
