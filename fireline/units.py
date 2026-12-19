@@ -63,10 +63,10 @@ def _route(elevation, blocked, danger, row, col, now, step, safety, cell_m, spee
     return arrive, parent
 
 
-def route(snap, danger, start, now, safety=C["safety_min"]):
+def route(snap, danger, start, now, safety=None):
     """Arrival minute at every cell a crew can safely walk to, and the cell before each."""
     return _route(snap.elevation, snap.blocked, danger, start[0], start[1], float(now), STEP,
-                  safety, CELL, C["travel_m_per_min"], C["slope_slowdown"])
+                  C["safety_min"] if safety is None else safety, CELL, C["travel_m_per_min"], C["slope_slowdown"])
 
 
 def _path(parent, goal):

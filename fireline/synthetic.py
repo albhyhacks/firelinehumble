@@ -8,7 +8,8 @@ from .snapshot import LAYERS, N, STEP, Snapshot
 C = CONFIG["synthetic"]
 
 
-def make_map(seed):
+def make_map(seed, crews=C["units"]):
+    """The map and fire depend on the seed only, never on how many crews there are."""
     rng = np.random.default_rng(seed)
 
     def noise(width):
@@ -35,8 +36,9 @@ def make_map(seed):
 
     middle = np.argwhere((fuel > 0) & ~blocked)
     middle = middle[((middle >= N // 4) & (middle < 3 * N // 4)).all(axis=1)]
-    units = [{"id": f"unit-{i + 1}", "row": int(r), "col": int(c)}
-             for i, (r, c) in enumerate(rng.integers(0, N, (C["units"], 2)))]
+    starts = np.concatenate([rng.integers(0, N, (4, 2)),  # always 4 draws here, so the rest of the map is fixed
+                             np.random.default_rng([seed, 1]).integers(0, N, (max(crews - 4, 0), 2))])
+    units = [{"id": f"unit-{i + 1}", "row": int(r), "col": int(c)} for i, (r, c) in enumerate(starts[:crews])]
     return Snapshot(
         elevation=elevation, fuel=fuel, density=between(C["density"], noise(C["patch_cells"])),
         moisture=moisture, blocked=blocked, value=between(C["value"], noise(C["hill_cells"])),

@@ -29,6 +29,27 @@ def _random(seed, cell, neighbour):
 
 
 @njit(cache=True)
+def cross(elevation, fuel, density, moisture, r, c, dr, dc, u, v, p, base, chance, cell_m):
+    """Chance that fire spreads from (r, c) to its neighbour, and the minutes it takes."""
+    a, b = r + dr, c + dc
+    wet = moisture[a, b] / p.moisture_extinction
+    if wet >= 1:
+        return 0.0, np.inf
+    damping = 1 + p.damp_1 * wet + p.damp_2 * wet**2 + p.damp_3 * wet**3
+    damping = min(max(damping, 0.0), 1.0)
+    distance = cell_m * np.sqrt(dr * dr + dc * dc)
+    along = (u * dc - v * dr) * cell_m / distance  # row 0 is north
+    wind_factor = min(max(np.exp(p.wind_coef * along), p.factor_min), p.factor_max)
+    tan = (elevation[a, b] - elevation[r, c]) / distance
+    slope = np.exp(np.sign(tan) * p.slope_coef * abs(tan) ** p.slope_power)
+    slope = min(max(slope, p.factor_min), p.factor_max)
+    gain = min(max(wind_factor * slope, p.gain_min), p.gain_max)
+    odds = (1 - (1 - chance[fuel[a, b]] * density[a, b]) ** gain) * damping
+    speed = base[fuel[r, c]] * wind_factor * slope * damping
+    return odds, distance / min(max(speed, p.speed_min), p.speed_max)
+
+
+@njit(cache=True)
 def _spread(start, now, elevation, fuel, density, moisture, burnable, wind, cut, seed, t_end,
             p, base, chance, cell_m, step_min, certain):
     """Grow the fire from cells already lit in `start`. Arrivals at or before `now` have failed.
@@ -56,23 +77,11 @@ def _spread(start, now, elevation, fuel, density, moisture, burnable, wind, cut,
                     continue
                 if not burnable[a, b] or lit[a, b] < np.inf:
                     continue
-                wet = moisture[a, b] / p.moisture_extinction
-                if wet >= 1:
-                    continue
-                damping = 1 + p.damp_1 * wet + p.damp_2 * wet**2 + p.damp_3 * wet**3
-                damping = min(max(damping, 0.0), 1.0)
-                distance = cell_m * np.sqrt(dr * dr + dc * dc)
-                along = (u * dc - v * dr) * cell_m / distance  # row 0 is north
-                wind_factor = min(max(np.exp(p.wind_coef * along), p.factor_min), p.factor_max)
-                tan = (elevation[a, b] - elevation[r, c]) / distance
-                slope = np.exp(np.sign(tan) * p.slope_coef * abs(tan) ** p.slope_power)
-                slope = min(max(slope, p.factor_min), p.factor_max)
-                gain = min(max(wind_factor * slope, p.gain_min), p.gain_max)
-                odds = (1 - (1 - chance[fuel[a, b]] * density[a, b]) ** gain) * damping
+                odds, minutes = cross(elevation, fuel, density, moisture, r, c, dr, dc, u, v,
+                                      p, base, chance, cell_m)
                 if odds <= 0 or (not certain and _random(seed, k, a * n + b) >= odds):
                     continue
-                speed = base[fuel[r, c]] * wind_factor * slope * damping
-                arrival = t + distance / min(max(speed, p.speed_min), p.speed_max)
+                arrival = t + minutes
                 if now < arrival <= t_end:
                     heapq.heappush(queue, (arrival, a * n + b))
     return lit
