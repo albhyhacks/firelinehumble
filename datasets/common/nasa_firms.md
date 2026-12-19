@@ -99,3 +99,11 @@ Clouds, smoke, overpass gaps, small or cool fires and nonfire heat sources bias 
 | --- | --- | --- | --- | --- | --- |
 | Platforms, map and available active-fire output formats | NASA FIRMS | [Source](https://firms.modaps.eosdis.nasa.gov/) | Overview and Archive Download navigation | 2026-12-20 (IST) | Official catalog or dataset documentation — Verified from provider documentation |
 | Direct download returned session expired | NASA FIRMS direct download | [Source](https://firms.modaps.eosdis.nasa.gov/download/) | Session response | — | Unverified external claim or inaccessible endpoint — Unverified; verification attempt 2026-12-20 (IST) |
+
+## Acquisition record — 2026-12-20
+
+The three [regional CSVs](nasa_firms/samples/) total **127,075 bytes** and contain **1,618 detection rows** (191 in 2022, 518 in 2023 and 909 in 2024). The public NASA S-NPP VIIRS annual India files were verified and filtered to longitude 76.35–77.15° E and latitude 11.10–11.85° N, inclusive, without changing rows or filtering confidence. The three source files transferred 46,288,282, 45,363,702 and 43,219,694 bytes. Only the regional subsets are retained. Each file contains irregular UTC overpasses and version 2 data at nominal 375 m source support.
+
+Headers include coordinates, acquisition time/date, confidence, version, FRP, day/night, fire type, scan/track and brightness temperatures. Use for detection-linked event grouping and regional susceptibility. These rows include different heat-source types and confidence levels. They supply neither surveyed negatives nor exact ignition labels. Credit NASA FIRMS, NASA EOSDIS and the VIIRS science product. See [NASA citation and data guidance](https://firms.modaps.eosdis.nasa.gov/download/Readme.pdf).
+
+See the [acquisition inventory and file manifest](../ACQUIRED_DATA.md#file-manifest) for per-file sizes and SHA-256 values.

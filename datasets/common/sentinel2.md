@@ -99,3 +99,11 @@ Clouds, smoke, view geometry, seasonality and canopy saturation bias usable imag
 | --- | --- | --- | --- | --- | --- |
 | L2A COGs, STAC, coverage and terms | AWS registry | [Source](https://registry.opendata.aws/sentinel-2-l2a-cogs/) | Description, License and Documentation | 2026-12-20 (IST) | Official catalog or dataset documentation — Verified from provider documentation |
 | Preview route | Copernicus Browser | [Source](https://browser.dataspace.copernicus.eu/) | JavaScript application entry | 2026-12-20 (IST) | Official catalog or dataset documentation — Verified from provider documentation |
+
+## Acquisition record — 2026-12-20
+
+The [February 7, 2024 Sentinel-2 L2A item](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_43PFN_20240207_0_L2A) provides four [GeoTIFF crops](sentinel2/samples/) totaling **1,458,714 bytes**. B04 red and B08 NIR are 640 × 640 at 10 m; B11 SWIR and SCL are 320 × 320 at 20 m. All cover the same exact EPSG:32643 pilot bounds. TIFF reads verified full pixel coverage. 99.66% of SCL pixels are in classes 4, 5 or 6 (vegetated, unvegetated or water). A March 11 candidate was rejected after only 20 of 102,400 20 m pixels were valid across the AOI.
+
+The three UInt16 reflectance bands embed the source scale 0.0001 and offset −0.1. Mask DN 0 and invalid SCL before calculating pre-March NDVI/NDMI with observation age. This single scene provides a vegetation-condition and moisture proxy. Contains modified Copernicus Sentinel data (2024). See [source distribution terms](https://registry.opendata.aws/sentinel-2-l2a-cogs/).
+
+See the [acquisition inventory and file manifest](../ACQUIRED_DATA.md#file-manifest) for per-file sizes and SHA-256 values.

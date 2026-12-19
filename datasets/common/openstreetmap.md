@@ -100,3 +100,9 @@ Mapping intensity varies geographically and over time. A current extract can lea
 | Licence, required attribution and map | OpenStreetMap | [Source](https://www.openstreetmap.org/copyright) | Copyright and License | 2026-12-20 (IST) | Official catalog or dataset documentation — Verified from provider documentation |
 | Public extracts, updates and contributor metadata | Geofabrik | [Source](https://download.geofabrik.de/) | OpenStreetMap Data Extracts | 2026-12-20 (IST) | Official catalog or dataset documentation — Verified from provider documentation |
 | Map preview | OpenStreetMap map | [Source](https://www.openstreetmap.org/) | Interactive map | 2026-12-20 (IST) | Official catalog or dataset documentation — Verified from provider documentation |
+
+## Acquisition record — 2026-12-20
+
+The local file is **openstreetmap/local/ooty.osm**, **8,825,352 bytes**, from the [bounded map API](https://api.openstreetmap.org/api/0.6/map?bbox=76.65,11.36,76.75,11.46). XML parse checks found 40,558 nodes, 2,694 ways and 18 relations, including 1,548 highway tags. This geographic snapshot supports route and exposure inputs at mapped source detail. Verify access and passability separately. The raw extract remains local; use the bounded URL for another copy and record the acquisition date because the live data can change. Credit © OpenStreetMap contributors and follow [ODbL 1.0](https://www.openstreetmap.org/copyright).
+
+See the [acquisition inventory and file manifest](../ACQUIRED_DATA.md#file-manifest) for per-file sizes and SHA-256 values.
