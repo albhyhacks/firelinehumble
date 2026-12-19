@@ -4,7 +4,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 ## Now
 
-- **Current module:** 6 - Win the room
+- **Current module:** 6 - Win the room, in progress. One session is already on it: do not start it twice
 - **Last finished task:** 5.6 self-correction tried and dropped
 - **Next step:** 6.1 demo fire. Open from Module 5: 5.3 and 5.7 need the team
 - **Tests:** 141 passed (4 timing checks run alone)
@@ -19,7 +19,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 | 3 | Planner | Done | Gate: PASSED. 12.4 vs 16.0 ha, worst tenth 38.7 vs 58.4 ha |
 | 4 | Demo screen | Done | All checks pass; new plan about 0.8 s after a wind change (limit 3 s); full run with no network |
 | 5 | Data and AI | Done except 5.3, 5.7 | Gate (self-correction): FAILED, dropped. Ignition model beats a simple one on held-out synthetic years |
-| 6 | Win the room | Not started | |
+| 6 | Win the room | In progress | |
 
 Status is one of: Not started, In progress, Done, Cut.
 Tick individual tasks in `PLAN.md`.
