@@ -167,7 +167,8 @@ def test_esri_text_grid_by_position_and_by_coordinates(tmp_path):
     (tmp_path / "a.asc").write_text("ncols 16\nnrows 16\ncellsize 400\n" + "\n".join(" ".join(map(str, r)) for r in M.elevation[::4, ::4]))
     snap, _ = load_outside(settings(tmp_path, files=[f]))
     np.testing.assert_allclose(snap.elevation, np.kron(M.elevation[::4, ::4], np.ones((4, 4))))
-    for bad, words in (("ncols 3\nnrows 3\n1 2 3 4", "header says 3 x 3"), ("1 2 3", "begin with ncols"), ("ncols 2\nnrows 1\n5 x", "cannot read")):
+    for bad, words in (("ncols 3\nnrows 3\n1 2 3 4", "header says 3 x 3"), ("1 2 3", "begin with ncols"), ("ncols 2\nncols 2\nnrows 1\n5 6", "given twice"), ("ncols 2", "begin with ncols"),
+                       ("ncols 2\nnrows 1", "header says"), ("ncols 2\nnrows 1\n5 x", "cannot read")):
         (tmp_path / "a.asc").write_text(bad)
         with pytest.raises(ImportProblem, match=words):
             load_outside(settings(tmp_path, files=[f]))

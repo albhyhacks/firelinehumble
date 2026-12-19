@@ -114,14 +114,17 @@ def _bare_grid(table, name, report):
 
 def _read_asc(path):
     """Esri text grid: a few 'name value' lines, then the numbers row by row from the north."""
-    words, head = path.read_text(encoding="utf-8-sig").split(), {}
-    while len(words) > 1 and re.match(r"[A-Za-z_]", words[2 * len(head)]) and words[2 * len(head)].lower() != "nan":
-        k = 2 * len(head)
-        head[words[k].lower()] = float(words[k + 1])
+    words, head, k = path.read_text(encoding="utf-8-sig").split(), {}, 0
+    while k + 1 < len(words) and re.match(r"[A-Za-z_]", words[k]) and words[k].lower() != "nan":
+        name = words[k].lower()
+        if name in head:
+            raise ImportProblem(f"{path.name}: '{name}' is given twice at the top of the file")
+        head[name] = float(words[k + 1])
+        k += 2
     if not {"ncols", "nrows"} <= set(head):
         raise ImportProblem(f"{path.name}: an .asc grid must begin with ncols and nrows")
     high, wide = int(head["nrows"]), int(head["ncols"])
-    a = np.array(words[2 * len(head):], float)
+    a = np.array(words[k:], float)
     if high < 1 or wide < 1 or a.size != high * wide:
         raise ImportProblem(f"{path.name}: its header says {high} x {wide} numbers, but it has {a.size}")
     a[a == head.get("nodata_value", -9999)] = np.nan
