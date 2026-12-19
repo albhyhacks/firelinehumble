@@ -5,9 +5,9 @@ Update after every task, not only after every module. Keep it under 120 lines.
 ## Now
 
 - **Current module:** 1 - Fire world
-- **Last finished task:** 1.4 Fire engine with hashed randomness
-- **Next step:** 1.5 forecast from an observed fire
-- **Tests:** 35 passed in 2.46s
+- **Last finished task:** 1.5 Forecast from an observed fire
+- **Next step:** 1.6 PNG preview script
+- **Tests:** 39 passed in 3.47s
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/pytest -q`
 
 ## Modules

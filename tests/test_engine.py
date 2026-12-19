@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from conftest import flat
-from fireline.engine import simulate
+from fireline.engine import forecast, simulate
 from fireline.snapshot import wind_by_step
 from fireline.synthetic import make_map
 
@@ -127,3 +127,42 @@ def test_speed_gate_3500_fires_under_2_seconds(snaps):
     took = time.perf_counter() - start
     print(f"3,500 fires in {took:.2f} s")
     assert took < 2
+
+
+def test_forecast_with_true_wind_and_seed_continues_the_real_fire():
+    for s in range(20):
+        snap = make_map(s)
+        wind, truth = wind_by_step(snap, 720), run(make_map(s), s, 720)
+        observed = np.where(truth <= 120, truth, np.inf)
+        np.testing.assert_array_equal(forecast(snap, observed, 120, wind, NEVER, s, 720), truth)
+
+
+def test_forecast_keeps_the_past_and_ignores_later_times():
+    for s in range(20):
+        snap = make_map(s)
+        wind, truth = wind_by_step(snap, 720), run(make_map(s), s, 720)
+        seen = truth <= 120
+        a = forecast(snap, np.where(seen, truth, np.inf), 120, wind, NEVER, s + 1, 720)
+        b = forecast(snap, truth, 120, wind, NEVER, s + 1, 720)  # handed the future by mistake
+        np.testing.assert_array_equal(a, b)
+        np.testing.assert_array_equal(a[seen], truth[seen])
+        assert (a[~seen] > 120).all()
+
+
+def test_forecast_treats_overdue_neighbours_as_failed():
+    snap = flat()
+    observed = NEVER.copy()
+    observed[32, 32] = 0
+    wind = wind_by_step(snap, 720)
+    early = [np.isfinite(forecast(snap, observed, 10, wind, NEVER, s, 720)).sum() for s in SEEDS]
+    late = [np.isfinite(forecast(snap, observed, 200, wind, NEVER, s, 720)).sum() for s in SEEDS]
+    assert max(early) > 1
+    assert max(late) == 1
+
+
+def test_forecast_respects_cuts_but_not_on_burned_cells():
+    snap, cut = make_map(1), np.zeros((64, 64))
+    observed = NEVER.copy()
+    observed[tuple(snap.ignition[0])] = 0
+    out = forecast(snap, observed, 10, wind_by_step(snap, 720), cut, 0, 720)
+    np.testing.assert_array_equal(out, observed)

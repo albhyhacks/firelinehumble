@@ -21,7 +21,7 @@ Never cut: the planner test, the importer, the ignition model, the offline check
 - [x] 1.3 Synthetic map generator from a seed: hills, mixed fuels, changing wind, ignition point.
 - [x] 1.4 `engine.py`: Numba function, stateless:
       `simulate(snapshot, wind_by_step, cut_time, seed, t_end) -> ignition_time[64,64]`
-- [ ] 1.5 `forecast(...)`: same engine, but starts from observed ignition times at `now`.
+- [x] 1.5 `forecast(...)`: same engine, but starts from observed ignition times at `now`.
       Neighbours that should already have ignited but did not are treated as failed attempts.
 - [ ] 1.6 PNG preview script for one fire.
 

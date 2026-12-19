@@ -87,3 +87,12 @@ def simulate(snap, wind_by_step, cut_time, seed, t_end):
     start[tuple(snap.ignition.T)] = 0.0
     start[np.asarray(cut_time) <= 0] = np.inf
     return _run(snap, start, -1.0, wind_by_step, cut_time, seed, t_end)
+
+
+def forecast(snap, observed, now, wind_by_step, cut_time, seed, t_end):
+    """Continue an observed fire from `now`. Observed times later than `now` are ignored.
+
+    `wind_by_step` is indexed from minute 0: the observed wind so far, then the assumed wind.
+    """
+    start = np.where(np.asarray(observed) <= now, observed, np.inf).astype(np.float64)
+    return _run(snap, start, float(now), wind_by_step, cut_time, seed, t_end)
