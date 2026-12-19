@@ -1,4 +1,5 @@
 """Choose between keeping the plan, attacking the fire directly and cutting a line further out."""
+import re
 from dataclasses import replace
 
 import numpy as np
@@ -100,6 +101,24 @@ def turned(wind, degrees, factor):
     return factor * np.array([u * np.cos(a) + v * np.sin(a), v * np.cos(a) - u * np.sin(a)])
 
 
+def describe(name):
+    """(ATTACK or FALL BACK, the choice in plain words)."""
+    if name == DIRECT:
+        return "ATTACK", "Attack the fire edge directly"
+    if name == "present line":
+        return "FALL BACK", "Keep cutting the present line"
+    numbers = [int(x) for x in re.findall(r"\d+", name)]
+    off = numbers[0] if name.startswith("ring") else numbers[1]
+    if name.startswith("ring"):
+        where = "all round the fire"
+    else:
+        sides = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"]
+        where = f"on the {sides[round(numbers[0] / 45) % 8]} side"
+    if off == 1:
+        return "ATTACK", f"Cut along the fire edge {where}"
+    return "FALL BACK", f"Fall back and cut a line {off * 100:.0f} m out, {where}"
+
+
 class Planner:
     """A policy with memory: its present plan, and why it was chosen."""
 
@@ -111,10 +130,10 @@ class Planner:
     def __call__(self, obs):
         if not np.isfinite(obs.danger).any():
             return {}  # nothing can ignite any more
-        switched = self._due(obs) and self.decide(obs)
-        return self._orders(obs, switched)
+        switched = self.due(obs) and self.decide(obs)
+        return self.orders(obs, switched)
 
-    def _due(self, obs):
+    def due(self, obs):
         if self.planned_at is None or obs.now - self.planned_at >= P["replan_min"]:
             return True
         if np.hypot(*(obs.snap.wind_uv[-1] - self.wind)) > P["wind_change"]:
@@ -172,6 +191,9 @@ class Planner:
         other = next((n for n in order if n != best), None)
 
         self._last = (f, options, best, seeds)
+        self.options = {n: {"forecast_ha": mean_ha(fires[n]), "held_share": float(np.mean([h for *_, h in fires[n]])),
+                            "cells": sorted({c for q in options[n] or [] for c in q})} for n in order}
+        self.before = (self.name, self.queues)
         if switched:
             self.name, self.queues = best, options[best]
         elif self.queues is not None:
@@ -185,6 +207,15 @@ class Planner:
             "held_share": float(np.mean([held for *_, held in fires[best]]))})
         return switched
 
+    def choose(self, name):
+        """A person picks another scored choice in place of the recommended one."""
+        self._last = (*self._last[:2], name, self._last[3])
+        self.name, self.queues = (self.before[0] if name == "present line" else name), self._last[1][name]
+        d, other = self.decisions[-1], self.options[name]
+        d.update(choice=self.name, switched=True, chosen_by_person=True, held_share=other["held_share"],
+                 forecast_ha=other["forecast_ha"], saved_ha=d["no_action_ha"] - other["forecast_ha"],
+                 runner_up=None, runner_up_ha=None)
+
     def explain(self):
         """The latest decision in words, with a wind check that shows confidence and changes nothing."""
         d = dict(self.decisions[-1])
@@ -196,14 +227,14 @@ class Planner:
         for k, seed in enumerate(seeds):
             held.append(variants[k % len(variants)].play(seed, queues, best in (DIRECT, "present line"))[2])
         d["held_share_varied_wind"] = float(np.mean(held))
-        d["text"] = (
-            f"{d['choice'].capitalize()}: forecast {d['forecast_ha']:.0f} ha burned in {P['horizon_min'] // 60} h, "
-            f"{d['saved_ha']:.0f} ha less than no action. The fire was held in {d['held_share']:.0%} of forecasts, "
-            f"and {d['held_share_varied_wind']:.0%} when the wind was varied. "
-            + (f"Runner-up: {d['runner_up']} at {d['runner_up_ha']:.0f} ha." if d["runner_up"] else "No other choice."))
+        d["headline"], what = describe(d["choice"])
+        d["text"] = (f"{what}: about {d['forecast_ha']:.0f} ha burned after {P['horizon_min'] // 60} hours, "
+                     f"against {d['no_action_ha']:.0f} ha with no action.")
+        if d["runner_up"]:
+            d["runner_up_text"] = f"{describe(d['runner_up'])[1]}, {d['runner_up_ha']:.0f} ha"
         return d
 
-    def _orders(self, obs, switched):
+    def orders(self, obs, switched):
         if self.queues is None:
             return nearest(obs)
         orders, units, left = {}, [], self._left(obs)

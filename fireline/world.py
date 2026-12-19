@@ -116,6 +116,16 @@ class World:
                 units[uid] = replace(units[uid], state=IDLE, target=cell, worked=0.0)
         self.units = list(units.values())
 
+    def change_wind(self, u, v):
+        """New wind from now on, held until changed again. Nothing that already happened moves."""
+        before = self.snap.wind_time < self.now
+        self.snap = replace(self.snap, wind_time=np.append(self.snap.wind_time[before], self.now),
+                            wind_uv=np.vstack([self.snap.wind_uv[before], [u, v]]))
+        self.wind = wind_by_step(self.snap, END)
+        self._note("wind", uv=[float(u), float(v)])
+        self._burn_fire()
+        self._look()
+
     def step(self, orders):
         """Apply orders and play the next 10 minutes."""
         if self.now >= END:
@@ -169,4 +179,6 @@ def replay(snap, log):
     for event in log:
         if event["type"] == "orders":
             world.step(event["orders"])
+        elif event["type"] == "wind":
+            world.change_wind(*event["uv"])
     return world

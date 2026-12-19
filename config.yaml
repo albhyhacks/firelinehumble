@@ -80,3 +80,13 @@ planner:
   switch_gain: 0.03
   check_turn_deg: 20.0   # wind variation for the confidence check only
   check_speed: 0.25
+
+demo:  # development maps only, never the test seeds
+  crews: 6
+  seconds_per_step: 1.0     # at speed 1, one step is 10 minutes of fire
+  scenarios:
+    - {seed: 21, name: "Fast fire on a ridge"}
+    - {seed: 72, name: "Wind-driven run"}
+    - {seed: 8, name: "Large fire, long flank"}
+    - {seed: 1, name: "Medium fire"}
+    - {seed: 55, name: "A fire Fireline loses"}

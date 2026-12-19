@@ -130,7 +130,7 @@ If that fails too, present Fireline as a tool that shows which tactic suits whic
 
 **Tasks**
 
-- [ ] 4.1 `server.py`: FastAPI. REST for commands, WebSocket for numbered state updates.
+- [x] 4.1 `server.py`: FastAPI. REST for commands, WebSocket for numbered state updates.
 - [ ] 4.2 Two maps side by side with the same fire: `nearest` on the left, Fireline on the right.
       Show terrain shading, fuel, fire, cut lines, units, and a risk overlay that can be switched on.
 - [ ] 4.3 Controls: scenario, play, pause, speed, change wind, approve, edit or reject a plan, auto mode.

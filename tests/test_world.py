@@ -143,3 +143,19 @@ def test_overrun_counts_a_crew_caught_mid_step_once(monkeypatch):
     w.run(none)
     assert w.overrun == 1
     assert [e["now"] for e in w.log if e["type"] == "overrun"] == [lit[r, c] // 10 * 10]
+
+
+def test_changed_wind_keeps_the_past_and_replays():
+    snap = make_map(8)
+    plain, w = World(snap, 8).run(nearest), World(snap, 8)
+    while w.now < 300:
+        w.step(nearest(w.observe()))
+    seen = w.observe().ignition
+    w.change_wind(-9.0, 0.0)
+    np.testing.assert_array_equal(w.observe().ignition, seen)
+    assert w.observe().snap.wind_uv[-1].tolist() == [-9.0, 0.0]
+    w.run(nearest)
+    assert (w.ignition != plain.ignition).any()
+    again = replay(snap, w.log)
+    np.testing.assert_array_equal(again.ignition, w.ignition)
+    assert again.log == w.log

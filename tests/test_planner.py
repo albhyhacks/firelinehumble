@@ -8,7 +8,7 @@ from scipy.ndimage import label
 from conftest import flat
 from fireline import CONFIG
 from fireline.engine import earliest, forecast
-from fireline.planner import Crews, Planner, lines, on_time, turned
+from fireline.planner import DIRECT, Crews, Planner, describe, lines, on_time, turned
 from fireline.policies import nearest
 from fireline.rollout import Forecast
 from fireline.snapshot import wind_by_step
@@ -172,10 +172,29 @@ def test_explanation_is_complete_and_consistent():
     d = planner.explain()
     assert d["saved_ha"] == pytest.approx(d["no_action_ha"] - d["forecast_ha"])
     assert 0 <= d["held_share"] <= 1 and 0 <= d["held_share_varied_wind"] <= 1
-    assert d["choice"] != d["runner_up"] and d["choice"].lower() in d["text"].lower()
+    assert d["choice"] != d["runner_up"] and d["headline"] in ("ATTACK", "FALL BACK")
+    assert f"{d['forecast_ha']:.0f} ha" in d["text"] and f"{d['no_action_ha']:.0f} ha" in d["text"]
     assert (planner.name, planner.queues) == plan
     print(d["text"])
 
 
 def test_turned_wind():
     np.testing.assert_allclose(turned(np.array([0.0, 4.0]), 90, 0.5), [2.0, 0.0], atol=1e-12)
+
+
+def test_choices_in_plain_words():
+    assert describe(DIRECT)[0] == "ATTACK"
+    assert describe("line 120 deg, 4 out, 40 wide") == (
+        "FALL BACK", "Fall back and cut a line 400 m out, on the south-east side")
+    assert describe("ring 1")[0] == "ATTACK" and describe("ring 7")[0] == "FALL BACK"
+
+
+def test_a_person_can_choose_another_option():
+    planner, obs = Planner(), view(8)
+    planner(obs)
+    other = next(n for n in planner.options if n != planner.name)
+    planner.choose(other)
+    d = planner.explain()
+    assert planner.name == d["choice"] == other and d["chosen_by_person"]
+    assert d["forecast_ha"] == planner.options[other]["forecast_ha"]
+    planner.orders(obs, True)

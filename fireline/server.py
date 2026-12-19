@@ -1,0 +1,303 @@
+"""Demo server: python -m fireline.server, then open http://127.0.0.1:8000
+
+One shared session. Commands come in over REST, numbered state updates go out over a WebSocket.
+"""
+import asyncio
+import csv
+import json
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Literal
+
+import numpy as np
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from . import CONFIG
+from .planner import P, Planner, describe
+from .policies import nearest
+from .rollout import Forecast
+from .snapshot import wind_by_step
+from .synthetic import make_map
+from .world import END, World
+
+ROOT = Path(__file__).parent.parent
+DEMO = CONFIG["demo"]
+NAMES = {s["seed"]: s["name"] for s in DEMO["scenarios"]}
+
+
+def risk(obs):
+    """Percent of forecast fires that reach each cell in 6 hours if crews do nothing more."""
+    if not np.isfinite(obs.danger).any():
+        return []
+    f = Forecast(obs, wind_by_step(obs.snap, obs.now + 1), P["horizon_min"], P["danger_min"])
+    lit = np.array([f.play(P["forecast_seed"] + k)[0] for k in range(P["fires"])])
+    return np.rint(100 * np.where(f.lit < np.inf, 0, (lit < np.inf).mean(axis=0))).astype(int).tolist()
+
+
+class Session:
+    """The same fire fought twice: `nearest` on the left, Fireline on the right."""
+
+    def __init__(self, seed, auto=True):
+        self.seed, self.auto, self.playing, self.speed = seed, auto, False, 1.0
+        self.snap = make_map(seed, DEMO["crews"])
+        self.left, self.right = World(self.snap, seed), World(self.snap, seed)
+        self.planner, self.pending, self.switched, self.decision = Planner(), False, False, None
+        self.trails = {"left": {}, "right": {}}
+        self.think()
+
+    def think(self):
+        """Make a new decision if one is due. Without auto mode a changed plan waits for approval."""
+        obs = self.right.observe()
+        if self.pending or not np.isfinite(obs.danger).any() or not self.planner.due(obs):
+            return
+        self.switched = self.planner.decide(obs) or self.switched
+        self.decision = self.planner.explain()
+        self.pending = self.decision["switched"] and not self.auto
+
+    def tick(self):
+        """Play 10 minutes on both sides, unless the run is over or a plan is waiting."""
+        if self.pending or self.right.now >= END:
+            self.playing = False
+            return
+        marks = {"left": len(self.left.log), "right": len(self.right.log)}
+        self.left.step(nearest(self.left.observe()))
+        obs = self.right.observe()
+        live = np.isfinite(obs.danger).any()
+        self.right.step(self.planner.orders(obs, self.switched) if live else {})
+        self.switched = False
+        self.trails = {side: {e["unit"]: e["trail"] for e in getattr(self, side).log[mark:] if e["type"] == "moved"}
+                       for side, mark in marks.items()}
+        self.think()
+        if self.right.now >= END or self.pending:
+            self.playing = False
+
+    def wind(self, from_deg, speed):
+        a = np.radians(from_deg)
+        for world in (self.left, self.right):
+            world.change_wind(-speed * np.sin(a), -speed * np.cos(a))
+        if not self.pending:
+            self.think()
+        else:  # the waiting plan was made for the old wind
+            self.pending = False
+            self.planner.name, self.planner.queues = self.planner.before
+            self.planner.planned_at = None
+            self.think()
+
+    def answer(self, action, choice=None):
+        if not self.pending:
+            raise ValueError("no plan is waiting")
+        if action == "reject":
+            choice = "present line" if "present line" in self.planner.options else "direct attack"
+        if action != "approve":
+            if choice not in self.planner.options:
+                raise ValueError("that is not one of the scored choices")
+            self.planner.choose(choice)
+            self.decision = self.planner.explain()
+        self.pending, self.switched = False, True
+
+    def side(self, name):
+        world = getattr(self, name)
+        obs = world.observe()
+        seen = np.where(np.isfinite(obs.ignition), np.round(obs.ignition, 1), -1)
+        return {"ignition": seen.ravel().tolist(), "cut": np.flatnonzero(np.isfinite(obs.cut_time)).tolist(),
+                "risk": risk(obs), "trails": self.trails[name],
+                "units": [{"id": u.id, "row": u.row, "col": u.col, "state": u.state, "target": u.target}
+                          for u in world.units],
+                "burned_ha": int(np.isfinite(obs.ignition).sum()), "contained_at": world.contained_at,
+                "cells_cut": int(np.isfinite(obs.cut_time).sum()), "overrun": world.overrun,
+                "distance_km": round(sum(u.distance_m for u in world.units) / 1000, 1)}
+
+    def state(self):
+        u, v = self.right.observe().snap.wind_uv[-1]
+        p = self.planner
+        line = sorted({c for q in p.queues or [] for c in q})
+        return {"seed": self.seed, "name": NAMES[self.seed], "now": self.right.now, "end": END,
+                "playing": self.playing, "speed": self.speed, "auto": self.auto, "pending": self.pending,
+                "wind": {"from_deg": round(float(np.degrees(np.arctan2(-u, -v))) % 360), "speed": round(float(np.hypot(u, v)), 1)},
+                "decision": self.decision, "line": line,
+                "options": [{"name": n, "headline": describe(n)[0], "text": describe(n)[1],
+                             "forecast_ha": o["forecast_ha"], "held_share": o["held_share"], "cells": o["cells"]}
+                            for n, o in getattr(p, "options", {}).items()] if self.pending else [],
+                "left": self.side("left"), "right": self.side("right")}
+
+    def map(self):
+        s = self.snap
+        return {"seed": self.seed, "size": len(s.fuel), "elevation": np.rint(s.elevation).astype(int).ravel().tolist(),
+                "fuel": np.where(s.burnable, s.fuel, 0).ravel().tolist(), "ignition": s.ignition.tolist(),
+                "burn_min": [f["burn_min"] for _, f in sorted(CONFIG["fuels"].items())], "labels": s.labels}
+
+
+class Hub:
+    """Owns the session, the play loop and the open pages."""
+
+    def __init__(self):
+        self.lock, self.seq, self.pages, self.message = asyncio.Lock(), 0, set(), None
+        self.session, self.woken = None, asyncio.Event()
+
+    async def change(self, work):
+        """Run `work` on the session alone, then tell every page."""
+        async with self.lock:
+            await asyncio.to_thread(work)
+            await self._publish()
+
+    async def _publish(self):
+        state = await asyncio.to_thread(self.session.state)
+        self.seq += 1
+        self.message = json.dumps({"seq": self.seq, **state})
+        for page in list(self.pages):
+            try:
+                await page.send_text(self.message)
+            except (RuntimeError, WebSocketDisconnect):
+                self.pages.discard(page)
+
+    async def load(self, seed):
+        def work():
+            auto = self.session.auto if self.session else True
+            self.session = Session(seed, auto)
+        await self.change(work)
+
+    async def play(self):
+        clock = asyncio.get_running_loop().time
+        while True:
+            if not self.session.playing:
+                self.woken.clear()
+                await self.woken.wait()
+            started = clock()
+            await self.change(lambda: self.session.playing and self.session.tick())
+            await asyncio.sleep(max(0.02, DEMO["seconds_per_step"] / self.session.speed - (clock() - started)))
+
+
+hub = None
+
+
+@asynccontextmanager
+async def lifespan(_):
+    global hub
+    hub = Hub()
+    await hub.load(DEMO["scenarios"][0]["seed"])
+    loop = asyncio.create_task(hub.play())
+    yield
+    loop.cancel()
+
+
+app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None)  # the docs pages load from a CDN
+
+
+class Scenario(BaseModel):
+    seed: int
+
+
+class Run(BaseModel):
+    playing: bool | None = None
+    speed: float | None = Field(None, ge=0.25, le=20)
+    auto: bool | None = None
+
+
+class Wind(BaseModel):
+    from_deg: float = Field(ge=0, le=360)
+    speed: float = Field(ge=0, le=25)
+
+
+class Answer(BaseModel):
+    action: Literal["approve", "reject", "edit"]
+    choice: str | None = None
+
+
+@app.get("/api/scenarios")
+def scenarios():
+    return DEMO["scenarios"]
+
+
+@app.get("/api/map")
+def get_map():
+    return hub.session.map()
+
+
+@app.get("/api/state")
+def get_state():
+    return json.loads(hub.message)
+
+
+@app.post("/api/scenario")
+async def set_scenario(s: Scenario):
+    if s.seed not in NAMES:
+        raise HTTPException(404, "unknown scenario")
+    await hub.load(s.seed)
+    return {"seq": hub.seq}
+
+
+@app.post("/api/run")
+async def set_run(r: Run):
+    def work():
+        s = hub.session
+        s.speed = r.speed or s.speed
+        if r.auto is not None:
+            s.auto = r.auto
+            if r.auto and s.pending:
+                s.answer("approve")
+        if r.playing is not None:
+            s.playing = r.playing and not s.pending and s.right.now < END
+    await hub.change(work)
+    hub.woken.set()
+    return {"seq": hub.seq}
+
+
+@app.post("/api/wind")
+async def set_wind(w: Wind):
+    if hub.session.right.now >= END:
+        raise HTTPException(409, "the run is over")
+    await hub.change(lambda: hub.session.wind(w.from_deg, w.speed))
+    return {"seq": hub.seq}
+
+
+@app.post("/api/plan")
+async def set_plan(a: Answer):
+    try:
+        await hub.change(lambda: hub.session.answer(a.action, a.choice))
+    except ValueError as e:
+        raise HTTPException(409, str(e)) from e
+    return {"seq": hub.seq}
+
+
+@app.get("/api/results")
+def results():
+    """The saved test runs, exactly as the experiment wrote them."""
+    out = []
+    for name, title in (("gate_6_crews", "6 crews"), ("test_3_crews", "3 crews"),
+                        ("test_half_speed", "6 crews, half speed"), ("test_double_speed", "6 crews, double speed")):
+        path = ROOT / "runs" / f"{name}.json"
+        if not path.exists():
+            continue
+        summary = json.loads(path.read_text())
+        fires = {}
+        with open(path.with_suffix(".csv"), newline="") as f:
+            for row in csv.DictReader(f):
+                if row["died_early"] == "False":
+                    fires.setdefault(int(row["seed"]), {})[row["policy"]] = float(row["burned_ha"])
+        out.append({"title": title, "file": f"runs/{name}.csv", "seeds": summary["seeds"], "commit": summary["commit"],
+                    "fires": summary["fires"], "died_early": summary["died_early"], "policies": summary["policies"],
+                    "each": [{"seed": s, **v} for s, v in sorted(fires.items())]})
+    return out
+
+
+@app.websocket("/ws")
+async def updates(page: WebSocket):
+    await page.accept()
+    await page.send_text(hub.message)
+    hub.pages.add(page)
+    try:
+        while True:
+            await page.receive_text()
+    except WebSocketDisconnect:
+        hub.pages.discard(page)
+
+
+app.mount("/", StaticFiles(directory=ROOT / "web", html=True))
+
+
+if __name__ == "__main__":
+    import uvicorn
+    print("Fireline demo: http://127.0.0.1:8000")
+    uvicorn.run(app, host="127.0.0.1", port=8000, log_level="warning")
