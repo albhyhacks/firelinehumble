@@ -62,3 +62,21 @@ run:
   # possible: no cell could still ignite, judged from what is visible.
   # actual: the real fire never ignites another cell.
   contained: possible
+
+planner:
+  headings: 12
+  stand_off: [1, 2, 4, 7]        # cells from the fire
+  half_width: [40, 75, 110]      # degrees
+  late_quantile: 0.5     # a line is dropped if a cell is done after this share of forecast fires arrive
+  fires: 24              # random fires per choice, the same ones for every choice
+  forecast_seed: 1000000000      # far from any world seed, so forecasts never share its randomness
+  horizon_min: 360
+  shortlist: 8           # lines kept for the full crew simulation
+  danger_min: 60         # how far ahead crews look for fire in the simulation
+  value_weight: 1.0      # 1 = burned cells count by value, 0 = every cell counts the same
+  cut_cost: 0.05         # per cell cut, where an average burned cell costs 1
+  replan_min: 30
+  wind_change: 2.0       # m/s change of the wind vector that forces a new plan
+  switch_gain: 0.03
+  check_turn_deg: 20.0   # wind variation for the confidence check only
+  check_speed: 0.25

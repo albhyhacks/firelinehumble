@@ -97,17 +97,17 @@ burned, cut. All of it is derived from `ignition_time` and `cut_time`.
 
 **Tasks**
 
-- [ ] 3.1 Choices: keep current plan; direct attack (same rule as `nearest`); cut a line. Lines are arcs around
+- [x] 3.1 Choices: keep current plan; direct attack (same rule as `nearest`); cut a line. Lines are arcs around
       the fire: 12 headings x stand-off 1, 2, 4, 7 cells x half-width 40, 75, 110 degrees, plus a full ring.
       Lines must be 4-connected, or fire leaks through diagonal gaps.
-- [ ] 3.2 Split each line between units (`scipy.optimize.linear_sum_assignment`). Drop lines that cannot be
+- [x] 3.2 Split each line between units (`scipy.optimize.linear_sum_assignment`). Drop lines that cannot be
       finished before the forecast fire arrives.
-- [ ] 3.3 Score every choice with `forecast` for 6 hours: current wind held steady, 24 random fires,
+- [x] 3.3 Score every choice with `forecast` for 6 hours: current wind held steady, 24 random fires,
       same 24 for every choice. Score = value burned + a small cost per cell cut.
       Simulate direct attack step by step, because its targets change as the fire moves.
-- [ ] 3.4 Replan every 30 min, when the wind changes, or when all units are free.
+- [x] 3.4 Replan every 30 min, when the wind changes, or when all units are free.
       Switch plans only for a gain of at least 3%.
-- [ ] 3.5 Explanation: choice, runner-up, hectares saved against no action, share of forecasts where it held.
+- [x] 3.5 Explanation: choice, runner-up, hectares saved against no action, share of forecasts where it held.
       Run the chosen plan again with varied winds to show confidence only.
 
 **Done when**

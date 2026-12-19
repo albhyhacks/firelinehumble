@@ -4,10 +4,10 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 ## Now
 
-- **Current module:** 3 - Planner (not started)
-- **Last finished task:** 2.5 metrics; Module 2 done
-- **Next step:** first task of Module 3
-- **Tests:** 70 passed
+- **Current module:** 3 - Planner
+- **Last finished task:** 3.5 explanation
+- **Next step:** tune on dev seeds, freeze config, run the gate
+- **Tests:** 85 passed
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/pytest -q` and `.venv/bin/python -m fireline.experiment --seeds 0-99`
 
 ## Modules
@@ -16,7 +16,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 |---|---|---|---|
 | 1 | Fire world | Done | All checks pass; 3,500 fires in 0.07 s (maps), 0.79 s (20 m/s storm) |
 | 2 | Crews and fair testing | Done | All checks pass; nearest 33.8 ha vs none 57.1 ha on dev fires |
-| 3 | Planner | Not started | Gate: pending |
+| 3 | Planner | In progress | Gate: pending |
 | 4 | Demo screen | Not started | |
 | 5 | Data and AI | Not started | Gate (self-correction): pending |
 | 6 | Win the room | Not started | |
