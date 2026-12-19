@@ -7,7 +7,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 - **Current module:** 3 - Planner (not started)
 - **Last finished task:** 2.5 metrics; Module 2 done
 - **Next step:** first task of Module 3
-- **Tests:** 69 passed in 16.45s
+- **Tests:** 70 passed
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/pytest -q` and `.venv/bin/python -m fireline.experiment --seeds 0-99`
 
 ## Modules
@@ -33,6 +33,7 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-19 | 1 | 3,500 six-hour fires, gate < 2 s | maps 0-34, fires 0-99 | 0.07 s; storm 0.79 s | runs/module1_tests.txt |
 | 2026-12-19 | 1 | Unfought fire size, 12 h | maps 0-99, fires 0-34 | mean 38 ha, median 12 ha; 40% stay at 5 ha or less | runs/module1_fire_sizes.txt |
 | 2026-12-19 | 2 | none vs nearest, mean burned (worst tenth) | dev 0-99: 69 compared, 31 died early | none 57.1 ha (201.3), nearest 33.8 ha (156.0); 55 wins, 0 losses, 14 ties; contained 18 vs 58 | runs/dev_baseline.csv, .json |
+| 2026-12-19 | 2 | nearest with safety margin 0 / 5 / 10 / 20 / 30 min | dev 0-99 (69 fires) | mean 29.3 / 31.5 / 33.8 / 36.2 / 38.4 ha; crews caught 14 / 0 / 0 / 0 / 0 | runs/safety_margin.jsonl |
 
 ## Test seed log
 
@@ -57,7 +58,10 @@ Every use of seeds 1000 and above, with the reason.
   fire instead. With `possible`, a slow crossing that will fail still counts as open, so times are late.
 - Each seed sets both the map and the fire. Early deaths are judged on the `none` run and dropped for every policy.
 - Orders name one cell, given every 10 min, so a crew that finishes mid-step waits. Same for every tactic.
-- Slope slowdown (2.0) and safety margin (10 min) are guesses, not measured.
+- Safety margin stays at 10 min: no crew caught, closest call 7.6 min. 5 min saves about 2 ha but the closest call is
+  3.4 min. At 2 min or less crews get caught. Slope slowdown (2.0) is still an unchecked guess.
+- Overrun counter fixed: it only looked at step boundaries and missed crews caught mid-step (1 reported, 14 real, at
+  margin 0). The dev baseline was rechecked and its rows did not change.
 
 ## Blockers
 

@@ -123,11 +123,12 @@ class World:
         self._note("orders", orders={k: list(v) for k, v in orders.items()})
         self._give(orders)
         danger = self.view.danger
+        stays = []
         for i, unit in enumerate(self.units):
-            if danger[unit.cell] == -np.inf:
-                self.overrun += 1
-                self._note("overrun", unit=unit.id)
             self.units[i], cut, trail = advance(unit, self.snap, danger, self.now)
+            places = [(self.now, *unit.cell), *trail]
+            leaves = [p[0] for p in trail] + [self.now + STEP]
+            stays += [(unit.id, enter, leave, (r, c)) for (enter, r, c), leave in zip(places, leaves)]
             if trail:
                 self._note("moved", unit=unit.id, trail=[list(p) for p in trail])
             if cut:
@@ -135,6 +136,10 @@ class World:
                 self.cut_time[cell] = minute
                 self._note("cut", unit=unit.id, cell=list(cell), minute=float(minute))
         self._burn_fire()
+        for uid, enter, leave, cell in stays:  # fire reached a crew that was still there
+            if enter <= self.ignition[cell] < leave:
+                self.overrun += 1
+                self._note("overrun", unit=uid, cell=list(cell), minute=float(self.ignition[cell]))
         self.now += STEP
         self._look()
         # A crew walking to a cell that has just ignited is free again.

@@ -1,0 +1,7 @@
+{"safety_min": 0.0, "fires": 69, "mean_ha": 29.26, "worst_tenth_ha": 132.57, "contained": 61, "crew_caught_by_fire": 14, "overrun_counter": 14, "closest_call_min": 0.31, "exits_under_5_min": 14.0, "mean_cells_cut": 34.9}
+{"safety_min": 2.0, "fires": 69, "mean_ha": 29.2, "worst_tenth_ha": 132.14, "contained": 61, "crew_caught_by_fire": 3, "overrun_counter": 3, "closest_call_min": 0.31, "exits_under_5_min": 17.0, "mean_cells_cut": 35.0}
+{"safety_min": 5.0, "fires": 69, "mean_ha": 31.51, "worst_tenth_ha": 144.0, "contained": 59, "crew_caught_by_fire": 0, "overrun_counter": 0, "closest_call_min": 3.4, "exits_under_5_min": 7.0, "mean_cells_cut": 36.0}
+{"safety_min": 10.0, "fires": 69, "mean_ha": 33.8, "worst_tenth_ha": 156.0, "contained": 58, "crew_caught_by_fire": 0, "overrun_counter": 0, "closest_call_min": 7.61, "exits_under_5_min": 0.0, "mean_cells_cut": 37.3}
+{"safety_min": 15.0, "fires": 69, "mean_ha": 33.67, "worst_tenth_ha": 154.14, "contained": 59, "crew_caught_by_fire": 0, "overrun_counter": 0, "closest_call_min": 11.51, "exits_under_5_min": 0.0, "mean_cells_cut": 37.2}
+{"safety_min": 20.0, "fires": 69, "mean_ha": 36.19, "worst_tenth_ha": 162.14, "contained": 55, "crew_caught_by_fire": 0, "overrun_counter": 0, "closest_call_min": 16.91, "exits_under_5_min": 0.0, "mean_cells_cut": 38.1}
+{"safety_min": 30.0, "fires": 69, "mean_ha": 38.39, "worst_tenth_ha": 171.0, "contained": 53, "crew_caught_by_fire": 0, "overrun_counter": 0, "closest_call_min": 26.5, "exits_under_5_min": 0.0, "mean_cells_cut": 38.7}

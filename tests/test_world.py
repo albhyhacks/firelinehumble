@@ -131,3 +131,15 @@ def test_contained_means_no_later_ignition(worlds):
     assert contained
     for w in contained:
         assert not ((w.ignition > w.contained_at) & (w.ignition < np.inf)).any()
+
+
+def test_overrun_counts_a_crew_caught_mid_step_once(monkeypatch):
+    snap = make_map(8)
+    lit = np.nan_to_num(World(snap, 8).run(none).ignition, posinf=0)
+    r, c = (int(x) for x in np.argwhere((lit > 200) & (lit < 600) & (lit % 10 > 1))[0])
+    monkeypatch.setattr("fireline.world.advance", lambda unit, *_: (unit, None, []))  # crews freeze
+    w = World(snap, 8)
+    w.units = [replace(w.units[0], row=r, col=c)]
+    w.run(none)
+    assert w.overrun == 1
+    assert [e["now"] for e in w.log if e["type"] == "overrun"] == [lit[r, c] // 10 * 10]
