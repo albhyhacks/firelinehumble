@@ -18,7 +18,7 @@ Never cut: the planner test, the importer, the ignition model, the offline check
 - [x] 1.2 `snapshot.py`: one `.npz` + JSON format. Layers: elevation, fuel class, vegetation density (0-1),
       moisture, water/non-burnable mask, cell value, wind by time, unit start positions, label per layer.
       Validate shape, range, units, finite values and time order. Reject bad files with a clear message.
-- [ ] 1.3 Synthetic map generator from a seed: hills, mixed fuels, changing wind, ignition point.
+- [x] 1.3 Synthetic map generator from a seed: hills, mixed fuels, changing wind, ignition point.
 - [ ] 1.4 `engine.py`: Numba function, stateless:
       `simulate(snapshot, wind_by_step, cut_time, seed, t_end) -> ignition_time[64,64]`
 - [ ] 1.5 `forecast(...)`: same engine, but starts from observed ignition times at `now`.
