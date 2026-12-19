@@ -23,7 +23,7 @@ Never cut: the planner test, the importer, the ignition model, the offline check
       `simulate(snapshot, wind_by_step, cut_time, seed, t_end) -> ignition_time[64,64]`
 - [x] 1.5 `forecast(...)`: same engine, but starts from observed ignition times at `now`.
       Neighbours that should already have ignited but did not are treated as failed attempts.
-- [ ] 1.6 PNG preview script for one fire.
+- [x] 1.6 PNG preview script for one fire.
 
 **Engine**
 
@@ -53,12 +53,12 @@ burned, cut. All of it is derived from `ignition_time` and `cut_time`.
 
 **Done when**
 
-- [ ] West wind pushes fire east. Fire climbs faster than it descends.
-- [ ] Wetter fuel gives both slower and smaller fires.
-- [ ] A cell cut before its ignition time never burns.
-- [ ] Same inputs give identical output. Ignition times up to 360 min are the same whether `t_end` is 360 or 720.
-- [ ] A cut made at time t changes nothing that ignited before t.
-- [ ] 3,500 six-hour fires run in under 2 seconds on a laptop.
+- [x] West wind pushes fire east. Fire climbs faster than it descends.
+- [x] Wetter fuel gives both slower and smaller fires.
+- [x] A cell cut before its ignition time never burns.
+- [x] Same inputs give identical output. Ignition times up to 360 min are the same whether `t_end` is 360 or 720.
+- [x] A cut made at time t changes nothing that ignited before t.
+- [x] 3,500 six-hour fires run in under 2 seconds on a laptop.
 
 ---
 

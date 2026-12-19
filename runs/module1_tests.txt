@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-9.2.0, pluggy-1.7.0 -- /home/albhy/ootyhack/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/albhy/ootyhack
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 40 items
+
+tests/test_config.py::test_config_has_every_fuel_class PASSED
+tests/test_engine.py::test_west_wind_pushes_fire_east PASSED
+tests/test_engine.py::test_south_wind_pushes_fire_north PASSED
+tests/test_engine.py::test_fire_climbs_faster_than_it_descends PASSED
+tests/test_engine.py::test_wetter_fuel_is_slower_and_smaller PASSED
+tests/test_engine.py::test_cell_cut_before_ignition_never_burns PASSED
+tests/test_engine.py::test_closed_line_holds_the_fire PASSED
+tests/test_engine.py::test_same_inputs_give_identical_output PASSED
+tests/test_engine.py::test_longer_run_does_not_change_the_first_six_hours PASSED
+tests/test_engine.py::test_cut_changes_nothing_before_it PASSED
+tests/test_engine.py::test_water_and_non_burnable_cells_never_burn PASSED
+tests/test_engine.py::test_spread_matches_hand_worked_time PASSED
+tests/test_engine.py::test_spread_chance_matches_formula PASSED
+tests/test_engine.py::test_speed_gate_3500_fires_under_2_seconds[maps] 3,500 fires in 0.07 s
+PASSED
+tests/test_engine.py::test_speed_gate_3500_fires_under_2_seconds[storm] 3,500 fires in 0.79 s
+PASSED
+tests/test_engine.py::test_forecast_with_true_wind_and_seed_continues_the_real_fire PASSED
+tests/test_engine.py::test_forecast_keeps_the_past_and_ignores_later_times PASSED
+tests/test_engine.py::test_forecast_treats_overdue_neighbours_as_failed PASSED
+tests/test_engine.py::test_forecast_respects_cuts_but_not_on_burned_cells PASSED
+tests/test_preview.py::test_preview_writes_a_png /tmp/pytest-of-albhy/pytest-8/test_preview_writes_a_png0/fire.png: synthetic map 1, 109 ha burned in 720 min, no crews. Magenta = start, yellow = early, dark red = late, blue = cannot burn.
+PASSED
+tests/test_snapshot.py::test_round_trip PASSED
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change0-elevation.*shape] PASSED
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change1-moisture.*range] PASSED
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change2-density.*range] PASSED
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change3-elevation.*finite] PASSED
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change4-fuel] PASSED
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change5-fuel] PASSED
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change6-wind_time.*increas] PASSED
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change7-wind_time.*0] PASSED
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change8-wind] PASSED
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change9-ignition] PASSED
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change10-ignition] PASSED
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change11-units] PASSED
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change12-units] PASSED
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change13-label] PASSED
+tests/test_snapshot.py::test_unburnable_ignition_rejected PASSED
+tests/test_snapshot.py::test_bad_files_are_rejected PASSED
+tests/test_snapshot.py::test_wind_is_held_between_readings PASSED
+tests/test_synthetic.py::test_same_seed_same_map_and_other_seed_differs PASSED
+tests/test_synthetic.py::test_every_dev_map_is_valid_and_varied PASSED
+
+============================== 40 passed in 2.72s ==============================

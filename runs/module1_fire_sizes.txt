@@ -1,0 +1,17 @@
+360 cells=ha: pct 5,25,50,75,95,max [ 1.  2.  8. 22. 51. 99.] mean 14.805714285714286 <=5 cells 0.424
+720 cells=ha: pct 5,25,50,75,95,max [  1.   2.  12.  60. 147. 278.] mean 37.58914285714286 <=5 cells 0.396
+fuel 1 wind 0 mean cells 21.35 ms/fire 0.02385495999988052
+fuel 1 wind 8 mean cells 110.635 ms/fire 0.04884591999143595
+fuel 1 wind 20 mean cells 671.695 ms/fire 0.22671253000225988
+fuel 2 wind 0 mean cells 15.705 ms/fire 0.02228429999377113
+fuel 2 wind 8 mean cells 98.865 ms/fire 0.04425517001436674
+fuel 2 wind 20 mean cells 506.81 ms/fire 0.17286755499299034
+fuel 3 wind 0 mean cells 10.04 ms/fire 0.02022448999923654
+fuel 3 wind 8 mean cells 54.56 ms/fire 0.03306826500192983
+fuel 3 wind 20 mean cells 273.485 ms/fire 0.09237800499249715
+fuel 4 wind 0 mean cells 24.9 ms/fire 0.024868085001799045
+fuel 4 wind 8 mean cells 177.96 ms/fire 0.06536009499541251
+fuel 4 wind 20 mean cells 503.995 ms/fire 0.1573412149991782
+fuel 5 wind 0 mean cells 3.53 ms/fire 0.018155259986087913
+fuel 5 wind 8 mean cells 9.52 ms/fire 0.01970022000023164
+fuel 5 wind 20 mean cells 39.245 ms/fire 0.039088209996407386
