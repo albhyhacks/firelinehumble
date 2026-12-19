@@ -4,7 +4,7 @@ import json
 import numpy as np
 import pytest
 
-from fireline.experiment import FIELDS, main, parse_seeds, run_seed, summarise
+from fireline.experiment import FIELDS, bootstrap, main, parse_seeds, run_seed, summarise
 
 
 def row(seed, policy, ha, contained=None, **extra):
@@ -56,3 +56,9 @@ def test_parallel_run_saves_files_and_matches_serial(tmp_path):
     serial = run_seed(1, ("none", "nearest")) + run_seed(8, ("none", "nearest"))
     assert [{k: str(v) if v is not None else "" for k, v in r.items()} for r in serial] == saved
     assert json.loads((tmp_path / "x.json").read_text())["seeds"] == "1,8"
+
+
+def test_bootstrap_range():
+    assert bootstrap([5.0] * 20) == [5.0, 5.0]
+    lo, hi = bootstrap(np.random.default_rng(1).normal(3, 2, 400))
+    assert 2.6 < lo < 3 < hi < 3.4 and hi - lo == pytest.approx(4 * 2 / 20, rel=0.2)

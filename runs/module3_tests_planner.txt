@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-9.2.0, pluggy-1.7.0 -- /home/albhy/ootyhack/.venv/bin/python
+rootdir: /home/albhy/ootyhack
+configfile: pytest.ini
+collecting ... collected 14 items / 1 deselected / 13 selected
+
+tests/test_planner.py::test_lines_are_4_connected_and_clear_of_the_fire PASSED [  7%]
+tests/test_planner.py::test_full_ring_never_leaks PASSED                 [ 15%]
+tests/test_planner.py::test_split_gives_every_cell_to_one_crew PASSED    [ 23%]
+tests/test_planner.py::test_late_lines_are_dropped PASSED                [ 30%]
+tests/test_planner.py::test_rollout_without_crews_is_exactly_the_engine_forecast PASSED [ 38%]
+tests/test_planner.py::test_rollout_of_direct_attack_matches_the_real_world PASSED [ 46%]
+tests/test_planner.py::test_forecast_never_shares_randomness_with_a_world PASSED [ 53%]
+tests/test_planner.py::test_leak_future_wind_does_not_change_the_decision PASSED [ 61%]
+tests/test_planner.py::test_replans_on_time_and_when_the_wind_changes PASSED [ 69%]
+tests/test_planner.py::test_small_gain_does_not_switch PASSED            [ 76%]
+tests/test_planner.py::test_planner_run_replays_and_is_repeatable PASSED [ 84%]
+tests/test_planner.py::test_explanation_is_complete_and_consistent PASSED [ 92%]
+tests/test_planner.py::test_turned_wind PASSED                           [100%]
+
+====================== 13 passed, 1 deselected in 59.00s =======================

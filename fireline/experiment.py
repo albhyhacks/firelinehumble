@@ -55,6 +55,13 @@ def run_seed(seed, names, crews=CONFIG["synthetic"]["units"]):
     return rows
 
 
+def bootstrap(gain, draws=10_000):
+    """95% range of the mean gain in hectares, resampling whole fires."""
+    gain = np.asarray(gain, float)
+    picks = np.random.default_rng(0).integers(0, len(gain), (draws, len(gain)))
+    return [round(float(x), 2) for x in np.percentile(gain[picks].mean(axis=1), [2.5, 97.5])]
+
+
 def summarise(rows):
     """Compare every policy with the first one, leaving out fires that died before crews started."""
     kept = [r for r in rows if not r["died_early"]]
@@ -73,6 +80,7 @@ def summarise(rows):
         held = [r for r in mine if r["contained_min"] is not None]
         out["policies"][name] = {
             "mean_ha": mean(ha), "worst_tenth_ha": mean(ha[:math.ceil(len(ha) / 10)]),
+            "mean_gain_ha": mean(gain), "gain_95_range": bootstrap(gain) if gain else None,
             "wins": sum(g > 0 for g in gain), "losses": sum(g < 0 for g in gain), "ties": sum(g == 0 for g in gain),
             "contained": len(held), "mean_contained_min": mean([r["contained_min"] for r in held]),
             "mean_ha_contained": mean([r["burned_ha"] for r in held]),
@@ -119,7 +127,7 @@ def main(argv=None):
 
     print(f"{summary['fires']} fires compared, {summary['died_early']} left out (died before crews started). "
           f"Wins and losses are against '{a.policies[0]}'. Saved {out}.csv and .json")
-    columns = ["mean_ha", "worst_tenth_ha", "wins", "losses", "ties", "contained", "mean_ha_contained",
+    columns = ["mean_ha", "worst_tenth_ha", "mean_gain_ha", "gain_95_range", "wins", "losses", "ties", "contained", "mean_ha_contained",
                "mean_ha_uncontained"]
     print(" ".join(f"{c:>19}" for c in ["policy", *columns]))
     for name, s in summary["policies"].items():

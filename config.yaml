@@ -67,7 +67,7 @@ planner:
   headings: 12
   stand_off: [1, 2, 4, 7]        # cells from the fire
   half_width: [40, 75, 110]      # degrees
-  late_quantile: 0.5     # a line is dropped if a cell is done after this share of forecast fires arrive
+  late_quantile: 0.25     # a line is dropped if a cell is done after this share of forecast fires arrive
   fires: 24              # random fires per choice, the same ones for every choice
   forecast_seed: 1000000000      # far from any world seed, so forecasts never share its randomness
   horizon_min: 360

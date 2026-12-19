@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-9.2.0, pluggy-1.7.0 -- /home/albhy/ootyhack/.venv/bin/python
+rootdir: /home/albhy/ootyhack
+configfile: pytest.ini
+collecting ... collected 12 items
+
+tests/test_world.py::test_no_orders_gives_the_plain_fire PASSED          [  8%]
+tests/test_world.py::test_crews_never_enter_fire PASSED                  [ 16%]
+tests/test_world.py::test_no_cell_is_taken_twice_and_cut_cells_do_not_burn PASSED [ 25%]
+tests/test_world.py::test_two_crews_never_hold_the_same_target PASSED    [ 33%]
+tests/test_world.py::test_rest_and_capacity_are_respected PASSED         [ 41%]
+tests/test_world.py::test_replay_matches_exactly PASSED                  [ 50%]
+tests/test_world.py::test_replay_refuses_the_wrong_map PASSED            [ 58%]
+tests/test_world.py::test_observation_hides_the_future_and_is_read_only PASSED [ 66%]
+tests/test_world.py::test_same_view_whatever_the_hidden_future_is PASSED [ 75%]
+tests/test_world.py::test_bad_orders_are_refused_not_fatal PASSED        [ 83%]
+tests/test_world.py::test_contained_means_no_later_ignition PASSED       [ 91%]
+tests/test_world.py::test_overrun_counts_a_crew_caught_mid_step_once PASSED [100%]
+
+============================= 12 passed in 12.18s ==============================

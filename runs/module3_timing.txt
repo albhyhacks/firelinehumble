@@ -1,0 +1,22 @@
+3,500 fires in 0.07 s
+.3,500 fires in 0.85 s
+.map 8 minute 120: 0.81 s, 59 choices
+map 8 minute 240: 0.69 s, 57 choices
+map 8 minute 360: 0.70 s, 53 choices
+map 21 minute 120: 0.58 s, 46 choices
+map 21 minute 240: 0.67 s, 59 choices
+map 21 minute 360: 0.55 s, 58 choices
+map 29 minute 120: 0.97 s, 65 choices
+map 29 minute 240: 0.96 s, 92 choices
+map 29 minute 360: 0.84 s, 52 choices
+map 32 minute 120: 0.93 s, 62 choices
+map 32 minute 240: 0.78 s, 66 choices
+map 32 minute 360: 0.70 s, 63 choices
+map 72 minute 120: 0.89 s, 100 choices
+map 72 minute 240: 0.97 s, 73 choices
+map 72 minute 360: 0.81 s, 59 choices
+map 77 minute 120: 0.72 s, 64 choices
+map 77 minute 240: 0.90 s, 59 choices
+map 77 minute 360: 0.93 s, 70 choices
+.
+3 passed, 83 deselected in 17.85s
