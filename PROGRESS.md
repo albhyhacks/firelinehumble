@@ -5,9 +5,9 @@ Update after every task, not only after every module. Keep it under 120 lines.
 ## Now
 
 - **Current module:** 6 - Win the room
-- **Last finished task:** 6.1 demo fire, 6.5 3D view
-- **Next step:** 6.2 README and report, 6.6 answers, then 6.3 clean machine and 6.4 video
-- **Tests:** 160 passed
+- **Last finished task:** all Module 6 tasks
+- **Next step:** a teammate who did not build it runs the five-minute demo from the README (last "Done when" check)
+- **Tests:** 161 passed, also on a clean machine with no network
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
 ## Modules
@@ -19,7 +19,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 | 3 | Planner | Done | Gate: PASSED. 12.4 vs 16.0 ha, worst tenth 38.7 vs 58.4 ha |
 | 4 | Demo screen | Done | All checks pass; new plan about 0.8 s after a wind change (limit 3 s); full run with no network |
 | 5 | Data and AI | Done | Gate (self-correction): FAILED, dropped. Ignition model: 0.0492 vs 0.0422 for a simple one on real held-out fires |
-| 6 | Win the room | In progress | |
+| 6 | Win the room | In progress | All tasks done; waits for the teammate check |
 
 Status is one of: Not started, In progress, Done, Cut.
 Tick individual tasks in `PLAN.md`.
@@ -52,6 +52,7 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-20 | 5 | Map packages of Cell2Fire (outside project, real forests), settings only | 4, then 3 unseen | first try: fire start silently wrong in 2 of 4. Fixed, then 3 of 3 right | not in git, see Decisions |
 | 2026-12-20 | 5 | Five blind messy packages | script, hidden random choices | 5 of 5 match their answers at the first try | tests/test_messy.py |
 | 2026-12-20 | 6 | Demo fire 29, chosen to show the difference | dev 29, own wind and 64 wind changes | 43 vs 100 ha; less in 59, same 2, more 3; median 22 ha saved | runs/demo_fire.json |
+| 2026-12-20 | 6 | Clean machine: fresh clone, install, then demo and tests with no network | container, Python 3.12 | demo works, 161 tests pass. First try: 2 tests failed without git, fixed | runs/clean_machine.txt |
 
 ## Test seed log
 
@@ -97,7 +98,6 @@ Every use of seeds 1000 and above, with the reason.
 - Importer checked against 13 plausible file shapes: 12 were refused, among them other cell sizes, which 5.1 had claimed.
   All are read now. Decimal commas with three digits were read as thousands, fixed.
 - The pinned package versions need Python 3.12 or newer.
-- pandas, scikit-learn and joblib (comes with it) are now installed.
 
 ## Blockers
 
@@ -116,4 +116,4 @@ One line per session: date, tasks done, what to do next.
 - 2026-12-19: Modules 1 to 4 done, gate passed. Next: Module 5.
 - 2026-12-20: Rechecked Module 5, 141 tests pass, importer help path fixed. 5.3 and 5.7 still wait on team files.
 - 2026-12-20: Real Nilgiris data downloaded, ignition model retrained, importer gaps closed, 3D view works. Next: Ooty map.
-- 2026-12-20: Module 5 done (5.3, 5.7), then its two weak points studied. Next: 6.1.
+- 2026-12-20: Module 5 done (5.3, 5.7), then its two weak points studied. Module 6 tasks done. Next: teammate check.
