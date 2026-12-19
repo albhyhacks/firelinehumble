@@ -1,0 +1,85 @@
+# Fireline: technical report
+
+Every number comes from a saved run in `runs/`. Losses are included.
+
+## 1. Method
+
+**Fire.** Each burning cell may light its 8 neighbours. Speed is the fuel's base speed times wind, slope and moisture factors:
+wind `exp(0.1783 w)`, slope `exp(3.533 tan(a)^1.2)`, moisture `1 - 2.59r + 5.11r² - 3.52r³` with `r` = moisture / 0.30.
+Wind and slope forms are those of the PROPAGATOR model [1]; the moisture curve is the one in Rothermel's fire model, checked against
+the US Forest Service's Behave code [2]. The engine is our own. Random numbers depend only on fire, cell and neighbour, so every tactic
+meets exactly the same fire.
+
+**Crews.** They walk around fire and water, slower on slopes, cut one 100 m cell at a time, rest 30 minutes after 8 cells, and keep
+10 minutes of spare time before fire could arrive. They start 2 hours after the fire.
+
+**Planner.** Every 30 minutes, or when the wind changes by 2 m/s, it
+1. plays 24 random future fires from what is visible now, holding the present wind;
+2. draws lines at 1, 2, 4 and 7 cells from the fire in 12 directions, and drops those the crews could not finish in time;
+3. plays the best 8 lines, direct attack and the present plan with crews moving, all on the same 24 fires;
+4. takes the one that loses the least land value. It leaves the present plan only for a gain above 3%.
+
+It never sees the future wind, the fire's random numbers or hidden fuel speeds. A new plan takes about one second.
+
+**New fire risk.** Gradient-boosted trees learn from VIIRS satellite fire detections around the Nilgiris (1,578 fires, 2012 to 2021), with weather,
+dead fuel moisture, plants, slope and road distance. Size and calibration use 2022 and 2023. It is scored on 2024 and 2025.
+Vulnerable areas are the chance of burning within 6 hours times land value. Crews wait near risky, valuable land once a fire is held.
+
+**Data.** The importer reads CSV, JSON, NPZ, ASC and GeoTIFF from a settings file. It handles gaps, repeats, mixed units, dates and
+projections, and reports what it fixed or assumed. Every layer is labelled organiser, observed, modelled or synthetic.
+
+## 2. Results
+
+**Main test:** synthetic fires never used for tuning (seeds 1000 to 1099), one frozen setting. 35 of 100 died out before crews
+started and are left out for every tactic. Gains are hectares saved against the nearest-crew rule, with a 95% range.
+
+| Case | No action | Nearest crew | Fireline | Gain | Wins / losses / ties |
+|---|---|---|---|---|---|
+| 6 crews | 55.6 | 16.0 | **12.4** | 1.5 to 6.6 | 29 / 11 / 25 |
+| 3 crews | 55.6 | 28.1 | **16.6** | 6.2 to 17.9 | 38 / 8 / 19 |
+| 6 crews, half speed | 55.6 | 40.0 | **29.0** | 6.5 to 16.0 | 37 / 11 / 17 |
+| 6 crews, double speed | 55.6 | 8.8 | **8.2** | 0.3 to 1.0 | 17 / 5 / 43 |
+
+With 6 crews the worst tenth of fires fell from 58.4 to 38.7 ha, and no crew was caught. One fire gave 78 of the 235 ha saved,
+so the average leans on a few big fires.
+
+**Ooty map:** real ground, modelled weather, invented fire and crews, 82 fires per case.
+
+| Case | Nearest crew | Fireline | Gain |
+|---|---|---|---|
+| Calm day, 6 crews | 5.68 | 5.67 | none (-0.13 to 0.17) |
+| Calm day, 3 crews | 7.82 | **7.38** | 0.09 to 0.84 |
+| Windiest day on record, 6 crews | 6.22 | **5.60** | 0.17 to 1.20 |
+| Windiest day, 3 crews | 7.46 | 6.80 | not certain (-0.06 to 1.50) |
+
+An earlier Ooty run on 80 other fires had Fireline slightly worse (5.56 against 5.36 ha).
+
+**New fire risk**, on 386 detected fires from years it never saw: average precision 0.049 (0.034 to 0.069), a simple model 0.042,
+guessing 0.020. The riskiest 5% of places and days held 19% of the fires, 15% for the simple model. A modest, real edge.
+Its risk levels are about a third too low overall.
+
+**Importer:** 5 of 5 packages with hidden random faults matched their answers. Of real map packages from another project [3], 2 of the first 4
+put the fire in the wrong place without a warning. After the fix, 3 of 3 unopened ones were right.
+
+**Tried and dropped:** a forecast that corrects its own fuel speeds (no clear gain) and a more cautious planner (2 to 3 ha worse).
+
+## 3. Assumptions and limits
+
+- **Not checked against a real fire.** All fire results are simulations in our own engine, for both sides of the comparison.
+- Fuel speeds, crew speeds and cutting times are starting values, not Nilgiris measurements. Slope slowdown is a guess.
+- If fuels burn faster than believed, crews do get caught: in a test with hidden fuel speeds, 33 times over 69 fires
+  (50 with the nearest-crew rule). Fireline must not be used to send real people.
+- Planning holds the wind steady. Spotting (flying embers), smoke, vehicles, water and aircraft are not modelled.
+- "Contained" means no cell could still catch fire as far as can be seen. The organisers may define it differently.
+- A satellite detection is when a fire was first seen, not where it began. No detection does not mean no fire.
+- Ooty weather comes from a 25 km weather model cell, not a station. Land cover cannot tell plantation from shola, so the more
+  flammable one is assumed.
+
+## 4. Sources
+
+1. Trucchia et al. 2020, PROPAGATOR, *Fire* 3(3):26, doi 10.3390/fire3030026
+2. Behave, github.com/firelab/behave, `surfaceFireReactionIntensity.cpp`
+3. Cell2Fire sample maps, github.com/cell2fire/Cell2Fire, used for import tests only and not copied here
+4. Crew rates: Ortega et al. 2023, *Int. J. Wildland Fire* 32(11), doi 10.1071/WF22087; walking: *Fire* 2020, 3(3):52
+
+Map and weather sources with licences: [data/nilgiris/README.md](../data/nilgiris/README.md).

@@ -1,0 +1,29 @@
+# Answers for the judges
+
+**What does the AI change?** Two things. The planner plays 24 possible futures for every option and picks when to attack and when to
+fall back: 12.4 ha burned against 16.0 ha for nearest-crew dispatch on 65 unseen simulated fires. That part is search and simulation, not machine
+learning. The learned part predicts where a new fire may be detected, from satellite fire records, and decides where crews wait after a
+fire is held. Its edge over a simple model is small: 19% against 15% of fires in the riskiest 5% of places and days. We have not measured
+how much burned area the waiting places save.
+
+**Where do the crew numbers come from?** They are round starting values, not measurements. Walking is 40 m a minute, which is slower than
+the slowest third of loaded US crews in one study (about 58). Cutting 100 m takes 10 minutes; published rates per firefighter make that a
+hand crew of roughly 12 to 15 in grass or shrub. We also tested half and double speed and half the crews. Fireline won on average every time.
+
+**How is this different from existing simulators?** Tools such as PROPAGATOR and SimFire mainly answer "where will the fire go?". Fireline asks
+"what should these crews do now?", with walking, rest and safety margins, and proves it on identical fires. Our comparison rests on
+their documents and papers. We did not run those tools.
+
+**Was it tested on a real fire?** No. The ground, land cover and fire records around Ooty are real. The fires and crews in the tests are
+simulated. Replaying a recorded fire is the first thing we would do next.
+
+**Does it always win?** No. On small calm fires, nearest-crew dispatch is just as good, and it lost 11 of 65 in the main test. It helps when
+crews are few or the wind is strong. The demo fire was chosen to show the difference.
+
+**Can the planner see the future?** No. It gets the visible fire, the present wind and the crews, and holds the wind steady.
+
+**Is it safe for real crews?** Not yet. With fuels that burned faster than believed, crews were caught in simulation, though less often than with
+simple dispatch (33 against 50).
+
+**What if your data file looks different?** We change a short settings file, not code. Five packages with hidden faults and three outside maps
+loaded correctly. The first outside maps showed us a bug, now fixed.
