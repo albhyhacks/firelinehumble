@@ -1,0 +1,49 @@
+# Every tunable value. Fuel and spread numbers are starting values, not Nilgiris measurements.
+grid: {size: 64, cell_m: 100.0, step_min: 10}
+
+fuels:  # class: base speed (m/min), p = chance of spread, burn time (min)
+  0: {name: non-burnable, base: 0.0, p: 0.0, burn_min: 0}
+  1: {name: grass, base: 2.0, p: 0.475, burn_min: 30}
+  2: {name: shrub, base: 2.3, p: 0.375, burn_min: 60}
+  3: {name: dry forest, base: 2.3, p: 0.30, burn_min: 120}
+  4: {name: plantation, base: 3.3, p: 0.35, burn_min: 120}
+  5: {name: shola, base: 1.0, p: 0.25, burn_min: 120}
+
+spread:
+  wind_coef: 0.1783
+  slope_coef: 3.533
+  slope_power: 1.2
+  factor_min: 0.01        # limits for the wind and slope factors
+  factor_max: 10.0
+  speed_min: 0.01         # m/min
+  speed_max: 100.0
+  moisture_extinction: 0.30
+  damp_1: -2.59
+  damp_2: 5.11
+  damp_3: -3.52
+  gain_min: 0.3           # limits for g
+  gain_max: 3.0
+
+limits:  # accepted range per snapshot layer
+  elevation: [-500.0, 9000.0]
+  density: [0.0, 1.0]
+  moisture: [0.0, 1.0]
+  value: [0.0, 1.0e+9]
+  wind_speed_max: 60.0
+
+synthetic:
+  wind_hours: 12
+  elevation_m: [1400.0, 2400.0]
+  hill_cells: 9           # smoothing width of the hills
+  patch_cells: 4          # smoothing width of fuel patches
+  fuel_share: [0.25, 0.25, 0.20, 0.20, 0.10]   # classes 1 to 5
+  water_share: 0.03
+  density: [0.5, 1.0]
+  moisture: [0.04, 0.14]
+  shola_extra_moisture: 0.06
+  value: [1.0, 10.0]
+  wind_speed: [3.0, 8.0]
+  wind_shift_deg: [30.0, 100.0]
+  wind_shift_min: [90.0, 270.0]
+  wind_jitter_deg: 5.0
+  units: 4
