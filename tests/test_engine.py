@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from conftest import flat
-from fireline.engine import forecast, simulate
+from fireline.engine import earliest, forecast, simulate
 from fireline.snapshot import wind_by_step
 from fireline.synthetic import make_map
 
@@ -166,3 +166,19 @@ def test_forecast_respects_cuts_but_not_on_burned_cells():
     observed[tuple(snap.ignition[0])] = 0
     out = forecast(snap, observed, 10, wind_by_step(snap, 720), cut, 0, 720)
     np.testing.assert_array_equal(out, observed)
+
+
+def test_earliest_bounds_the_real_fire_while_the_wind_holds():
+    # Over a wind shift this cannot hold: a cell lit later may spread faster in the new wind.
+    for s in range(30):
+        snap, wind = make_map(s), wind_by_step(make_map(s), 720)
+        truth = run(snap, s, 720)
+        for now in (60, 120, 240):
+            seen = np.where(truth <= now, truth, np.inf)
+            early = earliest(snap, seen, now, wind[:now // 10 + 1], NEVER)  # latest wind is held
+            this_step = truth <= now + 10
+            assert (early[this_step] <= truth[this_step]).all()
+        steady = replace(snap, wind_time=np.array([0.0]), wind_uv=snap.wind_uv[:1])
+        truth = run(steady, s, 720)
+        early = earliest(steady, np.where(truth <= 120, truth, np.inf), 120, steady.wind_uv, NEVER)
+        assert (early <= truth).all()

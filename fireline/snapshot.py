@@ -51,6 +51,7 @@ class Snapshot:
                 a = a.astype(np.int64)
             else:
                 a = a.astype(np.float64)
+            a.flags.writeable = False  # astype copied it, so the caller's array is untouched
             object.__setattr__(self, name, a)
         for name in ("elevation", "fuel", "density", "moisture", "blocked", "value"):
             shape = getattr(self, name).shape
@@ -61,7 +62,9 @@ class Snapshot:
                   f"{name}: range must be {lo} to {hi} {LAYERS[name]}, got {a.min():g} to {a.max():g}")
         _need(np.isin(self.fuel, list(CONFIG["fuels"])).all(), "fuel: unknown class number")
         _need(np.isin(self.blocked, (0, 1)).all(), "blocked: must be 0 or 1")
-        object.__setattr__(self, "blocked", self.blocked.astype(bool))
+        blocked = self.blocked.astype(bool)
+        blocked.flags.writeable = False
+        object.__setattr__(self, "blocked", blocked)
 
         t, w = self.wind_time, self.wind_uv
         _need(t.ndim == 1 and len(t) and t[0] == 0, "wind_time: must start at minute 0")

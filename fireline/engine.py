@@ -30,8 +30,11 @@ def _random(seed, cell, neighbour):
 
 @njit(cache=True)
 def _spread(start, now, elevation, fuel, density, moisture, burnable, wind, cut, seed, t_end,
-            p, base, chance, cell_m, step_min):
-    """Grow the fire from cells already lit in `start`. Arrivals at or before `now` have failed."""
+            p, base, chance, cell_m, step_min, certain):
+    """Grow the fire from cells already lit in `start`. Arrivals at or before `now` have failed.
+
+    With `certain`, every possible spread happens, which gives the earliest time fire could arrive.
+    """
     n = start.shape[0]
     lit = start.copy()
     queue = [(0.0, 0) for _ in range(0)]
@@ -66,7 +69,7 @@ def _spread(start, now, elevation, fuel, density, moisture, burnable, wind, cut,
                 slope = min(max(slope, p.factor_min), p.factor_max)
                 gain = min(max(wind_factor * slope, p.gain_min), p.gain_max)
                 odds = (1 - (1 - chance[fuel[a, b]] * density[a, b]) ** gain) * damping
-                if _random(seed, k, a * n + b) >= odds:
+                if odds <= 0 or (not certain and _random(seed, k, a * n + b) >= odds):
                     continue
                 speed = base[fuel[r, c]] * wind_factor * slope * damping
                 arrival = t + distance / min(max(speed, p.speed_min), p.speed_max)
@@ -75,10 +78,10 @@ def _spread(start, now, elevation, fuel, density, moisture, burnable, wind, cut,
     return lit
 
 
-def _run(snap, start, now, wind, cut_time, seed, t_end):
+def _run(snap, start, now, wind, cut_time, seed, t_end, certain=False):
     return _spread(start, now, snap.elevation, snap.fuel, snap.density, snap.moisture, snap.burnable,
                    np.ascontiguousarray(wind, dtype=np.float64), np.asarray(cut_time, dtype=np.float64),
-                   seed, float(t_end), PARAMS, BASE, CHANCE, CELL, STEP)
+                   seed, float(t_end), PARAMS, BASE, CHANCE, CELL, STEP, certain)
 
 
 def simulate(snap, wind_by_step, cut_time, seed, t_end):
@@ -96,3 +99,9 @@ def forecast(snap, observed, now, wind_by_step, cut_time, seed, t_end):
     """
     start = np.where(np.asarray(observed) <= now, observed, np.inf).astype(np.float64)
     return _run(snap, start, float(now), wind_by_step, cut_time, seed, t_end)
+
+
+def earliest(snap, observed, now, wind_by_step, cut_time):
+    """Earliest time each cell could ignite if every spread attempt succeeds. Uses no seed."""
+    start = np.where(np.asarray(observed) <= now, observed, np.inf).astype(np.float64)
+    return _run(snap, start, float(now), wind_by_step, cut_time, 0, np.inf, certain=True)

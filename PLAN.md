@@ -68,7 +68,7 @@ burned, cut. All of it is derived from `ignition_time` and `cut_time`.
 
 **Tasks**
 
-- [ ] 2.1 `units.py`: states idle, travelling, cutting, resting. Start values: 2.4 km/h travel,
+- [x] 2.1 `units.py`: states idle, travelling, cutting, resting. Start values: 2.4 km/h travel,
       10 min per 100 m cell cut, rest 30 min after 8 cells. Steeper ground is slower.
       Units route around water, burning cells and cells about to burn.
 - [ ] 2.2 `world.py`: 10-minute loop that applies wind, publishes a read-only observation, takes orders,

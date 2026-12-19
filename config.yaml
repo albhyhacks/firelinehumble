@@ -47,3 +47,18 @@ synthetic:
   wind_shift_min: [90.0, 270.0]
   wind_jitter_deg: 5.0
   units: 4
+
+crews:  # starting values, not measured
+  start_min: 120          # crews begin this long after ignition
+  travel_m_per_min: 40.0  # 2.4 km/h
+  cut_min: 10.0           # per 100 m cell on flat ground
+  cells_before_rest: 8
+  rest_min: 30.0
+  slope_slowdown: 2.0     # time is multiplied by 1 + this * tan(slope)
+  safety_min: 10.0        # spare time a crew keeps before fire could arrive
+
+run:
+  end_min: 720
+  # possible: no cell could still ignite, judged from what is visible.
+  # actual: the real fire never ignites another cell.
+  contained: possible
