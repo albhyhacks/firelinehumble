@@ -193,6 +193,27 @@ If that fails too, present Fireline as a tool that shows which tactic suits whic
 
 ---
 
+## Module 7 - Prove it and make it useful
+
+**Goal:** back the pitch with evidence, then answer "how long do I have?" and "how many crews do I need?".
+
+**Tasks**
+
+- [ ] 7.1 Always attack and always fall back, with the same planner, against Fireline. Rule set before the run: the claim
+      "choosing helps" holds only if the 95% range of hectares saved against the better of the two is above zero on seeds
+      1000-1099 with 6 crews. Development fires first, test fires once, no tuning on the result.
+- [ ] 7.2 Replay the first hours of two real fires (Monchique 2018, Vila Real 2022) without changing any setting.
+      Report overlap and area, good or bad.
+- [ ] 7.3 Decision deadline: how long attacking still works. Checked against simulated fires where crews start late.
+- [ ] 7.4 How many crews are enough: forecast result for fewer crews, and crew-hours saved in tests.
+- [ ] 7.5 Containment time, line cut and distance walked on the results page and in the report.
+
+**Done when**
+
+- [ ] Every result above is saved in `runs/` and reported, including those that went against us.
+
+---
+
 ## When the organiser data arrives
 
 Import, check the quality report, run all policies, save, report. Do not retune.

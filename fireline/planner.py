@@ -122,7 +122,8 @@ def describe(name):
 class Planner:
     """A policy with memory: its present plan, and why it was chosen."""
 
-    def __init__(self, ignition=None):
+    def __init__(self, ignition=None, only=None):
+        self.only = only  # "ATTACK" or "FALL BACK" leaves the other kind out, to test what choosing is worth
         self.ignition, self.posts = ignition, None  # chance of a new fire per cell, and where crews wait for one
         self.name, self.queues = None, None  # queues: cells still to cut per crew, None for direct attack
         self.planned_at, self.wind = None, None
@@ -179,6 +180,8 @@ class Planner:
         arrival = np.quantile([lit for lit, *_ in idle], P["late_quantile"], axis=0, method="lower").reshape(N, N)
         crews, screened = Crews(obs, f.cut_min), []
         for name, cells in lines(obs).items():
+            if self.only and describe(name)[0] != self.only:
+                continue
             share, done = crews.split(cells)
             if on_time(share, done, arrival):
                 cut = np.full(N * N, np.inf)
@@ -193,6 +196,8 @@ class Planner:
         present = DIRECT if self.queues is None else "present line"
         if self.planned_at is not None and self.queues is not None:
             options[present] = self._left(obs)
+        if self.only == "FALL BACK" and len(options) > 1:
+            del options[DIRECT]  # without any line to cut in time, attacking is all that is left
 
         def play(f, name):
             queues = options[name] or [[] for _ in obs.units]
@@ -203,7 +208,7 @@ class Planner:
         score = {name: float(np.mean([cost(lit, cut) for lit, cut, _ in x])) for name, x in fires.items()}
         order = sorted(score, key=score.get)
         best = order[0]
-        if self.planned_at is not None and score[best] > (1 - P["switch_gain"]) * score[present]:
+        if self.planned_at is not None and present in score and score[best] > (1 - P["switch_gain"]) * score[present]:
             best = present
         switched = self.planned_at is None or best != present
         other = next((n for n in order if n != best), None)

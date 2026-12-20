@@ -216,3 +216,17 @@ def test_crews_wait_near_likely_new_fires_once_contained():
     assert len(set(planner.posts.values())) == len(planner.posts)
     for post in planner.posts.values():
         assert min(np.hypot(post[0] - r, post[1] - c) for r, c in ((11, 51), (51, 13))) < 12 and not snap.blocked[post]
+
+
+@pytest.mark.parametrize("only", ["ATTACK", "FALL BACK"])
+def test_one_kind_of_tactic_only(only):
+    planner, plain = Planner(only=only), Planner()
+    obs = view(8)
+    planner(obs), plain(obs)
+    kinds = {describe(n)[0] for n in planner.options}
+    assert kinds == {only}
+    assert {describe(n)[0] for n in plain.options} == {"ATTACK", "FALL BACK"}
+    planner = Planner(only=only)
+    World(make_map(8), 8).run(planner)
+    chosen = [describe(d["choice"])[0] for d in planner.decisions]
+    assert chosen[0] == only and (only == "FALL BACK" or set(chosen) == {only})

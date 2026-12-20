@@ -26,7 +26,8 @@ FIELDS = ["seed", "policy", "died_early", "burned_ha", "prevented_ha", "containe
 
 
 def tactic(name):
-    return Planner() if name == "planner" else getattr(policies, name)
+    only = {"planner": None, "always_attack": "ATTACK", "always_fall_back": "FALL BACK"}
+    return Planner(only=only[name]) if name in only else getattr(policies, name)
 
 
 def set_speed(factor):
