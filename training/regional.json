@@ -1,0 +1,289 @@
+{
+  "source": "https://github.com/RelativelyBurberry/wildfire-wuipi",
+  "source_commit": "12b8f422bf89953e354992e7b8e29b11bfcf8366",
+  "target": "Relative susceptibility to a 2023 MOD14A1 FireMask > 6 detection, approx. 500 m",
+  "bands": {
+    "fire_labels2": {
+      "sha256": "8ba5854c2e7d776da742af6b29d36f22b6f9f81307fa5d45f9ff319401682477",
+      "source_shape": [
+        2312,
+        1404
+      ],
+      "source_transform": [
+        0.004491576420597608,
+        0.0,
+        74.05262044639275,
+        0.0,
+        -0.004491576420597608,
+        18.45588751223557
+      ],
+      "source_crs": "EPSG:4326",
+      "alignment": "native",
+      "valid": 3246048,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "NDVI_TN_KA": {
+      "sha256": "bd4384170350557b3dc54977167751c332f726186dd55de73ee0ed86d4f8e799",
+      "source_shape": [
+        2312,
+        1404
+      ],
+      "source_transform": [
+        0.004491576420597608,
+        0.0,
+        74.05262044639275,
+        0.0,
+        -0.004491576420597608,
+        18.45588751223557
+      ],
+      "source_crs": "EPSG:4326",
+      "alignment": "native",
+      "valid": 1337110,
+      "minimum": -0.18619999289512634,
+      "maximum": 0.8726087212562561
+    },
+    "aspect_TN_KA": {
+      "sha256": "a0e16e752a838710777841ac870cb680d61ab7c23b7c3cee2fc8351a9c8b823e",
+      "source_shape": [
+        2312,
+        1404
+      ],
+      "source_transform": [
+        0.004491576420597608,
+        0.0,
+        74.05262044639275,
+        0.0,
+        -0.004491576420597608,
+        18.45588751223557
+      ],
+      "source_crs": "EPSG:4326",
+      "alignment": "native",
+      "valid": 1338314,
+      "minimum": 0.0,
+      "maximum": 0.9972222447395325
+    },
+    "builtup_density_TN_KA": {
+      "sha256": "b0ffa65bdf29d22e1191f7ccd9dbc245b1e5a6356318d598934fcdbb2b137f34",
+      "source_shape": [
+        2312,
+        1404
+      ],
+      "source_transform": [
+        0.004491576420597608,
+        0.0,
+        74.05262044639275,
+        0.0,
+        -0.004491576420597608,
+        18.45588751223557
+      ],
+      "source_crs": "EPSG:4326",
+      "alignment": "native",
+      "valid": 1338314,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "forest": {
+      "sha256": "90b5fb16384c82a28a865ad22a696abb79812d769d18f15684b056d1ad96e932",
+      "source_shape": [
+        2312,
+        1404
+      ],
+      "source_transform": [
+        0.004491576420597608,
+        0.0,
+        74.05254550184188,
+        0.0,
+        -0.004491576420597608,
+        18.45891687063971
+      ],
+      "source_crs": "EPSG:4326",
+      "alignment": "nearest",
+      "valid": 3244644,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "fragmentation": {
+      "sha256": "79dbd76eb8e849bd41ed3e2971ef9c7e8f6ce8d8e0eba7a6d806a9a48dacbbdb",
+      "source_shape": [
+        2312,
+        1404
+      ],
+      "source_transform": [
+        0.004491576420597608,
+        0.0,
+        74.05254550184188,
+        0.0,
+        -0.004491576420597608,
+        18.45891687063971
+      ],
+      "source_crs": "EPSG:4326",
+      "alignment": "bilinear",
+      "valid": 3244644,
+      "minimum": 0.0,
+      "maximum": 3.8752708435058594
+    },
+    "road_density": {
+      "sha256": "6c1c339476e45a7447bb1ea0c25aa78888fca6d6616165a705658fa5386831c2",
+      "source_shape": [
+        2312,
+        1404
+      ],
+      "source_transform": [
+        0.004491576420597608,
+        0.0,
+        74.05262044639275,
+        0.0,
+        -0.004491576420597608,
+        18.45588751223557
+      ],
+      "source_crs": "EPSG:4326",
+      "alignment": "native",
+      "valid": 3246048,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "LST_TN_KA": {
+      "sha256": "639702ed364ef1697843d688d6e1f2d73cfe578d4045bc83a2a76b90888e4208",
+      "source_shape": [
+        2312,
+        1404
+      ],
+      "source_transform": [
+        0.004491576420597608,
+        0.0,
+        74.05262044639275,
+        0.0,
+        -0.004491576420597608,
+        18.45588751223557
+      ],
+      "source_crs": "EPSG:4326",
+      "alignment": "native",
+      "valid": 1334973,
+      "minimum": 17.564762115478516,
+      "maximum": 43.044498443603516
+    },
+    "ntl2": {
+      "sha256": "73e9355be75708728bad5a25696527edb16c6468ee8d5dbb69122a9e6e8a494c",
+      "source_shape": [
+        2312,
+        1404
+      ],
+      "source_transform": [
+        0.004491576420597608,
+        0.0,
+        74.05262044639275,
+        0.0,
+        -0.004491576420597608,
+        18.45588751223557
+      ],
+      "source_crs": "EPSG:4326",
+      "alignment": "native",
+      "valid": 1338314,
+      "minimum": 0.0023194444365799427,
+      "maximum": 8.130208015441895
+    },
+    "VPD_TN_KA_FIXED": {
+      "sha256": "6434662116845eb92bbe6f63b47bbb869640a75b9e395fd19b91df67fed2178b",
+      "source_shape": [
+        2312,
+        1404
+      ],
+      "source_transform": [
+        0.004491576420597608,
+        0.0,
+        74.05262044639275,
+        0.0,
+        -0.004491576420597608,
+        18.45588751223557
+      ],
+      "source_crs": "EPSG:4326",
+      "alignment": "native",
+      "valid": 1338314,
+      "minimum": 0.5767370462417603,
+      "maximum": 1.773130178451538
+    }
+  },
+  "features": [
+    "NDVI_TN_KA",
+    "aspect_TN_KA",
+    "builtup_density_TN_KA",
+    "forest",
+    "fragmentation",
+    "road_density"
+  ],
+  "excluded": {
+    "LST_TN_KA": "Acquisition period uncertain",
+    "ntl2": "2023 composite overlaps the label window",
+    "VPD_TN_KA_FIXED": "2023 aggregate overlaps the label window"
+  },
+  "valid_pixels": 1337110,
+  "dropped_pixels": 1908938,
+  "buffer_pixels": 27236,
+  "split": "Zero-based columns: train 0-740, validation 751-955, test 966-end",
+  "groups": {
+    "train": {
+      "pixels": 792649,
+      "detected_pixels": 12504,
+      "detection_share": 0.015774952091026417
+    },
+    "validation": {
+      "pixels": 254121,
+      "detected_pixels": 1878,
+      "detection_share": 0.007390180268454791
+    },
+    "test": {
+      "pixels": 263104,
+      "detected_pixels": 1279,
+      "detection_share": 0.004861195572853321
+    }
+  },
+  "selection": [
+    {
+      "leaves": 4,
+      "rounds": 60,
+      "validation_ap": 0.010950959997596158
+    },
+    {
+      "leaves": 4,
+      "rounds": 150,
+      "validation_ap": 0.011386598349687865
+    },
+    {
+      "leaves": 8,
+      "rounds": 60,
+      "validation_ap": 0.011753394788896802
+    },
+    {
+      "leaves": 8,
+      "rounds": 150,
+      "validation_ap": 0.011414467525021892
+    }
+  ],
+  "chosen": {
+    "leaves": 8,
+    "rounds": 60,
+    "validation_ap": 0.011753394788896802
+  },
+  "caveats": [
+    "0 denotes background, not confirmed absence. Pixels are not distinct fires.",
+    "Spatial holdout only. No future-year or operational validation.",
+    "Source dates for some static proxies are uncertain. No daily or spread inference."
+  ],
+  "test": {
+    "trees": {
+      "average_precision": 0.00579290965439798,
+      "roc_auc": 0.5494695343407714,
+      "brier": 0.004899920923848098,
+      "mean_score": 0.010887479623798288,
+      "top_5pct_recall": 0.07818608287724785
+    },
+    "logistic": {
+      "average_precision": 0.006512538052705152,
+      "roc_auc": 0.5662472703366869,
+      "brier": 0.004892766010016203,
+      "mean_score": 0.011301848106086254,
+      "top_5pct_recall": 0.10242376856919469
+    }
+  }
+}

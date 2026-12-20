@@ -40,11 +40,11 @@ the demo; after that you can switch the network off. If the port is taken, add a
 |---|---|---|
 | 0 | Open the page. "Fire 29, the demo fire" is loaded, 2 hours after the fire began. | The same fire twice, with the same six crews. Left: each crew goes to the nearest fire edge. Right: Fireline. It says FALL BACK, and why. |
 | 0:30 | Speed "4 times", then **Play**. Press **Pause** when the clock shows about 5 h. | Watch the call change between FALL BACK and ATTACK as the fire changes. |
-| 1:15 | Set "Wind from" to north (slider fully left), strength 8. | The wind turns. Fireline plans again in about a second, from what it can see. It is never told the future wind. |
+| 1:15 | Set "Wind from" to north (slider fully left), strength about 8. | The wind turns. Fireline plans again in about a second, from what it can see. It is never told the future wind. |
 | 1:45 | **Play** to 12 h. | Compare the two burned areas: about 40 ha against about 90, a little different each time you turn the wind. This fire was chosen to show the difference; we come to the average. |
-| 2:15 | "Show": Chance of burning, then Vulnerable areas. Tick **3D view** and drag a map. | Where the fire may go in 6 hours, and where that would cost most. |
-| 2:45 | Pick "Imported map: ooty". Show: New fire risk. | Real heights, land cover and roads around Ooty. The risk is learned from 14 years of satellite fire detections. The fire and crews are invented. |
-| 3:30 | Pick "Fire 21, very large". Play to about 3 h, Pause, untick **Auto mode**, set the wind to south, strength 8. | The plan now waits for a person: Approve, Reject or another choice. |
+| 2:15 | "Layer": Chance of burning, then Vulnerable areas. Tick **3D view** and drag a map. | Where the fire may go in 6 hours, and where that would cost most. |
+| 2:45 | Pick "Imported map: ooty". Layer: New fire risk. | Real heights, land cover and roads around Ooty. The risk is learned from 14 years of satellite fire detections. The fire and crews are invented. |
+| 3:30 | Pick "Fire 21, very large". Play to about 3 h, Pause, untick **Auto approve**, set the wind to south, strength about 8. | The plan now waits for a person: Approve, Reject or another choice. |
 | 4:15 | Open **Test results**. | The average over unseen fires, wins and losses. Nearest crew is just as good on small calm fires. Fireline helps when crews are few or the wind is strong. |
 
 To start a fire again, pick another scenario and come back. If something breaks, show `docs/demo.mp4`.

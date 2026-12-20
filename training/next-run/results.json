@@ -1,0 +1,51 @@
+{
+  "source": "https://github.com/RelativelyBurberry/wildfire-wuipi",
+  "source_commit": "12b8f422bf89953e354992e7b8e29b11bfcf8366",
+  "split": "Zero-based columns: train 0-740, validation 751-955, test 966-end",
+  "training_pixels": 792649,
+  "validation_pixels": 254121,
+  "test_pixels": 263104,
+  "test_detected_pixels": 1279,
+  "validation_selection": [
+    {
+      "alpha": 10.0,
+      "average_precision": 0.010609113617078855
+    },
+    {
+      "alpha": 1.0,
+      "average_precision": 0.010608712731664492
+    },
+    {
+      "alpha": 0.1,
+      "average_precision": 0.010608661566744625
+    }
+  ],
+  "chosen_alpha": 10.0,
+  "test": {
+    "average_precision": 0.006519313178648235,
+    "roc_auc": 0.5663941449053216,
+    "brier": 0.004892654251307249,
+    "mean_score": 0.011303197592496872,
+    "top_5pct_recall": 0.10242376856919469
+  },
+  "previous_tree_test": {
+    "average_precision": 0.00579290965439798,
+    "roc_auc": 0.5494695343407714,
+    "brier": 0.004899920923848098,
+    "mean_score": 0.010887479623798288,
+    "top_5pct_recall": 0.07818608287724785
+  },
+  "previous_logistic_test": {
+    "average_precision": 0.006512538052705152,
+    "roc_auc": 0.5662472703366869,
+    "brier": 0.004892766010016203,
+    "mean_score": 0.011301848106086254,
+    "top_5pct_recall": 0.10242376856919469
+  },
+  "limitations": [
+    "Spatial holdout only",
+    "Background is not verified non-fire",
+    "No daily ignition or ten-minute spread validation",
+    "FIRMS pilot rows were not used because coverage masks are missing"
+  ]
+}

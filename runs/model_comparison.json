@@ -1,0 +1,37 @@
+{
+ "ours": {
+  "ap": 0.0494,
+  "auc": 0.704,
+  "top5": 0.216
+ },
+ "theirs": {
+  "ap": 0.0172,
+  "auc": 0.473,
+  "top5": 0.028
+ },
+ "guessing_ap": 0.0184,
+ "ours_minus_theirs_95": {
+  "ap": [
+   0.0173,
+   0.0501
+  ],
+  "top5": [
+   0.111,
+   0.24
+  ]
+ },
+ "theirs_ap_95": [
+  0.0128,
+  0.0225
+ ],
+ "test": "2024-2025, the same satellite fires and random cells and days for both",
+ "fires": 319,
+ "rows": 17329,
+ "their_own_test": {
+  "average_precision": 0.006519312339075077,
+  "roc_auc": 0.5663941449053215,
+  "brier": 0.004892654251307249,
+  "mean_score": 0.011303197592496872,
+  "top_5pct_recall": 0.10242376856919469
+ }
+}

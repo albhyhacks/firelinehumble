@@ -5,9 +5,9 @@ Update after every task, not only after every module. Keep it under 120 lines.
 ## Now
 
 - **Current module:** 6 - Win the room
-- **Last finished task:** all Module 6 tasks
+- **Last finished task:** teammate's UI branch merged, both fire risk models compared
 - **Next step:** a teammate who did not build it runs the five-minute demo from the README (last "Done when" check)
-- **Tests:** 161 passed, also on a clean machine with no network
+- **Tests:** 164 passed (161 before the UI merge, also on a clean machine with no network)
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
 ## Modules
@@ -53,6 +53,7 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-20 | 5 | Five blind messy packages | script, hidden random choices | 5 of 5 match their answers at the first try | tests/test_messy.py |
 | 2026-12-20 | 6 | Demo fire 29, chosen to show the difference | dev 29, own wind and 64 wind changes | 43 vs 100 ha; less in 59, same 2, more 3; median 22 ha saved | runs/demo_fire.json |
 | 2026-12-20 | 6 | Clean machine: fresh clone, install, then demo and tests with no network | container, Python 3.12 | demo works, 161 tests pass. First try: 2 tests failed without git, fixed | runs/clean_machine.txt |
+| 2026-12-20 | 6 | Our ignition model vs the UI branch's regional model, same fires | 2024-2025, 319 fires both can score | average precision 0.0494 vs 0.0172 (guessing 0.0184); riskiest 5% holds 22% vs 3%. Kept ours | runs/model_comparison.json |
 
 ## Test seed log
 
@@ -71,7 +72,6 @@ Every use of seeds 1000 and above, with the reason.
   code, so treat it as a direction and not a result. Do not show it to judges.
 - `ootyhack` is its own git repo, because the parent repo is the whole home folder.
 - PyYAML added: `config.yaml` needs a parser. PNGs are written with the standard library.
-- Extra files: `synthetic.py` (map generator) and `preview.py`.
 - Many synthetic fires die out alone. Module 2 must use the same fires for every tactic and report small ones too.
 - Wind and fuel are read when the source cell ignites, as in the plan. A later wind shift does not alter a crossing
   already under way, and burn time does not limit spread.
@@ -94,7 +94,7 @@ Every use of seeds 1000 and above, with the reason.
 - Crew safety relies on believed fuel speeds. When fuels burn faster than believed, crews do get caught.
 - GeoTIFFs use a small reader of our own, checked against files from tifffile. Positions checked against pyproj.
 - The ignition model learns from VIIRS detections 2012-2021, is sized and calibrated on 2022-2023 and scored on 2024-2025.
-  The score was read twice: the first run had a calibration bug (levels 15 times too high), the ranking did not change.
+  The score was read twice (a calibration bug, ranking unchanged), and the years once more to compare models. No tuning on them.
 - Importer checked against 13 plausible file shapes: 12 were refused, among them other cell sizes, which 5.1 had claimed.
   All are read now. Decimal commas with three digits were read as thousands, fixed.
 - The pinned package versions need Python 3.12 or newer.
