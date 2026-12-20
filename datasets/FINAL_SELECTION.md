@@ -1,6 +1,6 @@
 # Current dataset selection
 
-Every dataset remains pending acceptance into the FIRELINE pipeline. Primary indicates the current engineering shortlist for a specific role. A01 is mandatory under the project specification. Acceptance requires delivery or successful generation, licence review, data/QA inspection and a passed pilot. Method-specific evaluation follows afterwards.
+Primary indicates the current engineering shortlist for a specific role. A01 is mandatory under the project specification. The [acquisition inventory](ACQUIRED_DATA.md) records which assets were acquired and file-verified. Pipeline acceptance still requires an integration pilot, feature and label checks, and method-specific evaluation.
 
 | Priority | Dataset | Intended role | Acceptance gate |
 | --- | --- | --- | --- |

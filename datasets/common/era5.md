@@ -99,3 +99,9 @@ Coarse grid can miss terrain-driven wind, humidity extremes and convective rain.
 | --- | --- | --- | --- | --- | --- |
 | Product, spatial grid, timing and variables | Climate Data Store | [Source](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels) | Overview, variables and Download | 2026-12-20 (IST) | Official catalog or dataset documentation — Verified from provider documentation |
 | ERA5 versus ERA5-Land and JSON interface | Open-Meteo | [Source](https://open-meteo.com/en/docs/historical-weather-api) | Data sources and API response | 2026-12-20 (IST) | Official catalog or dataset documentation — Verified from provider documentation |
+
+## Acquisition record — 2026-12-20
+
+[ooty-era5-hourly-2024-03.json](era5/samples/ooty-era5-hourly-2024-03.json), **34,436 bytes**, is the untouched [Open-Meteo ERA5 response](https://archive-api.open-meteo.com/v1/archive?latitude=11.41&longitude=76.70&start_date=2024-03-01&end_date=2024-03-31&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,wind_speed_10m,wind_direction_10m,precipitation&models=era5&wind_speed_unit=ms&temperature_unit=celsius&timezone=GMT&elevation=nan&cell_selection=nearest). Verified 744 consecutive UTC hours with finite temperature, relative humidity, dew point, 10 m wind speed/direction and precipitation. Requested 11.41° N, 76.70° E; source grid point 11.5° N, 76.75° E at 0.25° ERA5 support. Use it for offline replay forcing. There is no independently observed 100 m or 10-minute weather series in the file. [Open-Meteo terms](https://open-meteo.com/en/terms) identify CC BY 4.0 for data and non-commercial free API access. Credit Open-Meteo and Copernicus Climate Change Service/ECMWF ERA5.
+
+See the [acquisition inventory and file manifest](../ACQUIRED_DATA.md#file-manifest) for per-file sizes and SHA-256 values.

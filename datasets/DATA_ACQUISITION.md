@@ -2,7 +2,7 @@
 
 ## Order and sample size
 
-Use [registry](DATASET_REGISTRY.md) profiles for dataset versions, exact links and terms. Determine the AOI and date range from organizer data and choose the smallest useful subset. This review acquired source metadata only.
+Use the [registry](DATASET_REGISTRY.md) profiles for versions, links and terms, and the [acquisition inventory](ACQUIRED_DATA.md) for the files obtained, exact paths and checksums. Determine the official AOI and date range from organizer data and choose the smallest useful subset. The acquired Ooty/Nilgiris assets cover a proposed development pilot while organizer inputs remain pending. The table below preserves the original intake order and estimates.
 
 | Order | Dataset and official distribution | Pilot and expected format | Authentication and size status |
 | --- | --- | --- | --- |

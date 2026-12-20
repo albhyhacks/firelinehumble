@@ -99,3 +99,11 @@ Paper randomly sampled about ten nondetection pixels per fire sample. Nondetecti
 | --- | --- | --- | --- | --- | --- |
 | Rasters, notebook, extraction script | Author repository | [Source](https://github.com/RelativelyBurberry/wildfire-wuipi) | Repository Structure and Data Layers | 2026-12-20 (IST) | Author-maintained repository — Verified from repository |
 | Approximate 500 m grid, vintages, label threshold and sampling | Frontiers paper | [Source](https://www.frontiersin.org/journals/forests-and-global-change/articles/10.3389/ffgc.2026.1857505/full) | Table 1, sampling methods and results | 2026-12-20 (IST) | Official publication — Verified from publication |
+
+## Acquisition record — 2026-12-20
+
+All ten author GeoTIFFs (**67,886,232 bytes**) are present under **tamil_nadu_karnataka/local/** from [pinned author revision 12b8f42](https://github.com/RelativelyBurberry/wildfire-wuipi/tree/12b8f422bf89953e354992e7b8e29b11bfcf8366). Each was read as a 2,312 × 1,404 single-band raster in EPSG:4326 with approximately 0.00449° spacing. The 2023 binary occurrence file has 16,063 value-1 pixels. The forest and fragmentation rasters have different origins from the label despite equal dimensions. Six covariates contain NaNs without an explicit NoData tag. Align by geotransform and apply a finite-value mask before assembling the regional susceptibility benchmark. The zero-valued label pixels do not provide confirmed non-ignition records.
+
+The upstream MIT file addresses software. Dataset redistribution permission and upstream layer terms remain unverified. Keep the ten original files local for research and use the pinned sources for authorized teammates.
+
+See the [acquisition inventory and file manifest](../../ACQUIRED_DATA.md#file-manifest) for per-file sizes and SHA-256 values.

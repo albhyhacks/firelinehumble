@@ -99,3 +99,11 @@ One reference year; land change, mixed classes and regional misclassification ca
 | --- | --- | --- | --- | --- | --- |
 | Map version, access, DOI and viewer | ESA WorldCover | [Source](https://esa-worldcover.org/en/data-access) | WorldCover products, Download and License | 2026-12-20 (IST) | Official catalog or dataset documentation — Verified from provider documentation |
 | Map sizing, product support, CRS and terms | Product User Manual | [Source](https://worldcover2021.esa.int/data/docs/WorldCover_PUM_V2.0.pdf) | Section 5 | 2026-12-20 (IST) | Official catalog or dataset documentation — Verified from provider documentation |
+
+## Acquisition record — 2026-12-20
+
+[ooty-worldcover-2021.tif](esa_worldcover/samples/ooty-worldcover-2021.tif), **137,997 bytes**, is the native-pixel crop of the [WorldCover 2021 v200 N09E075 COG](https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E075_Map.tif). Verified 1,200 × 1,200 UInt8 GeoTIFF in EPSG:4326, nominal 10 m, with 1,440,000 valid cells. Present codes are 10, 30, 40, 50, 60 and 80 (tree cover, grassland, cropland, built-up, bare/sparse vegetation and permanent water). Aggregate class fractions at 100 m for vegetation and exposure proxies. This is a static 2021 land-cover map.
+
+Licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped layer © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Cite [Zanaga et al.](https://doi.org/10.5281/zenodo.7254221).
+
+See the [acquisition inventory and file manifest](../ACQUIRED_DATA.md#file-manifest) for per-file sizes and SHA-256 values.

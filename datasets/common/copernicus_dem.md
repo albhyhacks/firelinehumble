@@ -99,3 +99,13 @@ Public gaps, surface artifacts, variable ground footprint with latitude and coas
 | --- | --- | --- | --- | --- | --- |
 | GLO-30 spacing, DSM, coverage, release and data terms | AWS catalog | [Source](https://registry.opendata.aws/copernicus-dem/) | Description, License and Resources | 2026-12-20 (IST) | Official catalog or dataset documentation — Verified from provider documentation |
 | Provider portal and browse options | Copernicus Data Space | [Source](https://dataspace.copernicus.eu/) | Explore Data and Documentation | 2026-12-20 (IST) | Official catalog or dataset documentation — Verified from provider documentation |
+
+## Acquisition record — 2026-12-20
+
+[ooty-glo30.tif](copernicus_dem/samples/ooty-glo30.tif), **425,319 bytes**, is a crop of the [N11E076 COG](https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E076_00_DEM/Copernicus_DSM_COG_10_N11_00_E076_00_DEM.tif). Verified 361 × 361 native pixels in EPSG:4326 at 1 arc-second, one Float32 elevation band, and 130,321 finite cells. The static DSM reports EGM2008 orthometric heights. The buffered crop supports offline elevation and metric slope derivation; it was not resampled. The [Copernicus licence](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf) permits distribution with the Article 6 notices below.
+
+> produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+
+> The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30
+
+See the [acquisition inventory and file manifest](../ACQUIRED_DATA.md#file-manifest) for per-file sizes and SHA-256 values.
