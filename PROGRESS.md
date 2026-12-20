@@ -5,9 +5,9 @@ Update after every task, not only after every module. Keep it under 120 lines.
 ## Now
 
 - **Current module:** 7 - Prove it and make it useful
-- **Last finished task:** 7.1 always attack and always fall back against Fireline
-- **Next step:** 7.2 real fires. Module 6 still needs a teammate to run the demo from the README
-- **Tests:** planner and server tests pass after 7.1; last full run 164 passed
+- **Last finished task:** all Module 7 tasks
+- **Next step:** decide on branches `ml` and `physics` (other sessions, own worktrees), then rerun. Module 6 still needs a teammate to run the demo from the README
+- **Tests:** 171 passed
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
 ## Modules
@@ -20,7 +20,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 | 4 | Demo screen | Done | All checks pass; new plan about 0.8 s after a wind change (limit 3 s); full run with no network |
 | 5 | Data and AI | Done | Gate (self-correction): FAILED, dropped. Ignition model: 0.0492 vs 0.0422 for a simple one on real held-out fires |
 | 6 | Win the room | In progress | All tasks done; waits for the teammate check |
-| 7 | Prove it and make it useful | In progress | 7.1: choosing did NOT pass its rule with 6 crews; it did help with 3 |
+| 7 | Prove it and make it useful | Done | Choosing helps clearly only with 3 crews. Real fires: simulator far too slow. Waiting cost passed |
 
 Status is one of: Not started, In progress, Done, Cut.
 Tick individual tasks in `PLAN.md`.
@@ -58,6 +58,9 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-20 | 7 | RULE NOT MET, 6 crews: Fireline vs always fall back vs always attack | 1000-1099, 65 compared | 12.42 vs 12.71 vs 15.98 ha. Gain over always fall back 0.29 (-0.37 to 0.86) | runs/test_choice_6.csv, test_choice.txt |
 | 2026-12-20 | 7 | Same, 3 crews | same | 16.57 vs 18.18 vs 25.34 ha. Gain over always fall back 1.62 (0.22 to 3.25) | runs/test_choice_3.csv |
 | 2026-12-20 | 7 | Same on development fires, 6 and 3 crews | 0-99, 69 compared | gain over always fall back 0.71 (-0.12 to 1.59) and 0.55 (-0.81 to 1.93) | runs/dev_choice_6.csv, dev_choice_3.csv |
+| 2026-12-20 | 7 | REAL FIRES FAILED, untuned: Monchique 2018, Vila Real 2022 | 200 simulated fires each | 26 ha against 208 real; 23 against 642. Overlap 0.11 and 0.01. Real fronts 8 and 12 m/min, ours 2.4 and 1.1 | runs/real_fires.json |
+| 2026-12-20 | 7 | Cost of waiting 60 min, forecast vs played | 0-99, 69 fires | PASSED: 6.4 vs 6.0 ha (4.2 to 8.1), rank correlation 0.58 | runs/dev_waiting.json |
+| 2026-12-20 | 7 | FAILED and dropped: attack deadline; fewer crews; crews in reserve | same | deadline -0.31 to 14.25 ha; fewer +3.1 ha; reserve 18% of hours saved, +1.2 ha (-0.1 to 2.8) | runs/dev_advice.json, dev_reserve.json |
 
 ## Test seed log
 
@@ -75,7 +78,6 @@ Every use of seeds 1000 and above, with the reason.
 - Planner holds the current wind steady. An early 33-fire trial found no gain from planning over many winds.
 - That trial: no action 304 ha, nearest unit 77 ha, planned line 60 ha on average. Made-up crew speeds, throwaway
   code, so treat it as a direction and not a result. Do not show it to judges.
-- Many synthetic fires die out alone. Module 2 must use the same fires for every tactic and report small ones too.
 - Wind and fuel are read when the source cell ignites, as in the plan. A later wind shift does not alter a crossing
   already under way, and burn time does not limit spread.
 - "Contained" means no cell could still ignite, judged from what is visible. `run.contained: actual` uses the real
@@ -89,11 +91,9 @@ Every use of seeds 1000 and above, with the reason.
 - Planner scores lines with quick forecasts, then plays the best 8 and direct attack with a fast crew model. That model
   is about 11% optimistic on area against the real world, for every choice alike.
 - Dev tuning: 3 single changes, all within 0.3 ha. Took late_quantile 0.25 for the best worst tenth. Config frozen.
-- `demo` settings were added to `config.yaml` after the freeze. Planner, crew and fire settings are unchanged.
 - The gate average leans on a few big fires: one of the 65 gave 78 of the 235 ha saved. Say so if asked.
 - Self-correction dropped by the rule set before the run (95% range had to be above zero). Code is in commit fb3a2d0.
 - Crew safety relies on believed fuel speeds. When fuels burn faster than believed, crews do get caught.
-- GeoTIFFs use a small reader of our own, checked against files from tifffile. Positions checked against pyproj.
 - The ignition model learns from VIIRS detections 2012-2021, is sized and calibrated on 2022-2023 and scored on 2024-2025.
   The score was read twice (a calibration bug, ranking unchanged), and the years once more to compare models. No tuning on them.
 - Importer checked against 13 plausible file shapes: 12 were refused, among them other cell sizes, which 5.1 had claimed.

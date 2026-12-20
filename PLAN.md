@@ -202,27 +202,27 @@ If that fails too, present Fireline as a tool that shows which tactic suits whic
 - [x] 7.1 Always attack and always fall back, with the same planner, against Fireline. Rule set before the run: the claim
       "choosing helps" holds only if the 95% range of hectares saved against the better of the two is above zero on seeds
       1000-1099 with 6 crews. Development fires first, test fires once, no tuning on the result.
-- [ ] 7.2 Replay the first hours of two real fires (Monchique 2018, Vila Real 2022) without changing any setting.
+- [x] 7.2 Replay the first hours of two real fires (Monchique 2018, Vila Real 2022) without changing any setting.
       Report overlap and area, good or bad.
       Fixed before any score was seen: first mapped window of each fire (Monchique 13:30 to 17:00, Vila Real 07:00 to 11:40),
       the later same-day map as an extra; 200 random fires, no crews; land cover of 2018 (before both), ERA5 wind.
       "Right size" means the real area lies in the middle 90% of simulated areas. "Useful shape" means the overlap (IoU)
       of cells burned in half the fires or more beats a circle of the real area around the start. No setting changes after.
-- [ ] 7.3 Decision deadline: how long attacking still works. Checked against simulated fires where crews start late.
+- [x] 7.3 Decision deadline: how long attacking still works. Checked against simulated fires where crews start late.
       Rules set before the run (development fires, advice asked at 2 hours). Cost of waiting is shown only if the average
       forecast cost of a 60 minute wait is inside the 95% range of the real one, and the rank correlation over fires is
       above 0.5. A deadline ("attack until ...") is shown only if, on fires where the call flips after a wait, attacking
       after that wait really burns more than falling back (95% range above zero).
-- [ ] 7.4 How many crews are enough: forecast result for fewer crews, and crew-hours saved in tests.
+- [x] 7.4 How many crews are enough: forecast result for fewer crews, and crew-hours saved in tests.
       Rule set before the run: sending the advised number must save 20% of crew-hours or more, and the 95% range of extra
       hectares burned must stay below 1 ha on average.
       First try (a fixed number for the whole fire) failed on development fires: +3.09 ha (0.38 to 6.96). Second and last
       try, same rule: the rest wait in reserve, the question is asked again every 30 minutes, and more are called if needed.
-- [ ] 7.5 Containment time, line cut and distance walked on the results page and in the report.
+- [x] 7.5 Containment time, line cut and distance walked on the results page and in the report.
 
 **Done when**
 
-- [ ] Every result above is saved in `runs/` and reported, including those that went against us.
+- [x] Every result above is saved in `runs/` and reported, including those that went against us.
 
 ---
 

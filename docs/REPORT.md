@@ -54,6 +54,30 @@ first: with 6 crews the 95% range of the gain over the better fixed tactic had t
 So most of the gain comes from planning a line further out, which nearest-crew dispatch and a planner that only attacks cannot do.
 Choosing between the two adds a little, and clearly so only when crews are few.
 
+**Time and effort**, same test. Fires both sides contained for time, all 65 for the rest.
+
+| Case | Containment, min: nearest / Fireline | Line cut, km | Walked, km |
+|---|---|---|---|
+| 6 crews | 316 / **303** (saves 3 to 23) | 2.9 / 2.8, not clear | 22.4 / 22.1, not clear |
+| 3 crews | 400 / **372** (saves 6 to 51) | 3.3 / **2.8** (saves 0.3 to 0.8) | 13.2 / 13.3, not clear |
+
+At half and double crew speed none of the three differs clearly. Fireline burns less land with about the same effort.
+
+**Two real fires, no setting changed.** Simulated without crews from the first mapped outline, 200 times each.
+
+| Fire | After | Really burned | Simulated (middle 90%) | Overlap | Circle of the real size |
+|---|---|---|---|---|---|
+| Monchique 2018 | 3 h 30 | 208 ha | 26 (16 to 38) | 0.11 | 0.36 |
+| Vila Real 2022 | 4 h 40 | 642 ha | 23 (13 to 35) | 0.01 | 0.19 |
+
+**The simulator fails both checks.** The real fronts moved at 8 and 12 m/min, ours at 2.4 and 1.1. Stronger wind alone does not close the gap.
+Both come from a record of large fires, the weather is a 25 km model, and fuels are assumed, but the fire speeds are clearly too low for
+extreme fires. Both tactics face the same slow fire, so our comparison between them says little about such fires. The nearest test we
+have is crews at half speed, where Fireline burned 29 ha against 40.
+
+**The cost of waiting** shown in the app was checked on 69 development fires: for a 60 minute delay the forecast said 6.4 ha more, and
+6.0 ha more burned (4.2 to 8.1). Rank correlation 0.58.
+
 **Ooty map:** real ground, modelled weather, invented fire and crews, 82 fires per case.
 
 | Case | Nearest crew | Fireline | Gain |
@@ -72,11 +96,12 @@ Its risk levels are about a third too low overall.
 **Importer:** 5 of 5 packages with hidden random faults matched their answers. Of real map packages from another project [3], 2 of the first 4
 put the fire in the wrong place without a warning. After the fix, 3 of 3 unopened ones were right.
 
-**Tried and dropped:** a forecast that corrects its own fuel speeds (no clear gain) and a more cautious planner (2 to 3 ha worse).
+**Tried and dropped:** a forecast that corrects its own fuel speeds (no clear gain) a more cautious planner (2 to 3 ha worse), a
+deadline for attacking (not certain), and sending fewer crews (3.1 ha worse; with reserves called in, 18% fewer crew hours but up to 2.8 ha worse).
 
 ## 3. Assumptions and limits
 
-- **Not checked against a real fire.** All fire results are simulations in our own engine, for both sides of the comparison.
+- **Too slow against two real large fires** (section 2). All tactic results are simulations in our own engine, for both sides.
 - Fuel speeds, crew speeds and cutting times are starting values, not Nilgiris measurements. Slope slowdown is a guess.
 - If fuels burn faster than believed, crews do get caught: in a test with hidden fuel speeds, 33 times over 69 fires
   (50 with the nearest-crew rule). Fireline must not be used to send real people.
@@ -93,4 +118,4 @@ put the fire in the wrong place without a warning. After the fix, 3 of 3 unopene
 3. Cell2Fire sample maps, github.com/cell2fire/Cell2Fire, used for import tests only and not copied here
 4. Crew rates: Ortega et al. 2023, *Int. J. Wildland Fire* 32(11), doi 10.1071/WF22087; walking: *Fire* 2020, 3(3):52
 
-Map and weather sources with licences: [data/nilgiris/README.md](../data/nilgiris/README.md).
+Map and weather sources with licences: [data/nilgiris/README.md](../data/nilgiris/README.md) and [data/real_fires/README.md](../data/real_fires/README.md).

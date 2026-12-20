@@ -14,8 +14,12 @@ hand crew of roughly 12 to 15 in grass or shrub. We also tested half and double 
 "what should these crews do now?", with walking, rest and safety margins, and proves it on identical fires. Our comparison rests on
 their documents and papers. We did not run those tools.
 
-**Was it tested on a real fire?** No. The ground, land cover and fire records around Ooty are real. The fires and crews in the tests are
-simulated. Replaying a recorded fire is the first thing we would do next.
+**Was it tested on a real fire?** Yes, on the first hours of two large Portuguese fires, and it failed. Monchique 2018 burned 208 ha in 3.5
+hours; we simulate 26. Vila Real 2022 burned 642 ha; we simulate 23. Our fire spreads too slowly for extreme fires. We show this in the app.
+The comparison between tactics is fair, because both meet the same fire, but it does not prove anything about fires that fast.
+
+**Does it save effort too?** A little time: 303 against 316 minutes to contain a fire with 6 crews, 372 against 400 with 3. With 3 crews it also
+cuts 0.5 km less line. Walking is the same.
 
 **Does it always win?** No. On small calm fires, nearest-crew dispatch is just as good, and it lost 11 of 65 in the main test. It helps when
 crews are few or the wind is strong. The demo fire was chosen to show the difference.

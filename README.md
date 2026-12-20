@@ -45,7 +45,7 @@ the demo; after that you can switch the network off. If the port is taken, add a
 | 2:15 | "Layer": Chance of burning, then Vulnerable areas. Tick **3D view** and drag a map. | Where the fire may go in 6 hours, and where that would cost most. |
 | 2:45 | Pick "Imported map: ooty". Layer: New fire risk. | Real heights, land cover and roads around Ooty. The risk is learned from 14 years of satellite fire detections. The fire and crews are invented. |
 | 3:30 | Pick "Fire 21, very large". Play to about 3 h, Pause, untick **Auto approve**, set the wind to south, strength about 8. | The plan now waits for a person: Approve, Reject or another choice. |
-| 4:15 | Open **Test results**. | The average over unseen fires, wins and losses. Nearest crew is just as good on small calm fires. Fireline helps when crews are few or the wind is strong. |
+| 4:15 | Open **Test results**. | The average over unseen fires, wins and losses. Nearest crew is just as good on small calm fires. Fireline helps when crews are few or the wind is strong. Scroll to the two real fires: our fire is too slow there, and we say so. |
 
 To start a fire again, pick another scenario and come back. If something breaks, show `docs/demo.mp4`.
 
@@ -71,6 +71,6 @@ Seeds 1000 and above are test fires, kept apart from all tuning. `config.yaml` h
 
 ## Data and credits
 
-Map data and its licences: [data/nilgiris/README.md](data/nilgiris/README.md). Packages used: NumPy, SciPy, Numba, pandas,
+Map data and its licences: [data/nilgiris/README.md](data/nilgiris/README.md), [data/real_fires/README.md](data/real_fires/README.md). Packages used: NumPy, SciPy, Numba, pandas,
 scikit-learn, joblib, FastAPI, Starlette, Pydantic, uvicorn, websockets, PyYAML, httpx and pytest, all under BSD, MIT or Apache style licences.
 Built with the help of AI coding tools.
