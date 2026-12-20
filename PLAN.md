@@ -252,6 +252,10 @@ Final test passes if the 95% range of the main score is above 0 and the median a
       95% range of the cut in size error is above 0, damp fires also come closer, overlap does not fall, and the average
       precision range stays above -0.03. The final test fires stay closed until the engine is frozen.
       Second try FAILED one of the four checks (average precision range down to -0.040). The others passed. No third try.
+      Candidate for the final test, chosen by the user despite the missed check: dry-day speeds times 0.5 and damping power 0.5
+      on the chance of spread, without hourly moisture (it added almost nothing). On the tuning fires, not left out: average
+      precision 0.422, overlap 0.219, median area 1.13, size error 1.94. The final test runs once on the frozen `physics`
+      commit, with the pass rule at the top of 7.6, and is reported whatever it says.
 - [ ] Final test on the 48 fires of 2022 to 2024, once
 
 ---
