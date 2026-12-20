@@ -204,6 +204,10 @@ If that fails too, present Fireline as a tool that shows which tactic suits whic
       1000-1099 with 6 crews. Development fires first, test fires once, no tuning on the result.
 - [ ] 7.2 Replay the first hours of two real fires (Monchique 2018, Vila Real 2022) without changing any setting.
       Report overlap and area, good or bad.
+      Fixed before any score was seen: first mapped window of each fire (Monchique 13:30 to 17:00, Vila Real 07:00 to 11:40),
+      the later same-day map as an extra; 200 random fires, no crews; land cover of 2018 (before both), ERA5 wind.
+      "Right size" means the real area lies in the middle 90% of simulated areas. "Useful shape" means the overlap (IoU)
+      of cells burned in half the fires or more beats a circle of the real area around the start. No setting changes after.
 - [ ] 7.3 Decision deadline: how long attacking still works. Checked against simulated fires where crews start late.
       Rules set before the run (development fires, advice asked at 2 hours). Cost of waiting is shown only if the average
       forecast cost of a 60 minute wait is inside the 95% range of the real one, and the rank correlation over fires is
