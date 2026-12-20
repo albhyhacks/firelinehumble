@@ -6,8 +6,8 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 - **Current module:** 7 - Prove it and make it useful
 - **Last finished task:** all Module 7 tasks
-- **Next step:** decide on branches `ml` and `physics` (other sessions, own worktrees), then rerun. Module 6 still needs a teammate to run the demo from the README
-- **Tests:** 171 passed
+- **Next step:** branches `ml` and `UI` are merged. Wait for `physics` (other session, own worktree), then rerun all fire results. Module 6 still needs a teammate to run the demo from the README
+- **Tests:** 181 passed
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
 ## Modules
@@ -61,6 +61,7 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-20 | 7 | REAL FIRES FAILED, untuned: Monchique 2018, Vila Real 2022 | 200 simulated fires each | 26 ha against 208 real; 23 against 642. Overlap 0.11 and 0.01. Real fronts 8 and 12 m/min, ours 2.4 and 1.1 | runs/real_fires.json |
 | 2026-12-20 | 7 | Cost of waiting 60 min, forecast vs played | 0-99, 69 fires | PASSED: 6.4 vs 6.0 ha (4.2 to 8.1), rank correlation 0.58 | runs/dev_waiting.json |
 | 2026-12-20 | 7 | FAILED and dropped: attack deadline; fewer crews; crews in reserve | same | deadline -0.31 to 14.25 ha; fewer +3.1 ha; reserve 18% of hours saved, +1.2 ha (-0.1 to 2.8) | runs/dev_advice.json, dev_reserve.json |
+| 2026-12-20 | 7 | Nilgiris risk model (branch `ml`) vs old recipe, same table | 2024-2025, 244 fresh fires | average precision 0.097 vs 0.048 (gain 0.024 to 0.081); riskiest 5% holds 37% vs 21%; AUC 0.833 vs 0.718. Recomputed from the saved model: same | runs/ignition_region.json |
 
 ## Test seed log
 
@@ -76,8 +77,6 @@ Every use of seeds 1000 and above, with the reason.
 
 - Own fire engine. PROPAGATOR is only an outside check.
 - Planner holds the current wind steady. An early 33-fire trial found no gain from planning over many winds.
-- That trial: no action 304 ha, nearest unit 77 ha, planned line 60 ha on average. Made-up crew speeds, throwaway
-  code, so treat it as a direction and not a result. Do not show it to judges.
 - Wind and fuel are read when the source cell ignites, as in the plan. A later wind shift does not alter a crossing
   already under way, and burn time does not limit spread.
 - "Contained" means no cell could still ignite, judged from what is visible. `run.contained: actual` uses the real
@@ -95,6 +94,8 @@ Every use of seeds 1000 and above, with the reason.
 - Self-correction dropped by the rule set before the run (95% range had to be above zero). Code is in commit fb3a2d0.
 - Crew safety relies on believed fuel speeds. When fuels burn faster than believed, crews do get caught.
 - The ignition model learns from VIIRS detections 2012-2021, is sized and calibrated on 2022-2023 and scored on 2024-2025.
+- 2024-2025 read a fourth time, 2026-12-20, one run, for the model with fire history; model and rules committed first, no tuning
+  after. Read once more only to recompute that saved score at the merge.
   The score was read twice (a calibration bug, ranking unchanged), and the years once more to compare models. No tuning on them.
 - Importer checked against 13 plausible file shapes: 12 were refused, among them other cell sizes, which 5.1 had claimed.
   All are read now. Decimal commas with three digits were read as thousands, fixed.
@@ -114,6 +115,5 @@ Every use of seeds 1000 and above, with the reason.
 
 One line per session: date, tasks done, what to do next.
 
-- 2026-12-19: Modules 1 to 4 done, gate passed. Next: Module 5.
 - 2026-12-20: Real Nilgiris data downloaded, ignition model retrained, importer gaps closed, 3D view works. Next: Ooty map.
 - 2026-12-20: Module 5 done (5.3, 5.7), then its two weak points studied. Module 6 tasks done. Next: teammate check.

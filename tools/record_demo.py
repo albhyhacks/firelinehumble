@@ -19,17 +19,18 @@ WIDE, HIGH, STRIP = 1920, 1080, 110
 PICK = "(id,v)=>{const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}"
 # (caption, what to do, what must be true before going on, seconds to hold)
 STEPS = [
-    ("The same fire twice, with the same six crews. Left: each crew goes to the nearest edge. Right: Fireline.", "", "state.seed===29", 7),
+    ("A computer-made fire in 3D, seen from Fireline's side. Trees and flames are drawn for looks.", "window.spin=setInterval(()=>turn(.004,0),60)", "state.seed===29", 6),
+    ("The same fire twice, with the same six crews. Left: each crew goes to the nearest edge. Right: Fireline.", "clearInterval(spin);$('relief').click()", "!$('relief').checked", 7),
     ("Fireline says FALL BACK, and why. Its call changes as the fire changes.", "pick('speed','4');$('play').click()", "state.now>=300", 0),
     ("At 5 hours the wind turns and blows from the north. Fireline plans again in about a second. It never sees the future wind.",
      "if(state.playing)$('play').click();pick('from','0');pick('force','8')", "state.wind.from_deg%360===0&&state.wind.speed===8&&!state.playing", 7),
     ("Both sides play on to 12 hours.", "$('play').click()", "state.now>=720", 0),
     ("This fire was chosen to show the difference. The average over unseen fires comes at the end.", "", "true", 7),
-    ("Imported map: real heights, land cover and roads around Ooty. The fire and the crews are invented.", "pick('scenario','-2')", "state.seed===-2&&map.seed===-2", 7),
+    ("Imported map: real heights, land cover and roads around Ooty. The fire and the crews are invented.", "pick('scenario','-2')", "state.seed===-2&&map.seed===-2", 5),
     ("Risk of a new fire, learned from 14 years of satellite fire detections around the Nilgiris.", "pick('risk','new_fire')", "true", 6),
     ("Vulnerable areas: the chance of burning in 6 hours, times what the land is worth.", "pick('risk','vulnerable')", "true", 6),
-    ("The same map in 3D.", "$('relief').click()", "$('relief').checked", 3),
-    ("The same map in 3D.", "window.spin=setInterval(()=>turn(.02,0),60)", "true", 5),
+    ("The same map in 3D, from GeoTIFF files. The single trees are drawn for looks.", "pick('risk','');$('relief').click()", "$('relief').checked", 4),
+    ("The same map in 3D, from GeoTIFF files. The single trees are drawn for looks.", "window.spin=setInterval(()=>turn(.02,0),60)", "true", 5),
     ("A person can decide. Auto approve is off, so a new plan waits for approval.",
      "clearInterval(spin);$('relief').click();pick('risk','');pick('scenario','21')", "state.seed===21&&map.seed===21", 3),
     ("A person can decide. Auto approve is off, so a new plan waits for approval.", "pick('speed','4');$('play').click()", "state.now>=180", 0),
@@ -115,7 +116,7 @@ async def film(folder):
             await until(ready)
             print(f"{k + 1:2} {caption[:60]:60} {await js('[state.now,state.left.burned_ha,state.right.burned_ha,$(`status`).textContent].join(` `)')}", flush=True)
             await asyncio.sleep(hold)
-            if k == 4:
+            if k == 5:
                 (ROOT / "docs" / "demo.png").write_bytes(base64.b64decode((await call("Page.captureScreenshot", clip={"x": 0, "y": 0, "width": WIDE, "height": HIGH, "scale": 1}))["data"]))
         end = time.time()
         await call("Page.stopScreencast")

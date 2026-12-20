@@ -93,6 +93,11 @@ An earlier Ooty run on 80 other fires had Fireline slightly worse (5.56 against 
 guessing 0.020. The riskiest 5% of places and days held 19% of the fires, 15% for the simple model. A modest, real edge.
 Its risk levels are about a third too low overall.
 
+**New fire risk on the Ooty map** uses a newer model that also knows past fires, rain and dry air over past weeks, terrain and towns.
+On 244 fresh fires of 2024 and 2025 (none seen within 2 km in the 30 days before), against the old recipe retrained on the same data:
+average precision 0.097 against 0.048 (gain 0.024 to 0.081, guessing 0.015), AUC 0.83 against 0.72, and the riskiest 5% of places and
+days held 37% of the fires against 21%. Do not compare this with the paragraph above: the fires and the table differ.
+
 **Importer:** 5 of 5 packages with hidden random faults matched their answers. Of real map packages from another project [3], 2 of the first 4
 put the fire in the wrong place without a warning. After the fix, 3 of 3 unopened ones were right.
 
