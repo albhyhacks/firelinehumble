@@ -6,7 +6,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 - **Current module:** 7 - Prove it and make it useful
 - **Last finished task:** all Module 7 tasks
-- **Next step:** branches `ml` and `UI` are merged. Wait for `physics` (other session, own worktree), then rerun all fire results. Module 6 still needs a teammate to run the demo from the README
+- **Next step:** branches `ml` and `UI` are merged. User decides on `physics` (blind replay done); if merged, dev fires first, then rerun all fire results. Module 6 still needs a teammate to run the demo from the README
 - **Tests:** 181 passed
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
@@ -59,6 +59,7 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-20 | 7 | Same, 3 crews | same | 16.57 vs 18.18 vs 25.34 ha. Gain over always fall back 1.62 (0.22 to 3.25) | runs/test_choice_3.csv |
 | 2026-12-20 | 7 | Same on development fires, 6 and 3 crews | 0-99, 69 compared | gain over always fall back 0.71 (-0.12 to 1.59) and 0.55 (-0.81 to 1.93) | runs/dev_choice_6.csv, dev_choice_3.csv |
 | 2026-12-20 | 7 | REAL FIRES FAILED, untuned: Monchique 2018, Vila Real 2022 | 200 simulated fires each | 26 ha against 208 real; 23 against 642. Overlap 0.11 and 0.01. Real fronts 8 and 12 m/min, ours 2.4 and 1.1 | runs/real_fires.json |
+| 2026-12-20 | 7 | Same fires, blind, branch `physics` 4428d65 (not merged), old speeds / dry-day speeds | 200 fires each | Monchique (3.6% moisture): 27 / 216 ha against 208, right size with dry but range 26 to 410, overlap 0.19 below the circle's 0.36. Vila Real (15.6%, outside the dry set's limit): 23 / 34 against 642, both fail | runs/real_fires_physics.json |
 | 2026-12-20 | 7 | Cost of waiting 60 min, forecast vs played | 0-99, 69 fires | PASSED: 6.4 vs 6.0 ha (4.2 to 8.1), rank correlation 0.58 | runs/dev_waiting.json |
 | 2026-12-20 | 7 | FAILED and dropped: attack deadline; fewer crews; crews in reserve | same | deadline -0.31 to 14.25 ha; fewer +3.1 ha; reserve 18% of hours saved, +1.2 ha (-0.1 to 2.8) | runs/dev_advice.json, dev_reserve.json |
 | 2026-12-20 | 7 | Nilgiris risk model (branch `ml`) vs old recipe, same table | 2024-2025, 244 fresh fires | average precision 0.097 vs 0.048 (gain 0.024 to 0.081); riskiest 5% holds 37% vs 21%; AUC 0.833 vs 0.718. Recomputed from the saved model: same | runs/ignition_region.json |
@@ -115,5 +116,4 @@ Every use of seeds 1000 and above, with the reason.
 
 One line per session: date, tasks done, what to do next.
 
-- 2026-12-20: Real Nilgiris data downloaded, ignition model retrained, importer gaps closed, 3D view works. Next: Ooty map.
 - 2026-12-20: Module 5 done (5.3, 5.7), then its two weak points studied. Module 6 tasks done. Next: teammate check.
