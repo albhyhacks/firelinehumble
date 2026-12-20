@@ -251,6 +251,7 @@ Final test passes if the 95% range of the main score is above 0 and the median a
       at most 0.02 below the dry-day speeds. Again each year is scored with the setting chosen on the others. Kept only if the
       95% range of the cut in size error is above 0, damp fires also come closer, overlap does not fall, and the average
       precision range stays above -0.03. The final test fires stay closed until the engine is frozen.
+      Second try FAILED one of the four checks (average precision range down to -0.040). The others passed. No third try.
 - [ ] Final test on the 48 fires of 2022 to 2024, once
 
 ---

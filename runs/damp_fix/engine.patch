@@ -1,0 +1,53 @@
+diff -ru a/config.yaml b/config.yaml
+--- a/config.yaml	2026-12-20 07:14:25.000000000 +0530
++++ b/config.yaml	2026-12-20 08:14:40.883382718 +0530
+@@ -14,6 +14,9 @@
+   5: {name: shola, base: 1.0, dry: 1.0, p: 0.25, burn_min: 120, load: 0.5, ember: 0.02}
+ 
+ spread:
++  odds_damp: 1.0
++  odds_up: 1.0
++  speed_up: 1.0
+   wind_coef: 0.1783
+   slope_coef: 3.533
+   slope_power: 1.2
+@@ -68,7 +71,7 @@
+ 
+ run:
+   end_min: 720
+-  speeds: base            # base or dry, see fuels
++  speeds: dry            # base or dry, see fuels
+   # possible: no cell could still ignite, judged from what is visible.
+   # actual: the real fire never ignites another cell.
+   contained: possible
+diff -ru a/fireline/engine.py b/fireline/engine.py
+--- a/fireline/engine.py	2026-12-20 07:14:25.000000000 +0530
++++ b/fireline/engine.py	2026-12-20 08:14:40.884503019 +0530
+@@ -45,8 +45,8 @@
+     slope = np.exp(np.sign(tan) * p.slope_coef * abs(tan) ** p.slope_power)
+     slope = min(max(slope, p.factor_min), p.factor_max)
+     gain = min(max(wind_factor * slope, p.gain_min), p.gain_max)
+-    odds = (1 - (1 - chance[fuel] * density) ** gain) * damping
+-    speed = base[from_fuel] * wind_factor * slope * damping
++    odds = (1 - (1 - min(chance[fuel] * density * p.odds_up, 0.99)) ** gain) * damping ** p.odds_damp
++    speed = p.speed_up * base[from_fuel] * wind_factor * slope * damping
+     return odds, distance / min(max(speed, p.speed_min), p.speed_max)
+ 
+ 
+@@ -103,7 +103,7 @@
+ 
+ 
+ @njit(cache=True)
+-def _spread(start, now, elevation, fuel, density, moisture, burnable, wind, cut, seed, t_end,
++def _spread(start, now, elevation, fuel, density, dry_moisture, burnable, wind, cut, seed, t_end, scale,
+             p, base, chance, load, throw, cell_m, step_min, certain):
+     """Grow the fire from cells already lit in `start`. Arrivals at or before `now` have failed.
+ 
+@@ -124,6 +124,7 @@
+                 continue
+             lit[r, c] = t
+         u, v = wind[min(int(t // step_min), len(wind) - 1)]
++        moisture = dry_moisture[min(int(t // step_min), len(scale) - 1)]
+         for dr in range(-1, 2):
+             for dc in range(-1, 2):
+                 a, b = r + dr, c + dc
