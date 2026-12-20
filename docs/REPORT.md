@@ -43,6 +43,17 @@ started and are left out for every tactic. Gains are hectares saved against the 
 With 6 crews the worst tenth of fires fell from 58.4 to 38.7 ha, and no crew was caught. One fire gave 78 of the 235 ha saved,
 so the average leans on a few big fires.
 
+**What choosing is worth.** The same planner, allowed only to attack or only to fall back, on the same 65 fires. The rule, written
+first: with 6 crews the 95% range of the gain over the better fixed tactic had to be above zero. **It was not.**
+
+| Case | Always attack | Always fall back | Fireline chooses | Gain over always fall back |
+|---|---|---|---|---|
+| 6 crews | 16.0 | 12.7 | 12.4 | 0.3, not certain (-0.4 to 0.9) |
+| 3 crews | 25.3 | 18.2 | **16.6** | 1.6 (0.2 to 3.3) |
+
+So most of the gain comes from planning a line further out, which nearest-crew dispatch and a planner that only attacks cannot do.
+Choosing between the two adds a little, and clearly so only when crews are few.
+
 **Ooty map:** real ground, modelled weather, invented fire and crews, 82 fires per case.
 
 | Case | Nearest crew | Fireline | Gain |

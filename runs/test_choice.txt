@@ -1,0 +1,8 @@
+
+runs/test_choice_6.csv: 65 fires, mean ha {'always_attack': 15.98, 'always_fall_back': 12.71, 'nearest': 16.03, 'planner': 12.42}, crews caught {'always_attack': 0, 'always_fall_back': 0, 'nearest': 0, 'planner': 0}
+  Fireline against always_attack: saves 3.57 ha (1.03 to 7.17); 23 wins, 16 losses, 26 ties
+  Fireline against always_fall_back: saves 0.29 ha (-0.37 to 0.86); 18 wins, 10 losses, 37 ties  <- the better of the two
+
+runs/test_choice_3.csv: 65 fires, mean ha {'always_attack': 25.34, 'always_fall_back': 18.18, 'nearest': 28.14, 'planner': 16.57}, crews caught {'always_attack': 0, 'always_fall_back': 0, 'nearest': 0, 'planner': 0}
+  Fireline against always_attack: saves 8.77 ha (4.06 to 14.60); 29 wins, 16 losses, 20 ties
+  Fireline against always_fall_back: saves 1.62 ha (0.22 to 3.25); 32 wins, 11 losses, 22 ties  <- the better of the two

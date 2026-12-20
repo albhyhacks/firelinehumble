@@ -4,10 +4,10 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 ## Now
 
-- **Current module:** 6 - Win the room
-- **Last finished task:** teammate's UI branch merged, both fire risk models compared
-- **Next step:** a teammate who did not build it runs the five-minute demo from the README (last "Done when" check)
-- **Tests:** 164 passed (161 before the UI merge, also on a clean machine with no network)
+- **Current module:** 7 - Prove it and make it useful
+- **Last finished task:** 7.1 always attack and always fall back against Fireline
+- **Next step:** 7.2 real fires. Module 6 still needs a teammate to run the demo from the README
+- **Tests:** planner and server tests pass after 7.1; last full run 164 passed
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
 ## Modules
@@ -20,6 +20,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 | 4 | Demo screen | Done | All checks pass; new plan about 0.8 s after a wind change (limit 3 s); full run with no network |
 | 5 | Data and AI | Done | Gate (self-correction): FAILED, dropped. Ignition model: 0.0492 vs 0.0422 for a simple one on real held-out fires |
 | 6 | Win the room | In progress | All tasks done; waits for the teammate check |
+| 7 | Prove it and make it useful | In progress | 7.1: choosing did NOT pass its rule with 6 crews; it did help with 3 |
 
 Status is one of: Not started, In progress, Done, Cut.
 Tick individual tasks in `PLAN.md`.
@@ -54,6 +55,9 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-20 | 6 | Demo fire 29, chosen to show the difference | dev 29, own wind and 64 wind changes | 43 vs 100 ha; less in 59, same 2, more 3; median 22 ha saved | runs/demo_fire.json |
 | 2026-12-20 | 6 | Clean machine: fresh clone, install, then demo and tests with no network | container, Python 3.12 | demo works, 161 tests pass. First try: 2 tests failed without git, fixed | runs/clean_machine.txt |
 | 2026-12-20 | 6 | Our ignition model vs the UI branch's regional model, same fires | 2024-2025, 319 fires both can score | average precision 0.0494 vs 0.0172 (guessing 0.0184); riskiest 5% holds 22% vs 3%. Kept ours | runs/model_comparison.json |
+| 2026-12-20 | 7 | RULE NOT MET, 6 crews: Fireline vs always fall back vs always attack | 1000-1099, 65 compared | 12.42 vs 12.71 vs 15.98 ha. Gain over always fall back 0.29 (-0.37 to 0.86) | runs/test_choice_6.csv, test_choice.txt |
+| 2026-12-20 | 7 | Same, 3 crews | same | 16.57 vs 18.18 vs 25.34 ha. Gain over always fall back 1.62 (0.22 to 3.25) | runs/test_choice_3.csv |
+| 2026-12-20 | 7 | Same on development fires, 6 and 3 crews | 0-99, 69 compared | gain over always fall back 0.71 (-0.12 to 1.59) and 0.55 (-0.81 to 1.93) | runs/dev_choice_6.csv, dev_choice_3.csv |
 
 ## Test seed log
 
@@ -63,6 +67,7 @@ Every use of seeds 1000 and above, with the reason.
 |---|---|---|---|
 | 2026-12-19 | 1000-1099 | 7a27caa | Module 3 gate, 6 crews. One run. |
 | 2026-12-19 | 1000-1099 | 7a27caa | Planned repeats, same frozen config: 3 crews; 6 crews at half and double speed |
+| 2026-12-20 | 1000-1099 | c29a0c1 + report script | 7.1, rule written before: fixed tactics, 6 and 3 crews. One run each, planner rows identical to the gate |
 
 ## Decisions
 
@@ -70,8 +75,6 @@ Every use of seeds 1000 and above, with the reason.
 - Planner holds the current wind steady. An early 33-fire trial found no gain from planning over many winds.
 - That trial: no action 304 ha, nearest unit 77 ha, planned line 60 ha on average. Made-up crew speeds, throwaway
   code, so treat it as a direction and not a result. Do not show it to judges.
-- `ootyhack` is its own git repo, because the parent repo is the whole home folder.
-- PyYAML added: `config.yaml` needs a parser. PNGs are written with the standard library.
 - Many synthetic fires die out alone. Module 2 must use the same fires for every tactic and report small ones too.
 - Wind and fuel are read when the source cell ignites, as in the plan. A later wind shift does not alter a crossing
   already under way, and burn time does not limit spread.
@@ -86,9 +89,7 @@ Every use of seeds 1000 and above, with the reason.
 - Planner scores lines with quick forecasts, then plays the best 8 and direct attack with a fast crew model. That model
   is about 11% optimistic on area against the real world, for every choice alike.
 - Dev tuning: 3 single changes, all within 0.3 ha. Took late_quantile 0.25 for the best worst tenth. Config frozen.
-- uvicorn and websockets added to serve FastAPI, httpx for its tests only.
 - `demo` settings were added to `config.yaml` after the freeze. Planner, crew and fire settings are unchanged.
-- Editing a plan means picking another scored choice, not drawing a line by hand.
 - The gate average leans on a few big fires: one of the 65 gave 78 of the 235 ha saved. Say so if asked.
 - Self-correction dropped by the rule set before the run (95% range had to be above zero). Code is in commit fb3a2d0.
 - Crew safety relies on believed fuel speeds. When fuels burn faster than believed, crews do get caught.
@@ -114,6 +115,5 @@ Every use of seeds 1000 and above, with the reason.
 One line per session: date, tasks done, what to do next.
 
 - 2026-12-19: Modules 1 to 4 done, gate passed. Next: Module 5.
-- 2026-12-20: Rechecked Module 5, 141 tests pass, importer help path fixed. 5.3 and 5.7 still wait on team files.
 - 2026-12-20: Real Nilgiris data downloaded, ignition model retrained, importer gaps closed, 3D view works. Next: Ooty map.
 - 2026-12-20: Module 5 done (5.3, 5.7), then its two weak points studied. Module 6 tasks done. Next: teammate check.

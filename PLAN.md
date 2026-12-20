@@ -199,7 +199,7 @@ If that fails too, present Fireline as a tool that shows which tactic suits whic
 
 **Tasks**
 
-- [ ] 7.1 Always attack and always fall back, with the same planner, against Fireline. Rule set before the run: the claim
+- [x] 7.1 Always attack and always fall back, with the same planner, against Fireline. Rule set before the run: the claim
       "choosing helps" holds only if the 95% range of hectares saved against the better of the two is above zero on seeds
       1000-1099 with 6 crews. Development fires first, test fires once, no tuning on the result.
 - [ ] 7.2 Replay the first hours of two real fires (Monchique 2018, Vila Real 2022) without changing any setting.

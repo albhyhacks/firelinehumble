@@ -20,6 +20,9 @@ simulated. Replaying a recorded fire is the first thing we would do next.
 **Does it always win?** No. On small calm fires, nearest-crew dispatch is just as good, and it lost 11 of 65 in the main test. It helps when
 crews are few or the wind is strong. The demo fire was chosen to show the difference.
 
+**Is it the choosing that helps?** Mostly not. On the same fires with 6 crews: always attack 16.0 ha, always fall back 12.7, Fireline
+12.4. The big gain is planning a line further out. Choosing adds a clear extra only with 3 crews (18.2 against 16.6 ha).
+
 **Can the planner see the future?** No. It gets the visible fire, the present wind and the crews, and holds the wind steady.
 
 **Is it safe for real crews?** Not yet. With fuels that burned faster than believed, crews were caught in simulation, though less often than with
