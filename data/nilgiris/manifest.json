@@ -115,6 +115,13 @@
   "sha256": "dfcba210d45933d689a1ce8a70e01eab9b8adc896177d5bae44773450564e67b",
   "steps": "first detection of each fire, and random cells and days that were not near one"
  },
+ "ignition_region.npz": {
+  "acquired_utc": "2026-12-20 00:43",
+  "licence": "as for the sources",
+  "producer": "made by this script from the files above",
+  "sha256": "21c4e8650c61c7343f1efca9d44111fcbc118d8fef27d22da5ea870060dc037e",
+  "steps": "first detection of each fresh fire, and random cells and days that could have had one"
+ },
  "landcover.tif": {
   "acquired_utc": "2026-12-19 19:28",
   "licence": "CC BY 4.0, (c) ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",

@@ -147,6 +147,11 @@ def _load(path):
 
 def predict(snap, wind, weather=None):
     """Chance per cell of a detected new fire in a day. Without weather of its own a map gets an assumed dry day."""
+    if weather is None:  # a place with a known fire history has a better model
+        from . import ai_region
+        known = ai_region.predict(snap, float(np.hypot(*wind)))
+        if known is not None:
+            return np.where(snap.burnable, known, 0.0)
     x = features(snap, weather or snap.weather or C["weather"], float(np.hypot(*wind)))
     return np.where(snap.burnable, _chance(_load(str(MODEL)), x).reshape(N, N), 0.0)
 
