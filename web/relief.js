@@ -119,9 +119,10 @@ function ground(view) { // one corner point between every four cells, plus a rin
 }
 
 function drawRelief(name, picking = false, minute = state.now) {
-  const view = reliefs[name], { gl } = view, near = .5, far = 6, lens = 3.45 * zoom, back = 2.75;
+  const view = reliefs[name], { gl } = view, near = .5, far = 6, back = 2.75;
   if (view.map !== map) ground(view);
   const aspect = document.querySelector(".stage").classList.contains("wideView") && name==="right" ? 2 : 1;
+  const lens = (aspect === 2 && zoom >= 8 ? 4.35 : 3.45) * zoom;
   if(view.canvas.width!==1024*aspect) {
     view.canvas.width=1024*aspect;
     gl.viewport(0,0,view.canvas.width,view.canvas.height);
@@ -187,7 +188,7 @@ function pickCell(name, event) {
 
 function setWide(on) {
   document.querySelector(".stage").classList.toggle("wideView",on);
-  $("expand").textContent=on?"Compare":"Expand B";
+  $("expand").textContent=on?"Compare":"Focus planner";
   $("expand").setAttribute("aria-pressed",String(on));
   drawn=null;
 }

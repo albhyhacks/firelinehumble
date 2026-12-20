@@ -218,9 +218,9 @@ function inspect(){
     if(k.cut.includes(cell))return "Cut";
     if(t>=0)return state.now-t<map.burn_min[map.fuel[cell]]?"Burning":"Burned";
     if(!map.fuel[cell])return "—";
-    return k.risk[cell]==null?"—":k.risk[cell]+"%";
+    return k.risk[cell]==null?"—":k.risk[cell]+"% risk (6 h)";
   };
-  $("cellInfo").textContent=`R${Math.floor(cell/n)} C${cell%n} · ${names[map.fuel[cell]]} · ${map.elevation[cell]} m · 6 h risk  A ${value("left")} / B ${value("right")}`;
+  $("cellInfo").textContent=`R${Math.floor(cell/n)} C${cell%n} · ${names[map.fuel[cell]]} · ${map.elevation[cell]} m · A ${value("left")} / B ${value("right")}`;
   const row=Math.floor(cell/n), col=cell%n;
   const gradient=(i,stride)=>{
     const lo=i>0?stride:0, hi=i<n-1?stride:0;
@@ -229,8 +229,13 @@ function inspect(){
   const slope=Math.atan(Math.hypot(gradient(row,n),gradient(col,1)))*180/Math.PI;
   const fraction=layer=>layer?.[cell]==null?"Not available":(100*layer[cell]).toFixed(1)+"%";
   const burn=map.burn_min[map.fuel[cell]];
-  $("groundInfo").textContent = `Slope ≈ ${slope.toFixed(1)}°    ·    Moisture ${fraction(map.moisture)}    ·    Fuel density ${fraction(map.density)}    ·    Burn duration ${burn ? burn+" min" : "Non-burnable"}    ·    Wind ${state.wind.speed} m/s toward ${SIDES[(Math.round(state.wind.from_deg/45)+4)%8]}`;
-  $("fit").textContent=zoom===1?"Full map":zoom+"× · Full map";
+  const readouts=[["Slope","≈ "+slope.toFixed(1)+"°"],["Moisture",fraction(map.moisture)],["Fuel density",fraction(map.density)],["Burn time",burn?burn+" min":"Non-burnable"]];
+  $("groundInfo").replaceChildren(...readouts.map(([label,value])=>{
+    const item=document.createElement("div"), number=document.createElement("b");
+    number.textContent=value; item.append(label,number);return item;
+  }));
+  $("fit").textContent=zoom+"×";
+  $("fit").setAttribute("aria-label",zoom+" times zoom. Reset to full map");
   $("minus").disabled=zoom===1; $("plus").disabled=zoom>=16;
   drawn=null;
 }
@@ -308,7 +313,7 @@ function frame() {
   const look = [state.seq, minute, $("risk").value, chosen && chosen.name, $("relief").checked, camera.turn, camera.tilt].join();
   if (look === drawn) return;
   drawn = look;
-  $("bearing").textContent = "Heading " + Math.round((camera.turn*180/Math.PI%360+360)%360)%360 + "° · Tilt " + Math.round(camera.tilt*180/Math.PI) + "°";
+  $("bearing").textContent = "Heading " + Math.round((camera.turn*180/Math.PI%360+360)%360)%360 + "°  /  Tilt " + Math.round(camera.tilt*180/Math.PI) + "°";
   for (const name of ["left", "right"]) {
     draw(name, minute, chosen && chosen.cells);
     if ($("relief").checked && reliefs[name]) drawRelief(name,false,minute);
@@ -344,17 +349,19 @@ function show() {
   $("mode").textContent=state.pending?"Approval required":replay?"Recorded decision":state.auto?"Automatic planning":"Manual review";
   $("runState").textContent=state.pending?"Awaiting approval":state.playing?"Playing":state.now>=state.end?"Complete":"Paused";
   $("elapsed").max=state.end; $("elapsed").value=state.now;
-  $("end").textContent=hours(state.now)+" / "+hours(state.end);
+  $("end").textContent=hours(state.end);
   for (const name of ["left", "right"]) {
     const s = state[name];
+    $(name + "Facts").classList.toggle("contained",s.contained_at!==null);
     $(name + "Ha").textContent = s.burned_ha;
-    $(name + "Facts").textContent = `${s.contained_at === null ? "Not contained" : "Contained at " + hours(s.contained_at)}, `
-      + `${s.cells_cut * 100} m of line cut, ${s.distance_km} km walked`;
+    $(name + "Facts").textContent = `${s.contained_at === null ? "Not contained" : "Contained at " + hours(s.contained_at)}  ·  `
+      + `${s.cells_cut * 100} m of line cut  ·  ${s.distance_km} km walked`;
   }
   const over = state.now >= state.end;
   $("scenario").value = state.seed;
   $("play").textContent = state.playing ? "Pause" : over ? "Start again" : "Play";
   $("play").disabled = state.pending;
+  $("play").classList.toggle("playing",state.playing);
   $("auto").checked = state.auto;
   $("speed").value = state.speed;
   for (const id of ["from", "force"]) $(id).disabled = over || !!replay;
@@ -363,7 +370,7 @@ function show() {
     windWords();
   }
   const d = state.decision, safe = state.right.contained_at !== null;
-  $("verdict").textContent = safe ? "HELD" : d ? d.headline : "";
+  $("verdict").textContent = safe ? "Contained" : d ? d.headline.toLowerCase() : "";
   $("verdict").className = !safe && d && d.headline === "ATTACK" ? "attack" : "back";
   $("numbers").replaceChildren();
   $("runner").textContent = "";
@@ -374,12 +381,12 @@ function show() {
       + (state.posted ? " Crews now wait where a new fire is most likely to cost the most." : "");
   } else if (d) {
     $("reason").textContent = d.text + (d.chosen_by_person ? " You chose this plan." : "");
-    pair($("numbers"), `${Math.round(d.saved_ha)} ha`, "forecast saving vs no action");
-    pair($("numbers"), percent(d.held_share), "of forecasts hold the fire");
-    pair($("numbers"), percent(d.held_share_varied_wind), "hold it if the wind varies");
-    $("runner").textContent = (d.runner_up_text ? `Runner-up: ${d.runner_up_text}. ` : "") + `Decided at ${hours(d.now)}.`;
+    pair($("numbers"), `${Math.round(d.saved_ha)} ha`, "Forecast area saved vs no action");
+    pair($("numbers"), percent(d.held_share), "Containment in forecasts");
+    pair($("numbers"), percent(d.held_share_varied_wind), "Containment with variable wind");
+    $("runner").textContent = (d.runner_up_text ? `Alternative · ${d.runner_up_text}. ` : "") + `Decided at ${hours(d.now)}.`;
   }
-  if (d && !safe) $("mode").textContent += " · " + d.choices_scored + " choices scored";
+  if (d && !safe) $("mode").textContent += " · " + d.choices_scored + " options";
   $("ask").hidden = !state.pending;
   if (state.pending) {
     $("options").replaceChildren(...state.options.map(o => new Option(`${o.text}, ${Math.round(o.forecast_ha)} ha`, o.name)));
@@ -508,6 +515,8 @@ function chart(t) {
   fill($("each"), ["Fire", "Fireline, ha", "Nearest, ha", "No action, ha", "Saved, ha"], fires.map(f => [f.seed, f.planner, f.nearest, f.none, f.saved]));
 }
 
+const scenarioLabel = name => name === "Imported map: ooty" ? "Ooty · Imported terrain" : name;
+
 function page() {
   const name = location.hash === "#results" ? "results" : "live";
   for (const id of ["live", "results"]) $(id).hidden = id !== name;
@@ -520,11 +529,11 @@ addEventListener("hashchange", page);
 addEventListener("resize", () => { if (tests && !$("results").hidden) results(); });
 
 (async () => {
-  show3d(true);
+  if(show3d(true)) setWide(true);
   if(replay){startReplay();page();requestAnimationFrame(frame);return}
   if(location.protocol==="file:"){say("Start the local FIRELINE server or open the standalone replay.");return}
   const list = await (await fetch("/api/scenarios")).json();
-  $("scenario").append(...list.map(s => new Option(s.name, s.seed)));
+  $("scenario").append(...list.map(s => new Option(scenarioLabel(s.name), s.seed)));
   page();
   connect();
   requestAnimationFrame(frame);
@@ -534,12 +543,12 @@ addEventListener("resize", () => { if (tests && !$("results").hidden) results();
 function startReplay() {
   const frames = replay.frames;
   let index = 0, timer = null;
-  $("scenario").replaceChildren(new Option(frames[0].name, frames[0].seed));
+  $("scenario").replaceChildren(new Option(scenarioLabel(frames[0].name), frames[0].seed));
   $("scenario").disabled = $("auto").disabled = true;
   $("auto").parentElement.hidden = true;
   $("wind").setAttribute("aria-label", "Recorded wind");
   $("wind").title = "Recorded wind. Start the local model to change it.";
-  document.querySelector(".badge").textContent = "SIMULATED REPLAY";
+  document.querySelector(".badge").textContent = "Simulated replay";
   const slider = document.createElement("input");
   slider.type = "range";
   slider.id = "seek";
