@@ -52,6 +52,7 @@
       <p id="reason"></p>
       <dl id="numbers"></dl>
       <p id="runner"></p>
+      <div id="wait" hidden><h3>If crews wait</h3><dl id="waits"></dl><small>Extra land burned within 6 hours, from the same forecast.</small></div>
       <div id="ask" hidden>
         <p>This plan is waiting for you.</p>
         <div class="row"><button id="approve" class="main">Approve</button><button id="reject">Reject</button></div>
@@ -76,11 +77,17 @@
   <h2 id="finding"></h2>
   <p id="method"></p>
   <div class="wide"><table id="summary"></table></div>
+  <h3>Time and effort per fire</h3>
+  <p id="effortNote"></p>
+  <div class="wide"><table id="effort"></table></div>
   <h3 id="chartTitle"></h3>
   <p class="row"><label>Test <select id="test"></select></label>
     <span class="key"><i class="cut"></i>Less burned with Fireline</span><span class="key"><i class="burning"></i>More burned with Fireline</span></p>
   <div id="chart"></div>
   <details><summary>Every fire as a table</summary><div class="wide"><table id="each"></table></div></details>
+  <h3>Checked against two real fires</h3>
+  <p id="realNote"></p>
+  <div id="real"></div>
   <h3>Where a new fire may start</h3>
   <p id="model"></p>
   <div class="wide"><table id="calibration"></table></div>

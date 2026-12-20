@@ -82,8 +82,6 @@ planner:
   check_turn_deg: 20.0   # wind variation for the confidence check only
   check_speed: 0.25
   advice_waits: [30, 60, 120]    # minutes, for "what if the crews start later"
-  enough_ha: 1.0         # fewer crews are enough if the forecast burns at most this much more,
-  enough_share: 0.05     # or this share more, whichever is larger
 
 demo:  # development maps only, never the test seeds
   crews: 6

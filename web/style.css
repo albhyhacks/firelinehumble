@@ -103,3 +103,5 @@ th:first-child{text-align:left}thead{background:var(--panel)}
 #ask:not([hidden]){padding-bottom:8px}
 #planTab[data-pending=true]{color:#ffbc62}
 .relief{aspect-ratio:1;cursor:grab;touch-action:none}.town{background:#a7b0b8}
+#wait{border-top:1px solid var(--rule);margin-top:14px}#wait h3{font-size:14px;margin:12px 0 8px}#waits{display:grid;grid-template-columns:auto 1fr;gap:6px 13px;align-items:center;margin:0 0 8px}#waits dt{font-size:15px}
+#real{display:flex;flex-wrap:wrap;gap:20px}#real figure{margin:0;width:min(384px,100%)}#real canvas{cursor:default;border-radius:6px}#real figcaption{margin-top:8px;font-size:13px;color:#c4d3d5}#realNote,#effortNote{max-width:83ch;color:#c4d3d5}

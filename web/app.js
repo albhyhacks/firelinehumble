@@ -338,6 +338,7 @@ function show() {
   }
   if (d && !safe) $("mode").textContent += " · " + d.choices_scored + " choices scored";
   $("ask").hidden = !state.pending;
+  waitCost();
   $("runner").hidden = state.pending; // it is in the list of other plans, and the buttons must fit
   if (state.pending) {
     $("options").replaceChildren(...state.options.map(o => new Option(`${o.text}, ${Math.round(o.forecast_ha)} ha`, o.name)));
@@ -347,6 +348,49 @@ function show() {
 }
 
 $("restart").onclick=()=>{if(state)send("scenario",{seed:state.seed})};
+let askedFor = "";
+async function waitCost() { // a few seconds of forecasts, so only once per decision and never in a recording
+  const d = state.decision, key = d && [state.seed, d.now, state.wind.from_deg, state.wind.speed].join();
+  const off = replay || !d || state.right.contained_at !== null || state.pending;
+  if (off || key !== askedFor) $("wait").hidden = true;
+  if (off || key === askedFor) return;
+  askedFor = key;
+  const reply = await fetch("/api/advice").catch(() => null), a = reply && reply.ok ? await reply.json() : null;
+  if (!a || !a.waits.length || key !== askedFor || state.pending) return;
+  $("waits").replaceChildren();
+  for (const w of a.waits) pair($("waits"), `${w.extra_ha < 0 ? "−" : "+"}${Math.abs(Math.round(w.extra_ha))} ha`, `${w.wait} minutes`);
+  $("wait").hidden = false;
+}
+
+async function realFires() {
+  const fires = replay ? [] : await (await fetch("/api/real_fires")).json();
+  if (!fires.length) { $("realNote").textContent = "No saved replay. Run python tools/replay_real_fires.py first."; return; }
+  const bad = fires.filter(f => !f.maps[0].right_size).length;
+  $("realNote").textContent = `No setting was changed for these. In ${bad} of ${fires.length} the real area lies outside what we simulate` + (bad ? ", so treat fire speeds and times in this app as too slow for extreme fires. " : ". ")
+    + "White outline: really burned. Shaded: our chance of burning. Both fires come from a record of large Portuguese fires, and firefighters were at work, which we leave out.";
+  $("real").replaceChildren(...fires.map(f => {
+    const m = f.maps[0], n = 64, size = 6, c = document.createElement("canvas"), box = document.createElement("figure"), text = document.createElement("figcaption");
+    c.width = c.height = n * size;
+    const g = c.getContext("2d"), burned = new Set(m.real), name = f.name.replace(/_/g, " ").replace(/\b[a-z]/g, x => x.toUpperCase());
+    text.textContent = `${name}, after ${hours(m.minutes)}: ${m.real_ha} ha really burned, we simulate ${m.simulated_ha} (${m.simulated_90_range.join(" to ")}). Overlap ${Math.round(100 * m.overlap)}%.`;
+    c.setAttribute("role", "img"); c.setAttribute("aria-label", text.textContent);
+    g.fillStyle = FUEL[2]; g.fillRect(0, 0, c.width, c.height);
+    m.chance.forEach((p, k) => { if (p) { g.fillStyle = `rgba(205,130,255,${.12 + .8 * p / 100})`; g.fillRect(k % n * size, Math.floor(k / n) * size, size, size); } });
+    g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath();
+    for (const k of burned) {
+      const x = k % n * size, y = Math.floor(k / n) * size;
+      if (!burned.has(k - n)) { g.moveTo(x, y); g.lineTo(x + size, y); }
+      if (!burned.has(k + n)) { g.moveTo(x, y + size); g.lineTo(x + size, y + size); }
+      if (!burned.has(k - 1)) { g.moveTo(x, y); g.lineTo(x, y + size); }
+      if (!burned.has(k + 1)) { g.moveTo(x + size, y); g.lineTo(x + size, y + size); }
+    }
+    g.stroke();
+    g.fillStyle = "#ff8147"; for (const k of f.start) g.fillRect(k % n * size, Math.floor(k / n) * size, size, size);
+    box.append(c, text);
+    return box;
+  }));
+}
+
 let windTouched = false;
 for (const id of ["from", "force"]) {
   $(id).addEventListener("input", () => { windTouched = true; windWords(); });
@@ -412,6 +456,12 @@ async function results() {
         return [t.title, a.mean_ha, b.mean_ha, `${a.mean_gain_ha} (${a.gain_95_range.join(" to ")})`, a.worst_tenth_ha, b.worst_tenth_ha, a.wins, a.losses, a.ties, `${a.contained} of ${t.fires}`, `${b.contained} of ${t.fires}`]; }));
     $("test").replaceChildren(...tests.map((t, k) => new Option(t.title, k)));
     $("test").onchange = () => chart(tests[$("test").value]);
+    $("effortNote").textContent = "Savings count only where the 95% range stays on one side of zero. Containment time uses the fires both sides contained.";
+    fill($("effort"), ["", "Measure", "Fireline", "Nearest", "Saved, 95% range", "Clear?"], tests.flatMap(t => (t.effort || []).map(e => {
+      const [low, high] = e.saved_95_range;
+      return [t.title, e.name, e.planner, e.nearest, `${low} to ${high}`, low > 0 ? "Fireline better" : high < 0 ? "Nearest better" : "No clear difference"];
+    })));
+    realFires();
   }
   chart(tests[$("test").value || 0]);
 }

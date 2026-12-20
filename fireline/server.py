@@ -18,6 +18,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import CONFIG, ai
+from .advice import waiting
+from .experiment import bootstrap
 from .planner import P, Planner, describe
 from .policies import nearest
 from .rollout import Forecast
@@ -156,6 +158,7 @@ class Hub:
     def __init__(self):
         self.lock, self.seq, self.pages, self.message = asyncio.Lock(), 0, set(), None
         self.session, self.woken = None, asyncio.Event()
+        self.advising, self.advice = asyncio.Lock(), {}
 
     async def change(self, work):
         """Run `work` on the session alone, then tell every page."""
@@ -290,6 +293,40 @@ async def set_plan(a: Answer):
     return {"seq": hub.seq}
 
 
+@app.get("/api/advice")
+async def advice():
+    """What waiting would cost at this moment. Takes a few seconds, so the page asks for it apart."""
+    async with hub.lock:
+        obs = hub.session.right.observe()
+        key = hub.session.seed, hub.session.right.now, obs.snap.wind_uv[-1].tolist()
+    async with hub.advising:
+        if hub.advice.get("key") != key:
+            hub.advice = {"key": key, "now": obs.now, "waits": await asyncio.to_thread(waiting, obs)}
+        return {k: v for k, v in hub.advice.items() if k != "key"}
+
+
+def effort(rows):
+    """Time, line and walking per fire, nearest against Fireline. Time only where both contained the fire."""
+    pairs = {}
+    for r in rows:
+        if r["policy"] in ("nearest", "planner"):
+            pairs.setdefault(r["seed"], {})[r["policy"]] = r
+    out = []
+    for name, column, scale in (("Containment time, min after the fire began", "contained_min", 1), ("Line cut, km", "cells_cut", 0.1), ("Walked by all crews, km", "distance_km", 1)):
+        both = [(float(p["nearest"][column]) * scale, float(p["planner"][column]) * scale) for p in pairs.values() if p["nearest"][column] and p["planner"][column]]
+        near, mine = zip(*both)
+        out.append({"name": name, "nearest": round(float(np.mean(near)), 2), "planner": round(float(np.mean(mine)), 2),
+                    "saved_95_range": bootstrap(np.subtract(near, mine)), "fires": len(both)})
+    return out
+
+
+@app.get("/api/real_fires")
+def real_fires():
+    """Two real fires against the simulator, as tools/replay_real_fires.py saved them."""
+    path = ROOT / "runs" / "real_fires.json"
+    return json.loads(path.read_text())["fires"] if path.exists() else []
+
+
 @app.get("/api/results")
 def results():
     """The saved test runs, exactly as the experiment wrote them."""
@@ -302,11 +339,11 @@ def results():
         summary = json.loads(path.read_text())
         fires = {}
         with open(path.with_suffix(".csv"), newline="") as f:
-            for row in csv.DictReader(f):
-                if row["died_early"] == "False":
-                    fires.setdefault(int(row["seed"]), {})[row["policy"]] = float(row["burned_ha"])
+            rows = [row for row in csv.DictReader(f) if row["died_early"] == "False"]
+        for row in rows:
+            fires.setdefault(int(row["seed"]), {})[row["policy"]] = float(row["burned_ha"])
         out.append({"title": title, "file": f"runs/{name}.csv", "seeds": summary["seeds"], "commit": summary["commit"],
-                    "fires": summary["fires"], "died_early": summary["died_early"], "policies": summary["policies"],
+                    "fires": summary["fires"], "died_early": summary["died_early"], "policies": summary["policies"], "effort": effort(rows),
                     "each": [{"seed": s, **v} for s, v in sorted(fires.items())]})
     return out
 

@@ -147,3 +147,20 @@ def test_ignition_score_is_served(client):
 def test_browser_never_keeps_an_old_page(client):
     for path in ("/", "/app.js", "/style.css", "/relief.js"):
         assert client.get(path).headers["cache-control"] == "no-cache", path
+
+
+def test_waiting_cost_is_served_once_per_moment(client):
+    a = client.get("/api/advice").json()
+    assert [w["wait"] for w in a["waits"]] == [30, 60, 120] and a["now"] == 120
+    start = time.perf_counter()
+    assert client.get("/api/advice").json() == a
+    assert time.perf_counter() - start < 0.2
+
+
+def test_effort_and_real_fires_are_shown_good_or_bad(client):
+    gate = client.get("/api/results").json()[0]
+    assert [e["fires"] for e in gate["effort"]] == [64, 65, 65]
+    assert gate["effort"][0]["planner"] == pytest.approx(303, abs=1)
+    fires = client.get("/api/real_fires").json()
+    assert {f["name"] for f in fires} == {"monchique_2018", "vila_real_2022"}
+    assert all(len(f["maps"][0]["chance"]) == 4096 and "right_size" in f["maps"][0] for f in fires)
