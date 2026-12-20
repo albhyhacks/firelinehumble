@@ -27,6 +27,7 @@
     </fieldset>
     <label class="check"><input id="auto" type="checkbox" checked> Auto approve</label>
     <label>Layer <select id="risk"><option value="">Fire only</option><option value="risk">Chance of burning</option><option value="vulnerable">Vulnerable areas</option><option value="new_fire">New fire risk</option></select></label>
+    <label class="check"><input id="relief" type="checkbox" autocomplete="off"> 3D view</label>
   </div>
 
   <div class="strip"><strong>Same fire · Same crews</strong><span id="cellInfo">Select a cell on either map</span><button id="minus" aria-label="Zoom out">−</button><button id="fit">Full map</button><button id="plus" aria-label="Zoom in">+</button></div>
@@ -63,8 +64,9 @@
   <div class="timeline"><span id="runState">Connecting</span><progress id="elapsed" aria-label="Simulation progress"></progress><span id="end"></span></div>
   <ul class="legend">
     <li><i class="burning"></i>Burning</li><li><i class="char"></i>Burned out</li><li><i class="cut"></i>Line cut</li>
-    <li><i class="plan"></i>Line planned</li><li><i class="crew"></i>Crew</li><li><i class="water"></i>Non-burnable</li>
+    <li><i class="plan"></i>Line planned</li><li><i class="crew"></i>Crew</li><li><i class="water"></i>Water</li><li id="townKey" hidden><i class="town"></i>Town or bare ground</li>
     <li id="riskKey" hidden><i class="risk"></i><span id="riskText"></span></li>
+    <li class="note" id="reliefKey" hidden>Heights are drawn 1.5 times taller. Drag a map to turn it.</li>
     <li class="note" id="source"></li>
   </ul>
   <p id="warnings" hidden></p>
@@ -85,6 +87,7 @@
 </main>
 <p id="status" role="status">Starting local model…</p>
 <div id="tip" hidden></div>
+<script src="relief.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

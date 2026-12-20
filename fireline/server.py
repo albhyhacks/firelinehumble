@@ -1,10 +1,13 @@
 """Demo server: python -m fireline.server, then open http://127.0.0.1:8000
 
+Another port: python -m fireline.server 8001
+
 One shared session. Commands come in over REST, numbered state updates go out over a WebSocket.
 """
 import asyncio
 import csv
 import json
+import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
@@ -25,6 +28,7 @@ from .world import END, World
 ROOT = Path(__file__).parent.parent
 DEMO = CONFIG["demo"]
 NAMES = {s["seed"]: s["name"] for s in DEMO["scenarios"]}
+TOWN = 6  # drawn as town or bare ground: cannot burn, but crews can cross it
 MAPS = {}  # imported maps in data/, numbered -1, -2 and so on
 for k, path in enumerate(sorted((ROOT / "data").glob("*.npz"))):
     MAPS[-1 - k], NAMES[-1 - k] = path, f"Imported map: {path.stem.replace('_', ' ')}"
@@ -141,8 +145,9 @@ class Session:
     def map(self):
         s = self.snap
         return {"seed": self.seed, "size": len(s.fuel), "elevation": np.rint(s.elevation).astype(int).ravel().tolist(),
-                "fuel": np.where(s.burnable, s.fuel, 0).ravel().tolist(), "ignition": s.ignition.tolist(),
-                "burn_min": [f["burn_min"] for _, f in sorted(CONFIG["fuels"].items())], "labels": s.labels, "warnings": self.warnings}
+                "fuel": np.where(s.burnable, s.fuel, np.where(s.blocked, 0, TOWN)).ravel().tolist(), "ignition": s.ignition.tolist(),
+                "burn_min": [f["burn_min"] for _, f in sorted(CONFIG["fuels"].items())], "labels": s.labels, "warnings": self.warnings,
+                "note": next((x["note"] for x in DEMO["scenarios"] if x["seed"] == self.seed and "note" in x), s.about)}
 
 
 class Hub:
@@ -321,5 +326,6 @@ app.mount("/", StaticFiles(directory=ROOT / "web", html=True))
 
 if __name__ == "__main__":
     import uvicorn
-    print("Fireline demo: http://127.0.0.1:8000")
-    uvicorn.run(app, host="127.0.0.1", port=8000, log_level="warning")
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+    print(f"Fireline demo: http://127.0.0.1:{port} (give it a few seconds to start, Ctrl+C stops it)", flush=True)
+    uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")

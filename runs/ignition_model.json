@@ -1,66 +1,79 @@
 {
- "labels": "synthetic only",
+ "labels": "VIIRS satellite detections, first one of each fire",
+ "region": "around the Nilgiris",
  "years": {
   "train": [
    2012,
-   2019
-  ],
-  "check": [
-   2020,
    2021
   ],
-  "test": [
+  "check": [
    2022,
    2023
+  ],
+  "test": [
+   2024,
+   2025
   ]
  },
  "split": "by whole year",
  "size": {
   "max_leaf_nodes": 4,
-  "max_iter": 150
+  "max_iter": 60
  },
- "test_detections": 410,
- "average_precision": 0.004731620231392583,
- "logistic_average_precision": 0.0027088466997010293,
- "detected_share": 0.00028657100320819733,
- "predicted_share": 0.00024131420195062534,
- "detections_in_top_5_percent": 0.348780487804878,
+ "train_detections": 1578,
+ "test_detections": 386,
+ "cell_days_per_detection": 50.0,
+ "guessing": 0.0196,
+ "average_precision": 0.0492,
+ "average_precision_95_range": [
+  0.0341,
+  0.0693
+ ],
+ "simple_average_precision": 0.0422,
+ "gain_over_simple_95_range": [
+  0.0012,
+  0.0128
+ ],
+ "caught_in_riskiest_5_percent": 0.187,
+ "simple_caught_in_riskiest_5_percent": 0.15,
+ "predicted_per_million": 1.52,
+ "detected_per_million": 2.29,
  "calibration": [
   {
    "group": "Lowest 50%",
-   "predicted": 6.70710640403981e-05,
-   "detected": 6.29067093500339e-05,
-   "detections": 45
+   "predicted_per_million": 0.72,
+   "detected_per_million": 0.99,
+   "detections": 85
   },
   {
    "group": "From 50% to 80%",
-   "predicted": 0.0002005418433149681,
-   "detected": 0.00020269939679455368,
-   "detections": 87
+   "predicted_per_million": 1.34,
+   "detected_per_million": 2.26,
+   "detections": 112
   },
   {
    "group": "From 80% to 90%",
-   "predicted": 0.00039323881799536975,
-   "detected": 0.0005591277606933184,
-   "detections": 80
+   "predicted_per_million": 2.27,
+   "detected_per_million": 3.96,
+   "detections": 64
   },
   {
    "group": "From 90% to 95%",
-   "predicted": 0.0006314023054526502,
-   "detected": 0.0007688544069336689,
-   "detections": 55
+   "predicted_per_million": 3.46,
+   "detected_per_million": 6.49,
+   "detections": 53
   },
   {
    "group": "From 95% to 99%",
-   "predicted": 0.0011452174090420615,
-   "detected": 0.0017650862445605633,
-   "detections": 101
+   "predicted_per_million": 6.29,
+   "detected_per_million": 8.4,
+   "detections": 55
   },
   {
    "group": "Highest 1%",
-   "predicted": 0.003088623743959253,
-   "detected": 0.002932551319648094,
-   "detections": 42
+   "predicted_per_million": 11.64,
+   "detected_per_million": 9.48,
+   "detections": 17
   }
  ]
 }

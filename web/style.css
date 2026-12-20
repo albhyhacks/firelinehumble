@@ -102,3 +102,5 @@ th:first-child{text-align:left}thead{background:var(--panel)}
 }
 #ask:not([hidden]){padding-bottom:8px}
 #planTab[data-pending=true]{color:#ffbc62}
+.town{background:#77736c}
+.relief{aspect-ratio:1;cursor:grab;touch-action:none}

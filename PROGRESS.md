@@ -4,10 +4,11 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 ## Now
 
-- **Current module:** 6 - Win the room, in progress. One session is already on it: do not start it twice
-- **Last finished task:** 5.6 self-correction tried and dropped
-- **Next step:** 6.1 demo fire. Open from Module 5: 5.3 and 5.7 need the team
-- **Tests:** 141 passed (4 timing checks run alone)
+- **Current module:** 6 - Win the room
+- **Last finished task:** 5.3 and 5.7, so Module 5 is done
+- **Next step:** 6.1: rerun `fireline/demo.py`, then commit it with its test. The uncommitted
+  `runs/demo_fire.json` was made with the old ignition model
+- **Tests:** 159 passed, without the uncommitted `tests/test_demo.py`
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
 ## Modules
@@ -18,7 +19,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 | 2 | Crews and fair testing | Done | All checks pass; nearest 33.8 ha vs none 57.1 ha on dev fires |
 | 3 | Planner | Done | Gate: PASSED. 12.4 vs 16.0 ha, worst tenth 38.7 vs 58.4 ha |
 | 4 | Demo screen | Done | All checks pass; new plan about 0.8 s after a wind change (limit 3 s); full run with no network |
-| 5 | Data and AI | Done except 5.3, 5.7 | Gate (self-correction): FAILED, dropped. Ignition model beats a simple one on held-out synthetic years |
+| 5 | Data and AI | Done | Gate (self-correction): FAILED, dropped. Ignition model: 0.0492 vs 0.0422 for a simple one on real held-out fires |
 | 6 | Win the room | In progress | |
 
 Status is one of: Not started, In progress, Done, Cut.
@@ -40,9 +41,17 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-19 | 3 | 6 crews, double speed: planner vs nearest | 1000-1099, 65 compared | mean 8.17 vs 8.75 ha (gain 95% range 0.25 to 0.97); worst tenth 22.71 vs 25.14; 17 wins, 5 losses, 43 ties | runs/test_double_speed.csv, .json |
 | 2026-12-19 | 4 | New plan on screen after a wind change | dev maps 21, 72, 8 | 0.80 to 0.83 s in the browser, 0.75 to 1.02 s at the server | runs/module4_browser.txt, module4_timing.txt |
 | 2026-12-19 | 4 | Whole run with no network | dev map 21 | played to 12 h in a container without network | runs/module4_offline.txt |
-| 2026-12-20 | 5 | Ignition model, average precision | synthetic years 2022-2023 | 0.0047; simple model 0.0027; guessing 0.0003 | runs/ignition_model.json |
+| 2026-12-20 | 5 | Ignition model on synthetic fires | synthetic years | WITHDRAWN: 0.0047 vs 0.0027 was noise. Without map 29 in training it lost, 0.0020 vs 0.0042 | none |
+| 2026-12-20 | 5 | Ignition model on real detections, average precision | 2024-2025, 386 fires | 0.0492 (0.0341 to 0.0693); simple model 0.0422; guessing 0.0196; gain over simple 0.0012 to 0.0128 | runs/ignition_model.json |
+| 2026-12-20 | 5 | Same, fires in the riskiest 5% of places and days | same | 19%; simple model 15%. Per million cells a day: predicted 1.52, detected 2.29 | same |
 | 2026-12-20 | 5 | Self-correcting planner vs planner, hidden fuel speeds 0.5x to 2x | dev 0-99, 69 compared | 18.9 vs 19.7 ha, gain 95% range -1.38 to 4.07; 10 wins, 11 losses | runs/dev_learning.csv, .json |
 | 2026-12-20 | 5 | Crews caught by fire in those worlds | same | planner 33, self-correcting 30, nearest 50 | runs/dev_learning.json |
+| 2026-12-20 | 5 | LOSS on the Ooty map, 6 crews: planner vs nearest | 0-99, 80 compared | 5.56 vs 5.36 ha (gain 95% range -0.41 to -0.01); 8 wins, 14 losses, 58 ties; both contained all 80 | runs/ooty.csv, .json |
+| 2026-12-20 | 5 | Ooty again, other fires: planner vs nearest | 100-199, 82 compared | 5.67 vs 5.68 ha, a tie. Both Ooty runs together: gain -0.09 (95% range -0.22 to 0.04) | runs/ooty_harder.json |
+| 2026-12-20 | 5 | Ooty, 3 crews; windiest day (5.5 m/s); both | same fires | 7.38 vs 7.82 (0.09 to 0.84); 5.60 vs 6.22 (0.17 to 1.2); 6.80 vs 7.46 ha (-0.06 to 1.5, not clear) | runs/ooty_harder.json |
+| 2026-12-20 | 5 | More cautious planner (leave direct attack only for a clear gain), 3 versions | dev 0-99, 69 compared | WORSE: 17.0 to 17.8 vs 15.0 ha now. Dropped | runs/dev_cautious_planner.json |
+| 2026-12-20 | 5 | Map packages of Cell2Fire (outside project, real forests), settings only | 4, then 3 unseen | first try: fire start silently wrong in 2 of 4. Fixed, then 3 of 3 right | not in git, see Decisions |
+| 2026-12-20 | 5 | Five blind messy packages | script, hidden random choices | 5 of 5 match their answers at the first try | tests/test_messy.py |
 
 ## Test seed log
 
@@ -83,13 +92,20 @@ Every use of seeds 1000 and above, with the reason.
 - Self-correction dropped by the rule set before the run (95% range had to be above zero). Code is in commit fb3a2d0.
 - Crew safety relies on believed fuel speeds. When fuels burn faster than believed, crews do get caught.
 - GeoTIFFs use a small reader of our own, checked against files from tifffile. Positions checked against pyproj.
-- The ignition model has synthetic labels only. Cells under cloud are left out, undetected ones count as unlabelled.
+- The ignition model learns from VIIRS detections 2012-2021, is sized and calibrated on 2022-2023 and scored on 2024-2025.
+  The score was read twice: the first run had a calibration bug (levels 15 times too high), the ranking did not change.
+- Importer checked against 13 plausible file shapes: 12 were refused, among them other cell sizes, which 5.1 had claimed.
+  All are read now. Decimal commas with three digits were read as thousands, fixed.
+- The pinned package versions need Python 3.12 or newer.
 - pandas, scikit-learn and joblib (comes with it) are now installed.
 
 ## Blockers
 
-- 5.3: five messy files from a teammate. So far only tested on files made here, so "unfamiliar file" stays unticked.
-- 5.7: no Nilgiris data files exist yet, only the download plan (PDF).
+- 5.3 was not done by a teammate: the same author wrote the importer and the file maker, so only the choices were hidden.
+  So real outside files were tried too (github.com/cell2fire/Cell2Fire, data/*/Fire1, Fire2, Harvest40x40; not copied here).
+  Organisers' own format is still unknown. Excel and NetCDF files must be saved as CSV, GeoTIFF or NPZ first.
+- Ooty map: real ground, invented fire and crews, placed by rules fixed before any run. Wind there is 2 m/s, from a 25 km weather
+  model cell, so fires stay small and simple dispatch is enough. Not tuned afterwards.
 - Waiting on organisers: definition of "contained"; whether open-source libraries and AI coding tools are allowed;
   data column names.
 
@@ -97,9 +113,7 @@ Every use of seeds 1000 and above, with the reason.
 
 One line per session: date, tasks done, what to do next.
 
-- 2026-12-19: Module 1 done (1.1-1.6). Next: Module 2.
-- 2026-12-19: Module 2 done (2.1-2.5). Next: Module 3.
-- 2026-12-19: Module 3 done, gate passed. Next: Module 4.
-- 2026-12-19: Module 4 done. Next: Module 5.
-- 2026-12-20: Module 5 done except 5.3 and 5.7. Next: Module 6.
+- 2026-12-19: Modules 1 to 4 done, gate passed. Next: Module 5.
 - 2026-12-20: Rechecked Module 5, 141 tests pass, importer help path fixed. 5.3 and 5.7 still wait on team files.
+- 2026-12-20: Real Nilgiris data downloaded, ignition model retrained, importer gaps closed, 3D view works. Next: Ooty map.
+- 2026-12-20: Module 5 done (5.3, 5.7), then its two weak points studied. Next: 6.1.

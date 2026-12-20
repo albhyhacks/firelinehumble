@@ -1,0 +1,111 @@
+{
+ "map": "data/ooty.npz",
+ "seeds": "100-199",
+ "windy_peak_m_s": 5.49,
+ "cases": [
+  {
+   "wind": "as imported",
+   "crews": 6,
+   "fires": 82,
+   "no_action_ha": 32.27,
+   "nearest_ha": 5.68,
+   "fireline_ha": 5.67,
+   "gain_95_range": [
+    -0.13,
+    0.17
+   ],
+   "wins": 8,
+   "losses": 10,
+   "worst_tenth_nearest_fireline": [
+    10.89,
+    10.67
+   ],
+   "contained_nearest_fireline": [
+    82,
+    82
+   ],
+   "crews_caught_nearest_fireline": [
+    0,
+    0
+   ]
+  },
+  {
+   "wind": "as imported",
+   "crews": 3,
+   "fires": 82,
+   "no_action_ha": 32.27,
+   "nearest_ha": 7.82,
+   "fireline_ha": 7.38,
+   "gain_95_range": [
+    0.09,
+    0.84
+   ],
+   "wins": 23,
+   "losses": 14,
+   "worst_tenth_nearest_fireline": [
+    15.33,
+    14.89
+   ],
+   "contained_nearest_fireline": [
+    82,
+    82
+   ],
+   "crews_caught_nearest_fireline": [
+    0,
+    0
+   ]
+  },
+  {
+   "wind": "windiest day",
+   "crews": 6,
+   "fires": 82,
+   "no_action_ha": 26.91,
+   "nearest_ha": 6.22,
+   "fireline_ha": 5.6,
+   "gain_95_range": [
+    0.17,
+    1.2
+   ],
+   "wins": 16,
+   "losses": 5,
+   "worst_tenth_nearest_fireline": [
+    16.56,
+    12.0
+   ],
+   "contained_nearest_fireline": [
+    82,
+    82
+   ],
+   "crews_caught_nearest_fireline": [
+    0,
+    0
+   ]
+  },
+  {
+   "wind": "windiest day",
+   "crews": 3,
+   "fires": 82,
+   "no_action_ha": 26.91,
+   "nearest_ha": 7.46,
+   "fireline_ha": 6.8,
+   "gain_95_range": [
+    -0.06,
+    1.5
+   ],
+   "wins": 26,
+   "losses": 17,
+   "worst_tenth_nearest_fireline": [
+    20.22,
+    17.11
+   ],
+   "contained_nearest_fireline": [
+    81,
+    82
+   ],
+   "crews_caught_nearest_fireline": [
+    0,
+    0
+   ]
+  }
+ ]
+}

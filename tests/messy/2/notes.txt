@@ -1,0 +1,5 @@
+Data package
+Cells are 100 m, counted from 1; the first row is the north edge.
+Vegetation codes: 80 = water, 30 = grass, 20 = shrub, 11 = dry forest, 12 = plantation, 13 = shola (evergreen)
+Heights in metres, vegetation cover as percent, fuel moisture as fraction.
+Wind in mph, direction is where it blows from. Fire starts 2024-03-10 06:00 UTC. Dates are day first.

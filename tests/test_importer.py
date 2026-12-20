@@ -50,7 +50,7 @@ def test_utm_matches_pyproj():
         assert to_utm(lon, lat, 43) == pytest.approx((x, y), abs=0.01)
 
 
-@pytest.mark.parametrize("name", ["dem_raw", "dem_deflate", "dem_lzw"])
+@pytest.mark.parametrize("name", ["dem_raw", "dem_deflate", "dem_lzw", "dem_predictor3"])
 def test_geotiff_reader_matches_tifffile(name):
     a, x, y, sx, sy, epsg = read_geotiff(DATA / f"{name}.tif")
     want = np.load(DATA / "dem_expected.npy").astype(float)
@@ -63,7 +63,165 @@ def test_geotiff_with_tiles_lzw_and_predictor():
     np.testing.assert_array_equal(read_geotiff(DATA / "cover_lonlat.tif")[0], np.load(DATA / "cover_expected.npy"))
 
 
-# ---------- five messy inputs (my own; the plan also wants five from a teammate)
+def test_labels_weather_and_credits_come_from_the_settings(tmp_path):
+    cells(tmp_path)
+    day = {"temp_c": 24.5, "humidity": 31.0, "dry_days": 40, "height_m": 2100}
+    give = {"label": "synthetic", "units": [[1, 2]], "ignition": [[30, 30]], "about": "Heights (c) Somebody",
+            "files": [one("cells.csv", columns=COLUMNS, label="observed")]}
+    snap, report = load_outside(settings(tmp_path, weather=day, **give))
+    assert snap.weather == day and snap.about == "Heights (c) Somebody" and not said(report, "default", "weather")
+    assert {snap.labels[k] for k in ("elevation", "fuel", "density", "moisture", "blocked")} == {"observed"}
+    assert {snap.labels[k] for k in ("units", "ignition", "value", "wind_uv")} == {"synthetic"}
+    assert said(load_outside(settings(tmp_path, **give))[1], "default", "weather", "no weather")
+    for wrong, words in (({"weather": 5}, "weather"), ({"weather": {"temp": 5}}, "unknown setting 'temp'"),
+                         ({"weather": {"temp_c": 24}}, "weather: needs exactly"), ({"weather": {**day, "temp_c": "hot"}}, "temp_c must be"),
+                         ({"weather": {**day, "humidity": 310}}, "humidity must be"),
+                         ({"files": [one("cells.csv", columns=COLUMNS, label="guess")]}, "label must be")):
+        with pytest.raises(ValueError, match=words):
+            load_outside(settings(tmp_path, **{**give, **wrong}))
+
+
+# ---------- shapes of file that organisers could plausibly hand out
+
+ELEV = {"elevation": {"column": "elev", "unit": "m"}}
+BARE = {"elevation": {"column": "value", "unit": "m"}}
+LONG = [f"{r},{c},{M.elevation[r, c]:.1f}" for r in range(64) for c in range(64)]
+
+
+def height_files(folder):
+    """name of the shape -> (file settings, grid settings). Each one holds the heights of map M."""
+    z, put = np.round(M.elevation, 1), lambda name, text, **how: (folder / name).write_text(text, **how)
+    np.savetxt(folder / "bare.txt", z)
+    np.savetxt(folder / "bare.csv", z, delimiter=";", fmt="%.1f")
+    put("named.csv", "," + ",".join(map(str, range(64))) + "\n" + "\n".join(f"{r}," + ",".join(map(str, z[r])) for r in range(64)))
+    put("letters.csv", ",".join(f"c{c}" for c in range(64)) + "\n" + "\n".join(",".join(map(str, z[r])) for r in range(64)))
+    put("title.csv", "Terrain export\nversion 2, made in March\n\nrow,col,elev\n" + "\n".join(LONG))
+    put("excel.csv", "row,col,elev\n" + "\n".join(LONG), encoding="utf-16")
+    put("number.csv", "cell,elev\n" + "\n".join(f"{64 * r + c},{z[r, c]}" for r in range(64) for c in range(64)))
+    put("code.csv", "cell,elev\n" + "\n".join(f"R{r + 1:02}C{c + 1:02},{z[r, c]}" for r in range(64) for c in range(64)))
+    put("nested.json", json.dumps({"cells": [{"at": {"x": c, "y": r}, "terrain": {"z": z[r, c]}} for r in range(64) for c in range(64)]}))
+    put("keyed.json", json.dumps({f"{r},{c}": {"elev": z[r, c]} for r in range(64) for c in range(64)}))
+    put("grids.json", json.dumps({"elev": z.tolist(), "other": z.tolist()}))
+    np.save(folder / "one.npy", z)
+    np.savez(folder / "fine.npz", elev=np.kron(z, np.ones((2, 2))))
+    grid = {"layout": "grid", "columns": BARE}
+    return {"plain numbers, spaces": (one("bare.txt", **grid), {}), "plain numbers, semicolons": (one("bare.csv", **grid), {}),
+            "grid with counted edges": (one("named.csv", **grid), {}), "grid with column names": (one("letters.csv", **grid), {}),
+            "titles above the header": (one("title.csv", columns=ELEV, skip_lines=3), {}), "utf-16": (one("excel.csv", columns=ELEV), {}),
+            "running cell number": (one("number.csv", columns={**ELEV, "cell": "cell"}), {}),
+            "cell code from 1": (one("code.csv", columns={**ELEV, "cell": "cell"}), {"first_index": 1}),
+            "nested json": (one("nested.json", records="cells", columns={"row": "at.y", "col": "at.x", "elevation": {"column": "terrain.z", "unit": "m"}}), {}),
+            "json named by cell": (one("keyed.json", columns={**ELEV, "cell": "key"}), {}),
+            "json of grids": (one("grids.json", columns=ELEV), {}), "npy": (one("one.npy", columns=BARE), {}),
+            "50 m cells": (one("fine.npz", columns=ELEV, grid={"cell_m": 50}), {})}
+
+
+def test_every_plausible_shape_gives_the_same_heights(tmp_path):
+    for shape, (f, grid) in height_files(tmp_path).items():
+        snap, report = load_outside(settings(tmp_path, files=[f], grid=grid))
+        assert np.abs(snap.elevation - M.elevation).max() < 0.06, shape
+        assert not said(report, "wrong") and not said(report, "empty cells") and not said(report, "nothing burns around"), shape
+
+
+def test_bigger_cells_and_a_smaller_area(tmp_path):
+    np.savez(tmp_path / "a.npz", z=M.elevation[::4, ::4])
+    f = one("a.npz", columns={"elevation": {"column": "z", "unit": "m"}})
+    for south in (False, True):
+        snap, report = load_outside(settings(tmp_path, files=[f], grid={"cell_m": 400, "first_row": "south" if south else "north"}))
+        want = np.kron(M.elevation[::4, ::4], np.ones((4, 4)))
+        np.testing.assert_allclose(snap.elevation, want[::-1] if south else want)
+    snap, report = load_outside(settings(tmp_path, files=[f]))  # the same file as 16 x 16 of our cells
+    assert snap.burnable[:16, :16].all() and snap.burnable.sum() == 256
+    assert said(report, "default", "map", "16 x 16 of the 64 x 64")
+    np.savez(tmp_path / "a.npz", z=np.pad(M.elevation, ((10, 26), (20, 16))))  # bigger than our map: pick the part
+    snap, _ = load_outside(settings(tmp_path, files=[f], grid={"first_index": [10, 20]}))
+    np.testing.assert_allclose(snap.elevation, M.elevation)
+
+
+def test_single_values_and_points_in_json(tmp_path):
+    everything = {"wind": {"speed": 6, "direction": "East"}, "ignition": {"row": 30, "col": 31},
+                  "crews": [{"id": "a", "pos": [3, 4]}, {"id": "b", "pos": [5, 6]}],
+                  "features": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [76.7, 11.41]}}]}
+    (tmp_path / "all.json").write_text(json.dumps(everything))
+    cells(tmp_path)
+    parts = [one("cells.csv", columns=COLUMNS), one("all.json", records="crews", holds="units", columns={"id": "id", "row": "pos.0", "col": "pos.1"}),
+             one("all.json", records="wind", holds="wind", columns={"speed": {"column": "speed", "unit": "m/s"}, "direction": "direction"})]
+    point = one("all.json", records="features", holds="ignition", coordinates="lonlat",
+                columns={"lon": "geometry.coordinates.0", "lat": "geometry.coordinates.1"})
+    for fire, want in ((one("all.json", records="ignition", holds="ignition"), [30, 31]), (point, [32, 31])):
+        snap, report = load_outside(settings(tmp_path, files=[*parts, fire], grid=UTM))
+        assert snap.ignition.tolist() == [want] and [(u["id"], u["row"], u["col"]) for u in snap.units] == [("a", 3, 4), ("b", 5, 6)]
+        np.testing.assert_allclose(snap.wind_uv, [[-6, 0]], atol=1e-9)
+        assert said(report, "assumed", "wind", "held for the whole run")
+
+
+def test_esri_text_grid_by_position_and_by_coordinates(tmp_path):
+    big = np.pad(np.round(M.elevation, 1), ((10, 26), (20, 16)), constant_values=-9999)
+    text = "\n".join(" ".join(map(str, r)) for r in big)
+    head = "ncols 100\nNROWS 100\nxllcorner 680300\nyllcorner 1256100\ncellsize 100\nNODATA_value -9999\n"
+    (tmp_path / "a.asc").write_text(head + text)
+    f = one("a.asc", columns=BARE)
+    for grid in ({"first_index": [10, 20]}, UTM):
+        snap, report = load_outside(settings(tmp_path, files=[f], grid=grid))
+        assert np.abs(snap.elevation - M.elevation).max() < 0.06 and not said(report, "empty cells")
+    (tmp_path / "a.asc").write_text("ncols 16\nnrows 16\ncellsize 400\n" + "\n".join(" ".join(map(str, r)) for r in M.elevation[::4, ::4]))
+    snap, _ = load_outside(settings(tmp_path, files=[f]))
+    np.testing.assert_allclose(snap.elevation, np.kron(M.elevation[::4, ::4], np.ones((4, 4))))
+    for bad, words in (("ncols 3\nnrows 3\n1 2 3 4", "header says 3 x 3"), ("1 2 3", "begin with ncols"), ("ncols 2\nncols 2\nnrows 1\n5 6", "given twice"), ("ncols 2", "begin with ncols"),
+                       ("ncols 2\nnrows 1", "header says"), ("ncols 2\nnrows 1\n5 x", "cannot read")):
+        (tmp_path / "a.asc").write_text(bad)
+        with pytest.raises(ImportProblem, match=words):
+            load_outside(settings(tmp_path, files=[f]))
+
+
+def test_fire_start_numbered_on_a_bigger_map(tmp_path):
+    """Found with files from another project: cells numbered from 1 on a 75-wide map, of which ours is a part."""
+    cells(tmp_path)
+    (tmp_path / "start.csv").write_text("Year,Ncell\n1,4138\n")
+    fire = one("start.csv", holds="ignition", columns={"cell": "Ncell"}, grid={"cols": 75, "first_cell": 1, "first_index": [13, 0]})
+    snap, _ = load_outside(settings(tmp_path, files=[one("cells.csv", columns=COLUMNS), fire]))
+    assert snap.ignition.tolist() == [[42, 12]]
+
+
+def test_one_map_out_of_a_stack(tmp_path):
+    np.savez(tmp_path / "cube.npz", static=np.stack([M.moisture, M.elevation], axis=-1), hourly=np.stack([[M.elevation, M.moisture]] * 3))
+    z = lambda name: {"elevation": {"column": name, "unit": "m"}}
+    for name, pick in (("static", ["all", "all", 1]), ("hourly", [2, 0, "all", "all"])):
+        snap, _ = load_outside(settings(tmp_path, files=[one("cube.npz", columns=z(name), pick=pick)]))
+        np.testing.assert_allclose(snap.elevation, M.elevation)
+    for extra, words in (({}, "pick"), ({"pick": ["all", "all", 9]}, "outside the array"), ({"pick": "all"}, "two directions")):
+        with pytest.raises(ImportProblem, match=words):
+            load_outside(settings(tmp_path, files=[one("cube.npz", columns=z("static"), **extra)]))
+
+
+def test_wind_written_in_every_cell_is_averaged_only_when_asked(tmp_path):
+    rows = [f"{r},{c},{4 + 2 * (c % 2)},90" for r in range(64) for c in range(64)]
+    cells(tmp_path, rows=rows, head="row,col,speed,dir")
+    f = one("cells.csv", holds="wind", columns={"speed": {"column": "speed", "unit": "m/s"}, "direction": "dir"})
+    with pytest.raises(ImportProblem, match="average: true"):
+        load_outside(settings(tmp_path, files=[f]))
+    snap, report = load_outside(settings(tmp_path, files=[{**f, "average": True}]))
+    np.testing.assert_allclose(snap.wind_uv, [[-5, 0]], atol=1e-9)
+    assert said(report, "assumed", "wind", "average of 4096 rows")
+
+
+def test_decimal_commas_with_three_digits_are_not_thousands(tmp_path):
+    rows = [f"{r};{c};{M.elevation[r, c]:.3f};{M.moisture[r, c]:.3f}".replace(".", ",") for r in range(64) for c in range(64)]
+    cells(tmp_path, rows=rows, head="row;col;elev;moist")
+    snap, _ = load_outside(settings(tmp_path, files=[one("cells.csv", columns={k: COLUMNS[k] for k in ("elevation", "moisture")})]))
+    assert np.abs(snap.elevation - M.elevation).max() < 0.001 and np.abs(snap.moisture - M.moisture).max() < 0.001
+    cells(tmp_path, rows=['0,0,"1,850"', '0,1,"2,010"'], head="row,col,elev")
+    assert load_outside(settings(tmp_path, files=[one("cells.csv", columns=ELEV)]))[0].elevation[0, :2].tolist() == [1850, 2010]
+
+
+def test_a_crew_on_water_is_moved_to_land(tmp_path):
+    rows = [f"{r},{c},{0 if c < 10 else 1}" for r in range(64) for c in range(64)]
+    cells(tmp_path, rows=rows, head="row,col,fuel")
+    snap, report = load_outside(settings(tmp_path, files=[one("cells.csv", columns={"fuel": "fuel"})], units=[[20, 5], [20, 30]]))
+    assert [(u["row"], u["col"]) for u in snap.units] == [(20, 10), (20, 30)] and said(report, "fixed", "units", "moved to (20, 10)")
+
+
+# ---------- five messy inputs (my own; the plan also wants five made blind)
 
 def test_messy_1_mixed_units_duplicates_and_gaps(tmp_path):
     rows = cells(tmp_path)
@@ -270,3 +428,9 @@ def test_command_saves_map_and_report(tmp_path, capsys):
     assert "WARNING" in capsys.readouterr().out
     main(["--peek", str(tmp_path / "cells.csv")])
     assert "Columns: row, col, elev" in capsys.readouterr().out
+    (tmp_path / "all.json").write_text(json.dumps({"cells": [{"veg": "grass"}] * 30, "wind": {"speed": 3}, "version": 2}))
+    main(["--peek", str(tmp_path / "all.json")])
+    out = capsys.readouterr().out
+    assert "cells: list of 30" in out and "wind: has speed" in out and "version: 2" in out
+    main(["--peek", str(tmp_path / "all.json"), "--records", "cells"])
+    assert "veg holds only: grass (30)" in capsys.readouterr().out

@@ -1,0 +1,324 @@
+{
+ "seeds": "0-99",
+ "map": "data/ooty.npz",
+ "crews": 6,
+ "crew_speed": 1.0,
+ "commit": "46d6986-dirty",
+ "config": {
+  "grid": {
+   "size": 64,
+   "cell_m": 100.0,
+   "step_min": 10
+  },
+  "fuels": {
+   "0": {
+    "name": "non-burnable",
+    "base": 0.0,
+    "p": 0.0,
+    "burn_min": 0
+   },
+   "1": {
+    "name": "grass",
+    "base": 2.0,
+    "p": 0.475,
+    "burn_min": 30
+   },
+   "2": {
+    "name": "shrub",
+    "base": 2.3,
+    "p": 0.375,
+    "burn_min": 60
+   },
+   "3": {
+    "name": "dry forest",
+    "base": 2.3,
+    "p": 0.3,
+    "burn_min": 120
+   },
+   "4": {
+    "name": "plantation",
+    "base": 3.3,
+    "p": 0.35,
+    "burn_min": 120
+   },
+   "5": {
+    "name": "shola",
+    "base": 1.0,
+    "p": 0.25,
+    "burn_min": 120
+   }
+  },
+  "spread": {
+   "wind_coef": 0.1783,
+   "slope_coef": 3.533,
+   "slope_power": 1.2,
+   "factor_min": 0.01,
+   "factor_max": 10.0,
+   "speed_min": 0.01,
+   "speed_max": 100.0,
+   "moisture_extinction": 0.3,
+   "damp_1": -2.59,
+   "damp_2": 5.11,
+   "damp_3": -3.52,
+   "gain_min": 0.3,
+   "gain_max": 3.0
+  },
+  "limits": {
+   "elevation": [
+    -500.0,
+    9000.0
+   ],
+   "density": [
+    0.0,
+    1.0
+   ],
+   "moisture": [
+    0.0,
+    1.0
+   ],
+   "value": [
+    0.0,
+    1000000000.0
+   ],
+   "road_m": [
+    0.0,
+    100000.0
+   ],
+   "wind_speed_max": 60.0
+  },
+  "synthetic": {
+   "wind_hours": 12,
+   "elevation_m": [
+    1400.0,
+    2400.0
+   ],
+   "hill_cells": 9,
+   "patch_cells": 4,
+   "fuel_share": [
+    0.25,
+    0.25,
+    0.2,
+    0.2,
+    0.1
+   ],
+   "water_share": 0.03,
+   "density": [
+    0.5,
+    1.0
+   ],
+   "moisture": [
+    0.04,
+    0.14
+   ],
+   "shola_extra_moisture": 0.06,
+   "value": [
+    1.0,
+    10.0
+   ],
+   "wind_speed": [
+    3.0,
+    8.0
+   ],
+   "wind_shift_deg": [
+    30.0,
+    100.0
+   ],
+   "wind_shift_min": [
+    90.0,
+    270.0
+   ],
+   "wind_jitter_deg": 5.0,
+   "units": 4
+  },
+  "crews": {
+   "start_min": 120,
+   "travel_m_per_min": 40.0,
+   "cut_min": 10.0,
+   "cells_before_rest": 8,
+   "rest_min": 30.0,
+   "slope_slowdown": 2.0,
+   "safety_min": 10.0
+  },
+  "run": {
+   "end_min": 720,
+   "contained": "possible"
+  },
+  "planner": {
+   "headings": 12,
+   "stand_off": [
+    1,
+    2,
+    4,
+    7
+   ],
+   "half_width": [
+    40,
+    75,
+    110
+   ],
+   "late_quantile": 0.25,
+   "fires": 24,
+   "forecast_seed": 1000000000,
+   "horizon_min": 360,
+   "shortlist": 8,
+   "danger_min": 60,
+   "value_weight": 1.0,
+   "cut_cost": 0.05,
+   "replan_min": 30,
+   "wind_change": 2.0,
+   "switch_gain": 0.03,
+   "check_turn_deg": 20.0,
+   "check_speed": 0.25
+  },
+  "demo": {
+   "crews": 6,
+   "seconds_per_step": 1.0,
+   "scenarios": [
+    {
+     "seed": 29,
+     "name": "Fire 29, the demo fire",
+     "note": "This fire was chosen to show the difference. The average over unseen fires is under Test results."
+    },
+    {
+     "seed": 21,
+     "name": "Fire 21, very large"
+    },
+    {
+     "seed": 72,
+     "name": "Fire 72, small start"
+    },
+    {
+     "seed": 8,
+     "name": "Fire 8, very large"
+    },
+    {
+     "seed": 1,
+     "name": "Fire 1, medium"
+    },
+    {
+     "seed": 55,
+     "name": "Fire 55, Fireline loses in tests"
+    }
+   ]
+  },
+  "importer": {
+   "defaults": {
+    "elevation": 0.0,
+    "fuel": 2,
+    "density": 0.75,
+    "moisture": 0.1,
+    "value": 1.0,
+    "road_m": 1000.0
+   },
+   "default_wind": {
+    "from_deg": 270.0,
+    "speed": 5.0
+   },
+   "default_units": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     55
+    ],
+    [
+     55,
+     8
+    ],
+    [
+     55,
+     55
+    ]
+   ],
+   "wind_gap_min": 180
+  },
+  "ai": {
+   "years": {
+    "train": [
+     2012,
+     2021
+    ],
+    "check": [
+     2022,
+     2023
+    ],
+    "test": [
+     2024,
+     2025
+    ]
+   },
+   "months": [
+    1,
+    5
+   ],
+   "cell_days_per_detection": 50,
+   "around_cells": 5,
+   "same_fire": {
+    "km": 1.0,
+    "days": 2.0
+   },
+   "keep_away": {
+    "km": 2.0,
+    "days": 3.0
+   },
+   "cloud_max": 90.0,
+   "rain_mm": 1.0,
+   "lapse_c_per_km": 6.5,
+   "redraws": 500,
+   "weather": {
+    "temp_c": 33.0,
+    "humidity": 25.0,
+    "dry_days": 20.0,
+    "height_m": 1283.0
+   },
+   "post_gap_cells": 10
+  }
+ },
+ "fires": 80,
+ "died_early": 20,
+ "compared_with": "nearest",
+ "policies": {
+  "nearest": {
+   "mean_ha": 5.36,
+   "worst_tenth_ha": 9.88,
+   "mean_gain_ha": 0.0,
+   "gain_95_range": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "ties": 80,
+   "contained": 80,
+   "mean_contained_min": 270.75,
+   "mean_ha_contained": 5.36,
+   "mean_ha_uncontained": null,
+   "mean_cells_cut": 14.34,
+   "mean_distance_km": 17.68,
+   "edge_reached": 0,
+   "overrun": 0
+  },
+  "planner": {
+   "mean_ha": 5.56,
+   "worst_tenth_ha": 11.0,
+   "mean_gain_ha": -0.2,
+   "gain_95_range": [
+    -0.41,
+    -0.01
+   ],
+   "wins": 8,
+   "losses": 14,
+   "ties": 58,
+   "contained": 80,
+   "mean_contained_min": 268.38,
+   "mean_ha_contained": 5.56,
+   "mean_ha_uncontained": null,
+   "mean_cells_cut": 14.56,
+   "mean_distance_km": 18.05,
+   "edge_reached": 0,
+   "overrun": 0
+  }
+ }
+}

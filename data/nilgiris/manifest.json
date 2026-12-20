@@ -1,0 +1,181 @@
+{
+ "detections.csv": {
+  "acquired_utc": "2026-12-19 19:31",
+  "licence": "NASA open data, cite FIRMS",
+  "producer": "NASA FIRMS, VIIRS S-NPP 375 m, yearly country files",
+  "region": [
+   76.35,
+   11.1,
+   77.15,
+   11.85
+  ],
+  "sha256": "600c7a67d5ae68a60d32da32e9e91dc34fd0ea6df686e85f7d01b0b6770ca8cb",
+  "sources": [
+   {
+    "bytes": 46099435,
+    "sha256": "387e05d932d31b5487db0da7e309fb196fba908b6aec9731b61eea9c96dbdb23",
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2012/viirs-snpp_2012_India.csv"
+   },
+   {
+    "bytes": 38976399,
+    "sha256": "26f42a07064d58283c19fd97c56a50a6ecc55998badfd027b7e20479c4b4f261",
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2013/viirs-snpp_2013_India.csv"
+   },
+   {
+    "bytes": 42610416,
+    "sha256": "b2aac071fcffa7b155d7002f43963cf76e0bc827fd1f3204403b4af4ce7f1db4",
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2014/viirs-snpp_2014_India.csv"
+   },
+   {
+    "bytes": 38014026,
+    "sha256": "475ce811e88de199af34842d6b6afb05a3557be7db10b6385af4aceebf5495b0",
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2015/viirs-snpp_2015_India.csv"
+   },
+   {
+    "bytes": 53362517,
+    "sha256": "db835e1e9568f8f29c5ebccfbf2b1f43cd7e0ffe0e33b7bb2ff8f34c141db429",
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2016/viirs-snpp_2016_India.csv"
+   },
+   {
+    "bytes": 47267991,
+    "sha256": "723e76a50eeebefa6f901d1a79b18ec96300c0034d8aa581f3ce9f5d4553ea65",
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2017/viirs-snpp_2017_India.csv"
+   },
+   {
+    "bytes": 50897260,
+    "sha256": "1b6b9fbf3ee95cf5d73e9f3b01616b77e86ffd4fb0f43dfa6bc4223861d08766",
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2018/viirs-snpp_2018_India.csv"
+   },
+   {
+    "bytes": 42080767,
+    "sha256": "59398f63e4ec3429126b743692bdded609b5504060b6a63793fc3f42c43417e0",
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2019/viirs-snpp_2019_India.csv"
+   },
+   {
+    "bytes": 38315904,
+    "sha256": "c8fac46c8b31f0522c275bf6aaa5345dc523b98096b69f4014390a100d374992",
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2020/viirs-snpp_2020_India.csv"
+   },
+   {
+    "bytes": 60402120,
+    "sha256": "7dbae20742bedb5723f6c8648f9e3bfb6e2b41c7fb184fd2cda73068cd98664a",
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2021/viirs-snpp_2021_India.csv"
+   },
+   {
+    "bytes": 46288282,
+    "sha256": "517bcb87ede917538ad8c72b478d638f2d1e3fe58d16f231457ba809d81250eb",
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2022/viirs-snpp_2022_India.csv"
+   },
+   {
+    "bytes": 45363702,
+    "sha256": "ae665975f00b08e4c3f88b8057385f6c499c94283c13357ca607cdd54b89e2e1",
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2023/viirs-snpp_2023_India.csv"
+   },
+   {
+    "bytes": 43219694,
+    "sha256": "561c85c5eb63441bae042d6be8b79fd1052be154e3445f355ac5e1fb0451b48f",
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2024/viirs-snpp_2024_India.csv"
+   },
+   {
+    "bytes": 50570367,
+    "sha256": "d2d173f93ea906f03e2c1ad29560d57160460698ede5e40fe04d9861f00ea6a4",
+    "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2025/viirs-snpp_2025_India.csv"
+   }
+  ],
+  "steps": "kept rows inside the region box"
+ },
+ "elevation.tif": {
+  "acquired_utc": "2026-12-19 19:28",
+  "licence": "Free with notice: produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "producer": "Copernicus DEM GLO-30, surface heights in metres (EGM2008)",
+  "sha256": "f4d7aa6450629278f422e69ad33933d44ad3194ea55869151b424ea4c906d392",
+  "steps": "cropped",
+  "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E076_00_DEM/Copernicus_DSM_COG_10_N11_00_E076_00_DEM.tif"
+ },
+ "fire_stations.json": {
+  "acquired_utc": "2026-12-19 19:23",
+  "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+  "producer": "OpenStreetMap contributors",
+  "sha256": "bd7ecec985e593609f918b6e0ae29cc15e5153675a62d49c81a47634f409dc6f",
+  "steps": "name and position only",
+  "url": "https://overpass.private.coffee/api/interpreter"
+ },
+ "ignition.npz": {
+  "acquired_utc": "2026-12-19 19:34",
+  "fuel_shares": {
+   "cannot burn": 0.03,
+   "dry forest": 0.064,
+   "grass": 0.367,
+   "plantation": 0.519,
+   "shola": 0.01,
+   "shrub": 0.009
+  },
+  "licence": "as for the sources",
+  "producer": "made by this script from the files above",
+  "sha256": "dfcba210d45933d689a1ce8a70e01eab9b8adc896177d5bae44773450564e67b",
+  "steps": "first detection of each fire, and random cells and days that were not near one"
+ },
+ "landcover.tif": {
+  "acquired_utc": "2026-12-19 19:28",
+  "licence": "CC BY 4.0, (c) ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+  "producer": "ESA WorldCover 10 m 2021 v200",
+  "sha256": "bda75290524b7be9a951f9fe8b7aa47345cf2335cb92ca686ae245fd594784ec",
+  "steps": "cropped",
+  "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E075_Map.tif"
+ },
+ "layers.tif": {
+  "acquired_utc": "2026-12-19 20:16",
+  "licence": "as for the sources, road distance ODbL",
+  "producer": "made by this script from the files above",
+  "sha256": "412c1658b57775cf3e220ae667864bc4ca547dd77b71e8f81bac48f607d87cf2",
+  "steps": "1 plant cover, 2 equilibrium dead fuel moisture, 3 land value = 1 + 9 x built-up share (assumed), 4 metres to a road, 5 fuel class"
+ },
+ "region/land.npz": {
+  "acquired_utc": "2026-12-19 19:32",
+  "licence": "as for the crops; Copernicus open data",
+  "producer": "Copernicus DEM, ESA WorldCover 2021, Sentinel-2 L2A (Copernicus) from Element 84 on AWS",
+  "sha256": "0393158d9914ecc3a9e5c35f13afc8a3f6fb8f712d66d2c02c413dbf9ea020f4",
+  "sources": [
+   "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E076_00_DEM/Copernicus_DSM_COG_10_N11_00_E076_00_DEM.tif",
+   "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E077_00_DEM/Copernicus_DSM_COG_10_N11_00_E077_00_DEM.tif",
+   "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E075_Map.tif",
+   "S2A_43PGP_20190325_1_L2A",
+   "S2A_43PFP_20190325_1_L2A",
+   "S2A_43PFN_20190223_0_L2A",
+   "S2A_43PGN_20190325_1_L2A",
+   "S2A_43PGP_20200329_1_L2A",
+   "S2A_43PFP_20200329_1_L2A",
+   "S2A_43PFN_20200221_0_L2A",
+   "S2B_43PGN_20200314_0_L2A",
+   "S2B_43PGN_20210207_1_L2A",
+   "S2B_43PFP_20210207_1_L2A",
+   "S2B_43PFN_20210207_1_L2A",
+   "S2B_43PGP_20210207_1_L2A"
+  ],
+  "steps": "averaged to 100 m cells, EPSG:32643"
+ },
+ "region/roads.npz": {
+  "acquired_utc": "2026-12-19 19:23",
+  "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+  "producer": "OpenStreetMap contributors",
+  "sha256": "a78a5df69661b2a1fbf65312664f533650aeb75e61e45073a0ac40db2a78814e",
+  "steps": "34191 roads and tracks drawn on 100 m cells, then distance to the nearest",
+  "url": "https://overpass.private.coffee/api/interpreter"
+ },
+ "weather_daily.csv": {
+  "acquired_utc": "2026-12-19 19:33",
+  "licence": "CC BY 4.0, free service for non-commercial use",
+  "producer": "ERA5 (ECMWF, Copernicus Climate Change Service) through Open-Meteo, 0.25 degree grid",
+  "sha256": "51eda3fe5f9b0442ac4faf146d96b20fd8ca28a09c184923c738431542e6f7f6",
+  "steps": "November to May, 2012 to 2025, local days, no height correction",
+  "url": "https://archive-api.open-meteo.com/v1/archive?"
+ },
+ "weather_march_2024.json": {
+  "acquired_utc": "2026-12-19 19:33",
+  "licence": "CC BY 4.0, free service for non-commercial use",
+  "producer": "ERA5 (ECMWF, Copernicus Climate Change Service) through Open-Meteo, 0.25 degree grid",
+  "sha256": "85db9d033a90f26a1780559a4719b1b63d76a7826f0f54f18957c2e0c7197dd7",
+  "steps": "as received",
+  "url": "https://archive-api.open-meteo.com/v1/archive?"
+ }
+}

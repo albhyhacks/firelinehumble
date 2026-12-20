@@ -1,11 +1,12 @@
-numpy
-numba
-scipy
-pytest
-pyyaml
-fastapi
-uvicorn
-websockets
-httpx
-pandas
-scikit-learn
+# Exact versions the saved results were made with. Needs Python 3.12 or newer.
+numpy==2.5.5
+numba==0.68.1
+scipy==1.18.1
+pytest==9.2.0
+pyyaml==6.0.5
+fastapi==0.168.3
+uvicorn==0.58.0
+websockets==17.4
+httpx==0.29.0
+pandas==3.1.2
+scikit-learn==1.10.0

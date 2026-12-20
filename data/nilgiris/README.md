@@ -1,0 +1,23 @@
+# Nilgiris data
+
+Made once by `tools/get_nilgiris.py`, which needs the internet. Fireline never does. Links, dates and checksums are in
+`manifest.json`. The region is 76.35 to 77.15 E, 11.10 to 11.85 N.
+
+| File | What | Who to credit |
+|---|---|---|
+| detections.csv | Satellite fire detections, 2012 to 2025 | NASA FIRMS, VIIRS S-NPP 375 m |
+| weather_daily.csv, weather_march_2024.json | Daily and hourly weather, a model and not a station | ERA5 (Copernicus, ECMWF) through Open-Meteo, CC BY 4.0 |
+| elevation.tif | Heights of the surface, trees and roofs included | Produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved |
+| landcover.tif | Land cover of 2021 | (c) ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021), CC BY 4.0 |
+| fire_stations.json, road distance in ignition.npz | Stations and roads | (c) OpenStreetMap contributors, ODbL |
+| ignition.npz | Training table: first detection of each fire, and random cells and days | made from all of these |
+
+`region/` (100 m layers of the whole region) is not in git. Run the stages `land` and `roads` to make it again.
+
+## Assumptions
+
+- A detection is the first time a satellite saw a fire, not the spot where it began. No detection does not mean no fire.
+- Detections within 1 km and 2 days are one fire. Days with 90% cloud or more are left out.
+- Fuel: grassland is grass, shrubland is shrub. Forest with dry-season greenness (NDVI) under 0.45 is dry forest. All other
+  forest counts as plantation, the faster class, because land cover cannot tell it from shola. Fields under 0.45 count as
+  grass, greener ones (tea) as the slowest class. Towns, bare ground and water do not burn.
