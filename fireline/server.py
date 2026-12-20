@@ -206,6 +206,14 @@ async def lifespan(_):
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None)  # the docs pages load from a CDN
 
 
+@app.middleware("http")
+async def always_check(request, answer):
+    """Without this a browser may go on showing the page of an older version."""
+    reply = await answer(request)
+    reply.headers["Cache-Control"] = "no-cache"
+    return reply
+
+
 class Scenario(BaseModel):
     seed: int
 

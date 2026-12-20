@@ -142,3 +142,8 @@ def test_imported_map_shows_its_warnings(client):
 
 def test_ignition_score_is_served(client):
     assert "satellite" in client.get("/api/ignition").json()["labels"]
+
+
+def test_browser_never_keeps_an_old_page(client):
+    for path in ("/", "/app.js", "/style.css", "/relief.js"):
+        assert client.get(path).headers["cache-control"] == "no-cache", path
