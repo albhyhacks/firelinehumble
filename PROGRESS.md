@@ -117,4 +117,4 @@ Every use of seeds 1000 and above, with the reason.
 ## Session log
 
 One line per session: date, tasks done, what to do next.
-
+- 2026-12-20: Modules 1 to 7.5 done, `ml` and UI merged, 7.6 real fires built and damp fix tried twice. Next: user decides on it.
