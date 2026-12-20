@@ -229,3 +229,17 @@ If that fails too, present Fireline as a tool that shows which tactic suits whic
 ## When the organiser data arrives
 
 Import, check the quality report, run all policies, save, report. Do not retune.
+
+### 7.6 Learn from many real fires
+
+Fixed before any of these fires was scored. PT-FireSprd v2, 155 fires. Fires of 2015 to 2021 are for tuning; 2022 to 2024 are opened once, at the end.
+Monchique 2018 and Vila Real 2022 were already seen: the first stays in tuning, the second is left out.
+One window per fire: the first dated one, 1 to 14 hours, confidence flag 2 or more, at least 10 new cells, inside one 6.4 km map.
+Moisture is the mean over the window. Land cover is from before the fire (2012 or 2018). No crews, which the real fires had.
+Scores per fire, over cells that can burn and were not burning at the start: average precision, ROC AUC, overlap at chance 50%, Brier,
+simulated/real new area and front distance. Compared with a distance-only guess. Main score: mean average precision minus that of the guess.
+A change is kept only if it helps on tuning fires it was not fitted on (by leaving out whole years).
+Final test passes if the 95% range of the main score is above 0 and the median area ratio is between 0.5 and 2.
+
+- [ ] Build the fires and the split
+- [ ] Score the present engine and the physics branch on the tuning fires

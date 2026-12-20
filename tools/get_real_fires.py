@@ -45,10 +45,10 @@ def ask(url, **q):
         return json.load(r)
 
 
-def build(name, fire):
-    path = next(ROOT.glob(f"datasets/scenarios/physics_validation/**/{fire['file']}"))
-    shapes = [(str(s.record["date_hour"]), shape(s.shape.__geo_interface__)) for s in shapefile.Reader(str(path), encoding="latin1").iterShapeRecords()]
-    first, maps = [g for t, g in shapes if t == fire["start"]], [[g for t, g in shapes if t == m] for m in fire["maps"]]
+def build(name, first, maps, start, times, out, year=2018, hourly=False):
+    """Save one fire. `first` and `maps` are shapes, `times` the local times of the maps, `year` that of the land cover.
+
+    `hourly` sets moisture to its mean over the first window and saves every hour; otherwise it is that of the first hour."""
     boxes = np.array([g.bounds for g in first + sum(maps, [])])
     x0 = round(((boxes[:, 0].min() + boxes[:, 2].max()) / 2 - N * CELL / 2) / CELL) * CELL
     y1 = round(((boxes[:, 1].min() + boxes[:, 3].max()) / 2 + N * CELL / 2) / CELL) * CELL
@@ -68,17 +68,17 @@ def build(name, fire):
             reproject(rasterio.band(src, 1), part, dst_transform=grid, dst_crs=CRS, dst_nodata=np.nan, resampling=Resampling.average)
         height = np.where(np.isnan(height), part, height)
 
-    url = "https://image.discomap.eea.europa.eu/arcgis/rest/services/Corine/CLC2018_WM/MapServer/0/query"
-    land = ask(url, where="1=1", geometry=",".join(map(str, box)), geometryType="esriGeometryEnvelope", inSR=32629, outSR=32629, outFields="Code_18", f="geojson")
+    url = f"https://image.discomap.eea.europa.eu/arcgis/rest/services/Corine/CLC{year}_WM/MapServer/0/query"
+    land = ask(url, where="1=1", geometry=",".join(map(str, box)), geometryType="esriGeometryEnvelope", inSR=32629, outSR=32629, outFields=f"Code_{year % 100}", f="geojson")
     assert land["features"] and not land.get("exceededTransferLimit"), "land cover is incomplete"
     sources.append(url)
-    codes = rasterize([(f["geometry"], int(f["properties"]["Code_18"])) for f in land["features"]], (N, N), transform=grid, dtype="int32")
+    codes = rasterize([(f["geometry"], int(f["properties"][f"Code_{year % 100}"])) for f in land["features"]], (N, N), transform=grid, dtype="int32")
     assert (codes > 0).all(), "land cover has gaps"
     fuel, density = (np.vectorize(lambda c, k=k: fuel_of(str(c))[k])(codes) for k in (0, 1))
 
-    start = datetime.fromisoformat(fire["start"])
+    start, times = datetime.fromisoformat(start), [datetime.fromisoformat(t) for t in times]
     url = "https://archive-api.open-meteo.com/v1/archive"
-    air_now = ask(url, latitude=round(lat, 4), longitude=round(lon, 4), start_date=f"{start:%Y-%m-%d}", end_date=fire["maps"][-1][:10], models="era5",
+    air_now = ask(url, latitude=round(lat, 4), longitude=round(lon, 4), start_date=f"{start:%Y-%m-%d}", end_date=f"{times[-1]:%Y-%m-%d}", models="era5",
                   hourly="temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m", wind_speed_unit="ms", timezone="Europe/Lisbon")
     sources.append(url)
     h = air_now["hourly"]
@@ -86,26 +86,30 @@ def build(name, fire):
     k = np.flatnonzero(minute > -60)
     a = np.radians(np.array(h["wind_direction_10m"], float)[k])
     wind = -np.array(h["wind_speed_10m"], float)[k, None] * np.c_[np.sin(a), np.cos(a)]
-    moisture = air(h["temperature_2m"][k[0]], h["relative_humidity_2m"][k[0]], air_now["elevation"], height)[2]
+    minutes = [int((t - start).total_seconds() / 60) for t in times]
+    damp = np.array([air(h["temperature_2m"][j], h["relative_humidity_2m"][j], air_now["elevation"], height)[2] for j in k])
+    moisture = damp[minute[k] < minutes[0]].mean(axis=0) if hourly else damp[0]
 
     burning = draw(first, True) & (fuel > 0)
     snap = Snapshot(elevation=height, fuel=fuel, density=density, moisture=np.clip(moisture, 0.01, 1), blocked=fuel == 0, value=np.ones((N, N)),
                     wind_time=np.maximum(minute[k], 0), wind_uv=wind, ignition=np.argwhere(burning), units=[],
                     labels={**{k: "modelled" for k in LAYERS}, "elevation": "observed", "fuel": "observed", "ignition": "observed"},
-                    about=f"{name}: PT-FireSprd v2.0 (Benali et al., CC BY 4.0), Copernicus DEM, CORINE Land Cover 2018 (EEA), ERA5 through Open-Meteo")
-    out = ROOT / "data" / "real_fires"
+                    about=f"{name}: PT-FireSprd v2.0 (Benali et al., CC BY 4.0), Copernicus DEM, CORINE Land Cover {year} (EEA), ERA5 through Open-Meteo")
     out.mkdir(parents=True, exist_ok=True)
     save(snap, out / name)
     seen, real = burning.copy(), []
     for g in maps:
         seen = seen | draw(g)
         real.append(seen)
-    minutes = [int((datetime.fromisoformat(m) - start).total_seconds() / 60) for m in fire["maps"]]
-    np.savez_compressed(out / f"{name}_mapped.npz", burned=np.array(real), minute=minutes)
-    (out / f"{name}_sources.json").write_text(json.dumps({"x0": x0, "y1": y1, "crs": CRS, "start": fire["start"], "maps": fire["maps"], "sources": sources}, indent=1))
-    print(name, "burned ha", [int(r.sum()) for r in real], "minutes", minutes, "fuel shares", np.bincount(fuel.ravel(), minlength=6) / N ** 2,
-          "wind m/s", np.hypot(*wind.T)[:6].round(1), "from", np.array(h["wind_direction_10m"])[k][:6], "moisture", moisture.mean().round(3), "start cells", burning.sum())
+    extra = {"moisture_time": np.maximum(minute[k], 0), "moisture": damp.mean(axis=(1, 2)).round(4)} if hourly else {}
+    np.savez_compressed(out / f"{name}_mapped.npz", burned=np.array(real), minute=minutes, **extra)
+    (out / f"{name}_sources.json").write_text(json.dumps({"x0": x0, "y1": y1, "crs": CRS, "start": f"{start:%Y-%m-%d %H:%M}", "maps": [f"{t:%Y-%m-%d %H:%M}" for t in times], "sources": sources}, indent=1))
+    return np.array(real), burning
 
 
-for item in FIRES.items():
-    build(*item)
+if __name__ == "__main__":
+    for name, fire in FIRES.items():
+        path = next(ROOT.glob(f"datasets/scenarios/physics_validation/**/{fire['file']}"))
+        shapes = [(str(s.record["date_hour"]), shape(s.shape.__geo_interface__)) for s in shapefile.Reader(str(path), encoding="latin1").iterShapeRecords()]
+        build(name, [g for t, g in shapes if t == fire["start"]], [[g for t, g in shapes if t == m] for m in fire["maps"]], fire["start"], fire["maps"],
+              ROOT / "data" / "real_fires")
