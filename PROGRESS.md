@@ -3,6 +3,7 @@
 Update after every task, not only after every module. Keep it under 120 lines.
 
 ## Now
+- UI branch: GeoTIFF forest preview verified offline with Ooty DEM, WorldCover and density. See data/nilgiris/README.md.
 
 - **Current module:** 6 - Win the room
 - **Last finished task:** 5.3 and 5.7, so Module 5 is done

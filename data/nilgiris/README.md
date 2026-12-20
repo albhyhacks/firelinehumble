@@ -21,3 +21,24 @@ Made once by `tools/get_nilgiris.py`, which needs the internet. Fireline never d
 - Fuel: grassland is grass, shrubland is shrub. Forest with dry-season greenness (NDVI) under 0.45 is dry forest. All other
   forest counts as plantation, the faster class, because land cover cannot tell it from shola. Fields under 0.45 count as
   grass, greener ones (tea) as the slowest class. Towns, bare ground and water do not burn.
+
+## Offline 3D terrain
+
+From the repository root, build the visual layer after importing the simulation snapshot.
+
+```sh
+.venv/bin/python -m fireline.terrain data/ooty.npz data/nilgiris/import.yaml data/nilgiris/elevation.tif data/nilgiris/landcover.tif --density data/nilgiris/layers.tif
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m fireline.server
+```
+
+Open http://127.0.0.1:8000 and choose **Imported map: ooty**. Select **Expand B** for a wide view.
+The server reads data/ooty.terrain.json on map load. Rebuild it whenever the snapshot or sources change.
+The preview uses the sources credited above. Tree positions, heights, colours, flames and lighting are illustrative.
+
+For another map, substitute the matching snapshot, import YAML, elevation in metres and ESA WorldCover raster.
+The optional density band (default 1, set with --band) must match the snapshot. Inputs must cover the
+6.4 km square, use north-up EPSG:4326 or the grid's WGS84 northern UTM zone, and fit the existing
+reader's five-million-pixel limit per raster. Sampled NoData is rejected. A 12 m RMSE threshold against
+the snapshot's cell heights screens for gross misalignment. This threshold is a heuristic, not a survey tolerance.
+The 225 × 225 mesh uses bilinear elevation samples. The 640 × 640 cover grid uses nearest neighbours.
+The simulation, cell inspector and tactical overlays keep the 64 × 64 grid.
