@@ -75,6 +75,19 @@ Both come from a record of large fires, the weather is a 25 km model, and fuels 
 extreme fires. Both tactics face the same slow fire, so our comparison between them says little about such fires. The nearest test we
 have is crews at half speed, where Fireline burned 29 ha against 40.
 
+**105 more real fires.** To fix this we built a set from PT-FireSprd: 57 fires of 2015 to 2021 for tuning, 48 of 2022 to 2024 for one final
+test. Faster speeds and a weaker effect of damp fuel were frozen first (branch `physics`, not in the app). One of four tuning checks was missed.
+
+| 48 unseen real fires | Average precision | ROC AUC | Overlap | Median area, of the real one |
+|---|---|---|---|---|
+| Engine in the app | 0.21 | 0.65 | 0.04 | 0.10 |
+| Guess: nearest cells burn first | 0.23 | 0.92 | 0.16 | given the real one |
+| New fire physics | **0.41** | **0.93** | **0.21** | 2.33 |
+
+**The new physics fails the final test on size.** It beats the guess clearly on where the fire goes (average precision gain 0.12 to 0.25), but
+its fires are typically 2.3 times too large, and our limit was 2. Only 17 of 48 are within half to double the real size. The real fires
+had crews and ours had none, which may explain part of it.
+
 **The cost of waiting** shown in the app was checked on 69 development fires: for a 60 minute delay the forecast said 6.4 ha more, and
 6.0 ha more burned (4.2 to 8.1). Rank correlation 0.58.
 

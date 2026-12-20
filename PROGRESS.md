@@ -6,7 +6,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 - **Current module:** 7 - Prove it and make it useful
 - **Last finished task:** all Module 7 tasks
-- **Next step:** branches `ml` and `UI` are merged. 7.6: 48 real fires of 2022-2024 wait unopened for one final test. User decides whether to take the damp fix that missed one check, then on `physics`; if merged, rerun all fire results. Module 6 still needs a teammate to run the demo from the README
+- **Next step:** branches `ml` and `UI` are merged. 7.6: final real-fire test run once, failed on size. User decides on merging `physics`; if merged, rerun all fire results. Module 6 still needs a teammate to run the demo from the README
 - **Tests:** 184 passed
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
@@ -65,6 +65,7 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-20 | 7 | Nilgiris risk model (branch `ml`) vs old recipe, same table | 2024-2025, 244 fresh fires | average precision 0.097 vs 0.048 (gain 0.024 to 0.081); riskiest 5% holds 37% vs 21%; AUC 0.833 vs 0.718. Recomputed from the saved model: same | runs/ignition_region.json |
 | 2026-12-20 | 7 | Real fires for tuning, 2015-2021 (7.6): mean average precision / ROC AUC / overlap; distance-only guess 0.273 / 0.866 / 0.178 | 57 fires, 200 each | present engine 0.193 / 0.606 / 0.038, median area 0.06 of real; `physics` old speeds 0.212 / 0.623 / 0.039; `physics` dry-day speeds 0.436 / 0.893 / 0.144, area 0.83, gain over the guess 0.16 (0.12 to 0.21), 44 of 57 better. Overlap still below the guess | runs/real_tune_*.json |
 | 2026-12-20 | 7 | Damp fuel fix on dry-day speeds, years left out (7.6). Try 1 FAILED. Try 2 FAILED one check of four: average precision -0.019 (-0.040 to 0.000), limit -0.03 | 57 tuning fires | size error factor 3.2 to 1.8 (damp fires 5.6 to 1.5); within half to double 21 to 30; overlap 0.144 to 0.217 (circle 0.178). Hourly moisture adds almost nothing | runs/real_tune_damp_1.json, _2.json |
+| 2026-12-20 | 7 | FINAL REAL-FIRE TEST FAILED on size: `physics` 955dfb4, dry speeds with damp fix (which missed one tuning check) | 48 fires of 2022-2024, opened once | average precision 0.414 vs distance guess 0.227 (gain 0.12 to 0.25), ROC AUC 0.934 vs 0.915, overlap 0.212 vs circle 0.155; median area 2.33 of real, limit 2. Present app engine, reference: 0.211, 0.647, 0.042, area 0.10 | runs/real_final.json, real_final_reference.json |
 
 ## Test seed log
 
@@ -102,7 +103,6 @@ Every use of seeds 1000 and above, with the reason.
   The score was read twice (a calibration bug, ranking unchanged), and the years once more to compare models. No tuning on them.
 - Importer checked against 13 plausible file shapes: 12 were refused, among them other cell sizes, which 5.1 had claimed.
   All are read now. Decimal commas with three digits were read as thousands, fixed.
-- The pinned package versions need Python 3.12 or newer.
 
 ## Blockers
 
@@ -116,4 +116,4 @@ Every use of seeds 1000 and above, with the reason.
 
 ## Session log
 
-- 2026-12-20: Modules 1 to 7.5 done, `ml` and UI merged, 7.6 real fires built and damp fix tried twice. Next: user decides on it.
+- 2026-12-20: Modules 1 to 7.5 done, `ml` and UI merged, 7.6 final real-fire test run and failed on size. Next: user decides on `physics`.

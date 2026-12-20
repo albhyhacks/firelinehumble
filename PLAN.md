@@ -237,7 +237,7 @@ Final test passes if the 95% range of the main score is above 0 and the median a
 
 - [x] Build the fires and the split
 - [x] Score the present engine and the physics branch on the tuning fires
-- [ ] Improve damp fuel and the spread of sizes, checked by leaving out whole years
+- [x] Improve damp fuel and the spread of sizes, checked by leaving out whole years
       Rule set before the runs. Tried on the dry-day speeds: hourly moisture or not; damping of the chance of spread to the
       power 1, 0.5 or 0 (it already slows the fire); chance of spread times 1, 1.5 or 2; speed times 0.5, 0.75 or 1.
       Choice: highest mean average precision among settings with median area ratio 0.5 to 2. Each year is scored with the
@@ -258,7 +258,9 @@ Final test passes if the 95% range of the main score is above 0 and the median a
       commit, with the pass rule at the top of 7.6, and is reported whatever it says.
       Frozen: `physics` 955dfb4 with `run.speeds: dry`; tuning scores reproduced. The app's present engine is scored once on the
       same fires as a reference only. It cannot change the verdict or any setting.
-- [ ] Final test on the 48 fires of 2022 to 2024, once
+      Result: FAILED. Average precision passed (0.414 against 0.227, gain 0.12 to 0.25), size did not (median area 2.33 of the
+      real one, limit 2). These 48 fires are now used up.
+- [x] Final test on the 48 fires of 2022 to 2024, once
 
 ---
 

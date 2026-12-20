@@ -18,6 +18,9 @@ their documents and papers. We did not run those tools.
 hours; we simulate 26. Vila Real 2022 burned 642 ha; we simulate 23. Our fire spreads too slowly for extreme fires. We show this in the app.
 The comparison between tactics is fair, because both meet the same fire, but it does not prove anything about fires that fast.
 
+**Can you do better on real fires?** Partly. New fire physics, tested once on 48 real fires it had never seen, predicts where the fire goes far
+better (average precision 0.41, against 0.23 for a simple guess and 0.21 for the app). It still failed our test: its fires are typically 2.3 times too large.
+
 **Does it save effort too?** A little time: 303 against 316 minutes to contain a fire with 6 crews, 372 against 400 with 3. With 3 crews it also
 cuts 0.5 km less line. Walking is the same.
 
