@@ -3,46 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fireline</title>
+<title>FIRELINE · Operations</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>Fireline</h1>
-  <nav aria-label="Pages"><a href="#live" aria-current="page">Live fire</a><a href="#results">Test results</a></nav>
+  <h1><svg viewBox="0 0 24 28" aria-hidden="true"><path fill="currentColor" d="M12 1C13 9 1 11 3 20Q4 26 11 27C5 21 13 18 13 13Q21 23 14 27C27 25 23 11 18 7V12Q18 6 12 1Z"/></svg>FIRELINE</h1><span class="mission">OOTY HACKS / 01</span>
+  <nav aria-label="Pages"><a href="#live" aria-current="page">Operations</a><a href="#results">Test results</a></nav>
+  <span class="badge">SIMULATED DEMO</span>
   <label class="scenario">Scenario <select id="scenario"></select></label>
-  <output id="clock" aria-label="Time since the fire started">0 h 00</output>
+  <output id="clock" aria-label="Time since the fire started">—</output>
 </header>
 
 <main id="live">
   <div class="controls">
-    <button id="play" class="main">Play</button>
+    <button id="restart" title="Restart scenario" aria-label="Restart scenario">↺</button><button id="play" class="main" disabled>Play</button>
     <label>Speed <select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Double</option><option value="4">4 times</option></select></label>
     <fieldset id="wind"><legend class="hidden">Wind</legend>
       <svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18"/><text y="-9.5">N</text><g id="arrow"><path d="M0 13V-8M-5 -2L0 -9L5 -2"/></g></svg>
-      <label>Wind from <output id="fromText"></output><input id="from" type="range" min="0" max="345" step="15"></label>
-      <label>Strength <output id="forceText"></output><input id="force" type="range" min="0" max="15" step="1"></label>
+      <label>Wind from <output id="fromText"></output><input id="from" type="range" min="0" max="360" step="1"></label>
+      <label>Strength <output id="forceText"></output><input id="force" type="range" min="0" max="25" step="0.1"></label>
     </fieldset>
-    <label class="check"><input id="auto" type="checkbox" checked> Auto mode</label>
-    <label>Show <select id="risk" autocomplete="off"><option value="">Fire only</option><option value="risk">Chance of burning</option><option value="vulnerable">Vulnerable areas</option><option value="new_fire">New fire risk</option></select></label>
+    <label class="check"><input id="auto" type="checkbox" checked> Auto approve</label>
+    <label>Layer <select id="risk"><option value="">Fire only</option><option value="risk">Chance of burning</option><option value="vulnerable">Vulnerable areas</option><option value="new_fire">New fire risk</option></select></label>
     <label class="check"><input id="relief" type="checkbox" autocomplete="off"> 3D view</label>
   </div>
 
+  <div class="strip"><strong>Same fire · Same crews</strong><span id="cellInfo">Select a cell on either map</span><button id="minus" aria-label="Zoom out">−</button><button id="fit">Full map</button><button id="plus" aria-label="Zoom in">+</button></div>
   <div class="stage">
     <section class="side" aria-labelledby="leftName">
-      <h2 id="leftName">Nearest crew <small>simple dispatch</small></h2>
+      <h2 id="leftName"><em>A</em> Nearest crew</h2>
       <p class="burned"><b id="leftHa">0</b> ha burned</p>
-      <canvas id="left" width="896" height="896" role="img" aria-label="Map of the fire fought by simple dispatch"></canvas>
+      <canvas tabindex="0" id="left" width="896" height="896" role="img" aria-label="Map of the fire fought by simple dispatch"></canvas>
       <p class="facts" id="leftFacts"></p>
     </section>
     <section class="side" aria-labelledby="rightName">
-      <h2 id="rightName">Fireline <small>same fire, same crews</small></h2>
+      <h2 id="rightName"><em>B</em> Fireline planner</h2>
       <p class="burned"><b id="rightHa">0</b> ha burned</p>
-      <canvas id="right" width="896" height="896" role="img" aria-label="Map of the fire fought by Fireline"></canvas>
+      <canvas tabindex="0" id="right" width="896" height="896" role="img" aria-label="Map of the fire fought by Fireline"></canvas>
       <p class="facts" id="rightFacts"></p>
     </section>
-    <aside id="decision" aria-live="polite">
+    <aside id="decision">
+      <div class="tabs"><button id="planTab" aria-pressed="true">Decision</button><button id="unitsTab" aria-pressed="false">Force allocation</button></div>
+      <div id="unitsPanel" hidden><div class="row"><label>View <select id="team"><option value="right">Fireline</option><option value="left">Nearest crew</option></select></label></div><p id="counts"></p><div id="units"></div><p id="incident"></p><small>Positions and cut targets use row, column. Select a crew to locate it on both maps.</small></div>
+      <div id="planPanel" aria-live="polite"><small id="mode">Connecting to local simulation…</small>
       <p id="verdict"></p>
       <p id="reason"></p>
       <dl id="numbers"></dl>
@@ -53,8 +58,10 @@
         <label>Or choose another plan <select id="options"></select></label>
         <button id="edit">Use this plan</button>
       </div>
+      </div>
     </aside>
   </div>
+  <div class="timeline"><span id="runState">Connecting</span><progress id="elapsed" aria-label="Simulation progress"></progress><span id="end"></span></div>
   <ul class="legend">
     <li><i class="burning"></i>Burning</li><li><i class="char"></i>Burned out</li><li><i class="cut"></i>Line cut</li>
     <li><i class="plan"></i>Line planned</li><li><i class="crew"></i>Crew</li><li><i class="water"></i>Water</li><li id="townKey" hidden><i class="town"></i>Town or bare ground</li>
@@ -78,7 +85,7 @@
   <p id="model"></p>
   <div class="wide"><table id="calibration"></table></div>
 </main>
-<p id="status" role="status"></p>
+<p id="status" role="status">Starting local model…</p>
 <div id="tip" hidden></div>
 <script src="relief.js"></script>
 <script src="app.js"></script>
