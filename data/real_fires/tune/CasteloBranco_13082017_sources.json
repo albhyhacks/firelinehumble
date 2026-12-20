@@ -1,0 +1,14 @@
+{
+ "x0": 621100,
+ "y1": 4436500,
+ "crs": "EPSG:32629",
+ "start": "2017-08-13 01:30",
+ "maps": [
+  "2017-08-13 12:30"
+ ],
+ "sources": [
+  "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_W008_00_DEM/Copernicus_DSM_COG_10_N40_00_W008_00_DEM.tif",
+  "https://image.discomap.eea.europa.eu/arcgis/rest/services/Corine/CLC2012_WM/MapServer/0/query",
+  "https://archive-api.open-meteo.com/v1/archive"
+ ]
+}

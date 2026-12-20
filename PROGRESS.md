@@ -6,8 +6,8 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 - **Current module:** 7 - Prove it and make it useful
 - **Last finished task:** all Module 7 tasks
-- **Next step:** branches `ml` and `UI` are merged. User decides on `physics` (blind replay done); if merged, dev fires first, then rerun all fire results. Module 6 still needs a teammate to run the demo from the README
-- **Tests:** 181 passed
+- **Next step:** branches `ml` and `UI` are merged. 7.6: 48 real fires of 2022-2024 wait unopened for one final test. User decides on `physics`; if merged, rerun all fire results. Module 6 still needs a teammate to run the demo from the README
+- **Tests:** 184 passed
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
 ## Modules
@@ -63,6 +63,7 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-20 | 7 | Cost of waiting 60 min, forecast vs played | 0-99, 69 fires | PASSED: 6.4 vs 6.0 ha (4.2 to 8.1), rank correlation 0.58 | runs/dev_waiting.json |
 | 2026-12-20 | 7 | FAILED and dropped: attack deadline; fewer crews; crews in reserve | same | deadline -0.31 to 14.25 ha; fewer +3.1 ha; reserve 18% of hours saved, +1.2 ha (-0.1 to 2.8) | runs/dev_advice.json, dev_reserve.json |
 | 2026-12-20 | 7 | Nilgiris risk model (branch `ml`) vs old recipe, same table | 2024-2025, 244 fresh fires | average precision 0.097 vs 0.048 (gain 0.024 to 0.081); riskiest 5% holds 37% vs 21%; AUC 0.833 vs 0.718. Recomputed from the saved model: same | runs/ignition_region.json |
+| 2026-12-20 | 7 | Real fires for tuning, 2015-2021 (7.6): mean average precision / ROC AUC / overlap; distance-only guess 0.273 / 0.866 / 0.178 | 57 fires, 200 each | present engine 0.193 / 0.606 / 0.038, median area 0.06 of real; `physics` old speeds 0.212 / 0.623 / 0.039; `physics` dry-day speeds 0.436 / 0.893 / 0.144, area 0.83, gain over the guess 0.16 (0.12 to 0.21), 44 of 57 better. Overlap still below the guess | runs/real_tune_*.json |
 
 ## Test seed log
 
@@ -116,4 +117,3 @@ Every use of seeds 1000 and above, with the reason.
 
 One line per session: date, tasks done, what to do next.
 
-- 2026-12-20: Module 5 done (5.3, 5.7), then its two weak points studied. Module 6 tasks done. Next: teammate check.

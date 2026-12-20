@@ -1,0 +1,31 @@
+{
+ "measures": {
+  "elevation": "m",
+  "fuel": "class",
+  "density": "fraction",
+  "moisture": "fraction",
+  "blocked": "bool",
+  "value": "score",
+  "road_m": "m",
+  "wind_time": "min",
+  "wind_uv": "m/s",
+  "ignition": "cell",
+  "units": "cell"
+ },
+ "units": [],
+ "labels": {
+  "elevation": "observed",
+  "fuel": "observed",
+  "density": "modelled",
+  "moisture": "modelled",
+  "blocked": "modelled",
+  "value": "modelled",
+  "road_m": "modelled",
+  "wind_time": "modelled",
+  "wind_uv": "modelled",
+  "ignition": "observed",
+  "units": "modelled"
+ },
+ "weather": null,
+ "about": "Ourem_05092024: PT-FireSprd v2.0 (Benali et al., CC BY 4.0), Copernicus DEM, CORINE Land Cover 2018 (EEA), ERA5 through Open-Meteo"
+}

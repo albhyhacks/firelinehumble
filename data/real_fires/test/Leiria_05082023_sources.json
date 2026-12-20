@@ -1,0 +1,14 @@
+{
+ "x0": 527600,
+ "y1": 4395700,
+ "crs": "EPSG:32629",
+ "start": "2023-08-05 14:15",
+ "maps": [
+  "2023-08-05 17:30"
+ ],
+ "sources": [
+  "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_W009_00_DEM/Copernicus_DSM_COG_10_N39_00_W009_00_DEM.tif",
+  "https://image.discomap.eea.europa.eu/arcgis/rest/services/Corine/CLC2018_WM/MapServer/0/query",
+  "https://archive-api.open-meteo.com/v1/archive"
+ ]
+}

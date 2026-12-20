@@ -224,12 +224,6 @@ If that fails too, present Fireline as a tool that shows which tactic suits whic
 
 - [x] Every result above is saved in `runs/` and reported, including those that went against us.
 
----
-
-## When the organiser data arrives
-
-Import, check the quality report, run all policies, save, report. Do not retune.
-
 ### 7.6 Learn from many real fires
 
 Fixed before any of these fires was scored. PT-FireSprd v2, 155 fires. Fires of 2015 to 2021 are for tuning; 2022 to 2024 are opened once, at the end.
@@ -241,5 +235,13 @@ simulated/real new area and front distance. Compared with a distance-only guess.
 A change is kept only if it helps on tuning fires it was not fitted on (by leaving out whole years).
 Final test passes if the 95% range of the main score is above 0 and the median area ratio is between 0.5 and 2.
 
-- [ ] Build the fires and the split
-- [ ] Score the present engine and the physics branch on the tuning fires
+- [x] Build the fires and the split
+- [x] Score the present engine and the physics branch on the tuning fires
+- [ ] Improve damp fuel and the spread of sizes, checked by leaving out whole years
+- [ ] Final test on the 48 fires of 2022 to 2024, once
+
+---
+
+## When the organiser data arrives
+
+Import, check the quality report, run all policies, save, report. Do not retune.
