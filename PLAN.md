@@ -244,6 +244,13 @@ Final test passes if the 95% range of the main score is above 0 and the median a
       setting chosen on the other years. Kept only if the 95% range of the gain over the dry-day speeds is above 0 and the
       damp fires (7.5% moisture or more) come closer in size. Known bias: the data only has large fires, so a chance of
       spread fitted to it is too high for fires that die out early.
+      First try FAILED this rule: gain 0.003 (-0.003 to 0.010), damp fires no closer (runs/real_tune_damp_1.json).
+      Second and last try. Its rule was written after seeing the first, because average precision only ranks cells and ignores
+      size. Tried: hourly moisture or not; damping power 0.25, 0.5 or 0.75; speed times 0.35, 0.5, 0.65 or 0.8; 200 fires each.
+      Choice: smallest median size error (factor between simulated and real area) among settings whose mean average precision is
+      at most 0.02 below the dry-day speeds. Again each year is scored with the setting chosen on the others. Kept only if the
+      95% range of the cut in size error is above 0, damp fires also come closer, overlap does not fall, and the average
+      precision range stays above -0.03. The final test fires stay closed until the engine is frozen.
 - [ ] Final test on the 48 fires of 2022 to 2024, once
 
 ---

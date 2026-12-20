@@ -1,0 +1,618 @@
+{
+ "try": 1,
+ "passes": false,
+ "sims": 60,
+ "gain_average_precision": [
+  0.0033,
+  -0.0029,
+  0.0098
+ ],
+ "settings": "hourly moisture, damping power, chance factor, speed factor",
+ "grid": [
+  {
+   "setting": [
+    true,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "average_precision": 0.4162,
+   "overlap": 0.1424,
+   "median_area": 0.866
+  },
+  {
+   "setting": [
+    false,
+    1.0,
+    1.0,
+    0.5
+   ],
+   "average_precision": 0.395,
+   "overlap": 0.1272,
+   "median_area": 0.408
+  },
+  {
+   "setting": [
+    false,
+    1.0,
+    1.0,
+    0.75
+   ],
+   "average_precision": 0.4107,
+   "overlap": 0.139,
+   "median_area": 0.637
+  },
+  {
+   "setting": [
+    false,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "average_precision": 0.4129,
+   "overlap": 0.1411,
+   "median_area": 0.879
+  },
+  {
+   "setting": [
+    false,
+    1.0,
+    1.5,
+    0.5
+   ],
+   "average_precision": 0.3721,
+   "overlap": 0.2302,
+   "median_area": 1.841
+  },
+  {
+   "setting": [
+    false,
+    1.0,
+    1.5,
+    0.75
+   ],
+   "average_precision": 0.3209,
+   "overlap": 0.1962,
+   "median_area": 3.682
+  },
+  {
+   "setting": [
+    false,
+    1.0,
+    1.5,
+    1.0
+   ],
+   "average_precision": 0.278,
+   "overlap": 0.1653,
+   "median_area": 5.136
+  },
+  {
+   "setting": [
+    false,
+    1.0,
+    2.0,
+    0.5
+   ],
+   "average_precision": 0.3017,
+   "overlap": 0.2059,
+   "median_area": 3.441
+  },
+  {
+   "setting": [
+    false,
+    1.0,
+    2.0,
+    0.75
+   ],
+   "average_precision": 0.2294,
+   "overlap": 0.1548,
+   "median_area": 6.473
+  },
+  {
+   "setting": [
+    false,
+    1.0,
+    2.0,
+    1.0
+   ],
+   "average_precision": 0.1722,
+   "overlap": 0.118,
+   "median_area": 9.983
+  },
+  {
+   "setting": [
+    false,
+    0.5,
+    1.0,
+    0.5
+   ],
+   "average_precision": 0.4058,
+   "overlap": 0.2196,
+   "median_area": 1.101
+  },
+  {
+   "setting": [
+    false,
+    0.5,
+    1.0,
+    0.75
+   ],
+   "average_precision": 0.3819,
+   "overlap": 0.2123,
+   "median_area": 1.912
+  },
+  {
+   "setting": [
+    false,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "average_precision": 0.3539,
+   "overlap": 0.1924,
+   "median_area": 2.852
+  },
+  {
+   "setting": [
+    false,
+    0.5,
+    1.5,
+    0.5
+   ],
+   "average_precision": 0.3071,
+   "overlap": 0.2097,
+   "median_area": 3.061
+  },
+  {
+   "setting": [
+    false,
+    0.5,
+    1.5,
+    0.75
+   ],
+   "average_precision": 0.2385,
+   "overlap": 0.1614,
+   "median_area": 6.164
+  },
+  {
+   "setting": [
+    false,
+    0.5,
+    1.5,
+    1.0
+   ],
+   "average_precision": 0.183,
+   "overlap": 0.123,
+   "median_area": 9.67
+  },
+  {
+   "setting": [
+    false,
+    0.5,
+    2.0,
+    0.5
+   ],
+   "average_precision": 0.2444,
+   "overlap": 0.1834,
+   "median_area": 4.591
+  },
+  {
+   "setting": [
+    false,
+    0.5,
+    2.0,
+    0.75
+   ],
+   "average_precision": 0.1767,
+   "overlap": 0.132,
+   "median_area": 8.708
+  },
+  {
+   "setting": [
+    false,
+    0.5,
+    2.0,
+    1.0
+   ],
+   "average_precision": 0.1305,
+   "overlap": 0.1002,
+   "median_area": 12.391
+  },
+  {
+   "setting": [
+    false,
+    0.0,
+    1.0,
+    0.5
+   ],
+   "average_precision": 0.3478,
+   "overlap": 0.2286,
+   "median_area": 2.312
+  },
+  {
+   "setting": [
+    false,
+    0.0,
+    1.0,
+    0.75
+   ],
+   "average_precision": 0.2855,
+   "overlap": 0.1883,
+   "median_area": 4.467
+  },
+  {
+   "setting": [
+    false,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "average_precision": 0.2395,
+   "overlap": 0.1538,
+   "median_area": 7.06
+  },
+  {
+   "setting": [
+    false,
+    0.0,
+    1.5,
+    0.5
+   ],
+   "average_precision": 0.2485,
+   "overlap": 0.1866,
+   "median_area": 4.092
+  },
+  {
+   "setting": [
+    false,
+    0.0,
+    1.5,
+    0.75
+   ],
+   "average_precision": 0.1842,
+   "overlap": 0.1351,
+   "median_area": 8.512
+  },
+  {
+   "setting": [
+    false,
+    0.0,
+    1.5,
+    1.0
+   ],
+   "average_precision": 0.1363,
+   "overlap": 0.1027,
+   "median_area": 11.635
+  },
+  {
+   "setting": [
+    false,
+    0.0,
+    2.0,
+    0.5
+   ],
+   "average_precision": 0.2131,
+   "overlap": 0.1702,
+   "median_area": 5.272
+  },
+  {
+   "setting": [
+    false,
+    0.0,
+    2.0,
+    0.75
+   ],
+   "average_precision": 0.1504,
+   "overlap": 0.1181,
+   "median_area": 10.466
+  },
+  {
+   "setting": [
+    false,
+    0.0,
+    2.0,
+    1.0
+   ],
+   "average_precision": 0.1103,
+   "overlap": 0.0917,
+   "median_area": 14.902
+  },
+  {
+   "setting": [
+    true,
+    1.0,
+    1.0,
+    0.5
+   ],
+   "average_precision": 0.3978,
+   "overlap": 0.1271,
+   "median_area": 0.41
+  },
+  {
+   "setting": [
+    true,
+    1.0,
+    1.0,
+    0.75
+   ],
+   "average_precision": 0.4124,
+   "overlap": 0.1393,
+   "median_area": 0.682
+  },
+  {
+   "setting": [
+    true,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "average_precision": 0.4162,
+   "overlap": 0.1424,
+   "median_area": 0.866
+  },
+  {
+   "setting": [
+    true,
+    1.0,
+    1.5,
+    0.5
+   ],
+   "average_precision": 0.3683,
+   "overlap": 0.2338,
+   "median_area": 1.974
+  },
+  {
+   "setting": [
+    true,
+    1.0,
+    1.5,
+    0.75
+   ],
+   "average_precision": 0.3206,
+   "overlap": 0.198,
+   "median_area": 3.717
+  },
+  {
+   "setting": [
+    true,
+    1.0,
+    1.5,
+    1.0
+   ],
+   "average_precision": 0.2765,
+   "overlap": 0.167,
+   "median_area": 5.744
+  },
+  {
+   "setting": [
+    true,
+    1.0,
+    2.0,
+    0.5
+   ],
+   "average_precision": 0.3039,
+   "overlap": 0.2041,
+   "median_area": 3.5
+  },
+  {
+   "setting": [
+    true,
+    1.0,
+    2.0,
+    0.75
+   ],
+   "average_precision": 0.2298,
+   "overlap": 0.1535,
+   "median_area": 6.5
+  },
+  {
+   "setting": [
+    true,
+    1.0,
+    2.0,
+    1.0
+   ],
+   "average_precision": 0.1697,
+   "overlap": 0.117,
+   "median_area": 9.945
+  },
+  {
+   "setting": [
+    true,
+    0.5,
+    1.0,
+    0.5
+   ],
+   "average_precision": 0.4073,
+   "overlap": 0.2236,
+   "median_area": 1.173
+  },
+  {
+   "setting": [
+    true,
+    0.5,
+    1.0,
+    0.75
+   ],
+   "average_precision": 0.3834,
+   "overlap": 0.2143,
+   "median_area": 1.909
+  },
+  {
+   "setting": [
+    true,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "average_precision": 0.355,
+   "overlap": 0.1953,
+   "median_area": 2.852
+  },
+  {
+   "setting": [
+    true,
+    0.5,
+    1.5,
+    0.5
+   ],
+   "average_precision": 0.3059,
+   "overlap": 0.2082,
+   "median_area": 3.212
+  },
+  {
+   "setting": [
+    true,
+    0.5,
+    1.5,
+    0.75
+   ],
+   "average_precision": 0.2386,
+   "overlap": 0.1602,
+   "median_area": 6.196
+  },
+  {
+   "setting": [
+    true,
+    0.5,
+    1.5,
+    1.0
+   ],
+   "average_precision": 0.1814,
+   "overlap": 0.122,
+   "median_area": 9.665
+  },
+  {
+   "setting": [
+    true,
+    0.5,
+    2.0,
+    0.5
+   ],
+   "average_precision": 0.2439,
+   "overlap": 0.1831,
+   "median_area": 4.582
+  },
+  {
+   "setting": [
+    true,
+    0.5,
+    2.0,
+    0.75
+   ],
+   "average_precision": 0.177,
+   "overlap": 0.1316,
+   "median_area": 8.731
+  },
+  {
+   "setting": [
+    true,
+    0.5,
+    2.0,
+    1.0
+   ],
+   "average_precision": 0.1308,
+   "overlap": 0.1,
+   "median_area": 12.952
+  },
+  {
+   "setting": [
+    true,
+    0.0,
+    1.0,
+    0.5
+   ],
+   "average_precision": 0.3466,
+   "overlap": 0.2281,
+   "median_area": 2.33
+  },
+  {
+   "setting": [
+    true,
+    0.0,
+    1.0,
+    0.75
+   ],
+   "average_precision": 0.2861,
+   "overlap": 0.1881,
+   "median_area": 4.534
+  },
+  {
+   "setting": [
+    true,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "average_precision": 0.2396,
+   "overlap": 0.1539,
+   "median_area": 7.062
+  },
+  {
+   "setting": [
+    true,
+    0.0,
+    1.5,
+    0.5
+   ],
+   "average_precision": 0.2478,
+   "overlap": 0.1863,
+   "median_area": 4.111
+  },
+  {
+   "setting": [
+    true,
+    0.0,
+    1.5,
+    0.75
+   ],
+   "average_precision": 0.1839,
+   "overlap": 0.1347,
+   "median_area": 8.517
+  },
+  {
+   "setting": [
+    true,
+    0.0,
+    1.5,
+    1.0
+   ],
+   "average_precision": 0.1361,
+   "overlap": 0.1025,
+   "median_area": 11.866
+  },
+  {
+   "setting": [
+    true,
+    0.0,
+    2.0,
+    0.5
+   ],
+   "average_precision": 0.2128,
+   "overlap": 0.1697,
+   "median_area": 5.298
+  },
+  {
+   "setting": [
+    true,
+    0.0,
+    2.0,
+    0.75
+   ],
+   "average_precision": 0.15,
+   "overlap": 0.1179,
+   "median_area": 10.472
+  },
+  {
+   "setting": [
+    true,
+    0.0,
+    2.0,
+    1.0
+   ],
+   "average_precision": 0.11,
+   "overlap": 0.0915,
+   "median_area": 14.897
+  }
+ ]
+}
