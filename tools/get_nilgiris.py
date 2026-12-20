@@ -1,6 +1,6 @@
 """Download the open data for the Nilgiris map and its fire history. Needs the internet, run once.
 
-uv run --no-project --with-requirements requirements.txt --with rasterio python tools/get_nilgiris.py fires weather land roads table layers
+uv run --no-project --with-requirements requirements.txt --with rasterio python tools/get_nilgiris.py fires weather land roads table history layers
 
 Results go to data/nilgiris with a manifest of sources, licences and checksums.
 Fireline itself never runs this and never needs the internet.
@@ -21,6 +21,7 @@ OUT = Path(__file__).parent.parent / "data" / "nilgiris"
 GRID = (682300, 1258700, 688700, 1265100)  # metres in EPSG:32643: west, south, east, north, 64 x 64 cells of 100 m
 REGION = (76.35, 11.10, 77.15, 11.85)      # degrees: west, south, east, north
 YEARS = range(2012, 2026)
+OOTY_DAY = "2024-03-31"  # the driest afternoon of March 2024, see layers()
 AGENT = {"User-Agent": "Mozilla/5.0 (open data download)"}
 
 
@@ -349,6 +350,123 @@ def table():
     print("  fuel shares of the region:", shares)
     note("ignition.npz", producer="made by this script from the files above", licence="as for the sources", fuel_shares=shares,
          steps="first detection of each fire, and random cells and days that were not near one")
+
+
+def history():
+    """Table for python -m fireline.ai_region, with fire history, and the same inputs for every cell of the Ooty map."""
+    import numpy as np
+    import pandas as pd
+    from rasterio.warp import transform
+    from scipy.ndimage import uniform_filter
+    from scipy.spatial import cKDTree
+    from sklearn.cluster import DBSCAN
+    sys.path.insert(0, str(OUT.parent.parent))
+    from fireline.ai import C, air, ground
+    from fireline.ai_region import FEATURES, INPUTS, TABLE, past_fires, recent_fires
+    from fireline.snapshot import load
+    R = C["region"]
+
+    land, roads = np.load(OUT / "region" / "land.npz"), np.load(OUT / "region" / "roads.npz")
+    x0, y1, height, fuel = int(land["x0"]), int(land["y1"]), land["height_m"].astype(float), fuel_classes(land)
+    around = lambda a, cells: uniform_filter(np.asarray(a, float), cells, mode="nearest")
+    cover = np.clip(sum(land[k].astype(float) for k in ("tree", "shrub", "grass", "crop")) / 100, 0, 1)
+    smooth = around(height, 5)
+    down, right = np.gradient(smooth, 100)
+    fixed = {**ground(height, fuel, cover, roads["road_m"].astype(float)), "height": height, "built_2km": around(land["built"], 21),
+             "greenness": around(np.where(land["greenness"] == -128, 50, land["greenness"]), 5), "crop_1km": around(land["crop"], 11),
+             "tree_1km": around(land["tree"], 11), "relief": smooth - around(height, 21), "slope_north": down, "slope_east": right}
+    high, wide = height.shape
+    cols, rows = np.meshgrid(x0 + 100 * (np.arange(wide) + 0.5), y1 - 100 * (np.arange(high) + 0.5))
+    lon, lat = (np.array(v).reshape(high, wide) for v in transform("EPSG:32643", "EPSG:4326", cols.ravel(), rows.ravel()))
+
+    w = pd.read_csv(OUT / "weather_daily.csv", parse_dates=["date"]).sort_values(["latitude", "longitude", "date"])
+    w["day"] = (w["date"] - pd.Timestamp("1970-01-01")).dt.days
+    new_season = w.groupby(["latitude", "longitude"])["day"].diff() != 1
+    w["dry_days"] = w.groupby((new_season | (w["precipitation_sum"] >= C["rain_mm"])).cumsum()).cumcount()
+    t = w["temperature_2m_max"]  # how much more water the air could hold, kPa (Tetens)
+    w["vpd"] = 0.6108 * np.exp(17.27 * t / (t + 237.3)) * (1 - w["relative_humidity_2m_min"] / 100)
+    season = w.groupby(new_season.cumsum())
+    for n in (7, 30, 90):  # up to and including the day, never across the gap between two seasons
+        w[f"rain_{n}"] = season["precipitation_sum"].transform(lambda s: s.rolling(n, min_periods=1).sum())
+        w[f"vpd_{n}"] = season["vpd"].transform(lambda s: s.rolling(n, min_periods=1).mean())
+    w = w.set_index(["latitude", "longitude", "day"])
+    lats, lons = (np.sort(w.index.unique(k).to_numpy()) for k in (0, 1))
+    near_lat, near_lon = lats[np.abs(lat[..., None] - lats).argmin(-1)], lons[np.abs(lon[..., None] - lons).argmin(-1)]
+
+    f = pd.read_csv(OUT / "detections.csv", dtype={"acq_time": str})
+    f = f[(f["type"] == 0) & f["confidence"].isin(["n", "h"])]
+    when = pd.to_datetime(f["acq_date"] + " " + f["acq_time"].str.zfill(4), format="%Y-%m-%d %H%M") + pd.Timedelta(hours=5.5)
+    x, y = (np.array(v) for v in transform("EPSG:4326", "EPSG:32643", f["longitude"].tolist(), f["latitude"].tolist()))
+    f = f.assign(t=(when - pd.Timestamp("1970-01-01")) / pd.Timedelta(days=1), year=when.dt.year, month=when.dt.month, x=x, y=y,
+                 r=((y1 - y) // 100).astype(int), c=((x - x0) // 100).astype(int))
+    same = C["same_fire"]
+    f["fire"] = DBSCAN(eps=1, min_samples=1, metric="chebyshev").fit_predict(
+        np.c_[f["x"] / (1000 * same["km"]), f["y"] / (1000 * same["km"]), f["t"] / same["days"]])
+    first = f.sort_values(["t", "frp"], ascending=[True, False]).groupby("fire").first().reset_index()
+    fires = {k: first[k].to_numpy() for k in ("x", "y", "t", "year")}
+    spots, seen_at, fire_id = f[["x", "y"]].to_numpy(), f["t"].to_numpy(), f["fire"].to_numpy()
+    tree = cKDTree(spots)
+
+    def inputs(r, c, day):
+        d = w.reindex(pd.MultiIndex.from_arrays([near_lat[r, c], near_lon[r, c], day]))
+        x, y, date = x0 + 100 * (c + 0.5), y1 - 100 * (r + 0.5), pd.to_datetime(day, unit="D")
+        temp, humid, moist = air(d["temperature_2m_max"].to_numpy(), d["relative_humidity_2m_min"].to_numpy(), d["grid_height_m"].to_numpy(), height[r, c])
+        have = {**{k: v[r, c] for k, v in fixed.items()}, "temp_c": temp, "humidity": humid, "moisture": moist, "wind_speed": d["wind_speed_10m_max"].to_numpy(),
+                **{k: d[k].to_numpy() for k in ("dry_days", "vpd", *(f"{a}_{n}" for a in ("rain", "vpd") for n in (7, 30, 90)))},
+                "day_of_year": date.day_of_year.to_numpy(), "weekday": date.day_of_week.to_numpy(),
+                **{f"past_{km}km": past_fires(x, y, date.year.to_numpy(), fires, km) for km in (1, 3, 8)},
+                "recent_region": recent_fires(x, y, day, fires), "recent_5km": recent_fires(x, y, day, fires, 5)}
+        return np.stack([have[k] for k in FEATURES], axis=1), (d["cloud_cover_mean"].to_numpy() < C["cloud_max"]) & np.isfinite(temp)
+
+    def fresh(x, y, t, own=None):
+        """No detection of another fire within 2 km in the 30 days before."""
+        out = np.ones(len(x), bool)
+        for i, near in enumerate(tree.query_ball_point(np.c_[x, y], 1000 * R["fresh"]["km"])):
+            ago = t[i] - seen_at[near]
+            out[i] = not ((ago > 0) & (ago < R["fresh"]["days"]) & (True if own is None else fire_id[near] != own[i])).any()
+        return out
+
+    lo, hi = C["months"]
+    west, south, east, north = REGION
+    k = first[first["month"].between(lo, hi) & first["r"].between(0, high - 1) & first["c"].between(0, wide - 1)]
+    k = k[fuel[k["r"], k["c"]] > 0]
+    total, k = len(k), k[fresh(*(k[n].to_numpy() for n in ("x", "y", "t", "fire")))]
+    day = k["t"].to_numpy().astype(int)
+    px, ok = inputs(k["r"].to_numpy(), k["c"].to_numpy(), day)
+    print(f"  {total} fires on land that burns, {len(k)} fresh, {ok.sum()} of them on days with less than {C['cloud_max']:g}% cloud")
+    parts = [(px[ok], np.ones(ok.sum(), bool), k["year"].to_numpy()[ok], day[ok], np.ones(ok.sum()))]
+
+    burns, rng, itself = np.argwhere((fuel > 0) & (lon > west) & (lon < east) & (lat > south) & (lat < north)), np.random.default_rng(0), R["itself"]
+    for y in YEARS:
+        start, end = (int(pd.Timestamp(d).timestamp() // 86400) for d in (f"{y}-{lo:02}-01", pd.Timestamp(y, hi, 1) + pd.offsets.MonthEnd(1)))
+        n = 3 * R["random_per_year"]
+        r, c = burns[rng.integers(0, len(burns), n)].T
+        day = rng.integers(start, end + 1, n)
+        x, yy = x0 + 100 * (c + 0.5), y1 - 100 * (r + 0.5)
+        ok = fresh(x, yy, day)
+        for i, near in enumerate(tree.query_ball_point(np.c_[x, yy], 1000 * itself["km"])):
+            ok[i] &= not (np.abs(seen_at[near] - day[i] - 0.5) < itself["days"]).any()
+        ux, seen = np.full((n, len(FEATURES)), np.nan), np.zeros(n, bool)
+        ux[ok], seen[ok] = inputs(r[ok], c[ok], day[ok])
+        usable = np.flatnonzero(ok & seen)
+        take = usable[:R["random_per_year"]]
+        stands_for = len(burns) * (end + 1 - start) * len(usable) / n / len(take)
+        parts.append((ux[take], np.zeros(len(take), bool), np.full(len(take), y), day[take], np.full(len(take), stands_for)))
+        mine = parts[0][2] == y
+        print(f"  {y}: {mine.sum()} fires, {len(take)} random cells and days, {len(usable) / n:.0%} usable", flush=True)
+    x, found, year, day, stands_for = (np.concatenate(v) for v in zip(*parts))
+    np.savez_compressed(TABLE, x=x.astype(np.float32), found=found, year=year.astype(np.int16), day=day.astype(np.int32),
+                        stands_for=stands_for, features=np.array(FEATURES))
+    note(TABLE.name, producer="made by this script from the files above", licence="as for the sources",
+         steps="first detection of each fresh fire, and random cells and days that could have had one")
+
+    # The Ooty map on its own day. Its fire history ends before that day, like every row of the table.
+    snap = load(OUT.parent / "ooty.npz")
+    r, c = (v.ravel() for v in np.mgrid[:64, :64])
+    r, c = r + (y1 - GRID[3]) // 100, c + (GRID[0] - x0) // 100
+    ox, _ = inputs(r, c, np.full(len(r), int(pd.Timestamp(OOTY_DAY).timestamp() // 86400)))
+    assert np.isfinite(ox).all() and np.isfinite(x).all()
+    np.savez_compressed(INPUTS, x=ox.astype(np.float32), elevation=snap.elevation)
 
 
 def layers():

@@ -1,0 +1,275 @@
+{
+ "labels": "VIIRS satellite detections, fresh fires only",
+ "region": "around the Nilgiris",
+ "split": "each year scored by a model of earlier years",
+ "development": {
+  "old model": {
+   "auc": 0.7272,
+   "average_precision": 0.0497,
+   "caught_in_riskiest_5_percent": 0.2309,
+   "same_day_auc": 0.6246,
+   "years_better_than_old": 0,
+   "by_year": {
+    "2017": {
+     "auc": 0.699,
+     "average_precision": 0.0423,
+     "caught_in_riskiest_5_percent": 0.2333,
+     "same_day_auc": 0.6159
+    },
+    "2018": {
+     "auc": 0.7746,
+     "average_precision": 0.0383,
+     "caught_in_riskiest_5_percent": 0.3,
+     "same_day_auc": 0.6295
+    },
+    "2019": {
+     "auc": 0.7494,
+     "average_precision": 0.0842,
+     "caught_in_riskiest_5_percent": 0.2753,
+     "same_day_auc": 0.6517
+    },
+    "2020": {
+     "auc": 0.6364,
+     "average_precision": 0.0346,
+     "caught_in_riskiest_5_percent": 0.1735,
+     "same_day_auc": 0.5645
+    },
+    "2021": {
+     "auc": 0.7285,
+     "average_precision": 0.0227,
+     "caught_in_riskiest_5_percent": 0.2075,
+     "same_day_auc": 0.6109
+    },
+    "2022": {
+     "auc": 0.7422,
+     "average_precision": 0.0598,
+     "caught_in_riskiest_5_percent": 0.2295,
+     "same_day_auc": 0.6331
+    },
+    "2023": {
+     "auc": 0.7602,
+     "average_precision": 0.0657,
+     "caught_in_riskiest_5_percent": 0.197,
+     "same_day_auc": 0.6664
+    }
+   }
+  },
+  "new, simple": {
+   "auc": 0.8071,
+   "average_precision": 0.085,
+   "caught_in_riskiest_5_percent": 0.3481,
+   "same_day_auc": 0.7454,
+   "years_better_than_old": 7,
+   "by_year": {
+    "2017": {
+     "auc": 0.7889,
+     "average_precision": 0.0546,
+     "caught_in_riskiest_5_percent": 0.3111,
+     "same_day_auc": 0.7507
+    },
+    "2018": {
+     "auc": 0.8405,
+     "average_precision": 0.0769,
+     "caught_in_riskiest_5_percent": 0.3857,
+     "same_day_auc": 0.7635
+    },
+    "2019": {
+     "auc": 0.8166,
+     "average_precision": 0.1262,
+     "caught_in_riskiest_5_percent": 0.3315,
+     "same_day_auc": 0.7245
+    },
+    "2020": {
+     "auc": 0.7514,
+     "average_precision": 0.0698,
+     "caught_in_riskiest_5_percent": 0.3367,
+     "same_day_auc": 0.7031
+    },
+    "2021": {
+     "auc": 0.8114,
+     "average_precision": 0.0686,
+     "caught_in_riskiest_5_percent": 0.3396,
+     "same_day_auc": 0.7451
+    },
+    "2022": {
+     "auc": 0.8231,
+     "average_precision": 0.0804,
+     "caught_in_riskiest_5_percent": 0.3607,
+     "same_day_auc": 0.7775
+    },
+    "2023": {
+     "auc": 0.8179,
+     "average_precision": 0.1183,
+     "caught_in_riskiest_5_percent": 0.3712,
+     "same_day_auc": 0.7536
+    }
+   }
+  },
+  "new, boosted": {
+   "auc": 0.828,
+   "average_precision": 0.1028,
+   "caught_in_riskiest_5_percent": 0.3859,
+   "same_day_auc": 0.7729,
+   "years_better_than_old": 7,
+   "by_year": {
+    "2017": {
+     "auc": 0.8103,
+     "average_precision": 0.0693,
+     "caught_in_riskiest_5_percent": 0.3444,
+     "same_day_auc": 0.7713
+    },
+    "2018": {
+     "auc": 0.8616,
+     "average_precision": 0.0932,
+     "caught_in_riskiest_5_percent": 0.4714,
+     "same_day_auc": 0.7876
+    },
+    "2019": {
+     "auc": 0.8331,
+     "average_precision": 0.143,
+     "caught_in_riskiest_5_percent": 0.3652,
+     "same_day_auc": 0.7522
+    },
+    "2020": {
+     "auc": 0.7907,
+     "average_precision": 0.0953,
+     "caught_in_riskiest_5_percent": 0.3265,
+     "same_day_auc": 0.7566
+    },
+    "2021": {
+     "auc": 0.8301,
+     "average_precision": 0.062,
+     "caught_in_riskiest_5_percent": 0.3774,
+     "same_day_auc": 0.7767
+    },
+    "2022": {
+     "auc": 0.838,
+     "average_precision": 0.1188,
+     "caught_in_riskiest_5_percent": 0.377,
+     "same_day_auc": 0.7813
+    },
+    "2023": {
+     "auc": 0.8322,
+     "average_precision": 0.138,
+     "caught_in_riskiest_5_percent": 0.4394,
+     "same_day_auc": 0.7844
+    }
+   }
+  },
+  "new, forest": {
+   "auc": 0.8229,
+   "average_precision": 0.1129,
+   "caught_in_riskiest_5_percent": 0.3744,
+   "same_day_auc": 0.7615,
+   "years_better_than_old": 7,
+   "by_year": {
+    "2017": {
+     "auc": 0.8196,
+     "average_precision": 0.0876,
+     "caught_in_riskiest_5_percent": 0.3778,
+     "same_day_auc": 0.7718
+    },
+    "2018": {
+     "auc": 0.8489,
+     "average_precision": 0.1051,
+     "caught_in_riskiest_5_percent": 0.4571,
+     "same_day_auc": 0.7752
+    },
+    "2019": {
+     "auc": 0.8171,
+     "average_precision": 0.1774,
+     "caught_in_riskiest_5_percent": 0.3596,
+     "same_day_auc": 0.7426
+    },
+    "2020": {
+     "auc": 0.775,
+     "average_precision": 0.081,
+     "caught_in_riskiest_5_percent": 0.2755,
+     "same_day_auc": 0.7212
+    },
+    "2021": {
+     "auc": 0.8245,
+     "average_precision": 0.0691,
+     "caught_in_riskiest_5_percent": 0.3585,
+     "same_day_auc": 0.7667
+    },
+    "2022": {
+     "auc": 0.8478,
+     "average_precision": 0.1235,
+     "caught_in_riskiest_5_percent": 0.3607,
+     "same_day_auc": 0.7812
+    },
+    "2023": {
+     "auc": 0.8276,
+     "average_precision": 0.1466,
+     "caught_in_riskiest_5_percent": 0.4318,
+     "same_day_auc": 0.7721
+    }
+   }
+  }
+ },
+ "chosen": "new, forest",
+ "passes_development": true,
+ "test": {
+  "years": [
+   2024,
+   2025
+  ],
+  "train_detections": 1251,
+  "test_detections": 244,
+  "guessing": 0.015,
+  "new": {
+   "auc": 0.833,
+   "average_precision": 0.097,
+   "caught_in_riskiest_5_percent": 0.373,
+   "same_day_auc": 0.7866
+  },
+  "old": {
+   "auc": 0.7181,
+   "average_precision": 0.0478,
+   "caught_in_riskiest_5_percent": 0.209,
+   "same_day_auc": 0.6436
+  },
+  "average_precision_95_range": [
+   0.0667,
+   0.131
+  ],
+  "gain_95_range": [
+   0.0237,
+   0.0805
+  ],
+  "auc_gain_95_range": [
+   0.0812,
+   0.1467
+  ],
+  "predicted_per_million": 1.38,
+  "detected_per_million": 1.51,
+  "calibration": [
+   {
+    "group": "Lowest 50%",
+    "predicted_per_million": 0.19,
+    "detected_per_million": 0.25,
+    "detections": 20
+   },
+   {
+    "group": "From 50% to 80%",
+    "predicted_per_million": 1.03,
+    "detected_per_million": 1.16,
+    "detections": 56
+   },
+   {
+    "group": "From 80% to 95%",
+    "predicted_per_million": 3.13,
+    "detected_per_million": 3.19,
+    "detections": 77
+   },
+   {
+    "group": "Highest 5%",
+    "predicted_per_million": 10.25,
+    "detected_per_million": 11.34,
+    "detections": 91
+   }
+  ],
+  "passes": true
+ }
+}

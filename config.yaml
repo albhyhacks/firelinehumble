@@ -113,3 +113,11 @@ ai:  # ignition model, trained on satellite fire detections around the Nilgiris
   redraws: 500                   # for the 95% ranges
   weather: {temp_c: 33.0, humidity: 25.0, dry_days: 20.0, height_m: 1283.0}   # assumed when a map brings none
   post_gap_cells: 10             # least distance between waiting crews
+  region:  # the model with fire history, only for the Nilgiris
+    first_year: 2012             # first year of satellite detections
+    first_fold: 2017             # from here to the last check year, each year is scored by a model of earlier years
+    wins_needed: 6               # of those 7 years
+    random_per_year: 8000        # random cells and days, the same number each year so bad years stay visible
+    fresh: {km: 2.0, days: 30.0}        # no detection this close before: a new fire
+    itself: {km: 0.5, days: 0.5}        # a random cell-day this close to a detection is that fire
+    recent_days: [4, 30]         # recent fires counted as a sign of more to come

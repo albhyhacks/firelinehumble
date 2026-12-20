@@ -11,6 +11,7 @@ Made once by `tools/get_nilgiris.py`, which needs the internet. Fireline never d
 | landcover.tif | Land cover of 2021 | (c) ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021), CC BY 4.0 |
 | fire_stations.json, road distance in ignition.npz | Stations and roads | (c) OpenStreetMap contributors, ODbL |
 | ignition.npz | Training table: first detection of each fire, and random cells and days | made from all of these |
+| ignition_region.npz | Training table with fire history: fresh fires, and random cells and days that could have had one | made from all of these |
 
 `region/` (100 m layers of the whole region) is not in git. Run the stages `land` and `roads` to make it again.
 
@@ -21,3 +22,6 @@ Made once by `tools/get_nilgiris.py`, which needs the internet. Fireline never d
 - Fuel: grassland is grass, shrubland is shrub. Forest with dry-season greenness (NDVI) under 0.45 is dry forest. All other
   forest counts as plantation, the faster class, because land cover cannot tell it from shola. Fields under 0.45 count as
   grass, greener ones (tea) as the slowest class. Towns, bare ground and water do not burn.
+- A fresh fire has no other detection within 2 km in the 30 days before. `ignition_region.npz` uses only those.
+- Past fires come from earlier years only, recent fires from 4 to 30 days before. Land cover is of 2021 and greenness of 2019
+  to 2021 for every year, so scores of years before 2022 know the land slightly ahead of time.
