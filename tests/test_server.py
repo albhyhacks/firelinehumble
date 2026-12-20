@@ -141,11 +141,12 @@ def test_imported_map_shows_its_warnings(client):
 
 
 def test_ignition_score_is_served(client):
-    assert "satellite" in client.get("/api/ignition").json()["labels"]
+    score = client.get("/api/ignition").json()
+    assert "satellite" in score["labels"] and score["ooty"]["test_detections"] == 244
 
 
 def test_browser_never_keeps_an_old_page(client):
-    for path in ("/", "/app.js", "/style.css", "/relief.js"):
+    for path in ("/", "/app.js", "/style.css", "/relief.js", "/forest.js"):
         assert client.get(path).headers["cache-control"] == "no-cache", path
 
 
@@ -164,3 +165,12 @@ def test_effort_and_real_fires_are_shown_good_or_bad(client):
     fires = client.get("/api/real_fires").json()
     assert {f["name"] for f in fires} == {"monchique_2018", "vila_real_2022"}
     assert all(len(f["maps"][0]["chance"]) == 4096 and "right_size" in f["maps"][0] for f in fires)
+
+
+def test_every_listed_map_loads_and_ooty_has_its_terrain(client):
+    maps = {x["seed"]: x["name"] for x in client.get("/api/scenarios").json() if x["seed"] < 0}
+    assert len(maps) == 2  # model inputs in data/ are not maps
+    for seed, name in maps.items():
+        assert client.post("/api/scenario", json={"seed": seed}).status_code == 200, name
+        assert bool(client.get("/api/map").json()["terrain"]) == ("ooty" in name)
+    client.post("/api/scenario", json={"seed": 8})

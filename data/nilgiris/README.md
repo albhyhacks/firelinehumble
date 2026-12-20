@@ -25,3 +25,25 @@ Made once by `tools/get_nilgiris.py`, which needs the internet. Fireline never d
 - A fresh fire has no other detection within 2 km in the 30 days before. `ignition_region.npz` uses only those.
 - Past fires come from earlier years only, recent fires from 4 to 30 days before. Land cover is of 2021 and greenness of 2019
   to 2021 for every year, so scores of years before 2022 know the land slightly ahead of time.
+
+
+## Offline 3D terrain
+
+From the repository root, build the visual layer after importing the simulation snapshot.
+
+```sh
+.venv/bin/python -m fireline.terrain data/ooty.npz data/nilgiris/import.yaml data/nilgiris/elevation.tif data/nilgiris/landcover.tif --density data/nilgiris/layers.tif
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m fireline.server
+```
+
+Open http://127.0.0.1:8000 and choose **Imported map: ooty**. It opens in 3D on Fireline's side. **Compare** shows both sides.
+The server reads data/ooty.terrain.json on map load. Rebuild it whenever the snapshot or sources change.
+The preview uses the sources credited above. Tree positions, heights, colours, flames and lighting are illustrative.
+
+For another map, substitute the matching snapshot, import YAML, elevation in metres and ESA WorldCover raster.
+The optional density band (default 1, set with --band) must match the snapshot. Inputs must cover the
+6.4 km square, use north-up EPSG:4326 or the grid's WGS84 northern UTM zone, and fit the existing
+reader's five-million-pixel limit per raster. Sampled NoData is rejected. A 12 m RMSE threshold against
+the snapshot's cell heights screens for gross misalignment. This threshold is a heuristic, not a survey tolerance.
+The 225 × 225 mesh uses bilinear elevation samples. The 640 × 640 cover grid uses nearest neighbours.
+The simulation, cell inspector and tactical overlays keep the 64 × 64 grid.

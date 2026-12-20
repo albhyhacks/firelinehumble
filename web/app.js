@@ -1,12 +1,12 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const FUEL = ["#38667c", "#53674d", "#415b48", "#304b3c", "#415947", "#233d37", "#a7b0b8"]; // water, classes 1 to 5, town or bare ground
+const FUEL = ["#38667c", "#53674d", "#415b48", "#304b3c", "#415947", "#233d37", "#77736c"]; // water, classes 1 to 5, town or bare ground
 const CSS = getComputedStyle(document.documentElement);
 const ink = CSS.getPropertyValue("--ink").trim(), blue = CSS.getPropertyValue("--line").trim();
 const SIDES = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"];
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const replay = window.firelineReplay;
-const names = ["Water", "Grass", "Shrub", "Dry forest", "Plantation", "Shola", "Town or bare ground"];
+const names = ["Non-burnable", "Grass", "Shrub", "Dry forest", "Plantation", "Shola", "Town or bare ground"];
 let cell = null, focusUnit = null, zoom = 1, origin = [0,0];
 let map = null, state = null, before = null, changedAt = 0, drawn = null;
 
@@ -39,13 +39,15 @@ async function receive(next) {
     const loaded = replay ? replay.map : await (await fetch("/api/map")).json();
     if (loaded.seed !== next.seed) return; // a newer scenario is on its way
     map = loaded;
+    $("treeNote").textContent = map.terrain ? "GeoTIFF · Generated trees" : "Generated trees";
     const [row, col] = map.ignition[0] ?? [0, 0];
     cell = row * map.size + col;
     focusUnit = null;
-    zoom = 1; origin = [0, 0];
+    zoom = $("relief").checked ? 8 : 1;
+    centerCell();
     map.picture = terrain();
     const made = Object.values(map.labels).every(x => x === "synthetic");
-    $("source").textContent = (made ? "Synthetic map." : "Imported map.") + " Forecasts and risk are modelled. New fire risk learned from satellite fire detections around the Nilgiris. " + map.note;
+    $("source").textContent = (made ? "Synthetic map." : "Imported map.") + " Forecasts and risk are modelled. New fire risk learned from satellite fire detections around the Nilgiris. " + (map.note || "");
     $("townKey").hidden = !map.fuel.includes(6);
     $("warnings").hidden = !map.warnings.length;
     $("warnings").textContent = "Missing data: " + map.warnings.join("; ") + ".";
@@ -129,18 +131,32 @@ function place(unit, trail, minute, name) {
 function draw(name, minute, preview) {
   const g = $(name).getContext("2d"), side = state[name], n = map.size;
   g.save();
-  g.scale(zoom,zoom);
-  g.translate(-origin[1]*CELL,-origin[0]*CELL);
-  g.drawImage(map.picture, 0, 0);
+  if (!$("relief").checked) {
+    g.scale(zoom,zoom);
+    g.translate(-origin[1]*CELL,-origin[0]*CELL);
+  }
+  if ($("relief").checked) g.clearRect(0,0,n*CELL,n*CELL);
+  else g.drawImage(map.picture, 0, 0);
+
   side.ignition.forEach((t, k) => {
     if (t < 0 || t > minute) return;
     g.fillStyle = minute - t < map.burn_min[map.fuel[k]] ? fireColour(minute - t) : "#70605c";
-    g.fillRect((k % n) * CELL, Math.floor(k / n) * CELL, CELL, CELL);
+    if ($("relief").checked) {
+      const rand=randomStream(k+15);
+      const cx=(k%n+.5)*CELL, cy=(Math.floor(k/n)+.5)*CELL;
+      g.fillStyle=minute-t<map.burn_min[map.fuel[k]]?"#b83e0e":"#392e26";
+      g.beginPath();
+      for(let j=0;j<32;j++){
+        const a=j*Math.PI/16, radius=CELL*(.44+rand()*.18);
+        g.lineTo(cx+radius*Math.cos(a),cy+radius*Math.sin(a));
+      }
+      g.closePath();g.fill();
+    } else g.fillRect((k % n) * CELL, Math.floor(k / n) * CELL, CELL, CELL);
   });
   const over = $("risk").value, shown = over === "new_fire" ? state.new_fire : side[over];
   if (over) shown.forEach((p, k) => {
     if (!p || (over === "new_fire" && side.ignition[k] >= 0)) return;
-    g.fillStyle = `rgba(205,130,255,${.12 + .7 * p / 100})`;
+    g.fillStyle = `rgba(255,185,58,${.12 + .7 * p / 100})`;
     g.fillRect((k % n) * CELL, Math.floor(k / n) * CELL, CELL, CELL);
   });
   if (name === "right") {
@@ -154,6 +170,7 @@ function draw(name, minute, preview) {
   for (const k of side.cut) box(g, k, 0);
   g.strokeStyle = "#fff"; g.lineWidth = 4; g.stroke();
   g.fillStyle = blue; g.fill();
+  if ($("vectors").checked && state.wind.speed > 0) windArrows(g, n);
   const scale = Math.sqrt(zoom);
   g.beginPath(); box(g,cell,0); g.strokeStyle="#111"; g.lineWidth=6/scale; g.stroke();
   g.strokeStyle="white"; g.lineWidth=3/scale; g.stroke();
@@ -173,6 +190,22 @@ function draw(name, minute, preview) {
   g.restore();
 }
 
+// Direction is reported as wind FROM north clockwise. Arrows point downwind.
+function windArrows(g, n) {
+  const length = 17 + 1.35 * state.wind.speed;
+  for (let r=4; r<n; r+=9) for (let c=4; c<n; c+=9) {
+    g.save();
+    g.translate((c+.5)*CELL, (r+.5)*CELL);
+    g.rotate(state.wind.from_deg * Math.PI/180);
+    g.beginPath();
+    g.moveTo(0,-length/2); g.lineTo(0,length/2);
+    g.moveTo(-6,length/2-8); g.lineTo(0,length/2); g.lineTo(6,length/2-8);
+    g.strokeStyle="rgba(12,28,36,.7)"; g.lineWidth=5; g.stroke();
+    g.strokeStyle="rgba(213,240,255,.82)"; g.lineWidth=2.6; g.stroke();
+    g.restore();
+  }
+}
+
 function centerCell(){
   const n=map.size, span=n/zoom;
   origin=[Math.floor(cell/n),cell%n].map(v=>Math.max(0,Math.min(n-span,Math.floor(v-span/2))));
@@ -185,11 +218,25 @@ function inspect(){
     if(k.cut.includes(cell))return "Cut";
     if(t>=0)return state.now-t<map.burn_min[map.fuel[cell]]?"Burning":"Burned";
     if(map.fuel[cell]%6===0)return "—"; // water and towns do not burn
-    return k.risk[cell]==null?"—":k.risk[cell]+"%";
+    return k.risk[cell]==null?"—":k.risk[cell]+"% risk (6 h)";
   };
-  $("cellInfo").textContent=`R${Math.floor(cell/n)} C${cell%n} · ${names[map.fuel[cell]]} · ${map.elevation[cell]} m · 6 h risk  A ${value("left")} / B ${value("right")}`;
-  $("fit").textContent=zoom===1?"Full map":zoom+"× · Reset";
-  $("minus").disabled=zoom===1; $("plus").disabled=zoom===4;
+  $("cellInfo").textContent=`R${Math.floor(cell/n)} C${cell%n} · ${names[map.fuel[cell]]} · ${map.elevation[cell]} m · A ${value("left")} / B ${value("right")}`;
+  const row=Math.floor(cell/n), col=cell%n;
+  const gradient=(i,stride)=>{
+    const lo=i>0?stride:0, hi=i<n-1?stride:0;
+    return (map.elevation[cell+hi]-map.elevation[cell-lo])/(lo && hi ? 200 : 100);
+  };
+  const slope=Math.atan(Math.hypot(gradient(row,n),gradient(col,1)))*180/Math.PI;
+  const fraction=layer=>layer?.[cell]==null?"Not available":(100*layer[cell]).toFixed(1)+"%";
+  const burn=map.burn_min[map.fuel[cell]];
+  const readouts=[["Slope","≈ "+slope.toFixed(1)+"°"],["Moisture",fraction(map.moisture)],["Fuel density",fraction(map.density)],["Burn time",burn?burn+" min":"Non-burnable"]];
+  $("groundInfo").replaceChildren(...readouts.map(([label,value])=>{
+    const item=document.createElement("div"), number=document.createElement("b");
+    number.textContent=value; item.append(label,number);return item;
+  }));
+  $("fit").textContent=zoom+"×";
+  $("fit").setAttribute("aria-label",zoom+" times zoom. Reset to full map");
+  $("minus").disabled=zoom===1; $("plus").disabled=zoom>=16;
   drawn=null;
 }
 for(const name of ["left","right"]){
@@ -213,7 +260,7 @@ for(const name of ["left","right"]){
 }
 for(const id of ["plus","minus","fit"])$(id).onclick=()=>{
   if(!state)return;
-  if($("relief").checked)show3d(false); // the 3D ground is always the whole map
+  if(id==="fit") Object.assign(camera,{turn:0,tilt:.58});
   zoom=id==="fit"?1:id==="plus"?zoom*2:zoom/2;
   centerCell();inspect();
 };
@@ -266,9 +313,10 @@ function frame() {
   const look = [state.seq, minute, $("risk").value, chosen && chosen.name, $("relief").checked, camera.turn, camera.tilt].join();
   if (look === drawn) return;
   drawn = look;
+  $("bearing").textContent = "Heading " + Math.round((camera.turn*180/Math.PI%360+360)%360)%360 + "°  /  Tilt " + Math.round(camera.tilt*180/Math.PI) + "°";
   for (const name of ["left", "right"]) {
     draw(name, minute, chosen && chosen.cells);
-    if ($("relief").checked && reliefs[name]) drawRelief(name);
+    if ($("relief").checked && reliefs[name]) drawRelief(name,false,minute);
   }
   $("clock").textContent = hours(minute);
 }
@@ -301,17 +349,19 @@ function show() {
   $("mode").textContent=state.pending?"Approval required":replay?"Recorded decision":state.auto?"Automatic planning":"Manual review";
   $("runState").textContent=state.pending?"Awaiting approval":state.playing?"Playing":state.now>=state.end?"Complete":"Paused";
   $("elapsed").max=state.end; $("elapsed").value=state.now;
-  $("end").textContent=hours(state.now)+" / "+hours(state.end);
+  $("end").textContent=hours(state.end);
   for (const name of ["left", "right"]) {
     const s = state[name];
+    $(name + "Facts").classList.toggle("contained",s.contained_at!==null);
     $(name + "Ha").textContent = s.burned_ha;
-    $(name + "Facts").textContent = `${s.contained_at === null ? "Not contained" : "Contained at " + hours(s.contained_at)}, `
-      + `${s.cells_cut * 100} m of line cut, ${s.distance_km} km walked`;
+    $(name + "Facts").textContent = `${s.contained_at === null ? "Not contained" : "Contained at " + hours(s.contained_at)}  ·  `
+      + `${s.cells_cut * 100} m of line cut  ·  ${s.distance_km} km walked`;
   }
   const over = state.now >= state.end;
   $("scenario").value = state.seed;
   $("play").textContent = state.playing ? "Pause" : over ? "Start again" : "Play";
   $("play").disabled = state.pending;
+  $("play").classList.toggle("playing",state.playing);
   $("auto").checked = state.auto;
   $("speed").value = state.speed;
   for (const id of ["from", "force"]) $(id).disabled = over || !!replay;
@@ -320,7 +370,7 @@ function show() {
     windWords();
   }
   const d = state.decision, safe = state.right.contained_at !== null;
-  $("verdict").textContent = safe ? "HELD" : d ? d.headline : "";
+  $("verdict").textContent = safe ? "Contained" : d ? d.headline.toLowerCase() : "";
   $("verdict").className = !safe && d && d.headline === "ATTACK" ? "attack" : "back";
   $("numbers").replaceChildren();
   $("runner").textContent = "";
@@ -331,15 +381,14 @@ function show() {
       + (state.posted ? " Crews now wait where a new fire is most likely to cost the most." : "");
   } else if (d) {
     $("reason").textContent = d.text + (d.chosen_by_person ? " You chose this plan." : "");
-    pair($("numbers"), `${Math.round(d.saved_ha)} ha`, "forecast saving vs no action");
-    pair($("numbers"), percent(d.held_share), "of forecasts hold the fire");
-    pair($("numbers"), percent(d.held_share_varied_wind), "hold it if the wind varies");
-    $("runner").textContent = (d.runner_up_text ? `Runner-up: ${d.runner_up_text}. ` : "") + `Decided at ${hours(d.now)}.`;
+    pair($("numbers"), `${Math.round(d.saved_ha)} ha`, "Forecast area saved vs no action");
+    pair($("numbers"), percent(d.held_share), "Containment in forecasts");
+    pair($("numbers"), percent(d.held_share_varied_wind), "Containment with variable wind");
+    $("runner").textContent = (d.runner_up_text ? `Alternative · ${d.runner_up_text}. ` : "") + `Decided at ${hours(d.now)}.`;
   }
-  if (d && !safe) $("mode").textContent += " · " + d.choices_scored + " choices scored";
-  $("ask").hidden = !state.pending;
+  if (d && !safe) $("mode").textContent += " · " + d.choices_scored + " options";
   waitCost();
-  $("runner").hidden = state.pending; // it is in the list of other plans, and the buttons must fit
+  $("ask").hidden = !state.pending;
   if (state.pending) {
     $("options").replaceChildren(...state.options.map(o => new Option(`${o.text}, ${Math.round(o.forecast_ha)} ha`, o.name)));
     const mine = state.options.find(o => o.name === d.choice);
@@ -410,9 +459,10 @@ $("risk").onchange = e => {
   $("riskKey").hidden = !e.target.value;
   $("riskText").textContent = { risk: "Chance of burning in 6 h", vulnerable: "Chance of burning in 6 h times land value", new_fire: "Where a new fire is most likely, strongest shade is the highest on this map" }[e.target.value];
 };
+$("expand").onclick=()=>setWide($("expand").getAttribute("aria-pressed")!=="true");
+$("vectors").onchange = () => { drawn = null; };
 $("relief").onchange = e => {
-  zoom = 1; origin = [0, 0];
-  if (map) inspect();
+  if (map) {zoom=e.target.checked?8:1;centerCell();inspect()}
   if (e.target.checked && !show3d(true)) say("This browser cannot draw in 3D. The flat maps show the same thing.");
   else if (!e.target.checked) show3d(false);
 };
@@ -478,6 +528,11 @@ async function model() {
     + `A detection is when a satellite first saw a fire, not where it started. Places without one are unlabelled, not safe.`;
   fill($("calibration"), ["Predicted risk group", "Predicted, per million cells a day", "Detected, per million cells a day", "Fires detected"],
     m.calibration.map(c => [c.group, c.predicted_per_million.toFixed(2), c.detected_per_million.toFixed(2), c.detections]));
+  const o = m.ooty;
+  if (o) $("ootyModel").textContent = `The Ooty map uses a newer model that also knows past fires, rain and dry air over past weeks, terrain and towns. Tested on ${o.test_detections} fresh fires from ${o.years.join(" and ")}: `
+    + `the riskiest 5% of places and days held ${share(o.new.caught_in_riskiest_5_percent)} of them, against ${share(o.old.caught_in_riskiest_5_percent)} with the old recipe on the same fires. `
+    + `Average precision ${o.new.average_precision.toFixed(3)} against ${o.old.average_precision.toFixed(3)} (gain ${range(o.gain_95_range)}), guessing ${o.guessing.toFixed(3)}. `
+    + "The numbers below are for the older model, which the other maps use. They come from a different set of fires, so do not compare the two.";
 }
 
 function chart(t) {
@@ -515,6 +570,8 @@ function chart(t) {
   fill($("each"), ["Fire", "Fireline, ha", "Nearest, ha", "No action, ha", "Saved, ha"], fires.map(f => [f.seed, f.planner, f.nearest, f.none, f.saved]));
 }
 
+const scenarioLabel = name => name === "Imported map: ooty" ? "Ooty · Imported terrain" : name;
+
 function page() {
   const name = location.hash === "#results" ? "results" : "live";
   for (const id of ["live", "results"]) $(id).hidden = id !== name;
@@ -527,10 +584,11 @@ addEventListener("hashchange", page);
 addEventListener("resize", () => { if (tests && !$("results").hidden) results(); });
 
 (async () => {
+  if(show3d(true)) setWide(true);
   if(replay){startReplay();page();requestAnimationFrame(frame);return}
   if(location.protocol==="file:"){say("Start the local FIRELINE server or open the standalone replay.");return}
   const list = await (await fetch("/api/scenarios")).json();
-  $("scenario").append(...list.map(s => new Option(s.name, s.seed)));
+  $("scenario").append(...list.map(s => new Option(scenarioLabel(s.name), s.seed)));
   page();
   connect();
   requestAnimationFrame(frame);
@@ -540,12 +598,12 @@ addEventListener("resize", () => { if (tests && !$("results").hidden) results();
 function startReplay() {
   const frames = replay.frames;
   let index = 0, timer = null;
-  $("scenario").replaceChildren(new Option(frames[0].name, frames[0].seed));
+  $("scenario").replaceChildren(new Option(scenarioLabel(frames[0].name), frames[0].seed));
   $("scenario").disabled = $("auto").disabled = true;
   $("auto").parentElement.hidden = true;
   $("wind").setAttribute("aria-label", "Recorded wind");
   $("wind").title = "Recorded wind. Start the local model to change it.";
-  document.querySelector(".badge").textContent = "SIMULATED REPLAY";
+  document.querySelector(".badge").textContent = "Simulated replay";
   const slider = document.createElement("input");
   slider.type = "range";
   slider.id = "seek";

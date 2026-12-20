@@ -5,6 +5,7 @@ Another port: python -m fireline.server 8001
 One shared session. Commands come in over REST, numbered state updates go out over a WebSocket.
 """
 import asyncio
+import hashlib
 import csv
 import json
 import sys
@@ -19,6 +20,7 @@ from pydantic import BaseModel, Field
 
 from . import CONFIG, ai
 from .advice import waiting
+from .ai_region import SCORE as OOTY_SCORE
 from .experiment import bootstrap
 from .planner import P, Planner, describe
 from .policies import nearest
@@ -32,7 +34,7 @@ DEMO = CONFIG["demo"]
 NAMES = {s["seed"]: s["name"] for s in DEMO["scenarios"]}
 TOWN = 6  # drawn as town or bare ground: cannot burn, but crews can cross it
 MAPS = {}  # imported maps in data/, numbered -1, -2 and so on
-for k, path in enumerate(sorted((ROOT / "data").glob("*.npz"))):
+for k, path in enumerate(p for p in sorted((ROOT / "data").glob("*.npz")) if "fuel" in np.load(p).files):  # not model inputs
     MAPS[-1 - k], NAMES[-1 - k] = path, f"Imported map: {path.stem.replace('_', ' ')}"
 
 
@@ -146,9 +148,25 @@ class Session:
 
     def map(self):
         s = self.snap
-        return {"seed": self.seed, "size": len(s.fuel), "elevation": np.rint(s.elevation).astype(int).ravel().tolist(),
+        terrain = None
+        warnings = list(self.warnings)
+        if self.seed in MAPS:
+            src = MAPS[self.seed]
+            detail = src.with_suffix(".terrain.json")
+            if detail.exists():
+                try:
+                    scene = json.loads(detail.read_text())
+                    if (scene["version"] != 1 or scene["snapshot"] != hashlib.sha256(src.read_bytes()).hexdigest()
+                            or scene["mesh"] != 224 or len(scene["elevation"]) != 225**2
+                            or scene["width"] != 640 or len(scene["cover"]) != 546136):
+                        raise ValueError("Incompatible scene")
+                    terrain = scene
+                except (ValueError, KeyError, TypeError, OSError):
+                    warnings.append("Invalid or outdated terrain. Using simulation grid.")
+        return {"terrain": terrain, "seed": self.seed, "size": len(s.fuel), "elevation": np.rint(s.elevation).astype(int).ravel().tolist(),
+                "moisture": s.moisture.ravel().tolist(), "density": s.density.ravel().tolist(),
                 "fuel": np.where(s.burnable, s.fuel, np.where(s.blocked, 0, TOWN)).ravel().tolist(), "ignition": s.ignition.tolist(),
-                "burn_min": [f["burn_min"] for _, f in sorted(CONFIG["fuels"].items())], "labels": s.labels, "warnings": self.warnings,
+                "burn_min": [f["burn_min"] for _, f in sorted(CONFIG["fuels"].items())], "labels": s.labels, "warnings": warnings,
                 "note": next((x["note"] for x in DEMO["scenarios"] if x["seed"] == self.seed and "note" in x), s.about)}
 
 
@@ -350,8 +368,9 @@ def results():
 
 @app.get("/api/ignition")
 def ignition_score():
-    """The saved held-out score of the ignition model."""
-    return ai.saved_score()
+    """The saved held-out scores: the general ignition model, and the one the Ooty map uses."""
+    score = ai.saved_score()
+    return score and {**score, "ooty": json.loads(OOTY_SCORE.read_text())["test"] if OOTY_SCORE.exists() else None}
 
 
 @app.websocket("/ws")

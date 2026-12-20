@@ -45,7 +45,7 @@ while True:
         assert time.time() - start < 300, "the server did not start"
         time.sleep(0.5)
 print(f"server ready after {time.time() - start:.0f} s")
-for path in ("/", "/app.js", "/relief.js", "/style.css"):
+for path in ("/", "/app.js", "/relief.js", "/forest.js", "/style.css"):
     get(path)
 post("scenario", seed=29)
 play(300)
