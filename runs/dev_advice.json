@@ -1,0 +1,3196 @@
+{
+ "seeds": "0-99",
+ "fires": 69,
+ "waiting": {
+  "30": {
+   "forecast_extra_ha": 3.09,
+   "real_extra_ha": 3.58,
+   "real_95_range": [
+    2.39,
+    4.87
+   ],
+   "rank_correlation": 0.465
+  },
+  "60": {
+   "forecast_extra_ha": 6.43,
+   "real_extra_ha": 6.0,
+   "real_95_range": [
+    4.19,
+    8.06
+   ],
+   "rank_correlation": 0.579
+  },
+  "120": {
+   "forecast_extra_ha": 11.72,
+   "real_extra_ha": 12.17,
+   "real_95_range": [
+    8.64,
+    16.2
+   ],
+   "rank_correlation": 0.656
+  }
+ },
+ "config": {
+  "headings": 12,
+  "stand_off": [
+   1,
+   2,
+   4,
+   7
+  ],
+  "half_width": [
+   40,
+   75,
+   110
+  ],
+  "late_quantile": 0.25,
+  "fires": 24,
+  "forecast_seed": 1000000000,
+  "horizon_min": 360,
+  "shortlist": 8,
+  "danger_min": 60,
+  "value_weight": 1.0,
+  "cut_cost": 0.05,
+  "replan_min": 30,
+  "wind_change": 2.0,
+  "switch_gain": 0.03,
+  "check_turn_deg": 20.0,
+  "check_speed": 0.25,
+  "advice_waits": [
+   30,
+   60,
+   120
+  ],
+  "enough_ha": 1.0,
+  "enough_share": 0.05
+ },
+ "crews": {
+  "advised": {
+   "1": 11,
+   "2": 9,
+   "3": 12,
+   "4": 15,
+   "5": 14,
+   "6": 8
+  },
+  "extra_ha": 3.09,
+  "extra_95_range": [
+   0.38,
+   6.96
+  ],
+  "burned_ha": [
+   15.01,
+   18.1
+  ],
+  "crew_hours": [
+   20.12,
+   15.71
+  ],
+  "saved_share": 0.219,
+  "contained": [
+   69,
+   66
+  ],
+  "overrun": 0
+ },
+ "deadline": {
+  "fires": 16,
+  "attack_worse_by_ha": 6.06,
+  "range": [
+   -0.31,
+   14.25
+  ]
+ },
+ "passed": {
+  "waiting": true,
+  "deadline": false,
+  "crews": false
+ },
+ "rows": [
+  {
+   "seed": 0,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 12.6, 'held_share': 0.9583333333333334}, {'wait': 30, 'headline': 'ATTACK', 'ha': 14.7, 'held_share': 0.9583333333333334}, {'wait': 60, 'headline': 'ATTACK', 'ha': 17.0, 'held_share': 0.9166666666666666}, {'wait': 120, 'headline': 'ATTACK', 'ha': 19.7, 'held_share': 0.8333333333333334}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 18.4, 'held_share': 0.2916666666666667}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 15.5, 'held_share': 0.7083333333333334}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 14.5, 'held_share': 0.9166666666666666}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 12.7, 'held_share': 0.9583333333333334}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 12.0, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 12.6, 'held_share': 0.9583333333333334}], 'enough': 4, 'send': ['unit-3', 'unit-4', 'unit-5', 'unit-1'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 21,
+     "ha": 21,
+     "crew_hours": 33.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 28,
+     "ha": 29,
+     "crew_hours": 42.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 29,
+     "ha": 29,
+     "crew_hours": 38.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 56,
+     "ha": 58,
+     "crew_hours": 55.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 35,
+    "ha": 39,
+    "crew_hours": 40.0,
+    "overrun": 0,
+    "contained": false
+   }
+  },
+  {
+   "seed": 1,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 33.0, 'held_share': 0.8333333333333334}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 37.1, 'held_share': 0.875}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 45.2, 'held_share': 0.2916666666666667}, {'wait': 120, 'headline': 'ATTACK', 'ha': 60.8, 'held_share': 0.125}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 57.5, 'held_share': 0.0}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 54.6, 'held_share': 0.0}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 44.0, 'held_share': 0.041666666666666664}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 37.9, 'held_share': 0.375}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 34.4, 'held_share': 0.875}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 33.0, 'held_share': 0.8333333333333334}], 'enough': 5, 'send': ['unit-5', 'unit-1', 'unit-6', 'unit-3', 'unit-2'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 22,
+     "ha": 22,
+     "crew_hours": 27.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 39,
+     "ha": 51,
+     "crew_hours": 60.0,
+     "overrun": 0,
+     "contained": false
+    },
+    "60": {
+     "ha_6h": 29,
+     "ha": 29,
+     "crew_hours": 41.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 42,
+     "ha": 42,
+     "crew_hours": 46.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 20,
+    "ha": 20,
+    "crew_hours": 27.5,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 2,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 21.5, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 24.0, 'held_share': 1.0}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 26.9, 'held_share': 0.9583333333333334}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 36.8, 'held_share': 0.0}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 36.5, 'held_share': 0.0}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 33.5, 'held_share': 0.0}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 28.2, 'held_share': 0.16666666666666666}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 25.2, 'held_share': 0.5833333333333334}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 22.5, 'held_share': 0.9583333333333334}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 21.5, 'held_share': 1.0}], 'enough': 5, 'send': ['unit-3', 'unit-4', 'unit-6', 'unit-5', 'unit-2'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 14,
+     "ha": 14,
+     "crew_hours": 26.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 16,
+     "ha": 16,
+     "crew_hours": 31.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 18,
+     "ha": 18,
+     "crew_hours": 37.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 11,
+    "ha": 11,
+    "crew_hours": 20.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 3,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'crews': 2, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'crews': 3, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}], 'enough': 1, 'send': ['unit-1'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 4,
+     "ha": 4,
+     "crew_hours": 14.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 14.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 17.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 21.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 4,
+    "ha": 4,
+    "crew_hours": 3.3333333333333335,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 6,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 8.2, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 9.9, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 12.1, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 17.3, 'held_share': 0.8333333333333334}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 13.5, 'held_share': 0.25}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 12.4, 'held_share': 0.625}, {'crews': 3, 'headline': 'ATTACK', 'ha': 9.7, 'held_share': 0.9583333333333334}, {'crews': 4, 'headline': 'ATTACK', 'ha': 9.0, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 8.6, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 8.2, 'held_share': 1.0}], 'enough': 4, 'send': ['unit-6', 'unit-1', 'unit-3', 'unit-2'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 7,
+     "ha": 7,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 12,
+     "ha": 12,
+     "crew_hours": 23.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 13,
+     "ha": 13,
+     "crew_hours": 27.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 21,
+     "ha": 21,
+     "crew_hours": 35.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 7,
+    "ha": 7,
+    "crew_hours": 12.666666666666666,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 7,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 18.2, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 21.7, 'held_share': 0.9583333333333334}, {'wait': 60, 'headline': 'ATTACK', 'ha': 25.2, 'held_share': 0.9166666666666666}, {'wait': 120, 'headline': 'ATTACK', 'ha': 29.3, 'held_share': 0.7083333333333334}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 27.0, 'held_share': 0.16666666666666666}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 23.8, 'held_share': 0.25}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 21.5, 'held_share': 0.8333333333333334}, {'crews': 4, 'headline': 'ATTACK', 'ha': 20.2, 'held_share': 0.875}, {'crews': 5, 'headline': 'ATTACK', 'ha': 18.6, 'held_share': 0.9583333333333334}, {'crews': 6, 'headline': 'ATTACK', 'ha': 18.2, 'held_share': 1.0}], 'enough': 5, 'send': ['unit-6', 'unit-3', 'unit-5', 'unit-2', 'unit-1'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 20,
+     "ha": 20,
+     "crew_hours": 24.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 24,
+     "ha": 24,
+     "crew_hours": 33.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 25,
+     "ha": 25,
+     "crew_hours": 33.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 26,
+     "ha": 26,
+     "crew_hours": 39.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 19,
+    "ha": 19,
+    "crew_hours": 22.5,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 8,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 48.3, 'held_share': 0.8333333333333334}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 58.0, 'held_share': 0.5416666666666666}, {'wait': 60, 'headline': 'ATTACK', 'ha': 96.7, 'held_share': 0.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 104.0, 'held_share': 0.0}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 91.2, 'held_share': 0.0}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 91.2, 'held_share': 0.0}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 94.5, 'held_share': 0.041666666666666664}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 54.9, 'held_share': 0.5}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 51.1, 'held_share': 0.7083333333333334}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 48.3, 'held_share': 0.8333333333333334}], 'enough': 6, 'send': ['unit-3', 'unit-6', 'unit-1', 'unit-2', 'unit-5', 'unit-4'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 51,
+     "ha": 51,
+     "crew_hours": 32.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 63,
+     "ha": 63,
+     "crew_hours": 35.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 80,
+     "ha": 81,
+     "crew_hours": 44.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 113,
+     "ha": 122,
+     "crew_hours": 58.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 51,
+    "ha": 51,
+    "crew_hours": 32.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 9,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 10.5, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 11.3, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 11.5, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 11.9, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 12.0, 'held_share': 0.7083333333333334}, {'crews': 2, 'headline': 'ATTACK', 'ha': 11.3, 'held_share': 1.0}, {'crews': 3, 'headline': 'ATTACK', 'ha': 11.0, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 10.7, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 10.6, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 10.5, 'held_share': 1.0}], 'enough': 2, 'send': ['unit-3', 'unit-6'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 7,
+     "ha": 7,
+     "crew_hours": 15.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 7,
+     "ha": 7,
+     "crew_hours": 20.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 7,
+     "ha": 7,
+     "crew_hours": 23.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 7,
+     "ha": 7,
+     "crew_hours": 26.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 7,
+    "ha": 7,
+    "crew_hours": 5.666666666666667,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 12,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 2.9, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 3.3, 'held_share': 1.0}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 3.6, 'held_share': 1.0}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 4.5, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 3.3, 'held_share': 1.0}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 3.0, 'held_share': 1.0}, {'crews': 3, 'headline': 'ATTACK', 'ha': 2.8, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 2.9, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 2.8, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 2.9, 'held_share': 1.0}], 'enough': 1, 'send': ['unit-2'], 'attack_until': 60}",
+   "wait": {
+    "0": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 10.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 15.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 17.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 3,
+    "ha": 3,
+    "crew_hours": 2.1666666666666665,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 15.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "FALL BACK": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 13,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 3.7, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 4.5, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 5.9, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 7.6, 'held_share': 0.9583333333333334}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 8.0, 'held_share': 0.7083333333333334}, {'crews': 2, 'headline': 'ATTACK', 'ha': 6.1, 'held_share': 0.875}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 4.4, 'held_share': 0.9583333333333334}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 4.0, 'held_share': 1.0}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 3.8, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 3.7, 'held_share': 1.0}], 'enough': 3, 'send': ['unit-6', 'unit-3', 'unit-1'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 15.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 8,
+     "ha": 8,
+     "crew_hours": 21.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 9,
+     "ha": 9,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 12,
+     "ha": 12,
+     "crew_hours": 30.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 7,
+    "ha": 7,
+    "crew_hours": 10.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 15,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 8.6, 'held_share': 0.9583333333333334}, {'wait': 30, 'headline': 'ATTACK', 'ha': 8.5, 'held_share': 0.9583333333333334}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 11.0, 'held_share': 0.9583333333333334}, {'wait': 120, 'headline': 'ATTACK', 'ha': 13.8, 'held_share': 0.9166666666666666}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 10.4, 'held_share': 0.7916666666666666}, {'crews': 2, 'headline': 'ATTACK', 'ha': 9.2, 'held_share': 0.9166666666666666}, {'crews': 3, 'headline': 'ATTACK', 'ha': 7.8, 'held_share': 0.9583333333333334}, {'crews': 4, 'headline': 'ATTACK', 'ha': 7.7, 'held_share': 0.9583333333333334}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 8.5, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 8.6, 'held_share': 0.9583333333333334}], 'enough': 2, 'send': ['unit-5', 'unit-6'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 17.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 13.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 5,
+    "ha": 5,
+    "crew_hours": 7.333333333333333,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 17,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 12.7, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 14.6, 'held_share': 1.0}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 20.4, 'held_share': 0.7916666666666666}, {'wait': 120, 'headline': 'ATTACK', 'ha': 25.7, 'held_share': 0.5416666666666666}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 24.8, 'held_share': 0.041666666666666664}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 19.6, 'held_share': 0.4583333333333333}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 15.4, 'held_share': 0.8333333333333334}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 13.6, 'held_share': 1.0}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 13.1, 'held_share': 0.9583333333333334}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 12.7, 'held_share': 1.0}], 'enough': 4, 'send': ['unit-2', 'unit-6', 'unit-1', 'unit-5'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 9,
+     "ha": 9,
+     "crew_hours": 15.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 11,
+     "ha": 11,
+     "crew_hours": 25.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 13,
+     "ha": 13,
+     "crew_hours": 26.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 16,
+     "ha": 16,
+     "crew_hours": 32.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 9,
+    "ha": 9,
+    "crew_hours": 12.666666666666666,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 18,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 27.6, 'held_share': 0.9583333333333334}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 37.8, 'held_share': 0.6666666666666666}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 42.0, 'held_share': 0.5416666666666666}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 49.6, 'held_share': 0.125}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 45.0, 'held_share': 0.0}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 46.2, 'held_share': 0.041666666666666664}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 30.1, 'held_share': 0.625}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 28.9, 'held_share': 0.7916666666666666}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 30.9, 'held_share': 0.8333333333333334}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 27.6, 'held_share': 0.9583333333333334}], 'enough': 4, 'send': ['unit-1', 'unit-2', 'unit-3', 'unit-5'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 31,
+     "ha": 31,
+     "crew_hours": 26.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 33,
+     "ha": 33,
+     "crew_hours": 30.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 42,
+     "ha": 42,
+     "crew_hours": 40.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 59,
+     "ha": 61,
+     "crew_hours": 48.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 48,
+    "ha": 53,
+    "crew_hours": 39.333333333333336,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 19,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 64.3, 'held_share': 0.5416666666666666}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 72.5, 'held_share': 0.2916666666666667}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 79.4, 'held_share': 0.125}, {'wait': 120, 'headline': 'ATTACK', 'ha': 96.4, 'held_share': 0.041666666666666664}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 93.6, 'held_share': 0.0}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 81.5, 'held_share': 0.0}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 77.8, 'held_share': 0.08333333333333333}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 72.6, 'held_share': 0.25}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 66.9, 'held_share': 0.4166666666666667}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 64.3, 'held_share': 0.5416666666666666}], 'enough': 5, 'send': ['unit-5', 'unit-3', 'unit-6', 'unit-2', 'unit-4'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 62,
+     "ha": 62,
+     "crew_hours": 34.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 66,
+     "ha": 66,
+     "crew_hours": 42.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 66,
+     "ha": 66,
+     "crew_hours": 39.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 74,
+     "ha": 80,
+     "crew_hours": 56.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 66,
+    "ha": 66,
+    "crew_hours": 35.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 20,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 11.5, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 12.9, 'held_share': 1.0}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 14.4, 'held_share': 1.0}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 18.4, 'held_share': 0.9583333333333334}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 18.2, 'held_share': 0.5833333333333334}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 15.3, 'held_share': 0.875}, {'crews': 3, 'headline': 'ATTACK', 'ha': 13.4, 'held_share': 0.9166666666666666}, {'crews': 4, 'headline': 'ATTACK', 'ha': 12.1, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 11.6, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 11.5, 'held_share': 1.0}], 'enough': 4, 'send': ['unit-4', 'unit-3', 'unit-1', 'unit-2'], 'attack_until': 30}",
+   "wait": {
+    "0": {
+     "ha_6h": 11,
+     "ha": 11,
+     "crew_hours": 17.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 11,
+     "ha": 11,
+     "crew_hours": 17.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 13,
+     "ha": 13,
+     "crew_hours": 24.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 17,
+     "ha": 17,
+     "crew_hours": 32.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 11,
+    "ha": 11,
+    "crew_hours": 11.333333333333334,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 11,
+     "ha": 11,
+     "crew_hours": 17.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "FALL BACK": {
+     "ha_6h": 11,
+     "ha": 11,
+     "crew_hours": 17.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 21,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 77.5, 'held_share': 0.25}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 100.4, 'held_share': 0.0}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 108.5, 'held_share': 0.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 123.0, 'held_share': 0.0}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 120.3, 'held_share': 0.0}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 118.6, 'held_share': 0.0}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 88.8, 'held_share': 0.0}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 84.5, 'held_share': 0.0}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 76.6, 'held_share': 0.125}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 77.5, 'held_share': 0.25}], 'enough': 5, 'send': ['unit-1', 'unit-2', 'unit-6', 'unit-4', 'unit-5'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 76,
+     "ha": 77,
+     "crew_hours": 46.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 80,
+     "ha": 82,
+     "crew_hours": 46.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 88,
+     "ha": 92,
+     "crew_hours": 53.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 98,
+     "ha": 161,
+     "crew_hours": 60.0,
+     "overrun": 0,
+     "contained": false
+    }
+   },
+   "advised": {
+    "ha_6h": 75,
+    "ha": 75,
+    "crew_hours": 39.166666666666664,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 22,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 17.2, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 19.5, 'held_share': 0.9166666666666666}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 20.7, 'held_share': 0.9166666666666666}, {'wait': 120, 'headline': 'ATTACK', 'ha': 23.8, 'held_share': 0.875}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 24.4, 'held_share': 0.4583333333333333}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 20.6, 'held_share': 0.6666666666666666}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 19.8, 'held_share': 0.875}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 18.4, 'held_share': 0.9166666666666666}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 17.4, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 17.2, 'held_share': 1.0}], 'enough': 5, 'send': ['unit-3', 'unit-6', 'unit-5', 'unit-4', 'unit-2'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 11,
+     "ha": 11,
+     "crew_hours": 18.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 11,
+     "ha": 11,
+     "crew_hours": 20.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 11,
+     "ha": 11,
+     "crew_hours": 23.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 11,
+     "ha": 11,
+     "crew_hours": 28.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 11,
+    "ha": 11,
+    "crew_hours": 16.666666666666668,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 23,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 10.0, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 13.8, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 15.4, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 21.7, 'held_share': 0.9166666666666666}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 20.2, 'held_share': 0.375}, {'crews': 2, 'headline': 'ATTACK', 'ha': 13.8, 'held_share': 0.9166666666666666}, {'crews': 3, 'headline': 'ATTACK', 'ha': 10.3, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 9.8, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 9.7, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 10.0, 'held_share': 1.0}], 'enough': 3, 'send': ['unit-6', 'unit-5', 'unit-3'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 14,
+     "ha": 14,
+     "crew_hours": 17.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 21,
+     "ha": 21,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 26,
+     "ha": 26,
+     "crew_hours": 28.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 29,
+     "ha": 29,
+     "crew_hours": 29.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 20,
+    "ha": 20,
+    "crew_hours": 17.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 24,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 11.6, 'held_share': 0.9166666666666666}, {'wait': 30, 'headline': 'ATTACK', 'ha': 13.7, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 18.0, 'held_share': 0.9166666666666666}, {'wait': 120, 'headline': 'ATTACK', 'ha': 23.0, 'held_share': 0.6666666666666666}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 21.4, 'held_share': 0.5}, {'crews': 2, 'headline': 'ATTACK', 'ha': 16.4, 'held_share': 0.7916666666666666}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 12.6, 'held_share': 0.9583333333333334}, {'crews': 4, 'headline': 'ATTACK', 'ha': 13.4, 'held_share': 0.875}, {'crews': 5, 'headline': 'ATTACK', 'ha': 11.8, 'held_share': 0.9583333333333334}, {'crews': 6, 'headline': 'ATTACK', 'ha': 11.6, 'held_share': 0.9166666666666666}], 'enough': 3, 'send': ['unit-4', 'unit-3', 'unit-1'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 9,
+     "ha": 9,
+     "crew_hours": 15.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 18.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 20.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 27,
+     "ha": 28,
+     "crew_hours": 47.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 9,
+    "ha": 9,
+    "crew_hours": 10.5,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 28,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 23.9, 'held_share': 0.9166666666666666}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 27.5, 'held_share': 0.7916666666666666}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 31.6, 'held_share': 0.6666666666666666}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 36.6, 'held_share': 0.5833333333333334}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 36.9, 'held_share': 0.041666666666666664}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 32.5, 'held_share': 0.25}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 29.0, 'held_share': 0.6666666666666666}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 25.7, 'held_share': 0.8333333333333334}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 25.2, 'held_share': 0.8333333333333334}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 23.9, 'held_share': 0.9166666666666666}], 'enough': 6, 'send': ['unit-3', 'unit-1', 'unit-2', 'unit-5', 'unit-6', 'unit-4'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 14,
+     "ha": 14,
+     "crew_hours": 21.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 24,
+     "ha": 24,
+     "crew_hours": 36.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 26,
+     "ha": 26,
+     "crew_hours": 35.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 41,
+     "ha": 41,
+     "crew_hours": 43.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 14,
+    "ha": 14,
+    "crew_hours": 21.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 29,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 41.9, 'held_share': 0.5416666666666666}, {'wait': 30, 'headline': 'ATTACK', 'ha': 48.0, 'held_share': 0.5416666666666666}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 52.5, 'held_share': 0.16666666666666666}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 58.4, 'held_share': 0.0}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 56.0, 'held_share': 0.0}, {'crews': 2, 'headline': 'ATTACK', 'ha': 49.5, 'held_share': 0.16666666666666666}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 42.3, 'held_share': 0.25}, {'crews': 4, 'headline': 'ATTACK', 'ha': 46.7, 'held_share': 0.2916666666666667}, {'crews': 5, 'headline': 'ATTACK', 'ha': 44.7, 'held_share': 0.5}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 41.9, 'held_share': 0.5416666666666666}], 'enough': 3, 'send': ['unit-2', 'unit-6', 'unit-1'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 42,
+     "ha": 43,
+     "crew_hours": 41.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 62,
+     "ha": 66,
+     "crew_hours": 46.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 85,
+     "ha": 92,
+     "crew_hours": 60.0,
+     "overrun": 0,
+     "contained": false
+    },
+    "120": {
+     "ha_6h": 124,
+     "ha": 143,
+     "crew_hours": 60.0,
+     "overrun": 0,
+     "contained": false
+    }
+   },
+   "advised": {
+    "ha_6h": 83,
+    "ha": 145,
+    "crew_hours": 30.0,
+    "overrun": 0,
+    "contained": false
+   }
+  },
+  {
+   "seed": 31,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 8.8, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 9.4, 'held_share': 1.0}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 9.8, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 10.7, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 10.2, 'held_share': 0.9166666666666666}, {'crews': 2, 'headline': 'ATTACK', 'ha': 9.4, 'held_share': 1.0}, {'crews': 3, 'headline': 'ATTACK', 'ha': 9.4, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 9.2, 'held_share': 1.0}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 9.0, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 8.8, 'held_share': 1.0}], 'enough': 2, 'send': ['unit-6', 'unit-5'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 8,
+     "ha": 8,
+     "crew_hours": 14.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 8,
+     "ha": 8,
+     "crew_hours": 18.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 9,
+     "ha": 9,
+     "crew_hours": 20.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 27.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 9,
+    "ha": 9,
+    "crew_hours": 8.666666666666666,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 32,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 31.2, 'held_share': 0.7916666666666666}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 34.3, 'held_share': 0.7916666666666666}, {'wait': 60, 'headline': 'ATTACK', 'ha': 40.4, 'held_share': 0.5833333333333334}, {'wait': 120, 'headline': 'ATTACK', 'ha': 48.2, 'held_share': 0.3333333333333333}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 43.0, 'held_share': 0.08333333333333333}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 40.1, 'held_share': 0.0}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 39.8, 'held_share': 0.375}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 35.3, 'held_share': 0.5416666666666666}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 32.2, 'held_share': 0.8333333333333334}, {'crews': 6, 'headline': 'ATTACK', 'ha': 31.2, 'held_share': 0.7916666666666666}], 'enough': 5, 'send': ['unit-3', 'unit-2', 'unit-6', 'unit-4', 'unit-5'], 'attack_until': 30}",
+   "wait": {
+    "0": {
+     "ha_6h": 34,
+     "ha": 34,
+     "crew_hours": 35.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 45,
+     "ha": 45,
+     "crew_hours": 39.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 50,
+     "ha": 51,
+     "crew_hours": 46.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 69,
+     "ha": 80,
+     "crew_hours": 60.0,
+     "overrun": 0,
+     "contained": false
+    }
+   },
+   "advised": {
+    "ha_6h": 27,
+    "ha": 27,
+    "crew_hours": 33.333333333333336,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 65,
+     "ha": 96,
+     "crew_hours": 60.0,
+     "overrun": 0,
+     "contained": false
+    },
+    "FALL BACK": {
+     "ha_6h": 41,
+     "ha": 42,
+     "crew_hours": 57.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 34,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 7.4, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 7.8, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 8.6, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 9.7, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 8.9, 'held_share': 0.9166666666666666}, {'crews': 2, 'headline': 'ATTACK', 'ha': 8.0, 'held_share': 0.9583333333333334}, {'crews': 3, 'headline': 'ATTACK', 'ha': 7.6, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 7.3, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 7.4, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 7.4, 'held_share': 1.0}], 'enough': 2, 'send': ['unit-1', 'unit-2'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 15.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 14,
+     "ha": 14,
+     "crew_hours": 30.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 6,
+    "ha": 6,
+    "crew_hours": 8.333333333333334,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 35,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 8.3, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 9.5, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 10.7, 'held_share': 1.0}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 13.2, 'held_share': 0.9583333333333334}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 12.2, 'held_share': 0.7083333333333334}, {'crews': 2, 'headline': 'ATTACK', 'ha': 10.0, 'held_share': 0.875}, {'crews': 3, 'headline': 'ATTACK', 'ha': 9.0, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 8.5, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 8.3, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 8.3, 'held_share': 1.0}], 'enough': 3, 'send': ['unit-3', 'unit-4', 'unit-5'], 'attack_until': 120}",
+   "wait": {
+    "0": {
+     "ha_6h": 14,
+     "ha": 14,
+     "crew_hours": 21.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 14,
+     "ha": 14,
+     "crew_hours": 20.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 18,
+     "ha": 18,
+     "crew_hours": 30.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 19,
+     "ha": 19,
+     "crew_hours": 30.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 15,
+    "ha": 15,
+    "crew_hours": 17.0,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 20,
+     "ha": 20,
+     "crew_hours": 34.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "FALL BACK": {
+     "ha_6h": 19,
+     "ha": 19,
+     "crew_hours": 31.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 36,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 7.6, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 9.6, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 11.3, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 15.2, 'held_share': 0.9583333333333334}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 14.6, 'held_share': 0.4583333333333333}, {'crews': 2, 'headline': 'ATTACK', 'ha': 10.5, 'held_share': 0.9583333333333334}, {'crews': 3, 'headline': 'ATTACK', 'ha': 8.4, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 7.8, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 7.5, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 7.6, 'held_share': 1.0}], 'enough': 3, 'send': ['unit-2', 'unit-6', 'unit-3'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 7,
+     "ha": 7,
+     "crew_hours": 15.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 7,
+     "ha": 7,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 8,
+     "ha": 8,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 27.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 8,
+    "ha": 8,
+    "crew_hours": 9.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 37,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 4.5, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 5.2, 'held_share': 1.0}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 5.8, 'held_share': 1.0}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 6.4, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 5.9, 'held_share': 0.9583333333333334}, {'crews': 2, 'headline': 'ATTACK', 'ha': 4.9, 'held_share': 1.0}, {'crews': 3, 'headline': 'ATTACK', 'ha': 4.6, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 4.6, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 4.6, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 4.5, 'held_share': 1.0}], 'enough': 2, 'send': ['unit-5', 'unit-1'], 'attack_until': 60}",
+   "wait": {
+    "0": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 15.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 8,
+     "ha": 8,
+     "crew_hours": 20.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 23.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 17,
+     "ha": 17,
+     "crew_hours": 34.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 6,
+    "ha": 6,
+    "crew_hours": 6.0,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "FALL BACK": {
+     "ha_6h": 12,
+     "ha": 12,
+     "crew_hours": 25.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 38,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 6.5, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 7.0, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 7.9, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 8.8, 'held_share': 0.9583333333333334}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 7.7, 'held_share': 0.9166666666666666}, {'crews': 2, 'headline': 'ATTACK', 'ha': 7.3, 'held_share': 0.9583333333333334}, {'crews': 3, 'headline': 'ATTACK', 'ha': 7.2, 'held_share': 0.9583333333333334}, {'crews': 4, 'headline': 'ATTACK', 'ha': 6.8, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 6.6, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 6.5, 'held_share': 1.0}], 'enough': 2, 'send': ['unit-3', 'unit-5'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 7,
+     "ha": 7,
+     "crew_hours": 18.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 7,
+     "ha": 7,
+     "crew_hours": 18.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 7,
+     "ha": 7,
+     "crew_hours": 20.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 7,
+     "ha": 7,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 7,
+    "ha": 7,
+    "crew_hours": 6.666666666666667,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 39,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 10.2, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 14.7, 'held_share': 0.9583333333333334}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 17.5, 'held_share': 0.7916666666666666}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 23.5, 'held_share': 0.4166666666666667}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 17.7, 'held_share': 0.375}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 12.2, 'held_share': 0.7916666666666666}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 10.5, 'held_share': 0.9166666666666666}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 12.6, 'held_share': 0.8333333333333334}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 10.4, 'held_share': 0.9583333333333334}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 10.2, 'held_share': 1.0}], 'enough': 3, 'send': ['unit-4', 'unit-1', 'unit-3'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 20.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 21.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 21.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 23.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 4,
+    "ha": 4,
+    "crew_hours": 11.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 40,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 3.4, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 3.8, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 4.3, 'held_share': 1.0}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 4.8, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 4.1, 'held_share': 0.9583333333333334}, {'crews': 2, 'headline': 'ATTACK', 'ha': 3.5, 'held_share': 1.0}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 3.3, 'held_share': 1.0}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 3.3, 'held_share': 1.0}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 3.2, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 3.4, 'held_share': 1.0}], 'enough': 1, 'send': ['unit-2'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 21.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 21.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 26.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 6,
+    "ha": 6,
+    "crew_hours": 5.333333333333333,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 42,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 14.0, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 16.0, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 17.0, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 18.8, 'held_share': 0.9166666666666666}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 17.1, 'held_share': 0.5833333333333334}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 16.4, 'held_share': 0.8333333333333334}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 15.5, 'held_share': 0.9166666666666666}, {'crews': 4, 'headline': 'ATTACK', 'ha': 15.3, 'held_share': 1.0}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 14.4, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 14.0, 'held_share': 1.0}], 'enough': 5, 'send': ['unit-5', 'unit-1', 'unit-4', 'unit-2', 'unit-3'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 15.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 17.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 25.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 10,
+    "ha": 10,
+    "crew_hours": 11.666666666666666,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 43,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 24.0, 'held_share': 0.9583333333333334}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 26.0, 'held_share': 0.9583333333333334}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 30.0, 'held_share': 0.75}, {'wait': 120, 'headline': 'ATTACK', 'ha': 40.0, 'held_share': 0.2916666666666667}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 40.7, 'held_share': 0.0}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 35.5, 'held_share': 0.041666666666666664}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 30.7, 'held_share': 0.5}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 23.7, 'held_share': 0.75}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 26.0, 'held_share': 0.7916666666666666}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 24.0, 'held_share': 0.9583333333333334}], 'enough': 4, 'send': ['unit-1', 'unit-2', 'unit-4', 'unit-5'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 20.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 21.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 12,
+     "ha": 12,
+     "crew_hours": 29.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 10,
+    "ha": 10,
+    "crew_hours": 16.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 44,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 1.3, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'crews': 2, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'crews': 3, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 1.0, 'held_share': 1.0}], 'enough': 1, 'send': ['unit-3'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 11.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 13.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 2,
+    "ha": 2,
+    "crew_hours": 2.8333333333333335,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 46,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 6.8, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 8.8, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 10.2, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 14.8, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 13.6, 'held_share': 0.4583333333333333}, {'crews': 2, 'headline': 'ATTACK', 'ha': 11.5, 'held_share': 0.75}, {'crews': 3, 'headline': 'ATTACK', 'ha': 7.8, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 7.3, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 6.8, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 6.8, 'held_share': 1.0}], 'enough': 3, 'send': ['unit-2', 'unit-1', 'unit-5'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 15.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 20.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 12,
+     "ha": 12,
+     "crew_hours": 23.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 17,
+     "ha": 17,
+     "crew_hours": 33.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 8,
+    "ha": 8,
+    "crew_hours": 9.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 47,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 4.3, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 6.0, 'held_share': 1.0}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 7.0, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 11.1, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 11.7, 'held_share': 0.625}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 5.5, 'held_share': 0.9583333333333334}, {'crews': 3, 'headline': 'ATTACK', 'ha': 5.2, 'held_share': 1.0}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 4.4, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 4.5, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 4.3, 'held_share': 1.0}], 'enough': 3, 'send': ['unit-5', 'unit-3', 'unit-4'], 'attack_until': 60}",
+   "wait": {
+    "0": {
+     "ha_6h": 9,
+     "ha": 9,
+     "crew_hours": 13.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 23,
+     "ha": 23,
+     "crew_hours": 28.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 35,
+     "ha": 35,
+     "crew_hours": 32.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 52,
+     "ha": 53,
+     "crew_hours": 48.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 23,
+    "ha": 23,
+    "crew_hours": 22.0,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 26,
+     "ha": 26,
+     "crew_hours": 37.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "FALL BACK": {
+     "ha_6h": 35,
+     "ha": 35,
+     "crew_hours": 33.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 48,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 4.9, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 5.5, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 6.6, 'held_share': 1.0}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 7.9, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 7.4, 'held_share': 0.875}, {'crews': 2, 'headline': 'ATTACK', 'ha': 5.3, 'held_share': 0.9583333333333334}, {'crews': 3, 'headline': 'ATTACK', 'ha': 5.0, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 5.0, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 4.9, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 4.9, 'held_share': 1.0}], 'enough': 2, 'send': ['unit-6', 'unit-4'], 'attack_until': 120}",
+   "wait": {
+    "0": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 12.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 12.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 18.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 6,
+    "ha": 6,
+    "crew_hours": 6.666666666666667,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "FALL BACK": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 51,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 9.1, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 11.1, 'held_share': 1.0}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 13.3, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 20.3, 'held_share': 0.7916666666666666}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 19.4, 'held_share': 0.16666666666666666}, {'crews': 2, 'headline': 'ATTACK', 'ha': 15.5, 'held_share': 0.7916666666666666}, {'crews': 3, 'headline': 'ATTACK', 'ha': 11.8, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 9.8, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 9.4, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 9.1, 'held_share': 1.0}], 'enough': 4, 'send': ['unit-2', 'unit-3', 'unit-5', 'unit-4'], 'attack_until': 30}",
+   "wait": {
+    "0": {
+     "ha_6h": 7,
+     "ha": 7,
+     "crew_hours": 11.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 11,
+     "ha": 11,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 18.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 11,
+     "ha": 11,
+     "crew_hours": 21.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 7,
+    "ha": 7,
+    "crew_hours": 8.666666666666666,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 9,
+     "ha": 9,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "FALL BACK": {
+     "ha_6h": 11,
+     "ha": 11,
+     "crew_hours": 21.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 55,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 41.9, 'held_share': 0.625}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 49.8, 'held_share': 0.3333333333333333}, {'wait': 60, 'headline': 'ATTACK', 'ha': 53.8, 'held_share': 0.4166666666666667}, {'wait': 120, 'headline': 'ATTACK', 'ha': 64.0, 'held_share': 0.041666666666666664}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 64.6, 'held_share': 0.0}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 58.0, 'held_share': 0.0}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 50.5, 'held_share': 0.08333333333333333}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 47.8, 'held_share': 0.20833333333333334}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 45.1, 'held_share': 0.3333333333333333}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 41.9, 'held_share': 0.625}], 'enough': 6, 'send': ['unit-6', 'unit-3', 'unit-2', 'unit-1', 'unit-4', 'unit-5'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 44,
+     "ha": 44,
+     "crew_hours": 37.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 57,
+     "ha": 67,
+     "crew_hours": 51.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 54,
+     "ha": 59,
+     "crew_hours": 55.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 56,
+     "ha": 71,
+     "crew_hours": 60.0,
+     "overrun": 0,
+     "contained": false
+    }
+   },
+   "advised": {
+    "ha_6h": 44,
+    "ha": 44,
+    "crew_hours": 37.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 56,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 26.8, 'held_share': 0.9583333333333334}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 30.1, 'held_share': 0.9583333333333334}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 33.2, 'held_share': 0.75}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 40.0, 'held_share': 0.08333333333333333}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 38.1, 'held_share': 0.08333333333333333}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 37.0, 'held_share': 0.3333333333333333}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 33.6, 'held_share': 0.5416666666666666}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 31.0, 'held_share': 0.7083333333333334}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 28.3, 'held_share': 0.9166666666666666}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 26.8, 'held_share': 0.9583333333333334}], 'enough': 6, 'send': ['unit-5', 'unit-3', 'unit-1', 'unit-2', 'unit-6', 'unit-4'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 19,
+     "ha": 19,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 28,
+     "ha": 28,
+     "crew_hours": 38.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 22,
+     "ha": 22,
+     "crew_hours": 24.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 33,
+     "ha": 37,
+     "crew_hours": 47.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 19,
+    "ha": 19,
+    "crew_hours": 22.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 58,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 11.1, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 14.8, 'held_share': 0.9583333333333334}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 16.5, 'held_share': 0.9583333333333334}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 20.9, 'held_share': 0.7916666666666666}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 17.2, 'held_share': 0.5}, {'crews': 2, 'headline': 'ATTACK', 'ha': 13.3, 'held_share': 0.7916666666666666}, {'crews': 3, 'headline': 'ATTACK', 'ha': 12.7, 'held_share': 0.9166666666666666}, {'crews': 4, 'headline': 'ATTACK', 'ha': 11.8, 'held_share': 0.9166666666666666}, {'crews': 5, 'headline': 'ATTACK', 'ha': 11.3, 'held_share': 0.9583333333333334}, {'crews': 6, 'headline': 'ATTACK', 'ha': 11.1, 'held_share': 1.0}], 'enough': 4, 'send': ['unit-6', 'unit-1', 'unit-2', 'unit-3'], 'attack_until': 30}",
+   "wait": {
+    "0": {
+     "ha_6h": 11,
+     "ha": 11,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 11,
+     "ha": 11,
+     "crew_hours": 25.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 15,
+     "ha": 15,
+     "crew_hours": 36.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 11,
+    "ha": 11,
+    "crew_hours": 18.0,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 13,
+     "ha": 13,
+     "crew_hours": 26.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "FALL BACK": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 23.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 59,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 9.2, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 10.1, 'held_share': 0.9583333333333334}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 13.8, 'held_share': 0.9166666666666666}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 18.1, 'held_share': 0.7916666666666666}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 16.3, 'held_share': 0.3333333333333333}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 10.6, 'held_share': 0.875}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 10.9, 'held_share': 0.9166666666666666}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 9.5, 'held_share': 1.0}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 9.8, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 9.2, 'held_share': 1.0}], 'enough': 4, 'send': ['unit-3', 'unit-1', 'unit-5', 'unit-2'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 11.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 13.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 25.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 5,
+    "ha": 5,
+    "crew_hours": 7.333333333333333,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 61,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 28.5, 'held_share': 0.9166666666666666}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 33.9, 'held_share': 0.7916666666666666}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 39.8, 'held_share': 0.5833333333333334}, {'wait': 120, 'headline': 'ATTACK', 'ha': 65.9, 'held_share': 0.16666666666666666}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 55.8, 'held_share': 0.0}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 46.5, 'held_share': 0.0}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 42.6, 'held_share': 0.375}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 34.0, 'held_share': 0.5833333333333334}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 32.5, 'held_share': 0.7083333333333334}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 28.5, 'held_share': 0.9166666666666666}], 'enough': 6, 'send': ['unit-5', 'unit-1', 'unit-3', 'unit-2', 'unit-4', 'unit-6'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 32,
+     "ha": 32,
+     "crew_hours": 29.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 32,
+     "ha": 32,
+     "crew_hours": 28.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 38,
+     "ha": 38,
+     "crew_hours": 37.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 44,
+     "ha": 44,
+     "crew_hours": 44.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 32,
+    "ha": 32,
+    "crew_hours": 29.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 62,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 19.4, 'held_share': 0.875}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 23.8, 'held_share': 0.75}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 36.7, 'held_share': 0.375}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 42.4, 'held_share': 0.20833333333333334}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 30.1, 'held_share': 0.08333333333333333}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 25.5, 'held_share': 0.08333333333333333}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 23.0, 'held_share': 0.5833333333333334}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 19.0, 'held_share': 0.875}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 21.1, 'held_share': 0.75}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 19.4, 'held_share': 0.875}], 'enough': 4, 'send': ['unit-5', 'unit-6', 'unit-2', 'unit-4'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 22,
+     "ha": 22,
+     "crew_hours": 28.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 25,
+     "ha": 25,
+     "crew_hours": 29.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 27,
+     "ha": 27,
+     "crew_hours": 33.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 32,
+     "ha": 34,
+     "crew_hours": 45.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 23,
+    "ha": 23,
+    "crew_hours": 22.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 63,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 22.8, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 28.9, 'held_share': 0.75}, {'wait': 60, 'headline': 'ATTACK', 'ha': 32.8, 'held_share': 0.7083333333333334}, {'wait': 120, 'headline': 'ATTACK', 'ha': 36.2, 'held_share': 0.5416666666666666}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 37.8, 'held_share': 0.20833333333333334}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 30.5, 'held_share': 0.20833333333333334}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 27.0, 'held_share': 0.4583333333333333}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 24.9, 'held_share': 0.7916666666666666}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 24.3, 'held_share': 0.875}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 22.8, 'held_share': 1.0}], 'enough': 6, 'send': ['unit-1', 'unit-3', 'unit-6', 'unit-4', 'unit-2', 'unit-5'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 15,
+     "ha": 15,
+     "crew_hours": 24.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 14,
+     "ha": 14,
+     "crew_hours": 23.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 17,
+     "ha": 17,
+     "crew_hours": 29.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 22,
+     "ha": 22,
+     "crew_hours": 46.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 15,
+    "ha": 15,
+    "crew_hours": 24.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 64,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 33.3, 'held_share': 0.9166666666666666}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 37.6, 'held_share': 0.75}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 42.4, 'held_share': 0.375}, {'wait': 120, 'headline': 'ATTACK', 'ha': 51.2, 'held_share': 0.25}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 52.3, 'held_share': 0.041666666666666664}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 42.0, 'held_share': 0.16666666666666666}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 38.0, 'held_share': 0.5}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 28.2, 'held_share': 0.875}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 32.2, 'held_share': 0.7083333333333334}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 33.3, 'held_share': 0.9166666666666666}], 'enough': 4, 'send': ['unit-4', 'unit-5', 'unit-6', 'unit-3'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 34,
+     "ha": 34,
+     "crew_hours": 37.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 47,
+     "ha": 51,
+     "crew_hours": 45.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 41,
+     "ha": 42,
+     "crew_hours": 41.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 51,
+     "ha": 54,
+     "crew_hours": 57.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 33,
+    "ha": 34,
+    "crew_hours": 26.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 65,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 15.6, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 16.9, 'held_share': 1.0}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 18.7, 'held_share': 0.9166666666666666}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 23.6, 'held_share': 0.625}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 21.6, 'held_share': 0.5}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 18.9, 'held_share': 0.75}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 17.4, 'held_share': 0.875}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 16.5, 'held_share': 0.9166666666666666}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 15.8, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 15.6, 'held_share': 1.0}], 'enough': 4, 'send': ['unit-6', 'unit-5', 'unit-1', 'unit-2'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 11,
+     "ha": 11,
+     "crew_hours": 18.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 15,
+     "ha": 15,
+     "crew_hours": 26.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 15,
+     "ha": 15,
+     "crew_hours": 28.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 15,
+     "ha": 15,
+     "crew_hours": 29.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 11,
+    "ha": 11,
+    "crew_hours": 12.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 66,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 29.3, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 32.0, 'held_share': 0.875}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 40.8, 'held_share': 0.3333333333333333}, {'wait': 120, 'headline': 'ATTACK', 'ha': 54.0, 'held_share': 0.08333333333333333}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 48.0, 'held_share': 0.0}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 47.1, 'held_share': 0.08333333333333333}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 37.2, 'held_share': 0.2916666666666667}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 34.0, 'held_share': 0.5416666666666666}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 30.2, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 29.3, 'held_share': 1.0}], 'enough': 5, 'send': ['unit-3', 'unit-5', 'unit-1', 'unit-4', 'unit-6'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 16,
+     "ha": 16,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 21,
+     "ha": 21,
+     "crew_hours": 26.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 19,
+     "ha": 19,
+     "crew_hours": 25.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 26,
+     "ha": 26,
+     "crew_hours": 35.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 16,
+    "ha": 16,
+    "crew_hours": 18.333333333333332,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 67,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 2.6, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 2.7, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 3.5, 'held_share': 1.0}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 4.4, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 3.8, 'held_share': 0.8333333333333334}, {'crews': 2, 'headline': 'ATTACK', 'ha': 3.0, 'held_share': 1.0}, {'crews': 3, 'headline': 'ATTACK', 'ha': 2.8, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 2.7, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 2.7, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 2.6, 'held_share': 1.0}], 'enough': 2, 'send': ['unit-3', 'unit-6'], 'attack_until': 120}",
+   "wait": {
+    "0": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 11.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 24.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 3,
+    "ha": 3,
+    "crew_hours": 5.333333333333333,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 24.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "FALL BACK": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 24.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 69,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 3.0, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 3.2, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 3.6, 'held_share': 1.0}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 3.9, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 3.5, 'held_share': 1.0}, {'crews': 2, 'headline': 'ATTACK', 'ha': 3.2, 'held_share': 1.0}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 3.1, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 3.2, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 3.1, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 3.0, 'held_share': 1.0}], 'enough': 1, 'send': ['unit-5'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 8.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 9.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 11.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 12.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 3,
+    "ha": 3,
+    "crew_hours": 2.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 70,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 11.6, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 16.0, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 18.9, 'held_share': 0.875}, {'wait': 120, 'headline': 'ATTACK', 'ha': 24.3, 'held_share': 0.625}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 20.2, 'held_share': 0.375}, {'crews': 2, 'headline': 'ATTACK', 'ha': 19.2, 'held_share': 0.5833333333333334}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 13.2, 'held_share': 0.9166666666666666}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 12.5, 'held_share': 0.9583333333333334}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 12.1, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 11.6, 'held_share': 1.0}], 'enough': 4, 'send': ['unit-2', 'unit-1', 'unit-6', 'unit-5'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 19,
+     "ha": 19,
+     "crew_hours": 28.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 20,
+     "ha": 20,
+     "crew_hours": 27.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 23,
+     "ha": 23,
+     "crew_hours": 31.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 15,
+    "ha": 15,
+    "crew_hours": 15.333333333333334,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 72,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 11.4, 'held_share': 0.9583333333333334}, {'wait': 30, 'headline': 'ATTACK', 'ha': 12.6, 'held_share': 0.9583333333333334}, {'wait': 60, 'headline': 'ATTACK', 'ha': 13.6, 'held_share': 0.9166666666666666}, {'wait': 120, 'headline': 'ATTACK', 'ha': 15.4, 'held_share': 0.75}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 15.3, 'held_share': 0.4583333333333333}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 12.9, 'held_share': 0.7916666666666666}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 11.6, 'held_share': 0.875}, {'crews': 4, 'headline': 'ATTACK', 'ha': 11.3, 'held_share': 0.9166666666666666}, {'crews': 5, 'headline': 'ATTACK', 'ha': 11.2, 'held_share': 0.9166666666666666}, {'crews': 6, 'headline': 'ATTACK', 'ha': 11.4, 'held_share': 0.9583333333333334}], 'enough': 3, 'send': ['unit-3', 'unit-6', 'unit-1'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 21,
+     "ha": 21,
+     "crew_hours": 34.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 44,
+     "ha": 55,
+     "crew_hours": 60.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 40,
+     "ha": 45,
+     "crew_hours": 50.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 77,
+     "ha": 111,
+     "crew_hours": 60.0,
+     "overrun": 0,
+     "contained": false
+    }
+   },
+   "advised": {
+    "ha_6h": 51,
+    "ha": 74,
+    "crew_hours": 30.0,
+    "overrun": 0,
+    "contained": false
+   }
+  },
+  {
+   "seed": 75,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 8.3, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 10.8, 'held_share': 1.0}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 12.9, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 17.8, 'held_share': 0.875}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 18.1, 'held_share': 0.4166666666666667}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 13.0, 'held_share': 0.7083333333333334}, {'crews': 3, 'headline': 'ATTACK', 'ha': 9.8, 'held_share': 0.9583333333333334}, {'crews': 4, 'headline': 'ATTACK', 'ha': 8.5, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 8.5, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 8.3, 'held_share': 1.0}], 'enough': 4, 'send': ['unit-6', 'unit-4', 'unit-2', 'unit-1'], 'attack_until': 60}",
+   "wait": {
+    "0": {
+     "ha_6h": 9,
+     "ha": 9,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 7,
+     "ha": 7,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 24.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 15,
+     "ha": 15,
+     "crew_hours": 36.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 8,
+    "ha": 8,
+    "crew_hours": 10.666666666666666,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 26,
+     "ha": 37,
+     "crew_hours": 54.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "FALL BACK": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 25.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 77,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 42.2, 'held_share': 0.9166666666666666}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 55.1, 'held_share': 0.375}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 63.2, 'held_share': 0.08333333333333333}, {'wait': 120, 'headline': 'ATTACK', 'ha': 82.5, 'held_share': 0.0}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 71.7, 'held_share': 0.0}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 63.9, 'held_share': 0.041666666666666664}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 57.5, 'held_share': 0.041666666666666664}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 51.3, 'held_share': 0.4166666666666667}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 43.5, 'held_share': 0.875}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 42.2, 'held_share': 0.9166666666666666}], 'enough': 5, 'send': ['unit-3', 'unit-6', 'unit-5', 'unit-4', 'unit-1'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 64,
+     "ha": 70,
+     "crew_hours": 46.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 68,
+     "ha": 68,
+     "crew_hours": 37.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 92,
+     "ha": 94,
+     "crew_hours": 48.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 104,
+     "ha": 111,
+     "crew_hours": 55.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 54,
+    "ha": 54,
+    "crew_hours": 33.333333333333336,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 78,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 2.8, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 3.3, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 4.0, 'held_share': 1.0}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 5.2, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 3.4, 'held_share': 0.875}, {'crews': 2, 'headline': 'ATTACK', 'ha': 3.0, 'held_share': 1.0}, {'crews': 3, 'headline': 'ATTACK', 'ha': 2.9, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 2.7, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 2.8, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 2.8, 'held_share': 1.0}], 'enough': 1, 'send': ['unit-1'], 'attack_until': 30}",
+   "wait": {
+    "0": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 21.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 4,
+     "ha": 4,
+     "crew_hours": 27.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 4,
+    "ha": 4,
+    "crew_hours": 6.166666666666667,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 18.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "FALL BACK": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 18.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 79,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 9.7, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 11.7, 'held_share': 1.0}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 13.3, 'held_share': 1.0}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 20.4, 'held_share': 0.9166666666666666}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 20.2, 'held_share': 0.08333333333333333}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 14.2, 'held_share': 0.875}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 11.0, 'held_share': 0.9583333333333334}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 10.3, 'held_share': 0.9583333333333334}, {'crews': 5, 'headline': 'ATTACK', 'ha': 10.4, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 9.7, 'held_share': 1.0}], 'enough': 4, 'send': ['unit-6', 'unit-4', 'unit-1', 'unit-3'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 13.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 8,
+     "ha": 8,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 12,
+     "ha": 12,
+     "crew_hours": 23.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 14,
+     "ha": 14,
+     "crew_hours": 31.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 7,
+    "ha": 7,
+    "crew_hours": 12.666666666666666,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 80,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 21.6, 'held_share': 0.9583333333333334}, {'wait': 30, 'headline': 'ATTACK', 'ha': 24.0, 'held_share': 0.9583333333333334}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 28.1, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 33.6, 'held_share': 0.7916666666666666}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 36.5, 'held_share': 0.125}, {'crews': 2, 'headline': 'ATTACK', 'ha': 30.2, 'held_share': 0.5}, {'crews': 3, 'headline': 'ATTACK', 'ha': 25.6, 'held_share': 0.9583333333333334}, {'crews': 4, 'headline': 'ATTACK', 'ha': 22.8, 'held_share': 0.9583333333333334}, {'crews': 5, 'headline': 'ATTACK', 'ha': 22.6, 'held_share': 0.9583333333333334}, {'crews': 6, 'headline': 'ATTACK', 'ha': 21.6, 'held_share': 0.9583333333333334}], 'enough': 5, 'send': ['unit-5', 'unit-1', 'unit-2', 'unit-6', 'unit-3'], 'attack_until': 60}",
+   "wait": {
+    "0": {
+     "ha_6h": 21,
+     "ha": 21,
+     "crew_hours": 20.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 17,
+     "ha": 17,
+     "crew_hours": 17.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 21,
+     "ha": 21,
+     "crew_hours": 23.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 24,
+     "ha": 24,
+     "crew_hours": 32.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 21,
+    "ha": 21,
+    "crew_hours": 15.833333333333334,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 24,
+     "ha": 24,
+     "crew_hours": 28.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "FALL BACK": {
+     "ha_6h": 22,
+     "ha": 22,
+     "crew_hours": 23.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 82,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 9.7, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 13.8, 'held_share': 1.0}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 17.0, 'held_share': 0.9166666666666666}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 23.5, 'held_share': 0.625}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 22.1, 'held_share': 0.0}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 16.8, 'held_share': 0.375}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 13.0, 'held_share': 0.875}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 14.0, 'held_share': 0.9583333333333334}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 9.7, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 9.7, 'held_share': 1.0}], 'enough': 5, 'send': ['unit-1', 'unit-6', 'unit-2', 'unit-4', 'unit-5'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 8,
+     "ha": 8,
+     "crew_hours": 18.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 13,
+     "ha": 13,
+     "crew_hours": 26.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 23,
+     "ha": 23,
+     "crew_hours": 35.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 49,
+     "ha": 50,
+     "crew_hours": 53.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 7,
+    "ha": 7,
+    "crew_hours": 13.333333333333334,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 85,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 9.1, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 10.2, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 10.9, 'held_share': 1.0}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 11.5, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 11.0, 'held_share': 0.8333333333333334}, {'crews': 2, 'headline': 'ATTACK', 'ha': 10.5, 'held_share': 1.0}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 9.8, 'held_share': 1.0}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 9.3, 'held_share': 1.0}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 9.2, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 9.1, 'held_share': 1.0}], 'enough': 3, 'send': ['unit-6', 'unit-5', 'unit-1'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 13,
+     "ha": 13,
+     "crew_hours": 21.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 19,
+     "ha": 19,
+     "crew_hours": 26.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 24,
+     "ha": 24,
+     "crew_hours": 27.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 25,
+     "ha": 25,
+     "crew_hours": 34.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 19,
+    "ha": 19,
+    "crew_hours": 17.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 87,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 1.5, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 1.5, 'held_share': 1.0}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 2.0, 'held_share': 1.0}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 2.9, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 2.2, 'held_share': 0.9583333333333334}, {'crews': 2, 'headline': 'ATTACK', 'ha': 1.5, 'held_share': 1.0}, {'crews': 3, 'headline': 'ATTACK', 'ha': 1.5, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 1.5, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 1.5, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 1.5, 'held_share': 1.0}], 'enough': 1, 'send': ['unit-1'], 'attack_until': 60}",
+   "wait": {
+    "0": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 29.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 3,
+    "ha": 3,
+    "crew_hours": 6.333333333333333,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "FALL BACK": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 88,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 9.4, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 10.4, 'held_share': 0.9583333333333334}, {'wait': 60, 'headline': 'ATTACK', 'ha': 11.7, 'held_share': 0.9583333333333334}, {'wait': 120, 'headline': 'ATTACK', 'ha': 13.3, 'held_share': 0.9166666666666666}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 12.3, 'held_share': 0.6666666666666666}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 11.2, 'held_share': 0.7916666666666666}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 10.0, 'held_share': 0.9583333333333334}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 9.5, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 9.5, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 9.4, 'held_share': 1.0}], 'enough': 3, 'send': ['unit-5', 'unit-3', 'unit-4'], 'attack_until': 30}",
+   "wait": {
+    "0": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 14.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 17.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 21.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 29.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 5,
+    "ha": 5,
+    "crew_hours": 9.0,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 5,
+     "ha": 5,
+     "crew_hours": 17.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "FALL BACK": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 89,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 14.8, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 19.5, 'held_share': 0.9166666666666666}, {'wait': 60, 'headline': 'ATTACK', 'ha': 23.0, 'held_share': 0.8333333333333334}, {'wait': 120, 'headline': 'ATTACK', 'ha': 29.4, 'held_share': 0.6666666666666666}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 24.0, 'held_share': 0.16666666666666666}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 22.9, 'held_share': 0.5416666666666666}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 17.6, 'held_share': 0.9166666666666666}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 17.5, 'held_share': 0.9166666666666666}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 15.1, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 14.8, 'held_share': 1.0}], 'enough': 5, 'send': ['unit-5', 'unit-6', 'unit-4', 'unit-2', 'unit-1'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 9,
+     "ha": 9,
+     "crew_hours": 15.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 9,
+     "ha": 9,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 9,
+     "ha": 9,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 9,
+     "ha": 9,
+     "crew_hours": 24.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 9,
+    "ha": 9,
+    "crew_hours": 14.166666666666666,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 92,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 17.3, 'held_share': 0.9583333333333334}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 22.8, 'held_share': 0.9583333333333334}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 25.7, 'held_share': 0.8333333333333334}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 31.3, 'held_share': 0.3333333333333333}], 'crews': [{'crews': 1, 'headline': 'FALL BACK', 'ha': 32.2, 'held_share': 0.041666666666666664}, {'crews': 2, 'headline': 'FALL BACK', 'ha': 30.4, 'held_share': 0.08333333333333333}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 23.9, 'held_share': 0.5833333333333334}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 19.5, 'held_share': 0.875}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 19.0, 'held_share': 0.9583333333333334}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 17.3, 'held_share': 0.9583333333333334}], 'enough': 6, 'send': ['unit-2', 'unit-1', 'unit-5', 'unit-6', 'unit-3', 'unit-4'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 14,
+     "ha": 14,
+     "crew_hours": 18.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 20,
+     "ha": 20,
+     "crew_hours": 25.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 25,
+     "ha": 25,
+     "crew_hours": 36.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 31,
+     "ha": 32,
+     "crew_hours": 38.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 14,
+    "ha": 14,
+    "crew_hours": 18.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 93,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 2.5, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 2.7, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 3.0, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 3.5, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 3.5, 'held_share': 0.875}, {'crews': 2, 'headline': 'ATTACK', 'ha': 2.5, 'held_share': 1.0}, {'crews': 3, 'headline': 'ATTACK', 'ha': 2.6, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 2.6, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 2.6, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 2.5, 'held_share': 1.0}], 'enough': 1, 'send': ['unit-6'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 13.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 3,
+     "ha": 3,
+     "crew_hours": 25.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 2,
+    "ha": 2,
+    "crew_hours": 3.8333333333333335,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 94,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 5.2, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 5.6, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 5.8, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 6.8, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 6.1, 'held_share': 0.9166666666666666}, {'crews': 2, 'headline': 'ATTACK', 'ha': 5.6, 'held_share': 1.0}, {'crews': 3, 'headline': 'ATTACK', 'ha': 5.4, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 5.2, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 5.2, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 5.2, 'held_share': 1.0}], 'enough': 1, 'send': ['unit-2'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 4,
+     "ha": 4,
+     "crew_hours": 11.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 4,
+     "ha": 4,
+     "crew_hours": 17.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 4,
+     "ha": 4,
+     "crew_hours": 13.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 4,
+     "ha": 4,
+     "crew_hours": 18.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 4,
+    "ha": 4,
+    "crew_hours": 3.0,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 95,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 29.5, 'held_share': 0.9166666666666666}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 40.0, 'held_share': 0.875}, {'wait': 60, 'headline': 'FALL BACK', 'ha': 45.8, 'held_share': 0.5833333333333334}, {'wait': 120, 'headline': 'ATTACK', 'ha': 61.0, 'held_share': 0.08333333333333333}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 53.0, 'held_share': 0.0}, {'crews': 2, 'headline': 'ATTACK', 'ha': 47.5, 'held_share': 0.125}, {'crews': 3, 'headline': 'ATTACK', 'ha': 41.2, 'held_share': 0.20833333333333334}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 32.0, 'held_share': 0.7916666666666666}, {'crews': 5, 'headline': 'FALL BACK', 'ha': 27.4, 'held_share': 0.9583333333333334}, {'crews': 6, 'headline': 'ATTACK', 'ha': 29.5, 'held_share': 0.9166666666666666}], 'enough': 5, 'send': ['unit-3', 'unit-1', 'unit-6', 'unit-5', 'unit-4'], 'attack_until': 30}",
+   "wait": {
+    "0": {
+     "ha_6h": 26,
+     "ha": 26,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 37,
+     "ha": 37,
+     "crew_hours": 29.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 52,
+     "ha": 53,
+     "crew_hours": 41.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 61,
+     "ha": 63,
+     "crew_hours": 44.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 27,
+    "ha": 27,
+    "crew_hours": 21.666666666666668,
+    "overrun": 0,
+    "contained": true
+   },
+   "flip": {
+    "ATTACK": {
+     "ha_6h": 62,
+     "ha": 62,
+     "crew_hours": 39.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "FALL BACK": {
+     "ha_6h": 38,
+     "ha": 38,
+     "crew_hours": 33.0,
+     "overrun": 0,
+     "contained": true
+    }
+   }
+  },
+  {
+   "seed": 96,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 1.6, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 1.6, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 1.8, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 2.1, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 1.8, 'held_share': 0.9583333333333334}, {'crews': 2, 'headline': 'ATTACK', 'ha': 1.6, 'held_share': 1.0}, {'crews': 3, 'headline': 'ATTACK', 'ha': 1.6, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 1.6, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 1.6, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 1.6, 'held_share': 1.0}], 'enough': 1, 'send': ['unit-5'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 16.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 22.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 28.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 2,
+    "ha": 2,
+    "crew_hours": 3.6666666666666665,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 97,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'ATTACK', 'ha': 2.3, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 2.4, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 2.6, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 3.1, 'held_share': 1.0}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 2.2, 'held_share': 1.0}, {'crews': 2, 'headline': 'ATTACK', 'ha': 2.0, 'held_share': 1.0}, {'crews': 3, 'headline': 'ATTACK', 'ha': 2.4, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 2.2, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 2.3, 'held_share': 1.0}, {'crews': 6, 'headline': 'ATTACK', 'ha': 2.3, 'held_share': 1.0}], 'enough': 1, 'send': ['unit-3'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 13.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 17.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 20.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 2,
+     "ha": 2,
+     "crew_hours": 24.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 2,
+    "ha": 2,
+    "crew_hours": 4.166666666666667,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 98,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 6.6, 'held_share': 1.0}, {'wait': 30, 'headline': 'ATTACK', 'ha': 7.7, 'held_share': 1.0}, {'wait': 60, 'headline': 'ATTACK', 'ha': 9.5, 'held_share': 1.0}, {'wait': 120, 'headline': 'ATTACK', 'ha': 13.0, 'held_share': 0.9166666666666666}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 9.7, 'held_share': 0.5833333333333334}, {'crews': 2, 'headline': 'ATTACK', 'ha': 7.2, 'held_share': 0.9166666666666666}, {'crews': 3, 'headline': 'ATTACK', 'ha': 6.6, 'held_share': 1.0}, {'crews': 4, 'headline': 'ATTACK', 'ha': 6.5, 'held_share': 1.0}, {'crews': 5, 'headline': 'ATTACK', 'ha': 6.5, 'held_share': 1.0}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 6.6, 'held_share': 1.0}], 'enough': 2, 'send': ['unit-5', 'unit-2'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 19.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 17.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 21.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 6,
+     "ha": 6,
+     "crew_hours": 24.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 6,
+    "ha": 6,
+    "crew_hours": 6.666666666666667,
+    "overrun": 0,
+    "contained": true
+   }
+  },
+  {
+   "seed": 99,
+   "advice": "{'now': 120, 'waits': [{'wait': 0, 'headline': 'FALL BACK', 'ha': 15.2, 'held_share': 1.0}, {'wait': 30, 'headline': 'FALL BACK', 'ha': 22.0, 'held_share': 0.8333333333333334}, {'wait': 60, 'headline': 'ATTACK', 'ha': 29.7, 'held_share': 0.7916666666666666}, {'wait': 120, 'headline': 'FALL BACK', 'ha': 39.7, 'held_share': 0.25}], 'crews': [{'crews': 1, 'headline': 'ATTACK', 'ha': 43.6, 'held_share': 0.041666666666666664}, {'crews': 2, 'headline': 'ATTACK', 'ha': 37.3, 'held_share': 0.16666666666666666}, {'crews': 3, 'headline': 'FALL BACK', 'ha': 24.2, 'held_share': 0.625}, {'crews': 4, 'headline': 'FALL BACK', 'ha': 21.8, 'held_share': 0.8333333333333334}, {'crews': 5, 'headline': 'ATTACK', 'ha': 18.2, 'held_share': 0.9583333333333334}, {'crews': 6, 'headline': 'FALL BACK', 'ha': 15.2, 'held_share': 1.0}], 'enough': 6, 'send': ['unit-1', 'unit-6', 'unit-5', 'unit-2', 'unit-3', 'unit-4'], 'attack_until': None}",
+   "wait": {
+    "0": {
+     "ha_6h": 10,
+     "ha": 10,
+     "crew_hours": 18.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "30": {
+     "ha_6h": 12,
+     "ha": 12,
+     "crew_hours": 24.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "60": {
+     "ha_6h": 20,
+     "ha": 20,
+     "crew_hours": 28.0,
+     "overrun": 0,
+     "contained": true
+    },
+    "120": {
+     "ha_6h": 25,
+     "ha": 25,
+     "crew_hours": 34.0,
+     "overrun": 0,
+     "contained": true
+    }
+   },
+   "advised": {
+    "ha_6h": 10,
+    "ha": 10,
+    "crew_hours": 18.0,
+    "overrun": 0,
+    "contained": true
+   }
+  }
+ ]
+}

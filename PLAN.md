@@ -212,6 +212,8 @@ If that fails too, present Fireline as a tool that shows which tactic suits whic
 - [ ] 7.4 How many crews are enough: forecast result for fewer crews, and crew-hours saved in tests.
       Rule set before the run: sending the advised number must save 20% of crew-hours or more, and the 95% range of extra
       hectares burned must stay below 1 ha on average.
+      First try (a fixed number for the whole fire) failed on development fires: +3.09 ha (0.38 to 6.96). Second and last
+      try, same rule: the rest wait in reserve, the question is asked again every 30 minutes, and more are called if needed.
 - [ ] 7.5 Containment time, line cut and distance walked on the results page and in the report.
 
 **Done when**

@@ -4,6 +4,7 @@ from dataclasses import replace
 import numpy as np
 
 from .planner import P, Planner, describe
+from .snapshot import STEP
 from .units import IDLE
 
 
@@ -39,3 +40,22 @@ def advise(obs):
     n = enough([c["ha"] for c in crews])
     flip = next((w["wait"] for w in waits if w["headline"] == "FALL BACK"), None) if now["headline"] == "ATTACK" else None
     return {"now": obs.now, "waits": waits, "crews": crews, "enough": n, "send": names[:n], "attack_until": flip}
+
+
+class Reserve:
+    """A policy that sends only as many crews as needed and calls more when a later forecast asks for them."""
+
+    def __init__(self):
+        self.planner, self.sent, self.asked, self.crew_minutes = Planner(), [], None, 0
+
+    def __call__(self, obs):
+        if not np.isfinite(obs.danger).any():
+            return {}
+        if len(self.sent) < len(obs.units) and (self.asked is None or obs.now - self.asked >= P["replan_min"]):
+            self.asked = obs.now
+            names = self.sent + [n for n in nearest_first(obs) if n not in self.sent]
+            n = enough([ask(obs, crews=names[:k])["ha"] for k in range(1, len(names) + 1)])
+            if n > len(self.sent):
+                self.sent, self.planner = names[:n], Planner()
+        self.crew_minutes += STEP * len(self.sent)
+        return self.planner(replace(obs, units=tuple(u for u in obs.units if u.id in self.sent)))

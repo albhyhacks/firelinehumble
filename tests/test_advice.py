@@ -2,7 +2,7 @@ from dataclasses import replace
 
 import numpy as np
 
-from fireline.advice import advise, enough, nearest_first
+from fireline.advice import Reserve, advise, enough, nearest_first
 from fireline.synthetic import make_map
 from fireline.world import World
 
@@ -28,3 +28,18 @@ def test_no_advice_without_fire_or_crews():
     obs = World(make_map(8, 6), 8).observe()
     assert advise(replace(obs, units=())) is None
     assert advise(replace(obs, danger=np.full((64, 64), np.inf))) is None
+
+
+def test_reserve_only_grows_and_the_rest_stay_put():
+    snap, policy, sizes = make_map(8, 6), Reserve(), []
+    w = World(snap, 8)
+
+    def watched(obs):
+        orders = policy(obs)
+        sizes.append(len(policy.sent))
+        assert set(orders) <= set(policy.sent)
+        return orders
+
+    w.run(watched)
+    assert sizes == sorted(sizes) and 1 <= sizes[0] <= 6
+    assert policy.crew_minutes <= 6 * (w.now - 120)
