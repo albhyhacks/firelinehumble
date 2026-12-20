@@ -205,7 +205,13 @@ If that fails too, present Fireline as a tool that shows which tactic suits whic
 - [ ] 7.2 Replay the first hours of two real fires (Monchique 2018, Vila Real 2022) without changing any setting.
       Report overlap and area, good or bad.
 - [ ] 7.3 Decision deadline: how long attacking still works. Checked against simulated fires where crews start late.
+      Rules set before the run (development fires, advice asked at 2 hours). Cost of waiting is shown only if the average
+      forecast cost of a 60 minute wait is inside the 95% range of the real one, and the rank correlation over fires is
+      above 0.5. A deadline ("attack until ...") is shown only if, on fires where the call flips after a wait, attacking
+      after that wait really burns more than falling back (95% range above zero).
 - [ ] 7.4 How many crews are enough: forecast result for fewer crews, and crew-hours saved in tests.
+      Rule set before the run: sending the advised number must save 20% of crew-hours or more, and the 95% range of extra
+      hectares burned must stay below 1 ha on average.
 - [ ] 7.5 Containment time, line cut and distance walked on the results page and in the report.
 
 **Done when**
