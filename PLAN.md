@@ -256,6 +256,8 @@ Final test passes if the 95% range of the main score is above 0 and the median a
       on the chance of spread, without hourly moisture (it added almost nothing). On the tuning fires, not left out: average
       precision 0.422, overlap 0.219, median area 1.13, size error 1.94. The final test runs once on the frozen `physics`
       commit, with the pass rule at the top of 7.6, and is reported whatever it says.
+      Frozen: `physics` 955dfb4 with `run.speeds: dry`; tuning scores reproduced. The app's present engine is scored once on the
+      same fires as a reference only. It cannot change the verdict or any setting.
 - [ ] Final test on the 48 fires of 2022 to 2024, once
 
 ---
