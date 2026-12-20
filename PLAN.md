@@ -238,6 +238,12 @@ Final test passes if the 95% range of the main score is above 0 and the median a
 - [x] Build the fires and the split
 - [x] Score the present engine and the physics branch on the tuning fires
 - [ ] Improve damp fuel and the spread of sizes, checked by leaving out whole years
+      Rule set before the runs. Tried on the dry-day speeds: hourly moisture or not; damping of the chance of spread to the
+      power 1, 0.5 or 0 (it already slows the fire); chance of spread times 1, 1.5 or 2; speed times 0.5, 0.75 or 1.
+      Choice: highest mean average precision among settings with median area ratio 0.5 to 2. Each year is scored with the
+      setting chosen on the other years. Kept only if the 95% range of the gain over the dry-day speeds is above 0 and the
+      damp fires (7.5% moisture or more) come closer in size. Known bias: the data only has large fires, so a chance of
+      spread fitted to it is too high for fires that die out early.
 - [ ] Final test on the 48 fires of 2022 to 2024, once
 
 ---
