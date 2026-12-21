@@ -34,3 +34,8 @@ The criteria above are unchanged. It assumes one front from the ignition, so it 
 
 Frozen at about 00:11 after development runs: prior move chances 0.85, 0.13, 0.02 (tried: 0.72/0.24/0.04, 0.85/0.13/0.02,
 0.92/0.07/0.01, and two changes of the rate prior). Test seeds run once after this commit.
+
+## Addendum, about 00:13: front velocity, declared before its own run
+`fire_state.carry` against the distance model, both on the v4 state, on new simulated fires (seeds 2000-2039, once, same
+frozen code). It passes only if the Brier-skill gain's 95% range is above 0 at both 30 and 60 minutes. The first test
+seeds showed it ahead, which is why it gets this check. Simulation only.
