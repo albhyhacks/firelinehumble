@@ -82,12 +82,15 @@ With your own map and weather:
 
 With `PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip` in this folder:
 
-```
+```sh
 PYTHONPATH=. .venv/bin/python tools/ps1.py
 ```
 
-It cleans the delayed sensor packets, writes forecasts to `datasets/processed/ps1/predictions.csv` and adds "Imported map:
-ps1" to research mode. `tools/ps1.py --app` also adds it to the simulator (restart the server). **The spread forecasts are not reliable**: see `docs/tracks/REPORT.md`.
+It cleans the delayed sensor packets, estimates what is burning, writes forecasts to
+`datasets/processed/ps1v3/predictions.csv` and adds "Imported map: ps1" to research mode. `tools/ps1.py --app` also adds it
+to the simulator (restart the server). Nothing is learned from the package and `calibration_truth.csv` is not read.
+`tools/ps1_score.py` scores against it only with `--owner-approved`. **Accuracy on this data is unknown**, and the
+30-minute figures are not supported by any data: see `docs/tracks/REPORT.md`.
 
 ## Check it yourself
 

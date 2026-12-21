@@ -12,6 +12,7 @@ audited without reading any value of `calibration_truth.csv` (the header only). 
 | Impossible values | treated as missing | 8.5% of thermal, 16% of weather packets | medium | handled |
 | Sensor reliability | quality hint weighting | no per-source reliability: no permitted labels to learn it | medium | **ask** |
 | Burning, burned, unburned, unknown | estimated, provenance kept | unvalidated; burn duration guessed from readings | high | score with approval |
+| False hot readings | likelihood test over 5x5 cells and 6 steps, one connected fire | about 6% of cells far from the fire read hot | high | fixed for speckle; unvalidated |
 | 30-minute forecast | constant-hazard half of 60 minutes | no real data supports 30 minutes | high | stated |
 | 60-minute forecast | four candidates | none validated on this world; the best runnable one failed its gate | high | score with approval |
 | Uncertainty | unknown cells listed | chances are not calibrated here; no abstention rule for this data | high | open |

@@ -327,6 +327,9 @@ Newest last.
 
 - 2026-12-21: Criteria committed (2008cff). Baseline suite 183 passed, 1 failed (demo fixture).
 - 2026-12-21: A1, A2, C1, C2, C3, B1, C4 run. A3 declared, then run once: 20 settings, 33 s, NO-GO.
+- 2026-12-21: Accuracy sprint. Truth-fitted organiser pipeline quarantined; v2 declared, learning nothing from the
+  package. V0-lite declared, run once: gate failed. v3 state estimate declared, truth-free gate passed; predictions
+  frozen, unscored. Sealed fires not scored.
 
 ## Reproduce (from the repository root, Python with `requirements.txt`)
 

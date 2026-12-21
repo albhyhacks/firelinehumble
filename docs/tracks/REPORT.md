@@ -6,7 +6,7 @@ Research results only. **Nothing here is ready for operational use**, and nothin
 ## Summary
 
 - **Spread forecasting accuracy did not improve.** V0 is still the best candidate on Portuguese fires. P4 failed.
-- **On the organisers' data the spread forecast is not usable**: see the last table below.
+- **On the organisers' data forecast accuracy is unknown**: predictions are frozen and unscored.
 - **Ignition accuracy did not improve.** A data leak was removed; the corrected inputs are now served correctly.
 - **New and working:** an experimental research mode in the app, user maps and weather, fallback and abstention, offline.
 - **Uncertainty ranges are not reliable** forward in time, and are printed as such.
@@ -66,20 +66,56 @@ the layers are later than the fires (I34).
 
 **Research mode (P10, P11).** <http://127.0.0.1:8000/research.html> and `python -m fireline.research`.
 
-**Organiser package (`evidence/PS1/`), CAL01 only, one checkpoint left out in turn.**
-
-| Target | Declared method | Recalibrated afterwards |
-|---|---|---|
-| Affected so far, average precision | 0.93 | |
-| Burning now, average precision | 0.12 | |
-| New in 3 steps, skill over predicting no spread | -2.02 | 0.04 |
-| New in 6 steps, skill over predicting no spread | -3.52 | 0.07 |
-
-The declared method predicts about six times too many new cells. Recalibration fixes the total, not which cells: average
-precision stays at or below the base rate. Predictions for the blind scenarios are written but cannot be scored here.
+**Organiser package.** Replaced by the accuracy sprint below.
 
 **Demo fixture (P12).** `runs/demo_fire_v2.json` (39 vs 100 ha, identical over two runs). The 43 ha file is unchanged; it
 does not reproduce even at its own commit (`runs/demo_fire_versions.md`).
+
+## Accuracy sprint (about 23:00 to 00:30): the organisers' package
+
+**No accuracy on the organisers' data is claimed.** Nothing has been scored there under the current method, and no
+organiser model or score is available to compare with.
+
+**Rule change.** The first pipeline was fitted on `calibration_truth.csv`. It is quarantined (`evidence/PS1/QUARANTINE.md`)
+and its figures are not results. The current one learns nothing from the package. CAL01 scores of earlier versions had
+been seen before it was designed, so a CAL01 score is not an untouched test. BLIND01 and BLIND02 have no truth here.
+
+**Audit and gaps.** `PS1_AUDIT.md`.
+
+**State estimate (the main defect found).** Treating every hot reading as fire gave speckle over the whole map. The
+replacement expects false readings and keeps one connected fire (`PROTOCOL_PS1V2.md`, addendum 2). Its gate used inputs
+only: AUC of foretelling a held-out sensor's readings, last 6 steps, CAL01.
+
+| Held-out source | Old state, burning | New state, burning |
+|---|---|---|
+| DRONE_A | 0.487 | 0.595 |
+| DRONE_B | 0.515 | 0.627 |
+| GROUND_A | 0.517 | 0.604 |
+| SAT_A | 0.555 | 0.582 |
+
+This shows better agreement between sensors, not agreement with the fire. The level is still low.
+
+**60-minute candidates on independent real fires** (Portugal, 100 one-hour cases, 65 fires, 43 with growth;
+`evidence/H1/`, `evidence/V0lite/`):
+
+| Model | IoU | Brier skill | Average precision |
+|---|---|---|---|
+| No spread | 0 | 0 | |
+| Persistence | 0.071 | 0.039 | 0.150 |
+| Product engine | 0.119 | -0.385 | |
+| Wind ellipse | 0.109 | -0.382 | |
+| **Distance only (primary)** | **0.095** | **0.008** | **0.193** |
+| V0-lite (only inputs the package has) | 0.116 | 0.053 | 0.325 |
+| V0 (needs inputs the package lacks) | 0.122 | 0.062 | 0.330 |
+
+V0-lite missed its gate: its gain over distance only is 0.045 in Brier skill (95% -0.071 to 0.177) and 0.021 in IoU
+(-0.026 to 0.080). It stays experimental. V0 at this horizon has precision 0.19 and recall 0.41.
+These cases have one perimeter map per fire state and do not represent the organisers' sensors or terrain.
+
+**30 minutes.** Derived from the 60-minute chance by assuming a constant rate. No data here supports or tests it.
+
+**Frozen predictions.** `datasets/processed/ps1v3/`, hashes in `evidence/PS1v3/manifest.json`; 61,440 rows per candidate,
+at most 0.15 s per checkpoint. `tools/ps1_score.py` refuses to run without the owner's approval.
 
 ## Tests
 
@@ -88,7 +124,7 @@ does not reproduce even at its own commit (`runs/demo_fire_versions.md`).
 | Full app suite, run inside a fresh extraction of the package | 232 passed, 0 failed, 3 skipped (research tests that need `rasterio`) |
 | Research tests, in the repository | 20 passed |
 | `tools/check_demo.py` from the package, network blocked | demo, approval, results, research replay, fallback, abstention, imported map: all passed |
-| `tools/ps1.py` from the package | same results as the repository, 61,440 prediction rows |
+| `tools/ps1.py` from the package | to be repeated for the sprint package |
 | P6 and P5 reruns (at P8) | identical, apart from the last digit of one figure |
 
 Package: `sh tools/package.sh` writes `dist/fireline-<commit>.tar.gz` (about 75 MB) with everything committed and the
@@ -106,10 +142,12 @@ and `requirements.txt` installed once.
 
 ## Waiting for you
 
-1. **The organisers' task statement**: output format, which way is north, what the crew resources are for.
-2. Send `requests/data_request.md` (add your name and contact).
-3. Decide whether the product should use the leak-free ignition model.
-4. The sealed fires need no decision: no candidate has qualified.
+1. **Approval to score the frozen predictions** on CAL01.
+2. From the organisers: task statement and output format; may `historical_transitions.csv` be fitted on; how long a cell
+   burns; what the crew resources mean.
+3. Send `requests/data_request.md` (add your name and contact).
+4. Decide whether the product should use the leak-free ignition model.
+5. The sealed Portuguese fires need no decision: no candidate has qualified.
 
 ## Reproduce (repository root, offline once the data is built)
 
@@ -118,7 +156,9 @@ and `requirements.txt` installed once.
     PYTHONPATH=. datasets/raw/.venv/bin/python tools/forecaster.py evaluate  # P6, about 17 min
     PYTHONPATH=. datasets/raw/.venv/bin/python tools/demo_forecast.py        # docs/tracks/demo/forecast_demo.html
     PYTHONPATH=. python tools/p9.py                                          # P9, app environment
-    PYTHONPATH=. python tools/ps1.py                                         # organiser package
+    PYTHONPATH=. python tools/ps1.py                                         # organiser forecasts
+    PYTHONPATH=. python tools/ps1_gate.py                                    # state estimate gate
+    PYTHONPATH=. datasets/raw/.venv/bin/python tools/v0lite.py               # V0-lite gate
 
 `datasets/` is not in git. It is rebuilt by `tools/build_progressions.py` and `tools/benchmark.py cache F`
 (`PROTOCOL_P3.md`); the P3 step files it loads come from `tools/benchmark.py run F`, which takes hours.
