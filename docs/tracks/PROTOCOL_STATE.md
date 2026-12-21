@@ -25,3 +25,12 @@ and frozen v3 predictions are unchanged.
 
 **Also reported, not gated:** precision, recall, the stress groups, 30-minute figures, and v4's own estimated spread rate
 carried 30 and 60 minutes ahead (front velocity).
+
+## Design change after a development failure (seeds 0-19, about 00:09; test seeds not yet run)
+The cell-by-cell chain marked nearly everything affected (precision 0.18): a burned cell reads like an unburned one, so
+one cell's sparse readings cannot refute spread. Replaced by a pooled estimate: in each of 16 directions from the ignition
+the front's distance over time is a hidden Markov chain (0, 1 or 2 cells a step), with the burning band's depth unknown.
+The criteria above are unchanged. It assumes one front from the ignition, so it cannot see spot fires.
+
+Frozen at about 00:11 after development runs: prior move chances 0.85, 0.13, 0.02 (tried: 0.72/0.24/0.04, 0.85/0.13/0.02,
+0.92/0.07/0.01, and two changes of the rate prior). Test seeds run once after this commit.

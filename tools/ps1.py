@@ -210,6 +210,8 @@ def by_distance(model, burning, affected, land):
     far = distance_transform_edt(~seen) * CELL
     cells = ~seen & land["burnable"]
     hour = np.zeros((N, N))
+    if not cells.any():
+        return hour, hour.copy()
     hour[cells] = model.predict_proba(np.c_[np.log(far[cells]), np.zeros(cells.sum())])[:, 1]      # log(1 h) = 0
     hour *= (1 - affected) * land["burnable"]
     half = 1 - np.sqrt(1 - hour)        # assumption: a constant hazard over the hour
