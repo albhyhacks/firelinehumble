@@ -30,6 +30,10 @@ Issues: `ISSUES.md`. Current rules: `PROTOCOL_P3.md` (`PROTOCOL.md` is P2, histo
 | C6 | Versioned ingestion: source, observed, available, resolution, quality; staleness and outage tests | A6 | failure injection tests pass | **core done** (`fireline/ingest.py`); not connected to any feed |
 | C7 | Integration, stress and latency on the chosen model | A8, C6 | p95 and memory reported | gate; model latency measured |
 
+## P8, 21 Dec 2026: final report
+
+`REPORT.md`: baseline against final, test results, limits, what waits for the owner. No experiment after P6.
+
 ## P6 and P7 results, 21 Dec 2026: working research forecaster; its ranges are not reliable
 
 Protocol `PROTOCOL_P6.md`, committed before the run. Code `tools/forecaster.py`, evidence `evidence/P6/`.
