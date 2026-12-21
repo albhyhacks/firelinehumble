@@ -91,16 +91,18 @@ def measure(p, y, missed):
 
 def cache_one(args):
     name, bench = args
+    growth_only = bench.split("_")[0] == "G"     # G, G_sealed: the growth benchmark
+    assert growth_only or bench.split("_")[0] == "F", bench
     fire = P.load(name)
     rows = []
-    for i, h in (P.intervals(fire) if bench == "G" else P.forecast_cases(fire)):
+    for i, h in (P.intervals(fire) if growth_only else P.forecast_cases(fire)):
         known = P.state(fire, i)
         if not known["burned"].any():
             continue
         cells, far, near = P.candidates(fire, known, h)
-        until = fire["times"][i + 1] if bench == "G" else known["t"] + 60 * h
+        until = fire["times"][i + 1] if growth_only else known["t"] + 60 * h
         judged, y, missed = P.outcome(fire, until, cells, known["burned"])
-        if not judged.any() or (bench == "G" and not y.sum() + missed):
+        if not judged.any() or (growth_only and not y.sum() + missed):
             continue
         wx = P.weather(fire, known["t"])
         x = P.features(fire, h, cells, far, near, known, wx)
@@ -158,7 +160,7 @@ def deal(where, size_of):
 class Bench:
     def __init__(self, name):
         self.dir = CACHE / name
-        self.rows, self.data, self.memo = [], [], {}
+        self.rows, self.data, self.memo, self.said = [], [], {}, {}
         self.add(json.loads((self.dir / "index.json").read_text()))
         self.fires = {r["fire"] for r in self.rows}
         self.where = places(sorted(self.fires))
@@ -212,7 +214,9 @@ class Bench:
 
     def chances(self, model, j):
         """Chances of the judged cells of case j. The model sees every candidate; the mask comes after."""
-        return model(self.data[j]["x"])[self.data[j]["judged"]].astype(np.float32)
+        if (model, j) not in self.said:
+            self.said[model, j] = model(self.data[j]["x"])[self.data[j]["judged"]].astype(np.float32)
+        return self.said[model, j]
 
 
 def columns(x, kind):

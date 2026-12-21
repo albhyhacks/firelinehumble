@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 pytest.importorskip("rasterio", reason="the research environment of tools/build_progressions.py")
-from tools import progression as P  # noqa: E402
+from tools import benchmark, progression as P  # noqa: E402
 from tools.benchmark import measure, purge  # noqa: E402
 
 
@@ -76,6 +76,14 @@ def test_training_fires_near_a_test_fire_by_date_or_distance_are_removed():
     where = {n: {"day": day, "x": x, "y": 0.0} for n, day, x in (("a", 100, 0), ("same_day", 101, 90e3), ("near", 500, 5e3),
                                                                ("far", 500, 90e3))}
     assert purge(where, {"a"}, set(where), 10) == {"far"}
+
+
+def test_a_growth_benchmark_by_another_name_still_holds_only_growth_cases(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "load", lambda name: made_fire())
+    monkeypatch.setattr(benchmark, "CACHE", tmp_path)
+    (tmp_path / "G_sealed").mkdir()
+    cases = benchmark.cache_one(("made", "G_sealed"))
+    assert [c["h"] for c in cases] == [1.0, 2.0, 2.0]     # the map intervals, not the fixed horizons
 
 
 def test_sealed_fires_are_not_development_fires():
