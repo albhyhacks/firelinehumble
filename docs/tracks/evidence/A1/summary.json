@@ -1,0 +1,75 @@
+{
+ "fires": 105,
+ "a_minutes_match_sources": 105,
+ "b_start_inside_burned": 105,
+ "b_on_edge": 0,
+ "c_new_cells": 18926,
+ "c_on_non_burnable": 71,
+ "c_share": 0.00375,
+ "c_fires_affected": 9,
+ "c_new_disconnected": {
+  "VilaPoucaAguiar_16092024_2": 319
+ },
+ "d_rasterisation": {
+  "status": "run",
+  "fires": [
+   {
+    "fire": "Serta_23072017",
+    "status": "not a development fire"
+   },
+   {
+    "fire": "Monchique_03082018",
+    "status": "measured",
+    "stored_new_cells": 200,
+    "as_built": {
+     "start_cells": 8,
+     "new_cells": 200,
+     "polygons": [
+      1,
+      1
+     ]
+    },
+    "both_centre": {
+     "start_cells": 4,
+     "new_cells": 204,
+     "polygons": [
+      1,
+      1
+     ]
+    },
+    "both_touch": {
+     "start_cells": 8,
+     "new_cells": 246,
+     "polygons": [
+      1,
+      1
+     ]
+    },
+    "change_if_both_centre": 0.02,
+    "change_if_both_touch": 0.23
+   },
+   {
+    "fire": "VilaReal_21082022",
+    "status": "not a development fire"
+   },
+   {
+    "fire": "Paredes_17092024",
+    "status": "not a development fire"
+   }
+  ]
+ },
+ "e_groups": 80,
+ "e_groups_with_several_fires": 15,
+ "e_groups_mixing_old_tune_and_test": 6,
+ "f_inputs": {
+  "elevation": "known before the fire (static)",
+  "land_cover": "known before the fire (2012 or 2018)",
+  "density": "assumed from land cover, not measured",
+  "start_outline": "mapped, time of mapping availability unknown",
+  "wind": "retrospective: ERA5 reanalysis of hours during the fire",
+  "moisture": "retrospective: mean over the whole window, from ERA5",
+  "suppression": "unknown: crews fought these fires and the engine models none",
+  "unobserved_cells": "no mask in the source; every cell outside the outline counts as unburned"
+ },
+ "f_fires_using_wind_after_issue": 105
+}
