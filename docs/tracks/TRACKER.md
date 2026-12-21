@@ -30,6 +30,16 @@ Issues: `ISSUES.md`. Current rules: `PROTOCOL_P3.md` (`PROTOCOL.md` is P2, histo
 | C6 | Versioned ingestion: source, observed, available, resolution, quality; staleness and outage tests | A6 | failure injection tests pass | **core done** (`fireline/ingest.py`); not connected to any feed |
 | C7 | Integration, stress and latency on the chosen model | A8, C6 | p95 and memory reported | gate; model latency measured |
 
+## P10 and P11, 21 Dec 2026: experimental research mode in the app
+
+- `web/research.html` and `/api/research/*` (`fireline/research.py`): V0 from timestamped records, distance-only fallback,
+  abstention, user weather form, replay of three packaged development fires, any imported map. Command line:
+  `python -m fireline.research`. The default engine, planner and session are untouched (tested).
+- Offline end to end (network blocked): `tools/check_demo.py` covers the old demo and the research mode.
+- Outsider data: the five messy packages in `tests/messy/` go from import to forecast. **The organisers' own dataset has
+  not arrived**, so compatibility with it is untested.
+- A user map is outside the training region: accuracy there is unknown, and every answer says so.
+
 ## P9 result, 21 Dec 2026: ignition leakage audit and serving inputs
 
 Protocol `PROTOCOL_P9.md`, evidence `evidence/P9/`. No 2024-2025 scoring.

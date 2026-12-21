@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIRELINE · Research mode</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+  #research{padding:16px var(--pad);display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px}
+  #research canvas{width:100%;max-height:75vh;object-fit:contain;image-rendering:pixelated;border:1px solid var(--rule)}
+  #research .row{flex-wrap:wrap}
+  #research>section{min-width:0}
+  #own input[type=number]{width:6em}
+  #research textarea{width:100%;height:180px;font:11px monospace}
+  .warn{grid-column:1/-1;border:2px solid #b33;border-radius:8px;padding:10px 14px;margin:0}
+  #tier{font-size:20px;font-weight:800;margin:12px 0 4px}
+  @media (max-width:900px){#research{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>FIRELINE</h1><span class="mission">RESEARCH MODE</span>
+  <nav aria-label="Pages"><a href="/">Back to the demo</a></nav><span class="badge">Experimental</span></header>
+<main id="research">
+  <p class="warn"><b>Experimental. Not for firefighting, evacuation or any life-safety use.</b> A model learned from Portuguese
+  fires. It did not pass its qualification rules, often predicts spread for fires that have stopped, and has never been
+  tested on an Indian fire. This page does not change the demo's engine or planner.</p>
+  <section>
+    <canvas id="view" width="64" height="64" role="img" aria-label="Forecast map"></canvas>
+    <p class="note">Grey-green: can burn. Dark: burned at issue. Yellow to red: chance of burning (red 50% or more).
+    Blue dots: replay only, what the maps show had burned by the end of the window.</p>
+  </section>
+  <section>
+    <p class="row"><label>Map <select id="map"></select></label>
+      <label>Perimeter map <input id="step" type="number" min="1" value="1" style="width:5em"></label>
+      <label>Hours ahead <select id="horizon"><option>1</option><option selected>3</option><option>6</option><option>12</option></select></label></p>
+    <p class="row"><label>Inputs <select id="fault">
+      <option value="">As recorded</option><option value="lost">Weather feed lost</option>
+      <option value="stale">Weather 6 h old (made up)</option><option value="shrunk">A source reports a smaller fire (made up)</option>
+    </select></label><button id="go" class="main">Forecast</button></p>
+    <details id="own"><summary>Use my own weather</summary>
+      <p class="row">
+        <label>Wind m/s <input data-w="wind_speed_ms" type="number" step="0.1"></label>
+        <label>From, degrees <input data-w="wind_from_deg" type="number"></label>
+        <label>Gust m/s <input data-w="gust_ms" type="number" step="0.1"></label>
+        <label>Temperature &deg;C <input data-w="temp_c" type="number" step="0.1"></label>
+        <label>Humidity % <input data-w="humidity_pct" type="number"></label>
+        <label>Days since rain <input data-w="days_since_rain" type="number"></label>
+        <label>Rain, last 30 days, mm <input data-w="rain_30d_mm" type="number"></label>
+      </p>
+      <p class="row"><label><input id="mine" type="checkbox"> Forecast with these values</label></p>
+      <p class="note">Gust and both rain fields are needed for the full model. A blank field is left out, not guessed.</p>
+    </details>
+    <p id="tier" role="status"></p>
+    <p id="summary"></p>
+    <p id="why" class="note"></p>
+    <details><summary>Records sent (edit, or paste your own)</summary>
+      <p class="note">Cells are [row, column], row 0 north. Times need an offset. Weather for the full model also needs
+      gust_ms, days_since_rain and rain_30d_mm.</p>
+      <textarea id="records" spellcheck="false"></textarea>
+      <p class="row"><button id="send">Forecast from this text</button></p>
+    </details>
+  </section>
+</main>
+<script src="research.js"></script>
+</body>
+</html>

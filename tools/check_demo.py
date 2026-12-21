@@ -67,3 +67,26 @@ assert not state()["pending"]
 print("a new plan waited for approval, and was approved")
 json.loads(get("/api/results")), json.loads(get("/api/ignition"))
 print("test results load")
+
+# the experimental research mode: replay, fallback, and an imported map with the user's own weather
+kept = state()["seed"]
+get("/research.html"), get("/research.js")
+
+
+def ask(given):
+    request = urllib.request.Request(f"{BASE}/api/research/forecast", json.dumps(given).encode(), {"Content-Type": "application/json"})
+    return json.loads(urllib.request.urlopen(request, timeout=60).read())
+
+
+given = json.loads(get("/api/research/example?map=replay:Mogadouro_20072021&step=2"))
+full = ask(given)
+assert full["tier"] == "V0", full["reasons"]
+lost = ask({**given, "records": [r for r in given["records"] if r["kind"] != "weather"]})
+none = ask({**given, "records": []})
+assert (lost["tier"], none["tier"]) == ("distance only", "abstain")
+print(f"research replay: V0 expects {full['expected_new_ha']} ha new; without weather {lost['expected_new_ha']} ha; no inputs: abstains")
+mine = json.loads(get("/api/research/example?map=map:ooty"))
+mine["records"][1]["values"].update(gust_ms=8.0, rain_30d_mm=0.0)
+assert ask(mine)["tier"] == "V0"
+assert state()["seed"] == kept
+print("research: imported map with typed weather forecasts; the demo session is unchanged")

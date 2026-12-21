@@ -21,7 +21,7 @@ from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import CONFIG, ai
+from . import CONFIG, ai, research
 from .advice import waiting
 from .ai_region import SCORE as OOTY_SCORE
 from .experiment import bootstrap
@@ -396,6 +396,42 @@ def ignition_score():
     """The saved held-out scores: the general ignition model, and the one the Ooty map uses."""
     score = ai.saved_score()
     return score and {**score, "ooty": json.loads(OOTY_SCORE.read_text())["test"] if OOTY_SCORE.exists() else None}
+
+
+# ---------- experimental research mode: its own inputs, nothing shared with the session above
+
+class Updates(BaseModel):
+    map: str
+    records: list[dict] = Field(max_length=500)
+    issue_at: str
+    horizon_h: Literal[1, 3, 6, 12] = 3
+
+
+def _research(work, *given):
+    try:
+        return work(*given)
+    except research.ResearchError as e:
+        raise HTTPException(400, str(e)) from e
+
+
+@app.get("/api/research/maps")
+def research_maps():
+    return research.maps()
+
+
+@app.get("/api/research/example")
+def research_example(map: str, step: int = 0):
+    return _research(research.example, map, step)
+
+
+@app.post("/api/research/forecast")
+def research_forecast(u: Updates):
+    return _research(research.forecast, u.map, u.records, u.issue_at, u.horizon_h)
+
+
+@app.get("/api/research/outcome")
+def research_outcome(map: str, step: int = 0, horizon_h: int = 3):
+    return _research(research.outcome, map, step, horizon_h)
 
 
 @app.websocket("/ws")

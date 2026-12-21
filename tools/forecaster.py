@@ -16,24 +16,33 @@ import numpy as np
 from sklearn.isotonic import IsotonicRegression
 
 from fireline.ingest import Log, Record, assess
-from tools import benchmark as B
 from tools import progression as P
+
+try:
+    from tools import benchmark as B          # evaluation only; serving does not need its map libraries
+except ImportError:
+    B = None
 
 OUT = P.ROOT / "docs" / "tracks" / "evidence" / "P6"
 MODEL = P.ROOT / "datasets" / "processed" / "forecaster.pkl"
 ZONE = timezone(timedelta(hours=1))             # Portuguese summer time, the clock of the maps
 MAX_AGE_MIN = {"weather": 180, "perimeter": 1440}
 HORIZONS = (1, 3, 6, 12)
+DISC = [P.FEATURES.index(n) for n in ("log_d", "log_h")]     # benchmark.LINEAR["disc"]
 NOTE = "Research replay. Not for firefighting, evacuation or life safety. Chances above 35% run too high."
 
 
+def start_of(fire):
+    zone = timezone(timedelta(hours=fire["utc_offset_h"])) if "utc_offset_h" in fire else ZONE
+    return datetime.fromisoformat(fire["t0"][:16]).replace(tzinfo=zone)
+
+
 def when(fire, minute):
-    return (datetime.fromisoformat(fire["t0"][:16]).replace(tzinfo=ZONE) + timedelta(minutes=float(minute))).isoformat()
+    return (start_of(fire) + timedelta(minutes=float(minute))).isoformat()
 
 
 def minute(fire, text):
-    start = datetime.fromisoformat(fire["t0"][:16]).replace(tzinfo=ZONE)
-    return (datetime.fromisoformat(text) - start).total_seconds() / 60
+    return (datetime.fromisoformat(text) - start_of(fire)).total_seconds() / 60
 
 
 def weather_record(fire, t):
@@ -82,7 +91,7 @@ class Forecaster:
         self.models, self.envelope, self.spread = models, envelope, spread
 
     def forecast(self, fire, log, issue_at, h):
-        fixed = {k: fire[k] for k in ("fuel", "density", "elevation", "weather_height_m", "t0")}
+        fixed = {k: fire[k] for k in ("fuel", "density", "elevation", "weather_height_m", "t0", "utc_offset_h") if k in fire}
         out = {"issued_at": issue_at, "horizon_h": h, "tier": "abstain", "reasons": [], "note": NOTE}
         latest, reasons = assess(log, issue_at, MAX_AGE_MIN, self.envelope)
         out["reasons"] = reasons
@@ -272,7 +281,7 @@ def load(path=MODEL, checksum=OUT / "model.sha256"):
     d = pickle.loads(blob)      # only after the checksum matched
     v0, disc, used = d["fitted"]["V0"], d["fitted"]["distance only"], d["used"]
     models = {"V0": lambda x: v0.predict_proba(x[:, :used].astype(np.float32))[:, 1],
-              "distance only": lambda x: disc.predict_proba(B.columns(x.astype(np.float32), "disc"))[:, 1]}
+              "distance only": lambda x: disc.predict_proba(x[:, DISC].astype(np.float32))[:, 1]}
     return Forecaster(models, d["envelope"], d["spread"])
 
 
