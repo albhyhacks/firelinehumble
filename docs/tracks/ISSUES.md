@@ -20,3 +20,17 @@ Severity: **S1** makes results or decisions wrong, **S2** biases or limits claim
 | I13 | S2 | No public timestamped fire perimeters for India: nothing about Indian accuracy can be validated | searched 21 Dec 2026 | data | request from FSI / state forest department | data received | **blocked**, owner |
 | I14 | S3 | Weather and elevation services used are free for non-commercial use (Open-Meteo); a department deployment needs its own licence or ECMWF/IMD access | provider terms, not yet read in full | data pipeline | read terms, choose source | written decision | open |
 | I15 | S3 | Fuel classes and cover fractions are assumed from 25 ha land-cover units, not measured fuel | read | `fuel_of` | compare Portuguese national fuel map | error measured | open |
+
+## From the independent review and the P3 work (21 Dec 2026)
+
+| ID | Sev | Issue | Evidence | Where | Proposed fix | Closed when | State |
+|---|---|---|---|---|---|---|---|
+| I16 | S1 | Weather was read at the middle of the final fire extent, which is future information | verified; correcting it moved the point a median 2.8 km, at most 26.6 km | `tools/build_progressions.py` | read at the first mapped cells | rebuilt, layers unchanged | **closed** |
+| I17 | S1 | No-growth cases were dropped by looking at the future | verified | `tools/benchmark.py` | benchmark F keeps them; G is labelled conditional | F reported | fixed in P3; mid-fire pauses still barely tested (I22) |
+| I18 | S1 | Folds chained 68 of 99 fires into one group | verified | P2 splits | start-date folds with a 1-day and 10 km purge; year, region and 30 km checks | P3 reported | fixed in P3 |
+| I19 | S2 | Unknown-time cells were removed before predicting | verified | P2 `truth` | predict every candidate, mask afterwards; test | test passes | **closed** |
+| I20 | S2 | Little new growth scores near zero IoU | under 20 ha of NEW growth (by truth, not small fires): 0.047 in A7 | model | measured apart in P3 | cause reported | open |
+| I21 | S1 | Holdout scorer excluded training fires by final-extent centroids | verified, never run | `tools/holdout_score.py` | first-map positions; gated on GO and owner approval | code review | **closed** |
+| I22 | S2 | Exact truth at a fixed horizon mostly exists at or after a fire's last map (86% of progressions are contiguous) | label counts, `PROTOCOL_P3.md` | data | observations with real revisit times | such data used | open |
+| I23 | S1 | The benchmark chose its cases by exact name, so a sealed G run would have scored F cases | found by smoke test before any real run | `tools/benchmark.py` | match the prefix; test | test passes | **closed** |
+| I24 | S2 | The growth benchmark's horizon is the time of the next map, which follows fire activity | read | G | report F as the forecasting result | stated | open, by design |
