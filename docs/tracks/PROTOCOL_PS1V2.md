@@ -32,3 +32,10 @@ Portuguese development fires, 1-hour horizon, same cases for all: highest Brier 
 Predictions and their checksums are written first. `tools/ps1_score.py --owner-approved` scores them on CAL01: IoU at 0.5
 and 0.2, precision, recall, average precision, Brier and skill, false alarms, misses, area error, calibration error; and
 again with the true present state in place of the estimate, to see which error dominates. No candidate is promoted on it.
+
+## Addendum, about 23:33, before any organiser scoring: one candidate that can run on these inputs
+V0 is the best model on the independent 60-minute cases but needs gust, rain history and time of day, which the package
+lacks. **V0-lite** is V0's procedure (same folds, purge, settings and threshold rule) without those five columns, trained on
+Portuguese development fires only. **Gate against `distance`, 1-hour cases:** Brier skill gain with a 95% range above 0,
+and IoU not lower. Pass: it becomes the organiser primary, supported at 60 minutes. Fail: `distance` stays. One run.
+Contamination note: these development fires have been used many times; this is not an untouched test.

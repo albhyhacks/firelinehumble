@@ -1,0 +1,256 @@
+{
+ "package_sha256": "ecc1ed79b0552878ba48b84152e3237c7b8b811c6aa6060655dc225bc7123e08",
+ "primary": "distance",
+ "predictions_sha256": {
+  "none": "8a7ab654a6c318495d654d52ea5841c14e2958092bd7b790d61ab05e17557482",
+  "distance": "fcceeb41093ea1dcabc41ed678d9aeed10d671ef8e791dd9f2ff1bda73740497",
+  "engine": "0ef8bca6465aae15ca9a87fb54869bf54bfbe43397f6c2d06c984ac5274ed419"
+ },
+ "truth_read": false,
+ "learned_from_package": false,
+ "rows_each": 61440,
+ "seconds_per_checkpoint_max": 0.17,
+ "seconds_total": 1.1,
+ "states": [
+  {
+   "scenario_id": "CAL01",
+   "cutoff_step": 18,
+   "burn_steps": 3.0,
+   "cells_never_seen": 1970,
+   "cells_two_or_more_sources": 707,
+   "expected_affected": 335,
+   "expected_burning": 30,
+   "wind_to_east_north_ms": [
+    -7.18,
+    -2.57
+   ],
+   "new60_none": 0,
+   "new60_distance": 154,
+   "new60_engine": 7
+  },
+  {
+   "scenario_id": "CAL01",
+   "cutoff_step": 30,
+   "burn_steps": 3.0,
+   "cells_never_seen": 1538,
+   "cells_two_or_more_sources": 1084,
+   "expected_affected": 522,
+   "expected_burning": 42,
+   "wind_to_east_north_ms": [
+    2.54,
+    8.92
+   ],
+   "new60_none": 0,
+   "new60_distance": 161,
+   "new60_engine": 13
+  },
+  {
+   "scenario_id": "CAL01",
+   "cutoff_step": 42,
+   "burn_steps": 4.0,
+   "cells_never_seen": 1294,
+   "cells_two_or_more_sources": 1349,
+   "expected_affected": 732,
+   "expected_burning": 58,
+   "wind_to_east_north_ms": [
+    6.4,
+    7.64
+   ],
+   "new60_none": 0,
+   "new60_distance": 164,
+   "new60_engine": 13
+  },
+  {
+   "scenario_id": "CAL01",
+   "cutoff_step": 54,
+   "burn_steps": 5.0,
+   "cells_never_seen": 1035,
+   "cells_two_or_more_sources": 1627,
+   "expected_affected": 977,
+   "expected_burning": 72,
+   "wind_to_east_north_ms": [
+    -3.21,
+    -7.94
+   ],
+   "new60_none": 0,
+   "new60_distance": 159,
+   "new60_engine": 10
+  },
+  {
+   "scenario_id": "CAL01",
+   "cutoff_step": 66,
+   "burn_steps": 6.0,
+   "cells_never_seen": 819,
+   "cells_two_or_more_sources": 1800,
+   "expected_affected": 1209,
+   "expected_burning": 78,
+   "wind_to_east_north_ms": [
+    -3.45,
+    -6.16
+   ],
+   "new60_none": 0,
+   "new60_distance": 152,
+   "new60_engine": 10
+  },
+  {
+   "scenario_id": "BLIND01",
+   "cutoff_step": 18,
+   "burn_steps": 3.0,
+   "cells_never_seen": 1932,
+   "cells_two_or_more_sources": 688,
+   "expected_affected": 319,
+   "expected_burning": 29,
+   "wind_to_east_north_ms": [
+    -7.52,
+    -1.54
+   ],
+   "new60_none": 0,
+   "new60_distance": 151,
+   "new60_engine": 8
+  },
+  {
+   "scenario_id": "BLIND01",
+   "cutoff_step": 30,
+   "burn_steps": 3.0,
+   "cells_never_seen": 1517,
+   "cells_two_or_more_sources": 1128,
+   "expected_affected": 517,
+   "expected_burning": 38,
+   "wind_to_east_north_ms": [
+    6.88,
+    5.13
+   ],
+   "new60_none": 0,
+   "new60_distance": 162,
+   "new60_engine": 6
+  },
+  {
+   "scenario_id": "BLIND01",
+   "cutoff_step": 42,
+   "burn_steps": 4.0,
+   "cells_never_seen": 1291,
+   "cells_two_or_more_sources": 1399,
+   "expected_affected": 723,
+   "expected_burning": 54,
+   "wind_to_east_north_ms": [
+    8.01,
+    2.59
+   ],
+   "new60_none": 0,
+   "new60_distance": 164,
+   "new60_engine": 5
+  },
+  {
+   "scenario_id": "BLIND01",
+   "cutoff_step": 54,
+   "burn_steps": 5.0,
+   "cells_never_seen": 1027,
+   "cells_two_or_more_sources": 1664,
+   "expected_affected": 1002,
+   "expected_burning": 69,
+   "wind_to_east_north_ms": [
+    -3.81,
+    7.36
+   ],
+   "new60_none": 0,
+   "new60_distance": 153,
+   "new60_engine": 15
+  },
+  {
+   "scenario_id": "BLIND01",
+   "cutoff_step": 66,
+   "burn_steps": 6.0,
+   "cells_never_seen": 843,
+   "cells_two_or_more_sources": 1847,
+   "expected_affected": 1195,
+   "expected_burning": 79,
+   "wind_to_east_north_ms": [
+    -1.86,
+    6.44
+   ],
+   "new60_none": 0,
+   "new60_distance": 150,
+   "new60_engine": 7
+  },
+  {
+   "scenario_id": "BLIND02",
+   "cutoff_step": 18,
+   "burn_steps": 3.0,
+   "cells_never_seen": 1964,
+   "cells_two_or_more_sources": 698,
+   "expected_affected": 316,
+   "expected_burning": 29,
+   "wind_to_east_north_ms": [
+    -6.52,
+    -0.89
+   ],
+   "new60_none": 0,
+   "new60_distance": 147,
+   "new60_engine": 6
+  },
+  {
+   "scenario_id": "BLIND02",
+   "cutoff_step": 30,
+   "burn_steps": 3.0,
+   "cells_never_seen": 1541,
+   "cells_two_or_more_sources": 1100,
+   "expected_affected": 503,
+   "expected_burning": 39,
+   "wind_to_east_north_ms": [
+    5.86,
+    -6.62
+   ],
+   "new60_none": 0,
+   "new60_distance": 159,
+   "new60_engine": 10
+  },
+  {
+   "scenario_id": "BLIND02",
+   "cutoff_step": 42,
+   "burn_steps": 3.5,
+   "cells_never_seen": 1322,
+   "cells_two_or_more_sources": 1381,
+   "expected_affected": 733,
+   "expected_burning": 53,
+   "wind_to_east_north_ms": [
+    5.95,
+    -7.06
+   ],
+   "new60_none": 0,
+   "new60_distance": 163,
+   "new60_engine": 8
+  },
+  {
+   "scenario_id": "BLIND02",
+   "cutoff_step": 54,
+   "burn_steps": 4.0,
+   "cells_never_seen": 1080,
+   "cells_two_or_more_sources": 1651,
+   "expected_affected": 997,
+   "expected_burning": 66,
+   "wind_to_east_north_ms": [
+    -1.03,
+    7.98
+   ],
+   "new60_none": 0,
+   "new60_distance": 157,
+   "new60_engine": 5
+  },
+  {
+   "scenario_id": "BLIND02",
+   "cutoff_step": 66,
+   "burn_steps": 6.0,
+   "cells_never_seen": 866,
+   "cells_two_or_more_sources": 1845,
+   "expected_affected": 1235,
+   "expected_burning": 83,
+   "wind_to_east_north_ms": [
+    -1.05,
+    6.72
+   ],
+   "new60_none": 0,
+   "new60_distance": 148,
+   "new60_engine": 6
+  }
+ ]
+}
