@@ -1,4 +1,7 @@
-"""The next-interval forecasting task of docs/tracks/PROTOCOL.md: fires, issue times, what is known then, and the truth."""
+"""The forecasting task of docs/tracks/PROTOCOL_P3.md: fires, issue times, what is known then, and the truth.
+
+candidates() and features() use only what is known at the issue time. outcome() reads the future and is for scoring only.
+"""
 import json
 from pathlib import Path
 
@@ -12,6 +15,7 @@ ROOT = Path(__file__).parent.parent
 DATA = ROOT / "datasets" / "processed" / "ptfs"
 HOLDOUT = ROOT / "docs" / "tracks" / "holdout.json"
 CELL, LONGEST_H, REACH_M, REACH_M_PER_H, FURTHEST_M = 100, 24.0, 500.0, 3000.0, 10_000.0
+HORIZONS_H, UNKNOWN_PAST_END = (1.0, 3.0, 6.0, 12.0), 0.05
 FEATURES = ["log_d", "log_d_front", "cos_wind", "side_wind", "cos_front", "wind", "gust", "temp", "humidity", "dead_moisture",
             "days_since_rain", "rain_30d", "hour_sin", "hour_cos", "log_h", "slope", "rise", "fuel", "density",
             "path_burnable", "path_cover", "open_share", "burned_500m", "burned_2km", "upwind_300m", "upwind_600m",
@@ -47,6 +51,22 @@ def intervals(fire):
     return [(i, (t[i + 1] - t[i]) / 60) for i in range(len(t) - 1) if (t[i + 1] - t[i]) / 60 <= LONGEST_H]
 
 
+def exact(fire, until):
+    """Whether the maps say what had burned by `until` for every cell. Reads the future: it picks evaluation cases."""
+    late = np.isfinite(fire["arrival"]) & (fire["arrival"] > until)
+    after = fire["after"][late]
+    return not (np.isnan(after) | (after < until)).any()
+
+
+def forecast_cases(fire):
+    """(i, h) of benchmark F: every map time and fixed horizon whose truth is known, growth or not."""
+    arrival, t = fire["arrival"], fire["times"]
+    unknown = np.isnan(arrival).sum()
+    complete = unknown <= UNKNOWN_PAST_END * (unknown + np.isfinite(arrival).sum())
+    return [(i, h) for i in range(len(t)) for h in HORIZONS_H
+            if exact(fire, t[i] + 60 * h) and (t[i] + 60 * h <= t[-1] or complete)]
+
+
 def weather(fire, t, t_next=None):
     """Wind (towards east, towards north, m/s) and air. With `t_next` the mean over the interval: ERA5 after issue."""
     at = fire["wx_min"]
@@ -80,22 +100,23 @@ def state(fire, i):
     return {"t": t, "seen": seen, "burned": burned, "front": front, "speed": speed, "growth": growth}
 
 
-def zone(fire, known, h):
-    """Cells that are scored, and the distance and nearest burned cell of every cell."""
+def candidates(fire, known, h):
+    """The cells a forecast is made for, and the distance and nearest burned cell of every cell. Issue time only."""
     far, near = distance_transform_edt(~known["burned"], return_indices=True)
     reach = min(REACH_M + REACH_M_PER_H * h, FURTHEST_M)
     return (far * CELL <= reach) & ~known["burned"] & (fire["fuel"] > 0), far * CELL, near
 
 
-def truth(fire, i, scored, burned):
-    """For the scored cells whether each burned by the next time, and the newly burned cells outside them."""
-    after = np.nan_to_num(fire["arrival"], nan=np.inf) <= fire["times"][i + 1]
+def outcome(fire, until, cells, burned):
+    """For scoring: which candidates can be judged (burn time not unknown), whether each of those had burned by `until`,
+    and how many newly burned cells lay outside the candidates."""
+    after = np.nan_to_num(fire["arrival"], nan=np.inf) <= until
     unknown = np.isnan(fire["arrival"])
-    cells = scored & ~unknown
-    return cells, after[cells], int((after & ~burned & ~scored & ~unknown).sum())
+    judged = ~unknown[cells]
+    return judged, after[cells][judged], int((after & ~burned & ~cells & ~unknown).sum())
 
 
-def features(fire, i, h, cells, far, near, known, wx):
+def features(fire, h, cells, far, near, known, wx):
     """One row per cell of `cells`, columns FEATURES. `wx` comes from weather()."""
     r, c = np.nonzero(cells)
     nr, nc = near[0][r, c], near[1][r, c]
