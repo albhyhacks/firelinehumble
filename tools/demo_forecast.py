@@ -31,9 +31,11 @@ def png(rgb):
 
 def picture(fire, known, cells, p, later):
     """Burned at issue dark, forecast chance yellow to red, the outline of what actually burned in the window blue."""
-    rows, cols = np.nonzero(cells | later)
-    top, bottom = max(rows.min() - 5, 0), rows.max() + 6
-    left, right = max(cols.min() - 5, 0), cols.max() + 6
+    shown = np.zeros(cells.shape, bool)
+    shown[cells] = p > 0.02
+    rows, cols = np.nonzero(shown | later | known["burned"])
+    top, bottom = max(rows.min() - 8, 0), rows.max() + 9
+    left, right = max(cols.min() - 8, 0), cols.max() + 9
     img = np.where(fire["fuel"][..., None] > 0, (232, 236, 226), (205, 214, 224)).astype(float)
     chance = np.zeros(cells.shape)
     chance[cells] = p
@@ -61,8 +63,8 @@ def choose(rows, keys):
     quiet = sorted((v[at["expected_ha"]], k) for k, v in scores.items() if not v[at["new_ha"]] and k in keys)
     pick = lambda ranked, q: ranked[int(q * (len(ranked) - 1))][1]
     return [("Growth case, weak (10th percentile)", pick(grew, .1)), ("Growth case, typical (median)", pick(grew, .5)),
-            ("Growth case, strong (90th percentile)", pick(grew, .9)), ("Fire did not grow: typical false alarm", pick(quiet, .5)),
-            ("Fire did not grow: bad false alarm (90th percentile)", pick(quiet, .9))]
+            ("Growth case, strong (90th percentile)", pick(grew, .9)), ("Maps show no growth (unverified): typical false alarm", pick(quiet, .5)),
+            ("Maps show no growth (unverified): bad false alarm (90th percentile)", pick(quiet, .9))]
 
 
 def main():
@@ -103,9 +105,9 @@ h2{{font-size:16px}}.warn{{border:2px solid #b00;padding:10px 14px}}</style>
 <h1>Fire growth forecasts: research prototype</h1>
 <p class="warn"><b>Not for firefighting, evacuation or any life-safety use.</b> Portuguese fires replayed from maps made
 afterwards, with reanalysis weather. Never tested on Indian fires. It often predicts spread for fires that have stopped.
-The candidate did <b>not</b> pass its qualification rules.</p>
+This model was chosen as the fallback: no candidate, this one included, has passed its qualification rules.</p>
 <p>Model: boosted trees ({name}). Development results, fixed horizons: overlap (IoU) {f['iou']:.3f}, probability skill
-{f['brier_skill']:.3f}. Growth cases only: {g['iou']:.3f} and {g['brier_skill']:.3f}. Low numbers: most of each forecast is uncertain.</p>
+{f['brier_skill']:.3f}. A separate test, growth intervals only up to the next map (24 h at most): {g['iou']:.3f} and {g['brier_skill']:.3f}. Low numbers: most of each forecast is uncertain.</p>
 <p><b>Dark</b>: burned when the forecast was made. <b>Yellow to red</b>: chance of burning (red 50% or more).
 <b>Blue outline</b>: what the maps show had burned by the end of the window. Examples are picked by score rank.</p>
 {''.join(cards)}""")
