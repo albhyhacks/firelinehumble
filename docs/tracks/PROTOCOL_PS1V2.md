@@ -50,3 +50,9 @@ burning = the newest window. These constants are set by this reasoning, not trie
 **Gate, truth-free, CAL01 only:** state built without one sensor source must rank that source's readings of the last 6
 steps (hot or not) with higher AUC than v2's, for burning, for all four sources held out. Pass: v3 feeds the organiser
 forecasts. Fail: v2 stays. It tests agreement with sensors, not with the fire.
+
+## Addendum 3, 22 Dec about 00:05: one diagnostic scoring of CAL01, approved by the owner
+Condition: organiser rules permit it. None were found in the package or repository; recorded as a limitation.
+Once, on the frozen v3 predictions. 30 and 60 minutes apart; also from the true present state. CAL01 was exposed before,
+so this is a diagnostic, not validation. Nothing is retrained, recalibrated, selected or promoted from it.
+The scorer gained alignment checks, per-checkpoint figures and a run-once guard, committed before the run.
