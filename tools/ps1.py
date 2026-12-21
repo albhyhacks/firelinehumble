@@ -1,8 +1,9 @@
 """The organisers' wind-shift package: cleaned arrivals to forecasts, and the map for the app (docs/tracks/PROTOCOL_PS1.md).
 
-    PYTHONPATH=. python tools/ps1.py [package.zip]      app environment, offline
+    PYTHONPATH=. python tools/ps1.py [package.zip] [--app]      app environment, offline
 
-Writes datasets/processed/ps1/predictions.csv, data/ps1.npz (with .json) and docs/tracks/evidence/PS1/results.json.
+Writes datasets/processed/ps1/predictions.csv, data/organiser/ps1.npz (research mode lists it) and
+docs/tracks/evidence/PS1/results.json. With --app the map also goes to data/, where the simulator lists it.
 """
 import json
 import sys
@@ -153,7 +154,7 @@ def score(y, p):
             "expected_cells": round(float(p.sum()), 1), "true_cells": int(y.sum())}
 
 
-def main(path=PACKAGE):
+def main(path=PACKAGE, into_app=False):
     with zipfile.ZipFile(path) as z:
         land, t, w = terrain(z), thermal(z), weather(z)
         model, rate = transition_model(z)
@@ -251,11 +252,14 @@ def main(path=PACKAGE):
                     blocked=np.zeros((N, N), int), value=np.ones((N, N)), wind_time=np.array([0.0]), wind_uv=np.array([[u, v]]),
                     ignition=np.array([[N - 1 - at // N, at % N]]), units=units, labels=labels,
                     about="Organiser wind-shift package (PS1). Land value and road distance are placeholders; y taken as north.")
-    save(snap, ROOT / "data" / "ps1.npz")
+    for folder in [ROOT / "data" / "organiser", *([ROOT / "data"] if into_app else [])]:
+        folder.mkdir(exist_ok=True)
+        save(snap, folder / "ps1.npz")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "results.json").write_text(json.dumps(result, indent=1))
     print(json.dumps(result, indent=1))
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else PACKAGE)
+    given = [a for a in sys.argv[1:] if a != "--app"]
+    main(Path(given[0]) if given else PACKAGE, "--app" in sys.argv)

@@ -9,4 +9,5 @@ data/ignition_research.joblib
 PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip
 data/ps1.npz
 data/ps1.json
+data/organiser/
 dist/

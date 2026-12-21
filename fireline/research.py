@@ -37,14 +37,18 @@ def engine():
     return forecaster.load(DIR / "v0.pkl", DIR / "v0.sha256")
 
 
+def _imported():
+    return {p.stem: p for folder in ("organiser", ".") for p in sorted((ROOT / "data" / folder).glob("*.npz"))}
+
+
 def maps():
-    """Replay fires, then every imported map in data/."""
+    """Replay fires, then every imported map in data/ and data/organiser/."""
     out = []
     for path in sorted((DIR / "fires").glob("*.npz")):
         with np.load(path) as z:
             times = json.loads(str(z["info"]))["times"]
         out.append({"id": f"replay:{path.stem}", "name": f"Replay: {path.stem.replace('_', ' ')}", "steps": len(times)})
-    for path in sorted((ROOT / "data").glob("*.npz")):
+    for _, path in sorted(_imported().items()):
         with np.load(path) as z:
             if "fuel" in z.files:
                 out.append({"id": f"map:{path.stem}", "name": f"Imported map: {path.stem.replace('_', ' ')}", "steps": 1})
@@ -55,7 +59,7 @@ def _path(map_id):
     if map_id not in {m["id"] for m in maps()}:
         raise ResearchError(f"no such map: {map_id}")
     kind, name = map_id.split(":", 1)
-    return kind, DIR / "fires" / f"{name}.npz" if kind == "replay" else ROOT / "data" / f"{name}.npz"
+    return kind, DIR / "fires" / f"{name}.npz" if kind == "replay" else _imported()[name]
 
 
 def replay_fire(path):

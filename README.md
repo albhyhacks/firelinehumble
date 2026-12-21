@@ -87,7 +87,7 @@ PYTHONPATH=. .venv/bin/python tools/ps1.py
 ```
 
 It cleans the delayed sensor packets, writes forecasts to `datasets/processed/ps1/predictions.csv` and adds "Imported map:
-ps1" to the app (restart the server). **The spread forecasts are not reliable**: see `docs/tracks/REPORT.md`.
+ps1" to research mode. `tools/ps1.py --app` also adds it to the simulator (restart the server). **The spread forecasts are not reliable**: see `docs/tracks/REPORT.md`.
 
 ## Check it yourself
 

@@ -44,7 +44,8 @@ them, so the output format is assumed to be that of `calibration_truth.csv`.
 | New in 6 steps, recalibrated after seeing that | totals right (1,822), skill 0.07 over nothing, no cell reaches 50% |
 
 Predictions for CAL01, BLIND01 and BLIND02 (61,440 rows): `datasets/processed/ps1/predictions.csv`, not in git. BLIND has no
-truth here and is unscored. The app loads the organisers' ground as "Imported map: ps1". Crew resources are not used.
+truth here and is unscored. Research mode loads the organisers' ground as "Imported map: ps1"; `--app` adds it to the
+simulator too (the server test expects two maps there, so it is not the default). Crew resources are not used.
 
 ## P10 and P11, 21 Dec 2026: experimental research mode in the app
 
