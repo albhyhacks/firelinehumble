@@ -1,0 +1,3 @@
+switch_gain 0.015: 46 ha, contained 590, calls [(120, 'FALL BACK'), (240, 'ATTACK'), (270, 'FALL BACK'), (360, 'ATTACK')], fields unlike the fixture: ['fireline_ha', 'fireline_contained_at', 'calls', 'minute_nearest_fireline_ha']
+switch_gain 0.0: 46 ha, contained 590, calls [(120, 'FALL BACK'), (240, 'ATTACK'), (270, 'FALL BACK'), (360, 'ATTACK')], fields unlike the fixture: ['fireline_ha', 'fireline_contained_at', 'calls', 'minute_nearest_fireline_ha']
+fixture: 43 530 [(120, 'FALL BACK'), (240, 'ATTACK'), (300, 'FALL BACK'), (360, 'ATTACK')]

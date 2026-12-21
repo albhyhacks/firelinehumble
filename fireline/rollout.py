@@ -145,7 +145,7 @@ def _trace(path, k, arrive, parent):
     path.reverse()
 
 
-@njit(cache=True)
+@njit(cache=True, nogil=True)  # nogil: forecasts of different seeds may run side by side
 def _rollout(lit0, cut0, spread, now, t_end, seed, near, odds, minutes, walk, cut_min, burn,
              place0, target0, arrive0, worked0, free0, since0, lines, safety, step, look, capacity, rest):
     """Play fire and crews to `t_end`: (ignition, cut time, did the fire stop spreading)."""

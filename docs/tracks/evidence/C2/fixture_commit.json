@@ -1,0 +1,196 @@
+{
+ "nearest_ha": 100,
+ "fireline_ha": 39,
+ "contained_at": 480,
+ "result_sha256": "c7a73c020857917e3ad8271bda5b1376a17a6cd56902988f93643f6444a91211",
+ "switch_gain_needed": 0.03,
+ "calls": [
+  [
+   120,
+   "FALL BACK"
+  ],
+  [
+   270,
+   "ATTACK"
+  ],
+  [
+   300,
+   "FALL BACK"
+  ],
+  [
+   330,
+   "ATTACK"
+  ]
+ ],
+ "decisions": [
+  {
+   "now": 120,
+   "observed_state": "25c9bcf46a2533cc",
+   "chosen": "line 30 deg, 4 out, 40 wide",
+   "switched": true,
+   "present": "direct attack",
+   "gain_of_best_over_present": null,
+   "scores": {
+    "line 30 deg, 4 out, 40 wide": 51.968315,
+    "direct attack": 53.246905,
+    "line 270 deg, 4 out, 40 wide": 57.379033,
+    "line 0 deg, 7 out, 75 wide": 60.680014
+   }
+  },
+  {
+   "now": 150,
+   "observed_state": "271423bc46fda0c5",
+   "chosen": "line 330 deg, 4 out, 40 wide",
+   "switched": true,
+   "present": "present line",
+   "gain_of_best_over_present": 0.15902284954560375,
+   "scores": {
+    "line 330 deg, 4 out, 40 wide": 43.326669,
+    "line 300 deg, 4 out, 40 wide": 44.775772,
+    "line 0 deg, 4 out, 40 wide": 46.384599,
+    "direct attack": 49.392895
+   }
+  },
+  {
+   "now": 180,
+   "observed_state": "00a72f3c1f8a3850",
+   "chosen": "line 330 deg, 4 out, 40 wide",
+   "switched": false,
+   "present": "present line",
+   "gain_of_best_over_present": 0.0,
+   "scores": {
+    "present line": 29.771568,
+    "line 330 deg, 4 out, 40 wide": 30.227622,
+    "line 330 deg, 4 out, 75 wide": 31.534391,
+    "direct attack": 32.928415
+   }
+  },
+  {
+   "now": 210,
+   "observed_state": "7c501a61d067f965",
+   "chosen": "line 270 deg, 2 out, 40 wide",
+   "switched": true,
+   "present": "present line",
+   "gain_of_best_over_present": 0.2894421816448587,
+   "scores": {
+    "line 270 deg, 2 out, 40 wide": 22.5812,
+    "line 300 deg, 2 out, 40 wide": 29.560571,
+    "direct attack": 30.413081,
+    "present line": 31.779539
+   }
+  },
+  {
+   "now": 240,
+   "observed_state": "7620e2fb87bd7873",
+   "chosen": "line 270 deg, 2 out, 40 wide",
+   "switched": false,
+   "present": "present line",
+   "gain_of_best_over_present": 0.01716063231597198,
+   "scores": {
+    "direct attack": 12.974255,
+    "line 300 deg, 2 out, 75 wide": 13.186474,
+    "present line": 13.200789,
+    "line 210 deg, 1 out, 110 wide": 16.049565
+   }
+  },
+  {
+   "now": 270,
+   "observed_state": "62e2c6fcb85d501e",
+   "chosen": "direct attack",
+   "switched": true,
+   "present": "present line",
+   "gain_of_best_over_present": 0.1003754296136502,
+   "scores": {
+    "direct attack": 7.751617,
+    "present line": 8.616502,
+    "line 240 deg, 4 out, 40 wide": 12.235084,
+    "line 270 deg, 4 out, 110 wide": 14.773304
+   }
+  },
+  {
+   "now": 300,
+   "observed_state": "1153bb5aca10b7ed",
+   "chosen": "line 240 deg, 4 out, 40 wide",
+   "switched": true,
+   "present": "direct attack",
+   "gain_of_best_over_present": 0.5091074737201857,
+   "scores": {
+    "line 240 deg, 4 out, 40 wide": 30.094316,
+    "line 240 deg, 4 out, 110 wide": 30.730159,
+    "line 270 deg, 7 out, 40 wide": 36.134295,
+    "line 240 deg, 7 out, 40 wide": 38.64258
+   }
+  },
+  {
+   "now": 330,
+   "observed_state": "62fc97cf85583c82",
+   "chosen": "direct attack",
+   "switched": true,
+   "present": "present line",
+   "gain_of_best_over_present": 0.3732468488266787,
+   "scores": {
+    "direct attack": 3.551906,
+    "line 210 deg, 1 out, 40 wide": 4.091544,
+    "line 270 deg, 1 out, 110 wide": 4.172055,
+    "line 210 deg, 1 out, 75 wide": 4.5107
+   }
+  },
+  {
+   "now": 360,
+   "observed_state": "9b341f52d51c92e1",
+   "chosen": "line 120 deg, 1 out, 110 wide",
+   "switched": true,
+   "present": "direct attack",
+   "gain_of_best_over_present": 0.1268419970793857,
+   "scores": {
+    "line 120 deg, 1 out, 110 wide": 2.201411,
+    "line 210 deg, 1 out, 110 wide": 2.382243,
+    "line 150 deg, 1 out, 110 wide": 2.446125,
+    "ring 1": 2.500722
+   }
+  },
+  {
+   "now": 390,
+   "observed_state": "4ec123432ce8df5f",
+   "chosen": "line 0 deg, 1 out, 110 wide",
+   "switched": true,
+   "present": "present line",
+   "gain_of_best_over_present": 0.23603950336241586,
+   "scores": {
+    "line 0 deg, 1 out, 110 wide": 0.989013,
+    "direct attack": 0.994587,
+    "line 30 deg, 1 out, 110 wide": 1.055634,
+    "line 30 deg, 1 out, 75 wide": 1.098753
+   }
+  },
+  {
+   "now": 420,
+   "observed_state": "278f49dc3c1d79a9",
+   "chosen": "line 90 deg, 1 out, 40 wide",
+   "switched": true,
+   "present": "present line",
+   "gain_of_best_over_present": 0.18631943668268702,
+   "scores": {
+    "line 90 deg, 1 out, 40 wide": 0.5,
+    "direct attack": 0.516575,
+    "line 0 deg, 1 out, 110 wide": 0.55,
+    "line 30 deg, 1 out, 110 wide": 0.6
+   }
+  },
+  {
+   "now": 450,
+   "observed_state": "0bd1c1d5605e2436",
+   "chosen": "line 90 deg, 1 out, 40 wide",
+   "switched": true,
+   "present": "present line",
+   "gain_of_best_over_present": 0.25,
+   "scores": {
+    "line 90 deg, 1 out, 40 wide": 0.15,
+    "direct attack": 0.2,
+    "line 0 deg, 1 out, 110 wide": 0.2,
+    "line 0 deg, 1 out, 75 wide": 0.2
+   }
+  }
+ ],
+ "trace_sha256": "b78266370c4436f5f19e246d344a901df63d84efee97061b98ff516c25801e34"
+}

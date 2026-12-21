@@ -8,7 +8,10 @@ import asyncio
 import hashlib
 import csv
 import json
+import os
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
@@ -22,7 +25,7 @@ from . import CONFIG, ai
 from .advice import waiting
 from .ai_region import SCORE as OOTY_SCORE
 from .experiment import bootstrap
-from .planner import P, Planner, describe
+from .planner import P, Planner, Superseded, describe
 from .policies import nearest
 from .rollout import Forecast
 from .snapshot import load, wind_by_step
@@ -36,6 +39,17 @@ TOWN = 6  # drawn as town or bare ground: cannot burn, but crews can cross it
 MAPS = {}  # imported maps in data/, numbered -1, -2 and so on
 for k, path in enumerate(p for p in sorted((ROOT / "data").glob("*.npz")) if "fuel" in np.load(p).files):  # not model inputs
     MAPS[-1 - k], NAMES[-1 - k] = path, f"Imported map: {path.stem.replace('_', ' ')}"
+
+
+_threads = {}
+
+
+def side_by_side(work, *items):
+    """The planner's `map` on a few threads; more than four was no faster. A wind change waits for a replanning tick, so a tick has to be short."""
+    pid = os.getpid()  # a forked process has none of its parent's threads, so it needs its own
+    if pid not in _threads:
+        _threads[pid] = ThreadPoolExecutor(min(4, os.cpu_count()))
+    return _threads[pid].map(work, *items)
 
 
 def risk(obs):
@@ -62,7 +76,9 @@ class Session:
             self.snap = make_map(seed, DEMO["crews"])
         self.new_fire = ai.predict(self.snap, self.snap.wind_uv[0])
         self.left, self.right = World(self.snap, abs(seed)), World(self.snap, abs(seed))
-        self.planner, self.pending, self.switched, self.decision = Planner(self.new_fire), False, False, None
+        self.planner, self.pending, self.switched, self.decision = Planner(self.new_fire, each=side_by_side), False, False, None
+        self.newer_wind = threading.Event()  # set while a wind change is waiting for the lock
+        self.planner.stale = self.newer_wind.is_set
         self.trails = {"left": {}, "right": {}}
         self.think()
 
@@ -71,7 +87,10 @@ class Session:
         obs = self.right.observe()
         if self.pending or not np.isfinite(obs.danger).any() or not self.planner.due(obs):
             return
-        self.switched = self.planner.decide(obs) or self.switched
+        try:
+            self.switched = self.planner.decide(obs) or self.switched
+        except Superseded:
+            return  # still due, so the waiting wind change decides
         self.decision = self.planner.explain()
         self.pending = self.decision["switched"] and not self.auto
 
@@ -93,6 +112,7 @@ class Session:
             self.playing = False
 
     def wind(self, from_deg, speed):
+        self.newer_wind.clear()
         a = np.radians(from_deg)
         for world in (self.left, self.right):
             world.change_wind(-speed * np.sin(a), -speed * np.cos(a))
@@ -200,6 +220,11 @@ class Hub:
             self.session = Session(seed, auto)
         await self.change(work)
 
+    async def wind(self, from_deg, speed):
+        """A plan being made now is for wind that is about to change, so it is told to give up."""
+        self.session.newer_wind.set()
+        await self.change(lambda: self.session.wind(from_deg, speed))
+
     async def play(self):
         clock = asyncio.get_running_loop().time
         while True:
@@ -298,7 +323,7 @@ async def set_run(r: Run):
 async def set_wind(w: Wind):
     if hub.session.right.now >= END:
         raise HTTPException(409, "the run is over")
-    await hub.change(lambda: hub.session.wind(w.from_deg, w.speed))
+    await hub.wind(w.from_deg, w.speed)
     return {"seq": hub.seq}
 
 

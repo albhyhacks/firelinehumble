@@ -101,6 +101,10 @@ def turned(wind, degrees, factor):
     return factor * np.array([u * np.cos(a) + v * np.sin(a), v * np.cos(a) - u * np.sin(a)])
 
 
+class Superseded(Exception):
+    """What the plan was being made for has changed. The planner is left as it was."""
+
+
 def describe(name):
     """(ATTACK or FALL BACK, the choice in plain words)."""
     if name == DIRECT:
@@ -122,12 +126,18 @@ def describe(name):
 class Planner:
     """A policy with memory: its present plan, and why it was chosen."""
 
-    def __init__(self, ignition=None, only=None):
+    def __init__(self, ignition=None, only=None, each=map):
+        self.each = each  # runs the forecasts of the seeds; a thread pool's map gives the same results sooner
         self.only = only  # "ATTACK" or "FALL BACK" leaves the other kind out, to test what choosing is worth
         self.ignition, self.posts = ignition, None  # chance of a new fire per cell, and where crews wait for one
         self.name, self.queues = None, None  # queues: cells still to cut per crew, None for direct attack
         self.planned_at, self.wind = None, None
         self.decisions = []
+        self.stale = lambda: False  # asked while deciding; True gives up, a new decision is coming
+
+    def _go_on(self):
+        if self.stale():
+            raise Superseded
 
     def __call__(self, obs):
         if not np.isfinite(obs.danger).any():
@@ -176,10 +186,11 @@ class Planner:
         def mean_ha(fires):
             return float(np.mean([(lit < np.inf).sum() for lit, *_ in fires]))
 
-        idle = [f.play(s) for s in seeds]
+        idle = list(self.each(f.play, seeds))
         arrival = np.quantile([lit for lit, *_ in idle], P["late_quantile"], axis=0, method="lower").reshape(N, N)
         crews, screened = Crews(obs, f.cut_min), []
         for name, cells in lines(obs).items():
+            self._go_on()
             if self.only and describe(name)[0] != self.only:
                 continue
             share, done = crews.split(cells)
@@ -187,7 +198,8 @@ class Planner:
                 cut = np.full(N * N, np.inf)
                 for c, d in zip(share, done):
                     cut[c[:, 0] * N + c[:, 1]] = d
-                screened.append((np.mean([cost(*f.play(s, cut=cut)[:2]) for s in seeds]), name, share))
+                played = self.each(lambda s: f.play(s, cut=cut), seeds)
+                screened.append((np.mean([cost(*x[:2]) for x in played]), name, share))
         screened.sort(key=lambda x: x[0])
 
         options = {DIRECT: None}
@@ -200,12 +212,14 @@ class Planner:
             del options[DIRECT]  # without any line to cut in time, attacking is all that is left
 
         def play(f, name):
+            self._go_on()
             queues = options[name] or [[] for _ in obs.units]
             flat = [[r * N + c for r, c in q] for q in queues]
-            return [f.play(s, flat, keep_targets=name in (DIRECT, "present line")) for s in seeds]
+            return list(self.each(lambda s: f.play(s, flat, keep_targets=name in (DIRECT, "present line")), seeds))
 
         fires = {name: play(f, name) for name in options}
         score = {name: float(np.mean([cost(lit, cut) for lit, cut, _ in x])) for name, x in fires.items()}
+        self._go_on()  # the last chance: from here on the planner changes
         order = sorted(score, key=score.get)
         best = order[0]
         if self.planned_at is not None and present in score and score[best] > (1 - P["switch_gain"]) * score[present]:
@@ -243,12 +257,12 @@ class Planner:
         """The latest decision in words, with a wind check that shows confidence and changes nothing."""
         d = dict(self.decisions[-1])
         f, options, best, seeds = self._last
-        wind, held = f.wind, []
+        wind = f.wind
         variants = [f.with_wind(turned(wind, t, s)) for t in (-P["check_turn_deg"], 0, P["check_turn_deg"])
                     for s in (1 - P["check_speed"], 1, 1 + P["check_speed"])]
         queues = [[r * N + c for r, c in q] for q in options[best] or [[] for _ in f.obs.units]]
-        for k, seed in enumerate(seeds):
-            held.append(variants[k % len(variants)].play(seed, queues, best in (DIRECT, "present line"))[2])
+        keep = best in (DIRECT, "present line")
+        held = list(self.each(lambda k, seed: variants[k % len(variants)].play(seed, queues, keep)[2], range(len(seeds)), seeds))
         d["held_share_varied_wind"] = float(np.mean(held))
         d["headline"], what = describe(d["choice"])
         d["text"] = (f"{what}: about {d['forecast_ha']:.0f} ha burned after {P['horizon_min'] // 60} hours, "
