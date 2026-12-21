@@ -1,0 +1,192 @@
+tests/test_advice.py::test_waiting_costs_land_and_asking_changes_nothing
+tests/test_advice.py::test_no_advice_without_fire_or_crews
+tests/test_ai.py::test_years_never_overlap_and_the_test_comes_last
+tests/test_ai.py::test_training_finds_a_known_pattern_and_is_repeatable
+tests/test_ai.py::test_a_table_with_other_features_is_refused
+tests/test_ai.py::test_saved_score_belongs_to_the_saved_table
+tests/test_ai.py::test_air_gets_cooler_and_damper_with_height
+tests/test_ai.py::test_prediction_reacts_the_right_way
+tests/test_ai_region.py::test_history_never_sees_this_year_or_later
+tests/test_ai_region.py::test_recent_fires_leave_out_the_last_days_and_the_future
+tests/test_ai_region.py::test_calibration_recovers_a_known_chance
+tests/test_ai_region.py::test_development_never_opens_the_test_years
+tests/test_ai_region.py::test_a_table_with_other_features_is_refused
+tests/test_ai_region.py::test_only_the_ooty_map_uses_it
+tests/test_ai_region.py::test_saved_score_belongs_to_the_saved_table
+tests/test_config.py::test_config_has_every_fuel_class
+tests/test_demo.py::test_the_saved_demo_fire_plays_the_same_again
+tests/test_engine.py::test_west_wind_pushes_fire_east
+tests/test_engine.py::test_south_wind_pushes_fire_north
+tests/test_engine.py::test_fire_climbs_faster_than_it_descends
+tests/test_engine.py::test_wetter_fuel_is_slower_and_smaller
+tests/test_engine.py::test_cell_cut_before_ignition_never_burns
+tests/test_engine.py::test_closed_line_holds_the_fire
+tests/test_engine.py::test_same_inputs_give_identical_output
+tests/test_engine.py::test_longer_run_does_not_change_the_first_six_hours
+tests/test_engine.py::test_cut_changes_nothing_before_it
+tests/test_engine.py::test_water_and_non_burnable_cells_never_burn
+tests/test_engine.py::test_spread_matches_hand_worked_time
+tests/test_engine.py::test_spread_chance_matches_formula
+tests/test_engine.py::test_speed_gate_3500_fires_under_2_seconds[maps]
+tests/test_engine.py::test_speed_gate_3500_fires_under_2_seconds[storm]
+tests/test_engine.py::test_forecast_with_true_wind_and_seed_continues_the_real_fire
+tests/test_engine.py::test_forecast_keeps_the_past_and_ignores_later_times
+tests/test_engine.py::test_forecast_treats_overdue_neighbours_as_failed
+tests/test_engine.py::test_forecast_respects_cuts_but_not_on_burned_cells
+tests/test_engine.py::test_earliest_bounds_the_real_fire_while_the_wind_holds
+tests/test_experiment.py::test_run_seed_metrics_are_consistent
+tests/test_experiment.py::test_summary_by_hand
+tests/test_experiment.py::test_fires_that_die_early_are_left_out_for_every_policy
+tests/test_experiment.py::test_test_seeds_are_locked
+tests/test_experiment.py::test_parallel_run_saves_files_and_matches_serial
+tests/test_experiment.py::test_bootstrap_range
+tests/test_experiment.py::test_imported_map_runs
+tests/test_experiment.py::test_runs_without_git
+tests/test_importer.py::test_utm_matches_pyproj
+tests/test_importer.py::test_geotiff_reader_matches_tifffile[dem_raw]
+tests/test_importer.py::test_geotiff_reader_matches_tifffile[dem_deflate]
+tests/test_importer.py::test_geotiff_reader_matches_tifffile[dem_lzw]
+tests/test_importer.py::test_geotiff_reader_matches_tifffile[dem_predictor3]
+tests/test_importer.py::test_geotiff_with_tiles_lzw_and_predictor
+tests/test_importer.py::test_labels_weather_and_credits_come_from_the_settings
+tests/test_importer.py::test_every_plausible_shape_gives_the_same_heights
+tests/test_importer.py::test_bigger_cells_and_a_smaller_area
+tests/test_importer.py::test_single_values_and_points_in_json
+tests/test_importer.py::test_esri_text_grid_by_position_and_by_coordinates
+tests/test_importer.py::test_fire_start_numbered_on_a_bigger_map
+tests/test_importer.py::test_one_map_out_of_a_stack
+tests/test_importer.py::test_wind_written_in_every_cell_is_averaged_only_when_asked
+tests/test_importer.py::test_decimal_commas_with_three_digits_are_not_thousands
+tests/test_importer.py::test_a_crew_on_water_is_moved_to_land
+tests/test_importer.py::test_messy_1_mixed_units_duplicates_and_gaps
+tests/test_importer.py::test_messy_2_semicolons_decimal_commas_names_and_one_based_south_first
+tests/test_importer.py::test_messy_3_wind_with_mixed_dates_units_order_and_repeats
+tests/test_importer.py::test_messy_4_rasters_in_two_projections
+tests/test_importer.py::test_messy_5_npz_with_percent_and_flags
+tests/test_importer.py::test_broken_input_gives_a_message[no such file-not found]
+tests/test_importer.py::test_broken_input_gives_a_message[wrong column-It has: row, col, elev]
+tests/test_importer.py::test_broken_input_gives_a_message[typo in settings-colums]
+tests/test_importer.py::test_broken_input_gives_a_message[unknown unit-furlong]
+tests/test_importer.py::test_broken_input_gives_a_message[empty file-cells.csv]
+tests/test_importer.py::test_broken_input_gives_a_message[header only-no rows]
+tests/test_importer.py::test_broken_input_gives_a_message[binary as csv-cells.csv]
+tests/test_importer.py::test_broken_input_gives_a_message[all off the map-no row falls]
+tests/test_importer.py::test_broken_input_gives_a_message[broken json-w.json]
+tests/test_importer.py::test_broken_input_gives_a_message[json without the part-hourly]
+tests/test_importer.py::test_broken_input_gives_a_message[wind without time-time]
+tests/test_importer.py::test_broken_input_gives_a_message[cut off tif-a.tif]
+tests/test_importer.py::test_broken_input_gives_a_message[damaged tif-a.tif]
+tests/test_importer.py::test_broken_input_gives_a_message[wrong projection-EPSG]
+tests/test_importer.py::test_broken_input_gives_a_message[broken npz-a.npz]
+tests/test_importer.py::test_broken_input_gives_a_message[unknown type-type]
+tests/test_importer.py::test_broken_input_gives_a_message[nothing burns-can burn]
+tests/test_importer.py::test_broken_input_gives_a_message[bad point-ignition]
+tests/test_importer.py::test_broken_input_gives_a_message[no files-at least one file]
+tests/test_importer.py::test_broken_input_gives_a_message[not settings-at least one file]
+tests/test_importer.py::test_random_damage_never_crashes
+tests/test_importer.py::test_command_saves_map_and_report
+tests/test_messy.py::test_blind_package_matches_its_answer[1]
+tests/test_messy.py::test_blind_package_matches_its_answer[2]
+tests/test_messy.py::test_blind_package_matches_its_answer[3]
+tests/test_messy.py::test_blind_package_matches_its_answer[4]
+tests/test_messy.py::test_blind_package_matches_its_answer[5]
+tests/test_messy.py::test_the_ooty_map_is_what_its_settings_say
+tests/test_planner.py::test_lines_are_4_connected_and_clear_of_the_fire
+tests/test_planner.py::test_full_ring_never_leaks
+tests/test_planner.py::test_split_gives_every_cell_to_one_crew
+tests/test_planner.py::test_late_lines_are_dropped
+tests/test_planner.py::test_rollout_without_crews_is_exactly_the_engine_forecast
+tests/test_planner.py::test_rollout_of_direct_attack_matches_the_real_world
+tests/test_planner.py::test_forecast_never_shares_randomness_with_a_world
+tests/test_planner.py::test_leak_future_wind_does_not_change_the_decision
+tests/test_planner.py::test_decision_takes_under_2_seconds
+tests/test_planner.py::test_replans_on_time_and_when_the_wind_changes
+tests/test_planner.py::test_small_gain_does_not_switch
+tests/test_planner.py::test_planner_run_replays_and_is_repeatable
+tests/test_planner.py::test_explanation_is_complete_and_consistent
+tests/test_planner.py::test_turned_wind
+tests/test_planner.py::test_choices_in_plain_words
+tests/test_planner.py::test_a_person_can_choose_another_option
+tests/test_planner.py::test_crews_wait_near_likely_new_fires_once_contained
+tests/test_planner.py::test_one_kind_of_tactic_only[ATTACK]
+tests/test_planner.py::test_one_kind_of_tactic_only[FALL BACK]
+tests/test_policies.py::test_none_gives_no_orders
+tests/test_policies.py::test_nearest_sends_each_crew_to_its_own_edge_cell
+tests/test_policies.py::test_nearest_leaves_busy_crews_and_their_cells_alone
+tests/test_preview.py::test_preview_writes_a_png
+tests/test_real_fires.py::test_years_never_mix_and_seen_fires_stay_out_of_the_test
+tests/test_real_fires.py::test_tuning_fires_load_and_begin_inside_their_map
+tests/test_real_fires.py::test_scores_of_known_cases
+tests/test_regional.py::test_eastern_holdout_and_buffers
+tests/test_regional.py::test_feature_contract
+tests/test_regional.py::test_ranking_metrics
+tests/test_server.py::test_both_sides_play_the_same_fire_and_left_is_plain_nearest
+tests/test_server.py::test_right_side_plays_exactly_like_the_tested_planner
+tests/test_server.py::test_state_never_shows_the_future
+tests/test_server.py::test_updates_are_numbered_and_play_moves_time
+tests/test_server.py::test_wind_change_while_playing_gives_a_new_plan_within_3_seconds
+tests/test_server.py::test_manual_mode_waits_then_approve_reject_edit
+tests/test_server.py::test_bad_input_is_refused
+tests/test_server.py::test_results_show_saved_runs_with_losses
+tests/test_server.py::test_page_uses_nothing_from_the_network
+tests/test_server.py::test_risk_layers_and_waiting_crews
+tests/test_server.py::test_imported_map_shows_its_warnings
+tests/test_server.py::test_ignition_score_is_served
+tests/test_server.py::test_browser_never_keeps_an_old_page
+tests/test_server.py::test_waiting_cost_is_served_once_per_moment
+tests/test_server.py::test_effort_and_real_fires_are_shown_good_or_bad
+tests/test_server.py::test_every_listed_map_loads_and_ooty_has_its_terrain
+tests/test_snapshot.py::test_round_trip
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change0-elevation.*shape]
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change1-moisture.*range]
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change2-density.*range]
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change3-elevation.*finite]
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change4-fuel]
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change5-fuel]
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change6-wind_time.*increas]
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change7-wind_time.*0]
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change8-wind]
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change9-ignition]
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change10-ignition]
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change11-units]
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change12-units]
+tests/test_snapshot.py::test_bad_data_is_rejected_with_a_clear_message[change13-label]
+tests/test_snapshot.py::test_unburnable_ignition_rejected
+tests/test_snapshot.py::test_bad_files_are_rejected
+tests/test_snapshot.py::test_wind_is_held_between_readings
+tests/test_synthetic.py::test_same_seed_same_map_and_other_seed_differs
+tests/test_synthetic.py::test_every_dev_map_is_valid_and_varied
+tests/test_synthetic.py::test_crew_count_does_not_change_the_fire
+tests/test_terrain.py::test_rejects_missing_pixels_and_partial_coverage
+tests/test_terrain.py::test_worldcover_and_dem_alignment
+tests/test_units.py::test_travel_speed_on_flat_ground
+tests/test_units.py::test_steep_ground_is_slower_to_cross_and_to_cut
+tests/test_units.py::test_route_goes_around_water_and_fire
+tests/test_units.py::test_route_avoids_cells_about_to_burn
+tests/test_units.py::test_travel_then_cut_takes_the_right_time
+tests/test_units.py::test_part_hops_carry_over_between_steps
+tests/test_units.py::test_rest_after_eight_cells
+tests/test_units.py::test_never_starts_a_cut_it_cannot_finish
+tests/test_units.py::test_idle_crew_moves_out_of_danger
+tests/test_world.py::test_no_orders_gives_the_plain_fire
+tests/test_world.py::test_crews_never_enter_fire
+tests/test_world.py::test_no_cell_is_taken_twice_and_cut_cells_do_not_burn
+tests/test_world.py::test_two_crews_never_hold_the_same_target
+tests/test_world.py::test_rest_and_capacity_are_respected
+tests/test_world.py::test_replay_matches_exactly
+tests/test_world.py::test_replay_refuses_the_wrong_map
+tests/test_world.py::test_observation_hides_the_future_and_is_read_only
+tests/test_world.py::test_same_view_whatever_the_hidden_future_is
+tests/test_world.py::test_bad_orders_are_refused_not_fatal
+tests/test_world.py::test_contained_means_no_later_ignition
+tests/test_world.py::test_overrun_counts_a_crew_caught_mid_step_once
+tests/test_world.py::test_changed_wind_keeps_the_past_and_replays
+tests/test_world.py::test_waiting_crews_walk_there_and_the_run_replays
+
+=============================== warnings summary ===============================
+../../firelinehumble/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/visshal/firelinehumble/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+184 tests collected in 1.43s

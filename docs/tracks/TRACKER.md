@@ -331,6 +331,7 @@ Newest last.
   package. V0-lite declared, run once: gate failed. v3 state estimate declared, truth-free gate passed; predictions
   frozen, unscored. Sealed fires not scored.
 - 2026-12-22: CAL01 diagnostic approved and run once. Bottleneck: fire-state estimate. Nothing selected from it.
+- 2026-12-22: State v4 and front velocity passed declared criteria on simulated fires; experimental, not integrated.
 
 ## Reproduce (from the repository root, Python with `requirements.txt`)
 

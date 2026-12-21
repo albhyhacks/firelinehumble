@@ -1,0 +1,810 @@
+Path,Bytes,SHA256,Contents or check
+.gitignore,57,94c4cca8b3e7cee3f4c7dd048106f4c5c8c15b03dd0772bb87fcb7b3517b326b,".venv/
+__pycache__/
+.pytest_cache/
+data/nilgiris/region/"
+CLAUDE.md,3392,dcc021b0beb18e614d6a0aa32c1b374a6fe0f1f81244110f7712747997472d84,Fireline | Every session | Rules that must never break | Conventions | Stack | Layout | Working style | Git
+PLAN.md,15965,d8da13fc1db73f5e9cc30aae657697bb16141352bdef77fd7f64316eae9b9013,Build plan | Module 1 - Fire world | Module 2 - Crews and fair testing | Module 3 - The planner (the winning part) | Module 4 - Demo screen | Module 5 - Data and AI | Module 6 - Win the room | Module 7 - Prove it and make it useful | 7.6 Learn from many real fires | When the organiser data arrives
+PROGRESS.md,13427,6832d141ba4ae8eea834a7522fe77735655ce272bb108de010d0bcd0fac09b4c,Progress | Now | Modules | Results | Test seed log | Decisions | Blockers | Session log
+README.md,4502,5e097acb164b7c62bd5031bf4085fae5ab4c0bd4f3f5fbe3e9c46c623f84dc1b,Fireline | Install | The five-minute demo | Use your own map | Check it yourself | Data and credits
+config.yaml,5844,34960a1d4c4c54a4a91b7e71317b7997bae749304a71d75d87d1815b640807ea,"Every tunable value. Fuel and spread numbers are starting values, not Nilgiris measurements."
+data/example/cells.csv,121849,977797086765a7821ae01cba8a4e4e8ae25c13f533a4c0e3e985961c7b7ec7e0,"4117 lines | grid_row,grid_col,height,vegetation,cover_pct,moisture"
+data/example/import.yaml,2823,072aef5f055a26da596c2b0bc16ef37c865750e17a8b5068537838e92366c742,"Example import. Copy this file, change names and units, then run: |   python -m fireline.importer --peek data/example/cells.csv        (see the columns of any file) |   python -m fireline.importer data/example/import.yaml --out data/example_map.npz |   python -m fireline.experiment --map data/example_map.npz --seeds 0-19 --policies nearest planner none | Everything except 'files' is optional. Missing layers get declared defaults and a visible war"
+data/example/weather.json,868,f56dd543189101af3e4581e41b4d906a6ca6a8593e16670c0cbe18ba710eef5f,hourly
+data/example_map.json,896,f60f9d2dd7fd83e73df733082661b165f667640dd130c935112a3c70f402e1fe,"measures, units, labels"
+data/example_map.npz,22930,cfeeb5554db86344f8f13d3b69698d93a8a8cb12bdd0880f5fb376a4e81e5bed,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(12,) wind_uv(12, 2) ignition(1, 2)"
+data/example_map.report.json,1378,a5c99300798ca19ec8116117992c035ce6ee9bd480f92ca2c516c0b71cf1ab82,11 items
+data/ignition_model.joblib,53101,03d3a0e132bf55e73eccbfba3bb5303fa17aac10191f0c642fb3bc75e8d658bf,File signature 8004957a030000000000007d
+data/ignition_region.joblib,22427049,5cfaa65eb250902a3ea2b20d4a141354b808d46d328ffd0d34555e6844b0e0d2,File signature 785eec7d77545341d3775454
+data/nilgiris/README.md,3719,b7534e95d6ecba7816a132b017456f72dc672cb824afb1196b78149a9d833b78,Nilgiris data | Assumptions | Offline 3D terrain
+data/nilgiris/detections.csv,624426,600c7a67d5ae68a60d32da32e9e91dc34fd0ea6df686e85f7d01b0b6770ca8cb,"7878 lines | latitude,longitude,bright_ti4,scan,track,acq_date,acq_time,satellite,instrument,confidence,version,bright_ti5,frp,daynight,type"
+data/nilgiris/elevation.tif,421593,f4d7aa6450629278f422e69ad33933d44ad3194ea55869151b424ea4c906d392,"1 bands (360, 360) EPSG:4326"
+data/nilgiris/fire_stations.json,161,bd7ecec985e593609f918b6e0ae29cc15e5153675a62d49c81a47634f409dc6f,2 items
+data/nilgiris/ignition.npz,2711700,dfcba210d45933d689a1ce8a70e01eab9b8adc896177d5bae44773450564e67b,"x(113526, 13) found(113526,) year(113526,) day(113526,) years(14,) cell_days(14,) features(13,)"
+data/nilgiris/ignition_region.npz,10760901,21c4e8650c61c7343f1efca9d44111fcbc118d8fef27d22da5ea870060dc037e,"x(113495, 35) found(113495,) year(113495,) day(113495,) stands_for(113495,) features(35,)"
+data/nilgiris/import.yaml,2210,d80d9e7450c53edf44aca21215650eeb1c2efd4783e47578f829a0c9a3940053,"Ooty and its surroundings, 6.4 x 6.4 km, from the files tools/get_nilgiris.py made. |   python -m fireline.importer data/nilgiris/import.yaml --out data/ooty.npz | This is an invented fire on real ground, not a replay: no such fire is known to have happened that day."
+data/nilgiris/landcover.tif,135762,bda75290524b7be9a951f9fe8b7aa47345cf2335cb92ca686ae245fd594784ec,"1 bands (1200, 1200) EPSG:4326"
+data/nilgiris/layers.tif,19853,412c1658b57775cf3e220ae667864bc4ca547dd77b71e8f81bac48f607d87cf2,"5 bands (64, 64) EPSG:32643"
+data/nilgiris/manifest.json,8489,eff46c16dd93aa3a9182d98d99dd45180925a6fe4fe0f5f85c4a8a13778dac6f,"detections.csv, elevation.tif, fire_stations.json, ignition.npz, ignition_region.npz, landcover.tif, layers.tif, region/land.npz, region/roads.npz, weather_daily.csv, weather_march_2024.json"
+data/nilgiris/weather_daily.csv,2921023,51eda3fe5f9b0442ac4faf146d96b20fd8ca28a09c184923c738431542e6f7f6,"59441 lines | latitude,longitude,grid_height_m,date,temperature_2m_max,relative_humidity_2m_min,wind_speed_10m_max,precipitation_sum,cloud_cover_mean"
+data/nilgiris/weather_march_2024.json,34344,85db9d033a90f26a1780559a4719b1b63d76a7826f0f54f18957c2e0c7197dd7,"latitude, longitude, generationtime_ms, utc_offset_seconds, timezone, timezone_abbreviation, elevation, hourly_units, hourly"
+data/ooty.json,1233,56d7dfe1c5f8a7ef6d8c4c2b4743a8235560c18a44300c78f346ebf34db661d0,"measures, units, labels, weather, about"
+data/ooty.npz,40148,8ca9c80f15914c34699aefd10c9d4a64b2f2369db37c7c9448e69ef529130a39,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(13,) wind_uv(13, 2) ignition(1, 2)"
+data/ooty.report.json,391,79b0e7f6cb2948f6ccebfba4ac04e5ad1677a7582168598a63d6ded4be9cf398,3 items
+data/ooty.terrain.json,900714,60615294a6b2d3abfab8ca2743abbde1626e7c8aec990ebb82d13495c2df7eb0,"version, snapshot, grid, mesh, width, rmse, elevation, cover"
+data/ooty_fire.npz,268088,bbec7aa490584edf715f02f397818b366bba2d1a01acbb1385246a2fd5711218,"x(4096, 35) elevation(64, 64)"
+data/real_fires/README.md,951,1bf5eb8647e7d982017074ab971b325e5a865e9c4262bdde69114a228f30d8d7,Real fires
+data/real_fires/monchique_2018.json,716,6f4e80daf1736b632828ce417d75145fb8d8dc7c3978298be99634a38b78c598,"measures, units, labels, weather, about"
+data/real_fires/monchique_2018.npz,63673,5504c7274a77fc8f599dbf87516b2ad9353dcb78ba24029adc8b21bc5b347144,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(35,) wind_uv(35, 2) ignition(8, 2)"
+data/real_fires/monchique_2018_mapped.npz,597,6f9c3d080878e624be160db65891678caf36e2e2bda872ee233d8b3160cbebd3,"burned(2, 64, 64) minute(2,)"
+data/real_fires/monchique_2018_sources.json,445,4a7569aaed7409b92df191017e59edad02f5f6f1d800c1b31e5ccc9d3afc0806,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Abrantes_29082023.json,719,ca5bea3143a8a030ea7167801af07dc9b99f0d0f9c33e9e9a614eb37518140f1,"measures, units, labels, weather, about"
+data/real_fires/test/Abrantes_29082023.npz,61260,0a4ce55983a552f40fc208642a9fcfdcc9661ad65d71b3db0ab41066ba12952d,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(7,) wind_uv(7, 2) ignition(2, 2)"
+data/real_fires/test/Abrantes_29082023_mapped.npz,910,6790e5db907296cd2632f6e1adec8cd674f9d8b45d660847990caa7ee889f249,"burned(1, 64, 64) minute(1,) moisture_time(7,) moisture(7,)"
+data/real_fires/test/Abrantes_29082023_sources.json,423,a7c28b514b15c94763db3df0133e69e1edf5c74f9c3fbe1cf62ce27a449d9f7d,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Almodovar_26072023.json,720,bd7f1e68a06bab00bb7acb189675931ad154267910f004080080679f8faa214c,"measures, units, labels, weather, about"
+data/real_fires/test/Almodovar_26072023.npz,62848,06ce4f747345007ca1df227a5cd5052588adfd19ec038c8127d4bc607b1fdf54,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(12,) wind_uv(12, 2) ignition(1, 2)"
+data/real_fires/test/Almodovar_26072023_mapped.npz,1007,ecc5c9f0157c77588561b8abc7ec9383a9c27aaee14dd099bd8da7600637924e,"burned(1, 64, 64) minute(1,) moisture_time(12,) moisture(12,)"
+data/real_fires/test/Almodovar_26072023_sources.json,423,5e1357f8b626d7cd8dc34dd8462ce549ef1a9ec7a2d1b0ded3f7f93375c17ccb,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Alvaiazere_11092024.json,721,f91ed43d437c9f9be3c0ab6654004488ef1c2eb4cc7869b1b0e12eeda262b8df,"measures, units, labels, weather, about"
+data/real_fires/test/Alvaiazere_11092024.npz,62906,425a9d8df8fd8644554567949db5e30040f1c78a11768ab5138a0ed04682a6b6,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(3, 2)"
+data/real_fires/test/Alvaiazere_11092024_mapped.npz,942,bbad7ca04bd2cffde6821d785e9854c0befed09f5953215826729ebba239112e,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/test/Alvaiazere_11092024_sources.json,423,82cc708f94122f11573b1951a4d87e402c0a57380670d92d7aefc007e1a6dbcc,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Arouca_28052024.json,717,3773d20d52b60f910c866690a6fa8eff1566a198bda26f9f263c876acb0037ca,"measures, units, labels, weather, about"
+data/real_fires/test/Arouca_28052024.npz,63996,a9b758c047663e52b5f30c096e7b48c98fbd81e7156ca154ab07f492c88b56dc,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(8,) wind_uv(8, 2) ignition(1, 2)"
+data/real_fires/test/Arouca_28052024_mapped.npz,937,64e8d5b35774a44e859b8b2db55e160b2aa4b02f9daf8da4f9a2b344881df15f,"burned(1, 64, 64) minute(1,) moisture_time(8,) moisture(8,)"
+data/real_fires/test/Arouca_28052024_sources.json,558,02e87282c583fb6dbc7c7a0ae920621eb59cc5639775238c1ad0b5d328c106a2,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Baiao_16092024.json,716,6a77b8abdafe4113d981f19ec9efee2890b972396ee49ac60a21036dc73c4e80,"measures, units, labels, weather, about"
+data/real_fires/test/Baiao_16092024.npz,63348,f01f731223f1bdf22d954c6e3397b6ac5af962ca78bde584aafdc640b5f8196c,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(6, 2)"
+data/real_fires/test/Baiao_16092024_mapped.npz,958,c099d5c5bed2a24d32c429cab09ea30013e3da2366c67e893de071311a709029,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/test/Baiao_16092024_sources.json,423,20c939ad1ca91aa9c6e9c2116a8a2420d52dd4b5c6095d0d074de00c0d95d5b7,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/CarrazedaAnsiaes_07072022.json,727,659ed355c59a318927d7f7da17f442c18c036cd039101aec34a455799f805cf7,"measures, units, labels, weather, about"
+data/real_fires/test/CarrazedaAnsiaes_07072022.npz,64497,328aeeed035dfda5b41f30e0e7f47a76b80e05af43b3ab2dfe959dd894d65936,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(33,) wind_uv(33, 2) ignition(7, 2)"
+data/real_fires/test/CarrazedaAnsiaes_07072022_mapped.npz,1351,6a1ad9a2dd2d08313b7b88ceda47b8a65e1a05a0584582f9b3f8796c294099e5,"burned(1, 64, 64) minute(1,) moisture_time(33,) moisture(33,)"
+data/real_fires/test/CarrazedaAnsiaes_07072022_sources.json,423,dca26c2a058412bdeb035169afcd4d2277bf612eab8ef2e059d65e182e6f98dd,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/CarrazedaAnsiaes_14082023.json,727,6fa5ef24287b8fddbee0a1185d82af49aced8c9246bad240586e57609819a0a9,"measures, units, labels, weather, about"
+data/real_fires/test/CarrazedaAnsiaes_14082023.npz,63810,9a9bf94ee85cc156ae17e94cbc26f866df4dc04bd99271c4ba9bfceda4f175fd,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(9, 2)"
+data/real_fires/test/CarrazedaAnsiaes_14082023_mapped.npz,951,891fe859d6e9b3e5ded122be584bfa8eacbf145569bbf27af323dba301200ee3,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/test/CarrazedaAnsiaes_14082023_sources.json,423,c3331b662262cb51f894d7857be2024a3ddf9a651bf48cf42e5fc439effcfa0a,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/CarrazedaAnsiaes_21082023.json,727,c99943539677d5af939c0d63b0ef7e4f9f17eb84e38551e5a2af304a8fb05ceb,"measures, units, labels, weather, about"
+data/real_fires/test/CarrazedaAnsiaes_21082023.npz,63877,0265fe561c20d80ee99d799e977889e43e7e21630bb84f69a946a0ff00b9f52b,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(2, 2)"
+data/real_fires/test/CarrazedaAnsiaes_21082023_mapped.npz,934,1c9fc017d5dd319120b63492fe9f3e78a2ea2053c4da4a8b4e09ad8e24281f4d,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/test/CarrazedaAnsiaes_21082023_sources.json,423,5806a2b6310a11d1319aaf98e14e85b2f5e4eb611b5bf598ae07807894eef392,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Cascais_25072023.json,718,cd054431401f3002ca9005fdd1e0c3ada90efccb092d772dab7aa2e57876fe56,"measures, units, labels, weather, about"
+data/real_fires/test/Cascais_25072023.npz,63653,a4cdc07761bf16c97ea776590b77833a10389021c6383468e5917764d84912f2,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(7,) wind_uv(7, 2) ignition(5, 2)"
+data/real_fires/test/Cascais_25072023_mapped.npz,972,953aef7bf43379eac29de3d432c73626c0086b07241d264661d8efe54c700d7d,"burned(1, 64, 64) minute(1,) moisture_time(7,) moisture(7,)"
+data/real_fires/test/Cascais_25072023_sources.json,423,46694117d329a8f2897715c9ca2a73cc6bcb7ad1adf146ec609a8bacc173d052,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/CasteloBranco_04082023.json,724,410c549d47ba350f36bc6ac5215a7f497b420afc9311e87c409e80da2a69452f,"measures, units, labels, weather, about"
+data/real_fires/test/CasteloBranco_04082023.npz,62412,f28eba4d571deace932f48911d1746c51020d878e2d84f9a39cf9b42db90b7de,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(4, 2)"
+data/real_fires/test/CasteloBranco_04082023_mapped.npz,952,ca50b9fe560b6392b0223e249d6572880c8bdef015ac5c9790b9861dd43719f4,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/test/CasteloBranco_04082023_sources.json,423,8dca3148f5bfdb0f6b20cd9feb3c635599c8d9c05023efd1e34d7b0de584b6db,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Chaves_29082022.json,717,c8cfb99bfa61da8861b1ed7e2025664cd4ccaeee7aff3da9703e8fe4f2ebaf23,"measures, units, labels, weather, about"
+data/real_fires/test/Chaves_29082022.npz,63214,2e297b856aad4c25f48e5c855f5957ab3cbe0c9a729fb1ef193c52252ab0a80b,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(10,) wind_uv(10, 2) ignition(6, 2)"
+data/real_fires/test/Chaves_29082022_mapped.npz,963,9aa94c62a8f3b6b6336c1f4f363eae46bf5274975c11b430fada2d6a58b0995b,"burned(1, 64, 64) minute(1,) moisture_time(10,) moisture(10,)"
+data/real_fires/test/Chaves_29082022_sources.json,423,1ef7f29853371f8813da3918730b3e3d0e3effc95d49133daa90d99468473ffb,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Covilha_06082022.json,718,9a50f91ac572d239db85fc1cf07f6418bf4e2c2be4fd60412e176344375051c2,"measures, units, labels, weather, about"
+data/real_fires/test/Covilha_06082022.npz,65186,ccd44025890b06240a1f8e5465bd2e7f18521ed402e05a4919f5e2444557cc52,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(21,) wind_uv(21, 2) ignition(8, 2)"
+data/real_fires/test/Covilha_06082022_mapped.npz,1059,6fa53581a192fc29d7cb91a8ccc0cec4eded6013eade53c28704fbc3f33e2ad7,"burned(1, 64, 64) minute(1,) moisture_time(21,) moisture(21,)"
+data/real_fires/test/Covilha_06082022_sources.json,423,020bcc020d2feaed9bb14866d240c0655a5754d79e2c60fa817798b887cafb1d,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Covilha_11082023.json,718,a0217e37c9df3607a7d8e9b761251e6384154253dba28392180c20dd15b7abed,"measures, units, labels, weather, about"
+data/real_fires/test/Covilha_11082023.npz,63505,b77efaf58402d8786fc297a57421fab0ed2d95f483ff37a797b0cfd06221d41d,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(2, 2)"
+data/real_fires/test/Covilha_11082023_mapped.npz,948,bab695cdeb7eebb3291803f27280927dd8cfed2373ca8e8edc9f4e09f0f2b4b5,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/test/Covilha_11082023_sources.json,423,01d59ca112cc7d1b8babe446a9f72626d4e86e9f2185a2c60bb8e7d883067b62,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Covilha_19072023.json,718,78dc9c6b7c3cc3e0bcc1b6c099fdff223cb97c0c6e8e420d0e918c9552042562,"measures, units, labels, weather, about"
+data/real_fires/test/Covilha_19072023.npz,63803,5b1379fda0903ffef2a9a66cc6bbe5119f86bb6d85279e991d274c36b67f7746,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(2, 2)"
+data/real_fires/test/Covilha_19072023_mapped.npz,931,e038599f30a41f6bb8f5da496082147f13c845716803d7a546a2ba3e8ed09b39,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/test/Covilha_19072023_sources.json,423,dd1200f5affb16fd322c7d77610882659ede03ec28f97d791480c9fa5ae3199d,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Fundao_13092024.json,717,48265a465c4bea8321f55aad29a30918713d4a4e0a63aae1262cfdc0d9f3a7d2,"measures, units, labels, weather, about"
+data/real_fires/test/Fundao_13092024.npz,62768,4e8edf4ebd6fb19dea031a5cecd5c6222a3d495a4448c6290b9306576f2b1a52,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(12,) wind_uv(12, 2) ignition(2, 2)"
+data/real_fires/test/Fundao_13092024_mapped.npz,975,25bf1621cca57e92689610d618422abe4885e0b35aa27b13fe4e7270dca5e60d,"burned(1, 64, 64) minute(1,) moisture_time(12,) moisture(12,)"
+data/real_fires/test/Fundao_13092024_sources.json,423,5841c77e4465418927e145047673a4a1fd28c70c77551d4d071e3aabde6509c4,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Fundao_25082023.json,717,64e8294e876c4c5d516afbc42dcedac3a04af86d5e9c85825cbdfd6b54df6de2,"measures, units, labels, weather, about"
+data/real_fires/test/Fundao_25082023.npz,62462,fda8bd421a497bd8d5a2fda656b9f5d99fb37bf64e405542593e508f1b961169,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(13,) wind_uv(13, 2) ignition(2, 2)"
+data/real_fires/test/Fundao_25082023_mapped.npz,987,909c3afa746be16a9ce72c53be60ae99faa60356295704bcb8ff288279d22b24,"burned(1, 64, 64) minute(1,) moisture_time(13,) moisture(13,)"
+data/real_fires/test/Fundao_25082023_sources.json,423,98db0ba56edb2c9e52b980b45052754dc74674691e587dcfbaad91c2b763ca82,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Guarda_02072022.json,717,9dd611482a4d230d16f46a95e9d6fa292d3adde8d6ab86d09e960c7fb6c8069b,"measures, units, labels, weather, about"
+data/real_fires/test/Guarda_02072022.npz,62560,303847ef01eb00e6fe05b7d66c9bbb7d1316f3626ad5013a36b44c02b2384686,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(12,) wind_uv(12, 2) ignition(4, 2)"
+data/real_fires/test/Guarda_02072022_mapped.npz,989,df2069680ca2926c4a6e47cab226b62a27c7bfdfcae184d5e79af2312e72659a,"burned(1, 64, 64) minute(1,) moisture_time(12,) moisture(12,)"
+data/real_fires/test/Guarda_02072022_sources.json,423,518b0d3ca40f276faa7521a34ec6b8725baf87341bd3e5984ab642836e3aa579,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Leiria_05082023.json,717,41f2fc5eb71fe6f83b8083e32d9219aa4d974e6e3b02cef68ae4d3b20b897258,"measures, units, labels, weather, about"
+data/real_fires/test/Leiria_05082023.npz,63179,32ef3b70ea0ee0df5b607c19cca6f2ae7d2cf7bd51508dbc5940047ee05ae8b8,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(10,) wind_uv(10, 2) ignition(4, 2)"
+data/real_fires/test/Leiria_05082023_mapped.npz,1055,0d01c56e10675a6869ce36c2b48c5fdf709abb4eda4e75877285054f9ec13f7f,"burned(1, 64, 64) minute(1,) moisture_time(10,) moisture(10,)"
+data/real_fires/test/Leiria_05082023_sources.json,423,89691edb8b513b941c768312c32dab4c9e17fccf517a0685f54dc94181711bb6,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Leiria_07082023.json,717,a0a424a2f4ffe798b3f7b3b1189af87b36a34a4337aa1bc7062d662877778107,"measures, units, labels, weather, about"
+data/real_fires/test/Leiria_07082023.npz,63447,b8b8dd9e0a132d570b8622396a6cbd6c8fa69c66dd111e384df29bed490ba247,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(11,) wind_uv(11, 2) ignition(2, 2)"
+data/real_fires/test/Leiria_07082023_mapped.npz,981,2f096ba10604c9ab3d994ec97850c02bfeac98d673773a7fdda293859c071c95,"burned(1, 64, 64) minute(1,) moisture_time(11,) moisture(11,)"
+data/real_fires/test/Leiria_07082023_sources.json,423,ea9a1aadd2a96ee1e02d21cfdbbf8f5d5d515b602737b0f717fa8704d8520108,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Leiria_18082023.json,717,689df72e7d09f938b336ab6004f3ac08d062d41bb2f20cf4246d2e5fc02ea626,"measures, units, labels, weather, about"
+data/real_fires/test/Leiria_18082023.npz,63335,f442a6d21c206c3f5f924691a0282c55150f72120f4208de732b4fcc2dac764e,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(2, 2)"
+data/real_fires/test/Leiria_18082023_mapped.npz,944,f00144a74d75662c7f67fc61a809e24d544d2566d2a6885f7248eea910ec1d0c,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/test/Leiria_18082023_sources.json,423,1a7b4323a11f49b38622b6d3414bbf9327f75213ec9d6d3fa7012bf31680e0f4,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Melgaco_04092024.json,718,fc1bef888ceeb8fa92f972566c1647ea6b80f9d8acef40e722a86af310aaffed,"measures, units, labels, weather, about"
+data/real_fires/test/Melgaco_04092024.npz,63797,17a6773e89882c4fe80736b3a0efbc7f70f87afcfdb69915b127563f044f9c9c,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(4, 2)"
+data/real_fires/test/Melgaco_04092024_mapped.npz,1017,9c9836bce2625b8a656415e7ba0376082a52db0ecef516660285cee5f19c8f95,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/test/Melgaco_04092024_sources.json,558,1729d7c1a317d177ea0f24b20a04bad3f70fc52f5e18a1cf0f6a5c632b31fc40,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Murca_17072022.json,716,e5792f7699930f9bcfc05a785f115b017eb0a3f3c2402c320cfe6b04c0d6d68e,"measures, units, labels, weather, about"
+data/real_fires/test/Murca_17072022.npz,62940,24065980b46b3bc28d3cd030c98c074c592685ff637166a324fb4688007ff4be,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(8,) wind_uv(8, 2) ignition(5, 2)"
+data/real_fires/test/Murca_17072022_mapped.npz,951,b07dba5ab0598f79b463c7de236b2f164350f235ca6aa4368782f4c105f00e9b,"burned(1, 64, 64) minute(1,) moisture_time(8,) moisture(8,)"
+data/real_fires/test/Murca_17072022_sources.json,423,7f22e1736b275537e5c472c6d551571011e88355bdb6c1299de285c3619861b3,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Nelas_16092024.json,716,e03c50e345221d41ccf36f8faa7e26fc276db911a10433680ef13d69217e0676,"measures, units, labels, weather, about"
+data/real_fires/test/Nelas_16092024.npz,63077,64a0ec4739c4b5cb5406fc8813d087b9e403a284bc818c502ef18fc78bd1fc16,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(13,) wind_uv(13, 2) ignition(7, 2)"
+data/real_fires/test/Nelas_16092024_mapped.npz,1066,1e471b6ec8f8aa05d2d038305bcc336b8d434c39a03dd9512c7d0b81e382e370,"burned(1, 64, 64) minute(1,) moisture_time(13,) moisture(13,)"
+data/real_fires/test/Nelas_16092024_sources.json,423,6bfb1095b5e7f7cf58df457acd59f8a379b100b5092505fbdd74d912b7987403,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Nelas_23082023.json,716,3853ca6ec38da7fcb842b21ed29a410e9a69aa80b6850f6fd743e19a2e95837e,"measures, units, labels, weather, about"
+data/real_fires/test/Nelas_23082023.npz,63158,b42bcd50b1cbd3214d4a34c6aabefef6337b88d818aae90e87657e5c5c98b666,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(12,) wind_uv(12, 2) ignition(4, 2)"
+data/real_fires/test/Nelas_23082023_mapped.npz,1010,84743ef830a42d291ed1cbb15d33bc8c15466e680175ef2e1f86574e6d6f46e8,"burned(1, 64, 64) minute(1,) moisture_time(12,) moisture(12,)"
+data/real_fires/test/Nelas_23082023_sources.json,423,952e6457b299a83d139e2869595c28b635c5a6f7e2a0aa9362e1f1a8772db18c,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/OliveiradeAzemeis_14092024.json,728,cba13e886cfa2474d0141b1e768f9aa1fa3f094fe20f5f32f1bd0ef3f297c85a,"measures, units, labels, weather, about"
+data/real_fires/test/OliveiradeAzemeis_14092024.npz,64271,d3732e3cb71f3ec307f30377be57ba751b17a4afc34931b94e230cda48659b16,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(3, 2)"
+data/real_fires/test/OliveiradeAzemeis_14092024_mapped.npz,941,c2d66012c98e391b2946a06ee28a4aef0e1608ee02eec3ee44739801f91c595e,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/test/OliveiradeAzemeis_14092024_sources.json,423,2819f32ce9d432b15f3daa8a79165d0c57d994f5e3a476c1eb4cc7946893d873,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Ourem_03082023.json,716,07580e38a10d9bc9f3e26551c5591eea3b6ea14695e7775dfe9deceaa6ceb8bf,"measures, units, labels, weather, about"
+data/real_fires/test/Ourem_03082023.npz,63119,7ca101797b634c930a038d8b8905bffe21c915268f392478f24dc03fe2e3a9d8,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(8,) wind_uv(8, 2) ignition(4, 2)"
+data/real_fires/test/Ourem_03082023_mapped.npz,926,a0755838cf716e26695f179012f44c099b1c0d56516c1fc8f097247572142aa9,"burned(1, 64, 64) minute(1,) moisture_time(8,) moisture(8,)"
+data/real_fires/test/Ourem_03082023_sources.json,423,3451372c048ffe8f73713bbdd5e5cdf2cb4975cbc3ed408dac96a6cbc9b200a1,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Ourem_05092024.json,716,0bf3d11d559e7a112b37c408e0bde73b8dbf9738c5fbf37eb6090a008555051e,"measures, units, labels, weather, about"
+data/real_fires/test/Ourem_05092024.npz,62973,e642383af45d80412ce57fe3404064107343bae5105209b69c81f52ae9698653,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(6,) wind_uv(6, 2) ignition(2, 2)"
+data/real_fires/test/Ourem_05092024_mapped.npz,892,1557395bd3929d00825a63e86e31626da002c3eb274a9704b3b9c8e592cb30cb,"burned(1, 64, 64) minute(1,) moisture_time(6,) moisture(6,)"
+data/real_fires/test/Ourem_05092024_sources.json,423,202695608a7cf919b846ea7c872de2b52a3ecbecc40a2a26ee061219c3ee95da,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Ourem_06082023.json,716,b0cdb467bb041ad3240e7dc9a0f022daa0ed3a0a631e1aeb1cf873b3a552af24,"measures, units, labels, weather, about"
+data/real_fires/test/Ourem_06082023.npz,63251,d8a10f4aff6718693f911c4c6468d8473920f1d58d39b380ff12ba0872b4afbb,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(8,) wind_uv(8, 2) ignition(2, 2)"
+data/real_fires/test/Ourem_06082023_mapped.npz,919,89ca678ef1d422990d5c855fe5f3e54b769e65681ab1c8063925fdfb8cc616aa,"burned(1, 64, 64) minute(1,) moisture_time(8,) moisture(8,)"
+data/real_fires/test/Ourem_06082023_sources.json,423,97af446baa1a25d85baf35d8cb20b6a1453586edafc66d9e1403999bbd4c2923,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Ourem_23082023.json,716,8be84098b704a9872c3bc91ccc45ab22879f494d53d68c40c400f6e7b359c6b9,"measures, units, labels, weather, about"
+data/real_fires/test/Ourem_23082023.npz,62834,6c806cde3fc5601635ce7d4df5bedf2422848651390ab0238493256d009807c9,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(7,) wind_uv(7, 2) ignition(4, 2)"
+data/real_fires/test/Ourem_23082023_mapped.npz,929,e1300d93b1202ff81edc120d480cb9baa9f43abe6f9c2312268f9b9530477b34,"burned(1, 64, 64) minute(1,) moisture_time(7,) moisture(7,)"
+data/real_fires/test/Ourem_23082023_sources.json,423,af28f96201722ee7203b2e087565bae07c30bb9e846cd5580c79560c17156984,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/PenalvadoCastelo_15092024.json,727,3558a4993fd2094a304a690da656c2d6a43124d27a5d2a3255e8f1d676f1ac18,"measures, units, labels, weather, about"
+data/real_fires/test/PenalvadoCastelo_15092024.npz,63115,a6d5d03c0286cbcfe333fe0bc75d987a7d960bce3c4c1670e6436101b0863fa9,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(4,) wind_uv(4, 2) ignition(2, 2)"
+data/real_fires/test/PenalvadoCastelo_15092024_mapped.npz,874,aad77318a660df5d410c9a6cfb49a79ba36c3720e272b1dbf3705dbb25971578,"burned(1, 64, 64) minute(1,) moisture_time(4,) moisture(4,)"
+data/real_fires/test/PenalvadoCastelo_15092024_sources.json,423,fa81e2e429a56884ec31f7bf1b29f2a0d7a0fd51ce5b02985b172b8b3f92a4f4,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/PenalvadoCastelo_16092024.json,727,2e63610abcab3a4f78e629021aad92bf1e84b537e30ce06a126ec5b1ff028fb2,"measures, units, labels, weather, about"
+data/real_fires/test/PenalvadoCastelo_16092024.npz,63099,f238424e6136d957ba263b83ee8fc05b2a8b59fbb1049878ea3e7d2be75544a4,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(24,) wind_uv(24, 2) ignition(4, 2)"
+data/real_fires/test/PenalvadoCastelo_16092024_mapped.npz,1190,fda385591a1e3ac0bbead29e46706cab5a4a104c508d638bde98860190ae98b0,"burned(1, 64, 64) minute(1,) moisture_time(24,) moisture(24,)"
+data/real_fires/test/PenalvadoCastelo_16092024_sources.json,423,982813c6056c58266edb4a4f5cb6c99123e7fe3163ef23d987426e6afea06082,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Penamacor_25082023.json,720,4b09e2acd483a452eb229165c62a915e128e484ae096a54a19624c64637f0e16,"measures, units, labels, weather, about"
+data/real_fires/test/Penamacor_25082023.npz,61659,6302f6375011f540ec45b1a23b1900dc326bf36ab46c0cec32bd2cfcb9caf41a,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(6, 2)"
+data/real_fires/test/Penamacor_25082023_mapped.npz,941,aa3e6e64f61bb5bcd48f1db1f4bf88ee9967f030b71cb482c5d8f50b7ea0ce36,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/test/Penamacor_25082023_sources.json,423,4ee30a7322324ac52e7b247813d9ad2cac99ddf59c3e2a438b760fc52d29279c,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Pombal_12092024.json,717,a65a9c15fcc2440e0895fd64cd4686cb2bd762b69635441aee1d47941ce2b5fa,"measures, units, labels, weather, about"
+data/real_fires/test/Pombal_12092024.npz,62838,b31d8fc658179391cb2d2237ad3a6d46a8b2454f4753a08b243aace4a3c1f9ab,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(8,) wind_uv(8, 2) ignition(4, 2)"
+data/real_fires/test/Pombal_12092024_mapped.npz,938,fcc88fb8333240785221d97042a0bb2fbd481b6bbe4325726612080b952841f4,"burned(1, 64, 64) minute(1,) moisture_time(8,) moisture(8,)"
+data/real_fires/test/Pombal_12092024_sources.json,423,7395d76f450c0240f6a3d640a72700fdf380f3af985b558ded7cf7bd3d6a88cb,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Pombal_17072024.json,717,66e7e6bec991c387f019f99008e3a572f558d9c8da860a33650b2dff53b246b5,"measures, units, labels, weather, about"
+data/real_fires/test/Pombal_17072024.npz,62432,2f50cda1a15600d9b1499efb7761bf8598f8387e6c0ccbf4d9c6b6aaff568550,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(8,) wind_uv(8, 2) ignition(4, 2)"
+data/real_fires/test/Pombal_17072024_mapped.npz,930,4399eb7d1c1dc9642d248ae0f5a1592a693c4f6e28fa0aa025ca7a5002eb815d,"burned(1, 64, 64) minute(1,) moisture_time(8,) moisture(8,)"
+data/real_fires/test/Pombal_17072024_sources.json,423,226e32c8687b65a3dcf4cedf297fed5f3d9da0d659d27bf449c5a573d89ad2da,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Seixal_11092024.json,717,13708ea637ee8b89eeca32b1b0a6c3b64c77f3fa76b8adc71168634d162d03cb,"measures, units, labels, weather, about"
+data/real_fires/test/Seixal_11092024.npz,63016,53afaf00ce0d34288dad272b4fa747d851090d2d640a2d474f49322ac31bdb72,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(12,) wind_uv(12, 2) ignition(1, 2)"
+data/real_fires/test/Seixal_11092024_mapped.npz,979,29bd60ddc573605edc0b4b462b29d5c3a656cf1aae88e7328571cc321689bb98,"burned(1, 64, 64) minute(1,) moisture_time(12,) moisture(12,)"
+data/real_fires/test/Seixal_11092024_sources.json,423,a853f907cf62275969bbbb40e2605ed9fc5f649e5b6fc4a274e0171824e9fd6c,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Serta_26082023.json,716,b640589b17b48b27119af0f7e55a099bd86bc784b1dc3623e2194dfd8c7265de,"measures, units, labels, weather, about"
+data/real_fires/test/SeverdoVouga_15092024.json,723,c2d6ef284dd1557e5f2ac0e723433146eb421077c0ea9b8121b1c1096625ccfb,"measures, units, labels, weather, about"
+data/real_fires/test/SeverdoVouga_15092024.npz,64482,3459bf1911d352547e939b5e9bb600cea1d6f1474048fd76522bf811811f77e6,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(3, 2)"
+data/real_fires/test/SeverdoVouga_15092024_2.json,725,5fe0df77b9965afe7de6733bca0f19152aaf42feffd7f20a5870d925e8e9234e,"measures, units, labels, weather, about"
+data/real_fires/test/SeverdoVouga_15092024_2.npz,64446,1c9123d23ceaef19bc4f3a29ac5b4cedf4ee9be005d4692f121c02f61787a1a4,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(22,) wind_uv(22, 2) ignition(1, 2)"
+data/real_fires/test/SeverdoVouga_15092024_2_mapped.npz,1083,c35f340fa51516f436ac17cafe5794ebddc1a5f45be077b31971325f16f067c2,"burned(1, 64, 64) minute(1,) moisture_time(22,) moisture(22,)"
+data/real_fires/test/SeverdoVouga_15092024_2_sources.json,423,012c70f00d2ebc0ba0669ab39da10b2de1810a77cb7be8fd0d1b3c390f716418,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/SeverdoVouga_15092024_mapped.npz,935,1d64bce12c67ba475df3635ee0fd64942b8cf4dbe2efebfe1a4957df98e2d4b1,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/test/SeverdoVouga_15092024_sources.json,423,859888c5ad9c2557e6242a97590cf309c0203f2f04195f1c425172b1ec0a6a08,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Silves_12072023.json,717,597b10cfb7939c71d5c7f2231a2f0a26c0148af945eaf01b68e415aa641973de,"measures, units, labels, weather, about"
+data/real_fires/test/Silves_12072023.npz,62712,7197782fc4c38deb36f65ea50bf6f8744cf4e58e343fc8b6ee6572a05cbf8bdb,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(2, 2)"
+data/real_fires/test/Silves_12072023_mapped.npz,951,eb5f65b52c5b9b3408575ed0041c953cf8861bcbde0301c76a4dfdea2aa636e8,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/test/Silves_12072023_sources.json,423,2a888fb0a6766ddaed7bc2f319754730448b747534126f9f0a7916806bb6c2f8,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Silves_25072022.json,717,f1f1b86188f94d16962c509d9491478bf049f0c3fdd9d97e8a87cea466176ca7,"measures, units, labels, weather, about"
+data/real_fires/test/Silves_25072022.npz,62836,ac1bb8859199dddec0532f01aadf8d0f62ed2094432f81d8365b0318e5a4735b,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(11,) wind_uv(11, 2) ignition(5, 2)"
+data/real_fires/test/Silves_25072022_mapped.npz,982,38dd9da9062881bcdb31ab1fdc4b1ef8d1e0a85830a5cfb5c47f512d1c26dd64,"burned(1, 64, 64) minute(1,) moisture_time(11,) moisture(11,)"
+data/real_fires/test/Silves_25072022_sources.json,423,8bf156a7877903df28d115fe30ef173f174ed6cf8259c99511b2cd9025f44df8,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Tabuaco_29082024.json,718,70bedaa0db644f43dcca721bb2cf343c4559b208fd39de2a8e14196eaccaaa0a,"measures, units, labels, weather, about"
+data/real_fires/test/Tabuaco_29082024.npz,63517,8de349517d0bcc4e723e6c468e754a3f5c3490511d9488033c414113f21d7b15,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(11,) wind_uv(11, 2) ignition(2, 2)"
+data/real_fires/test/Tabuaco_29082024_mapped.npz,967,0aec573fd062d900619f5b5569d60b70cb5c522df8eb707fb67002503a5932e2,"burned(1, 64, 64) minute(1,) moisture_time(11,) moisture(11,)"
+data/real_fires/test/Tabuaco_29082024_sources.json,423,39725d5ff6e01f3224ee5cfd99cf26380f7a4fbf6e81d0dcf91f4401d461ed8f,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/TerrasBouro_05092024.json,722,f01a36bb92823b40a89c11d346e96006beda64c7a3267ad17b74bbd118ee2e62,"measures, units, labels, weather, about"
+data/real_fires/test/TerrasBouro_05092024.npz,64646,ee0f02349a1321e3b4d2036ee6a1360e128596d4c89529245be826135e941fa7,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(21,) wind_uv(21, 2) ignition(1, 2)"
+data/real_fires/test/TerrasBouro_05092024_mapped.npz,1061,5028f051cb1353d5485bf2d1d261cbba8a0961afdac4d0aa8bf4c293ac3b2be2,"burned(1, 64, 64) minute(1,) moisture_time(21,) moisture(21,)"
+data/real_fires/test/TerrasBouro_05092024_sources.json,423,43c7e9cbda1129fe7af449ec764265293ef0b838d474c62ada8045a7726063c6,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/VilaFlor_29082024.json,719,5db14b4bd9add33667630caca9717260c5f5602386300d64580c05868934cecb,"measures, units, labels, weather, about"
+data/real_fires/test/VilaFlor_29082024.npz,63726,6c9c50f6ed35a10d48f6df68dbc75c6c23ee1939527cf8aeb5029cbd6d7f9aa4,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(12,) wind_uv(12, 2) ignition(1, 2)"
+data/real_fires/test/VilaFlor_29082024_mapped.npz,989,ba38c34e47bd6a0c100ee54da0e9431d55996ca73e12322f806dbc80982a3468,"burned(1, 64, 64) minute(1,) moisture_time(12,) moisture(12,)"
+data/real_fires/test/VilaFlor_29082024_sources.json,423,9946ecc2f9300663225ebcf3f58451b1d1d8d2ce52b13ba3e97dca30aee5337f,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/VilaNovaPaiva_27082023.json,724,c3de3a138a006bd1b2c33e1ec41e4600203949a5a10c6226edfc7beee7e4b9f4,"measures, units, labels, weather, about"
+data/real_fires/test/VilaNovaPaiva_27082023.npz,62586,eae04d9435840c2ea57ccd8a47b30addc52657a4c5d07e99da2da0b461a46537,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(13,) wind_uv(13, 2) ignition(2, 2)"
+data/real_fires/test/VilaNovaPaiva_27082023_mapped.npz,981,8534f641e432f5067a249573cf54c9c6b1f441f1ea543fa8b5eceb2dbcb45172,"burned(1, 64, 64) minute(1,) moisture_time(13,) moisture(13,)"
+data/real_fires/test/VilaNovaPaiva_27082023_sources.json,423,a54b00e2fdb1c950520c2d4cbc9861eb3220de30006973e79193c1a4ecbfad79,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/VilaPoucaAguiar_16092024_1.json,728,a11911523f544ffa05b029919cee27023b9f26ac3788209336518836633f4b87,"measures, units, labels, weather, about"
+data/real_fires/test/VilaPoucaAguiar_16092024_1.npz,63203,6676de4e35dbbeb95bd97b7f33c9528e348167af7077792b23693af38bb8f758,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(8,) wind_uv(8, 2) ignition(6, 2)"
+data/real_fires/test/VilaPoucaAguiar_16092024_1_mapped.npz,917,683eeedaaaf3fc56477a542fbf6e25a1b1c40a84140e15056db2abcb815fba52,"burned(1, 64, 64) minute(1,) moisture_time(8,) moisture(8,)"
+data/real_fires/test/VilaPoucaAguiar_16092024_1_sources.json,423,d56a23e4b2bb190b1a411bb9ce059d03e6588573fa394c6de523f945d68c450a,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/VilaPoucaAguiar_16092024_2.json,728,8d756e6b28e84edd2ae298d62f97b060ecbaa102731e2f9a0d5804fb8d604b76,"measures, units, labels, weather, about"
+data/real_fires/test/VilaPoucaAguiar_16092024_2.npz,63732,bf1d66a64a070822df31e6fbf6936b06f8f846311466e3230f0dde655fe22c07,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(6,) wind_uv(6, 2) ignition(7, 2)"
+data/real_fires/test/VilaPoucaAguiar_16092024_2_mapped.npz,986,b6dd090b369f487c73ee6c3aa598a7c3d970469fdb1f3990046e0ee2a4cce903,"burned(1, 64, 64) minute(1,) moisture_time(6,) moisture(6,)"
+data/real_fires/test/VilaPoucaAguiar_16092024_2_sources.json,423,c7a6e0d101f91436db41cf10f8c3cbfe9eb177458615cbf2d6c92104a9807267,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/VilaPoucaAguiar_27072022.json,726,0cf0eff9c1ee8f4334b46a46887d7761c6bc7e7110e5c28cd60dc9e94af41a7f,"measures, units, labels, weather, about"
+data/real_fires/test/VilaPoucaAguiar_27072022.npz,62606,85e840f97ae1877a91efd49f822c980e62dbf0c96f5dbabd1abdd604326fa2ae,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(7,) wind_uv(7, 2) ignition(1, 2)"
+data/real_fires/test/VilaPoucaAguiar_27072022_mapped.npz,936,8c018fdee298a22cc2bb743fb9ff9edf605397d16b97cae620cd85f0ca49e5f0,"burned(1, 64, 64) minute(1,) moisture_time(7,) moisture(7,)"
+data/real_fires/test/VilaPoucaAguiar_27072022_sources.json,423,285a955637d1c27f9f2a3f38d68e408c6aea39a00ecf7f3adcce1c459a7d307a,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Vimioso_10082023.json,718,24a82f5ad91e92867ed97288c49ddf9dc5c4c8d8e70fa9401add5e76c3e0c676,"measures, units, labels, weather, about"
+data/real_fires/test/Vimioso_10082023.npz,62764,1d4c5ffe59c78bedc0523e667d143499f9877606b89f47ed66374341c1eb8891,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(13,) wind_uv(13, 2) ignition(4, 2)"
+data/real_fires/test/Vimioso_10082023_mapped.npz,1021,333a708feb78ec51b9384b45b81ed630ae9ad288a058a38f2544b8c0b7d23680,"burned(1, 64, 64) minute(1,) moisture_time(13,) moisture(13,)"
+data/real_fires/test/Vimioso_10082023_sources.json,423,7167661b2f9e2122b98db98acba29f5fed0c1e49b21c68c72ea757d9abe3ab67,"x0, y1, crs, start, maps, sources"
+data/real_fires/test/Vinhais_01092024.json,718,ef2cd7a1f2c8edef37d250b0619edfe02191bb7839629624e8111002fde3312c,"measures, units, labels, weather, about"
+data/real_fires/test/Vinhais_01092024.npz,62974,e35d6b75e325766ede391ea4efb1cf48d64063cb82e14f101df0c6b0f8786b43,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(8,) wind_uv(8, 2) ignition(6, 2)"
+data/real_fires/test/Vinhais_01092024_mapped.npz,966,3c2c3294d613df67540637fe51c440363afc90fb5ff858ac4e1b0f908d8a8cbc,"burned(1, 64, 64) minute(1,) moisture_time(8,) moisture(8,)"
+data/real_fires/test/Vinhais_01092024_sources.json,423,6442cd89ac1cc0f0cf4f93a968b14ea38954340fb7f7b4ee640d6480a4526df7,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Agueda_05092019.json,717,63c21d1a94eace1525d7419daa1083de7a75bc3afd4525b3e067a6b6394843ca,"measures, units, labels, weather, about"
+data/real_fires/tune/Agueda_05092019.npz,63843,6d1c6f0dee5d42ab0e98e9dd4377d1274575590a9ba2b4d3ff23b8ff27bf54fe,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(15,) wind_uv(15, 2) ignition(4, 2)"
+data/real_fires/tune/Agueda_05092019_mapped.npz,1015,28887700ad0505cc124062891d64fd102d7cdd6bfd94d1c5b5db38d8c7911115,"burned(1, 64, 64) minute(1,) moisture_time(15,) moisture(15,)"
+data/real_fires/tune/Agueda_05092019_sources.json,423,b0fc6835e86a34538d388b972f943141a63dcde357eeb36ed346205fd179e8db,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Agueda_15102017.json,717,a7b1971df2178f6a5a7c6a3cd34fe0e4bf66fde188dbf0a339ab3d16bf24390a,"measures, units, labels, weather, about"
+data/real_fires/tune/Agueda_15102017.npz,63038,9b16bde19981dd8aabc264945a9de898605430071983bd7fe32c1f262705d7c1,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(7,) wind_uv(7, 2) ignition(6, 2)"
+data/real_fires/tune/Agueda_15102017_mapped.npz,909,fb2b0e0ea7980a651f6b55a9c2666d53c3fc9b7630c657ef7b2daf4491949a7e,"burned(1, 64, 64) minute(1,) moisture_time(7,) moisture(7,)"
+data/real_fires/tune/Agueda_15102017_sources.json,423,305ef6b90bbf1b48327603e36036723b3f2858158d283684e95cdfbaca80a05e,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Alijo_24072019.json,716,f5af9fb238b83306dd243909ca8cc90daea15ccfd89ee24e7f339dc30813653d,"measures, units, labels, weather, about"
+data/real_fires/tune/Alijo_24072019.npz,63407,6468609172118b8b08db99f84d6e8133352afa228ec16d053becc74b2ff25a93,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(11, 2)"
+data/real_fires/tune/Alijo_24072019_mapped.npz,970,7674b8a3077ba9a962ffd2fb6d20f3a1682a78c8edf649580b6fa7cb738b0915,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/tune/Alijo_24072019_sources.json,423,a80ef495b20d8673654f8699e270dd43aaf0aa60169973e22035b4bcebbe9492,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Aljezur_19062020.json,718,b43e4635bdadfabfb0aef56cb7200f668a84a23ab39389be364a9a8e23eceb18,"measures, units, labels, weather, about"
+data/real_fires/tune/Aljezur_19062020.npz,62587,e20dd21902452b1f88af1fa3766f593792be8187fa4ec06ad81cd337cd436ed1,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(11,) wind_uv(11, 2) ignition(5, 2)"
+data/real_fires/tune/Aljezur_19062020_mapped.npz,955,6ccc5135e22a740125d3d6ce5f0902702b6138f158a6b3460bdfa1cfda4554f0,"burned(1, 64, 64) minute(1,) moisture_time(11,) moisture(11,)"
+data/real_fires/tune/Aljezur_19062020_sources.json,423,6a33bd80d5be484f853f60f8eaffd5954127ddd74afd074e846dd1b847d8acbe,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Alvaiazere_11082017.json,721,58bed5bbdbe2b2fc9398f6939950d4ebbff4426b0831866a3bf51f2499194eb2,"measures, units, labels, weather, about"
+data/real_fires/tune/Alvaiazere_11082017.npz,63301,b7b02a17a219b397a62a99c172ce058e1266fa96f26524803df448c694919806,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(29,) wind_uv(29, 2) ignition(4, 2)"
+data/real_fires/tune/Alvaiazere_11082017_mapped.npz,1263,3a5bb4d9d2ca093522b1eda81f65cc8ab55d0a55b422f6d76ee2fb9a04a1fd89,"burned(1, 64, 64) minute(1,) moisture_time(29,) moisture(29,)"
+data/real_fires/tune/Alvaiazere_11082017_sources.json,423,c96804412ea5e48d8a6afb2a71b9e4efb00147f8fb59e6c65638d5915eb21105,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Arganil_15102017.json,718,261a0f4215feadae35f6adad3734422cf5d295b64a5cc6ccc4ea32bb5ebaea40,"measures, units, labels, weather, about"
+data/real_fires/tune/Arganil_15102017.npz,63822,6514708ebc0843e79adecb81c7847b794f32db3f30934b3d881337f45bb60371,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(12,) wind_uv(12, 2) ignition(9, 2)"
+data/real_fires/tune/Arganil_15102017_mapped.npz,1003,e93ff87a9ba52c91f78097cebc01390dcc1311d8c1902369a9a47b99a2450aaa,"burned(1, 64, 64) minute(1,) moisture_time(12,) moisture(12,)"
+data/real_fires/tune/Arganil_15102017_sources.json,558,4161fd41fb050346f9a65789c30362133d3ccb78196a3e1a3dd99ce9805e6e50,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Arouca_08082016.json,717,dfdd3927e4767909b092004e3e73e22588e417033a2ac3f2cde72e70f7f7b54c,"measures, units, labels, weather, about"
+data/real_fires/tune/Arouca_08082016.npz,63763,12a7da764deec28df8ae36c57cf2bb59d73e3950906f47b8b84c469b658a6dd4,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(34,) wind_uv(34, 2) ignition(4, 2)"
+data/real_fires/tune/Arouca_08082016_mapped.npz,1307,c36c847481b3a44a13bfe514146ce15b0011a589c3eb3e3b9d6882463b0de675,"burned(1, 64, 64) minute(1,) moisture_time(34,) moisture(34,)"
+data/real_fires/tune/Arouca_08082016_sources.json,423,8c0264c46080783989a1fd56915489daf9aa5fdce3c6ce84ba2117d47e6add67,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Avis_21072020.json,715,806b4b843a41135c129858c9c7b3a962c125146883c33bb2853f35fb6059bf20,"measures, units, labels, weather, about"
+data/real_fires/tune/Avis_21072020.npz,61287,9dbb8b249e24f25140567dc95dd23182bbf0935d04c84378619c34050defec9c,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(10,) wind_uv(10, 2) ignition(6, 2)"
+data/real_fires/tune/Avis_21072020_mapped.npz,948,54fd546c828c9b453e88840904a45d62f6636bf4dbe9e6cdd0bd367bfa243eda,"burned(1, 64, 64) minute(1,) moisture_time(10,) moisture(10,)"
+data/real_fires/tune/Avis_21072020_sources.json,558,8ba6401f497935c305f744846539f9e0bdeed95064af4b4affd7108f7da3c308,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Baiao_04092019.json,716,f2196cdb5103a20f9b0ece98ad0cca5d32e5d691b4e258ccd053d8f0ae181570,"measures, units, labels, weather, about"
+data/real_fires/tune/Baiao_04092019.npz,63991,b995d15a315dafab6c9c76379cbd21aaa3cb4821d6bace6e89ab4e8472533801,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(25,) wind_uv(25, 2) ignition(8, 2)"
+data/real_fires/tune/Baiao_04092019_mapped.npz,1180,c1b7a5daab3d2faf817941947a8ea3fcd9d69ed0f97b21a9f987e6f49a8b50b2,"burned(1, 64, 64) minute(1,) moisture_time(25,) moisture(25,)"
+data/real_fires/tune/Baiao_04092019_sources.json,423,8e73ca6192b23736de261998091d98beefe5dd1356c6116d34dc02bda6d9e82c,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Boticas_05092016.json,718,3a35dc6f0ad0987af14641a79001a7a658865275fdc93b395a0bd77f1436e4dd,"measures, units, labels, weather, about"
+data/real_fires/tune/Boticas_05092016.npz,63402,769c3cd55df9fafd01a17eedb2ae28cd77723a0d115d195986df5aac25117d6a,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(8,) wind_uv(8, 2) ignition(4, 2)"
+data/real_fires/tune/Boticas_05092016_mapped.npz,946,e0b93f1704e4ec5acf8482cabd3a0fa12ba521197759ddad17c5c5ba1cbb728e,"burned(1, 64, 64) minute(1,) moisture_time(8,) moisture(8,)"
+data/real_fires/tune/Boticas_05092016_sources.json,423,dedbaeb22fda4bd24d4ba7177a91be9cf9924cf587e5a451398b0e7572f4a408,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/CabeceirasdeBasto_06092016.json,728,08d5cbe4b332ce6629fcfb636b2ebebb14c23e436ffdf42cfddd569ace7edd95,"measures, units, labels, weather, about"
+data/real_fires/tune/CabeceirasdeBasto_06092016.npz,63806,5c9b51958a5895bba7b7353fba057bbe2cc9140d5dae0101e3f0ee8488a3ef8f,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(20,) wind_uv(20, 2) ignition(22, 2)"
+data/real_fires/tune/CabeceirasdeBasto_06092016_mapped.npz,1167,b828fe7f7d325f3830d32b30878a802f6ae48e4a9076ac5a0ad4cebb79d24f57,"burned(1, 64, 64) minute(1,) moisture_time(20,) moisture(20,)"
+data/real_fires/tune/CabeceirasdeBasto_06092016_sources.json,423,fdde0369004258931960dda47b8553b0c8edaa7e9d98bcc92f5982e67e1a15db,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/CasteloBranco_13082017.json,724,be8df712e04c5b09ee5962db612a278f697018cffabfa02194a0a853b4685bc4,"measures, units, labels, weather, about"
+data/real_fires/tune/CasteloBranco_13082017.npz,63491,ba48186c1828f38a7e352741cb8e6b4fd4327af499e5aa5e03119abf5cd9fc70,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(23,) wind_uv(23, 2) ignition(6, 2)"
+data/real_fires/tune/CasteloBranco_13082017_mapped.npz,1173,7e2464fc36e9880d4659207f38a7dad7e50d5541e919e3e7f5e6b3570c7234ef,"burned(1, 64, 64) minute(1,) moisture_time(23,) moisture(23,)"
+data/real_fires/tune/CasteloBranco_13082017_sources.json,423,f5d7fc068103461ca927ff6e9ad9ee5c1a743c64efaac37d8677a35654a69b26,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/CasteloBranco_29082020.json,724,94c021dae4e9ef573a1243bb7da1f2251215bc3d21d9c4ba8c8d1b6a8c533213,"measures, units, labels, weather, about"
+data/real_fires/tune/CasteloBranco_29082020.npz,62544,aaa08e902f62b2528c92533ab1e6591ca29e516758f6c819aaeed4b72e518408,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(7,) wind_uv(7, 2) ignition(9, 2)"
+data/real_fires/tune/CasteloBranco_29082020_mapped.npz,940,3997ab530b75572e793b88a9d8746d8866ce2f87da9c6a08ec84678b6a4d4f8b,"burned(1, 64, 64) minute(1,) moisture_time(7,) moisture(7,)"
+data/real_fires/tune/CasteloBranco_29082020_sources.json,423,ce9931190b6b78a1992e3e132505adb20bf11ae1be55b21eec63f6e4e3196ff5,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/CastroDaire_05102017.json,722,810b1ba469ba3f2f4e69cb3a887ab2a9ecf17d582d363cb782142a398e695a8d,"measures, units, labels, weather, about"
+data/real_fires/tune/CastroDaire_05102017.npz,62176,5fdff424bd54488fa1bcc40eb7ca9a088c829bd57457a5cd7f8896916d6d82e2,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(15,) wind_uv(15, 2) ignition(9, 2)"
+data/real_fires/tune/CastroDaire_05102017_mapped.npz,1067,733ac0f44486a19b49aecce76e2391b761c880694e90ba50f04b29d12e2802cb,"burned(1, 64, 64) minute(1,) moisture_time(15,) moisture(15,)"
+data/real_fires/tune/CastroDaire_05102017_sources.json,423,d6aa658d6694ff926e25f66a068317523a8de501acd31d372f301d75577aad74,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/CastroDaire_07092020.json,722,1388f5f294433da9b6a4f74505a35d93947812fb82c84497fad427f95bf8e3cd,"measures, units, labels, weather, about"
+data/real_fires/tune/CastroDaire_07092020.npz,63149,a5421140e747442bebe24fa9a4b64162257e44c0679150ef9559911b43837a06,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(19,) wind_uv(19, 2) ignition(4, 2)"
+data/real_fires/tune/CastroDaire_07092020_mapped.npz,1114,20a2edaa518ca36e5ac457d1dddbcb40782b4a666f05c4b5d0b686e54a358c03,"burned(1, 64, 64) minute(1,) moisture_time(19,) moisture(19,)"
+data/real_fires/tune/CastroDaire_07092020_sources.json,423,ee9c6ad07a0f0e4ef59180524c8778c754ce4f5f2a024489fe38efa25e0052c8,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/CastroMarim_16082021.json,722,1dd3b14c4dfb3a7010754b744edf995b0b3e81378d510a5f2dc75555319e57c1,"measures, units, labels, weather, about"
+data/real_fires/tune/CastroMarim_16082021.npz,62963,9f5cb64aa12e678a60b9f738b1e6df95c1b2effa3bf138aa1a08186fb77609ad,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(23,) wind_uv(23, 2) ignition(2, 2)"
+data/real_fires/tune/CastroMarim_16082021_mapped.npz,1120,5c229407d4eb1beb2e3dca3e370967e8ce253d6df70407e1317943d059c0b95d,"burned(1, 64, 64) minute(1,) moisture_time(23,) moisture(23,)"
+data/real_fires/tune/CastroMarim_16082021_sources.json,423,e960782f437de74a5c58f908f19bf00ff79fb952f46a196e2a840e2fe6b7b0dc,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Chaves_30072020.json,717,015d5fd049d3d2b2e9595fd8c01e76d6aebe99d1fa002b270d80c5bdf243b03d,"measures, units, labels, weather, about"
+data/real_fires/tune/Chaves_30072020.npz,63240,3c98b3ca9528d4d5243e38e6839f516c5966cbfd0c1c1f2e89d7eb8948cd827f,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(10,) wind_uv(10, 2) ignition(4, 2)"
+data/real_fires/tune/Chaves_30072020_mapped.npz,994,fbfabe4c8c78791f92e56b6a185f8d700c240ddde061a913a14f28768225db24,"burned(1, 64, 64) minute(1,) moisture_time(10,) moisture(10,)"
+data/real_fires/tune/Chaves_30072020_sources.json,423,856c6178d33e44886aa88745ebbb2cb728c0c9476101e201dfba342a06de8fa5,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Cinfaes_08082016.json,718,8cc6b7ed2adfac10a1281623f9f9b07f961e5542f7ee4e01638d34be3294c452,"measures, units, labels, weather, about"
+data/real_fires/tune/Cinfaes_08082016.npz,63666,de3d946bc61dd1e0b63267951458c6ef64e7b4a23d562100c6c6698877fea789,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(22,) wind_uv(22, 2) ignition(6, 2)"
+data/real_fires/tune/Cinfaes_08082016_mapped.npz,1105,e120b6f3b7068aed9dec84e0fe5c13bbb303788b02208a9fd92cb785c52367f8,"burned(1, 64, 64) minute(1,) moisture_time(22,) moisture(22,)"
+data/real_fires/tune/Cinfaes_08082016_sources.json,423,0390f153afa6a4beec762d70f19bae4635dc58c04ba827b53e5eabb580c02a6e,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/FreixoEspadaaCinta_20082021.json,729,75caf256fff7aa989d601adc6debd5d18d7aee4efcb36efde150643f848a17d5,"measures, units, labels, weather, about"
+data/real_fires/tune/FreixoEspadaaCinta_20082021.npz,63118,f0c304f6bc06395f4e2714fcca5b0ce6e020df2b0d11a65150fd638e8d0e5aa7,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(6,) wind_uv(6, 2) ignition(3, 2)"
+data/real_fires/tune/FreixoEspadaaCinta_20082021_mapped.npz,967,32dc8c13ba5d41d7d458e1ac8fe2b84267bce0d524078c68a21eecdf6b9c1059,"burned(1, 64, 64) minute(1,) moisture_time(6,) moisture(6,)"
+data/real_fires/tune/FreixoEspadaaCinta_20082021_sources.json,423,bdbf636f1734cb1f575a1b0d7b1e432ff4123e52bf0e2705577f233bdecf85d0,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/FreixodeEspadaaCinta_06092016.json,731,e2743275488ea6913cb5ab086be7dd144fcea10ac2ad2a8a5e5d9da412e860d9,"measures, units, labels, weather, about"
+data/real_fires/tune/FreixodeEspadaaCinta_06092016.npz,62657,d8e8e667e6c5f6487608bf9f648a31c4ccafaf9ddfc2c1339f8a58283e4cef8b,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(12,) wind_uv(12, 2) ignition(53, 2)"
+data/real_fires/tune/FreixodeEspadaaCinta_06092016_mapped.npz,1123,8730cc998316bdfc882cce0d38e6a2f87286747b31daf12dcb8ed2b37707b37a,"burned(1, 64, 64) minute(1,) moisture_time(12,) moisture(12,)"
+data/real_fires/tune/FreixodeEspadaaCinta_06092016_sources.json,423,acb603dab57e6fe6198c5543f6fe2775dde3b4bbcd8134a546b1cc1c13c5595a,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Fundao_06082020.json,717,c95153b8e7455005bcb52b61e9adee2cec231df23389d3bc43e646df2435b717,"measures, units, labels, weather, about"
+data/real_fires/tune/Fundao_06082020.npz,63225,b05930c0fef3ed24d9d6ef71bfb2e0ed6f1e6b00eff02379c000bdf1aded4d69,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(10,) wind_uv(10, 2) ignition(6, 2)"
+data/real_fires/tune/Fundao_06082020_mapped.npz,994,79015000de3b3e7e2c23914c42230a9986ef52d0d02e599e32833ffd245aae81,"burned(1, 64, 64) minute(1,) moisture_time(10,) moisture(10,)"
+data/real_fires/tune/Fundao_06082020_sources.json,423,67ae8b725479a9736b1ea48bbe0b73841e84f5a20316319e2dc77a183c3ac41f,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Fundao_07082020.json,717,0d8bf42f1401b8814fdc7d119b1de93e516cd357ee1d280f7b77e4886fb5f43d,"measures, units, labels, weather, about"
+data/real_fires/tune/Fundao_07082020.npz,62412,0f67d7ec35bb5f445b93b4dd23e32b5ec4aacb6a4a080b93b405b3cdf10d27b9,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(12,) wind_uv(12, 2) ignition(4, 2)"
+data/real_fires/tune/Fundao_07082020_mapped.npz,986,1e1712ef8d5854f518618f6d011406881dd12217b30c4f0daf4923fc0fc772aa,"burned(1, 64, 64) minute(1,) moisture_time(12,) moisture(12,)"
+data/real_fires/tune/Fundao_07082020_sources.json,423,4f294370f0dff90f5d46be5645cfc48c5cf3c149028bac2d3d388d78c60ce22b,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Gois_17062017.json,715,837480ad6f3008bdf4414e5e5df1f31a9a74fe6b83ba5dda42229b42e45f5797,"measures, units, labels, weather, about"
+data/real_fires/tune/Gois_17062017.npz,62782,4e64be98ab45fffeb38c89c6edc3b8f0fb179d1996fd0ffa5afdbb21e278ad65,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(8, 2)"
+data/real_fires/tune/Gois_17062017_mapped.npz,942,9609c5f462527955db37477ecbc7318dcf0b9933d9418ce4ab5c686dce3b76ed,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/tune/Gois_17062017_sources.json,423,8bc407cb8f6e5f8a21ef8d134322789c04a4228d29e4e4a4892c8b61f7d9ae8b,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Guarda_23082017.json,717,60b1990b0e72124a30ea462bd3b4a3a4e3e882113aa65b9e2abab5980ac4397a,"measures, units, labels, weather, about"
+data/real_fires/tune/Guarda_23082017.npz,64338,d6ca830e2ed1ac0e476c2c8ade35392cf448f4581e834bead2fad5d35abcdebe,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(34,) wind_uv(34, 2) ignition(22, 2)"
+data/real_fires/tune/Guarda_23082017_mapped.npz,1374,5b6b73078f0e247534558dac805c5ba9344f26f6c30dda0faedb5b07a3386eda,"burned(1, 64, 64) minute(1,) moisture_time(34,) moisture(34,)"
+data/real_fires/tune/Guarda_23082017_sources.json,423,7c782bb92089b9f1506a6e3bfb1e953d22ecc958786c88a17ccbdea9cf90585c,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/IdanhaaNova_30062020.json,722,6b8c957d9c9003d54c24583a812a0195872922a71a4aedaa8ea1e2c5fbc68d89,"measures, units, labels, weather, about"
+data/real_fires/tune/IdanhaaNova_30062020.npz,61704,5e705f3e201ef03411e71f7da30711bbb2fdf83adc66a9632b3398a5de6b2e99,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(7,) wind_uv(7, 2) ignition(4, 2)"
+data/real_fires/tune/IdanhaaNova_30062020_mapped.npz,981,9b0cad392571ccb5c97db8fd302a250c4709a2e9917ea8824c9ead826c5579df,"burned(1, 64, 64) minute(1,) moisture_time(7,) moisture(7,)"
+data/real_fires/tune/IdanhaaNova_30062020_sources.json,423,7f4c7f13e0892ea002863e45c8f5caed1b3fd80d3070d43e858a6cf980c182ca,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Lousa_15102017.json,716,d7db96b75bdae0afa5cc80b434b7a4e869257f50f0426803c4253df3a91ccc6f,"measures, units, labels, weather, about"
+data/real_fires/tune/Lousa_15102017.npz,63444,49343f814f6b4c236433f297932d5e53623c16452a6c516163a17ccef72fe536,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(16,) wind_uv(16, 2) ignition(4, 2)"
+data/real_fires/tune/Lousa_15102017_mapped.npz,1043,d0b7985322c99ae6af390f2c45aff73299de3fa333b7464e9609f177cd282b68,"burned(1, 64, 64) minute(1,) moisture_time(16,) moisture(16,)"
+data/real_fires/tune/Lousa_15102017_sources.json,423,52eaeb1d8215be82e08e6e2a2da4fce62dccb84ca4b6d60d585ca897dc1ce9fd,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/MirandadoCorvo_13092019.json,725,14dc55a217b0a41d27b22e40470584f7344c9617eaaa0dbea89cd2e277913394,"measures, units, labels, weather, about"
+data/real_fires/tune/MirandadoCorvo_13092019.npz,63349,9f898727c48a5113ba11cb4355e09e00239ad33557b6ccc1095eb235f055b742,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(6,) wind_uv(6, 2) ignition(4, 2)"
+data/real_fires/tune/MirandadoCorvo_13092019_mapped.npz,910,2cd3da9b122be2b450443c5d1f7c53f75ff5e70f2aa9839676783a633ccd1ec0,"burned(1, 64, 64) minute(1,) moisture_time(6,) moisture(6,)"
+data/real_fires/tune/MirandadoCorvo_13092019_sources.json,423,ae08f7e6eedd8953f18bcc349465fa81c2e99b08ab09f4e87b5015e4d1a75547,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Mirandela_16072017.json,720,6696b25e7cb06fe16ad807a2498f0b1c67a1946a535a9f00a53daed6b5b388b0,"measures, units, labels, weather, about"
+data/real_fires/tune/Mirandela_16072017.npz,62617,69837a3322913e14e2b960046f8e511e4b27076aba8a2cbeff7f6e24e629c661,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(12,) wind_uv(12, 2) ignition(4, 2)"
+data/real_fires/tune/Mirandela_16072017_mapped.npz,1004,c13e9e20f03fb9a5c6102f1223864ac51cc613a708f604ad2b3793bbb8fe0462,"burned(1, 64, 64) minute(1,) moisture_time(12,) moisture(12,)"
+data/real_fires/tune/Mirandela_16072017_sources.json,423,8e8d7217556877a874ecc2d19e658bd3a84d671f8212acd05fa52f029877e023,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Mogadouro_20072021.json,720,8820aed03689424f164246de4b51770c452b47f0cdcd21f697cf0d3c90dc6b89,"measures, units, labels, weather, about"
+data/real_fires/tune/Mogadouro_20072021.npz,61115,3adc53c43336f0c73c5ec584ee8501be33476e1962fd2e4d2a6a7dfad4060ccc,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(10,) wind_uv(10, 2) ignition(2, 2)"
+data/real_fires/tune/Mogadouro_20072021_mapped.npz,968,79fe0c43829fb9a19aef00c8b2793e7d1014eb614c185dee15a5d890563fbe72,"burned(1, 64, 64) minute(1,) moisture_time(10,) moisture(10,)"
+data/real_fires/tune/Mogadouro_20072021_sources.json,423,23bbcd3f730e35fabb16b44b980a4f56ce63f4c5a164162104b85241a1437dd2,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Moncao_06092016.json,717,28c9426b8054ba60ee394bb722d848998df5d73d96dc1be5bdd9eb108cc32468,"measures, units, labels, weather, about"
+data/real_fires/tune/Moncao_06092016.npz,64669,c5ca85656655c9831dcee0be146fb82ed83d1c868d03278cccf7599e77e79978,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(35,) wind_uv(35, 2) ignition(9, 2)"
+data/real_fires/tune/Moncao_06092016_mapped.npz,1292,4c36daa1e4313e144c902322fcecaa46bbfd00277b3830f261ecc3bd976d46f8,"burned(1, 64, 64) minute(1,) moisture_time(35,) moisture(35,)"
+data/real_fires/tune/Moncao_06092016_sources.json,558,1fc554186705fe181d55c8f5a3c9da748b7901f15cf6de921fea54d657aee846,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Monchique_03082018.json,720,af7c2026220bfc4682d30674f102df7427c49ca15538fb1092f441db28ed3b36,"measures, units, labels, weather, about"
+data/real_fires/tune/Monchique_03082018.npz,63333,c8776a949cf3aebdc1e12f3f53ffc07cda163c23dd6ec23a103068279d788265,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(11,) wind_uv(11, 2) ignition(8, 2)"
+data/real_fires/tune/Monchique_03082018_mapped.npz,997,55bd48f2529dd7f0aed36e392f148a6a413004b9e0a4cfbf85deb086a21cca93,"burned(1, 64, 64) minute(1,) moisture_time(11,) moisture(11,)"
+data/real_fires/tune/Monchique_03082018_sources.json,423,e9289f7d0868afbe7705f812552e57c11dda09a4a2ad12e44e7d3475cae4b77a,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Nisa_01082019.json,715,0d299d05e02759dcb53b6190659f2b1bada393922284f75d50c32c8bd6de3530,"measures, units, labels, weather, about"
+data/real_fires/tune/Nisa_01082019.npz,60959,201e2ce04ca949906e5ce0d68e9f5d56c2a315fa862f58147508d090170f45d4,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(10,) wind_uv(10, 2) ignition(5, 2)"
+data/real_fires/tune/Nisa_01082019_mapped.npz,994,3db92e922f0937563a54ed7d5c45a9560e2ed584bb754e3f82b264a49753e5df,"burned(1, 64, 64) minute(1,) moisture_time(10,) moisture(10,)"
+data/real_fires/tune/Nisa_01082019_sources.json,423,3e4240753cd7b0313a13a673bfc0584c389a56baf4a730c1cf941a1353013097,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Odemira_18082021.json,718,526b5d6c98f74fd6db2c86477e645b5bc54f0fb3119337a2203e5c6f17e17ee3,"measures, units, labels, weather, about"
+data/real_fires/tune/Odemira_18082021.npz,63408,94a2115a688e1166866632f4e6309dec0a24f4c3050b2de676d0ae3e8629c938,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(11,) wind_uv(11, 2) ignition(2, 2)"
+data/real_fires/tune/Odemira_18082021_mapped.npz,965,d5b8cda134eb4c8dd8f0b8632bfe5c5568f9f593af9112f044836a7487b4a078,"burned(1, 64, 64) minute(1,) moisture_time(11,) moisture(11,)"
+data/real_fires/tune/Odemira_18082021_sources.json,423,9286c5551579cfe3e889f859e3ec0e0f0fb61ede390a45f2ed6ced7ab88d9180,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Oleiros_03082015.json,718,2db96869b2d5b37bb06a3be1815f83706c5b5742979a9996d6c68898a6dfe427,"measures, units, labels, weather, about"
+data/real_fires/tune/Oleiros_03082015.npz,64512,6ab80485ae0b8077ceb2dc75d9f60d1f165325d61d9f121af4bf726faebdac87,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(34,) wind_uv(34, 2) ignition(15, 2)"
+data/real_fires/tune/Oleiros_03082015_mapped.npz,1408,cce3b1ad4f6c970cb3f49db6545e0fea059105e898499d43741a8affcf299c13,"burned(1, 64, 64) minute(1,) moisture_time(34,) moisture(34,)"
+data/real_fires/tune/Oleiros_03082015_sources.json,423,916c3b90b96c5a9ef1018bc9ef18046e2e14aa689881a5c72c263ca041f76d12,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Oleiros_23082017.json,718,cc49fd58e83a194ff21cadfeedb6906096883b8bd8895211bcdcb619f33b3546,"measures, units, labels, weather, about"
+data/real_fires/tune/Oleiros_23082017.npz,62985,c81fa2d3fbc80389e274d84d3cff2154c07e319c7e26c6760ba6e2fedce7e867,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(11,) wind_uv(11, 2) ignition(24, 2)"
+data/real_fires/tune/Oleiros_23082017_mapped.npz,975,3f27ebb4fcd93ffa42cac8d83b14edcb4b4cbacd5ee4a179bbea44561f8c4377,"burned(1, 64, 64) minute(1,) moisture_time(11,) moisture(11,)"
+data/real_fires/tune/Oleiros_23082017_sources.json,558,2024fb7d16b215ba0b17865b474ec07157c3ef40426d020463285cb69d2922c6,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Oleiros_25072020.json,718,a910c7032eb987b879467ce752ba2d7d565d9fdde7d85cdd6410214ee5750636,"measures, units, labels, weather, about"
+data/real_fires/tune/Oleiros_25072020.npz,63373,1d5f85c2c8a7c3c5724469fac85098839cfc02a22e037266907360130c447058,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(2, 2)"
+data/real_fires/tune/Oleiros_25072020_mapped.npz,970,b738d4e81c67d38815a4c4f486106b7d6141eec545c294b61e9c7373f7e7bc55,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/tune/Oleiros_25072020_sources.json,423,a7bd5eb4c86507b505faa89cd87c2d2dec531f4391d37a6b81e7e4a50a9d3478,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/OliveiraFrades_07092020.json,725,8a7b44071c3362f938925a018169e2809a0601f499b0277b37a9fa5a1fcd8755,"measures, units, labels, weather, about"
+data/real_fires/tune/OliveiraFrades_07092020.npz,63330,701d378338b856922d40a0e9cd6e462d3937e841cf390a696f4137a8cb86b81f,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(13,) wind_uv(13, 2) ignition(4, 2)"
+data/real_fires/tune/OliveiraFrades_07092020_mapped.npz,985,0bf4e8a1548ba4b05224ab32be12f7d9e23e9773dca4ab8ed0abcf4cea3eaaaf,"burned(1, 64, 64) minute(1,) moisture_time(13,) moisture(13,)"
+data/real_fires/tune/OliveiraFrades_07092020_sources.json,423,0af5b62e308d5bac1e883b6e3d0717a9a40bb9d23691b222c67cf5f019b34f59,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/OliveiraFrades_15102017.json,725,ec0eceadbdc28c1572021963974dbdf12b7b8e82ba0314fffb395a6d54c5646f,"measures, units, labels, weather, about"
+data/real_fires/tune/OliveiraFrades_15102017.npz,63517,cbe20e5810a0cb9187dfd5ff0afe8992b1f06b40e52effc6d678d55d2808a967,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(5,) wind_uv(5, 2) ignition(8, 2)"
+data/real_fires/tune/OliveiraFrades_15102017_mapped.npz,951,1dacc23546aedb5dec6a1e5d62bcd0b7d28ed2d62e3df6f6bd0ec46095b138a1,"burned(1, 64, 64) minute(1,) moisture_time(5,) moisture(5,)"
+data/real_fires/tune/OliveiraFrades_15102017_sources.json,423,052c807a8f62efd6da07304b14c94bacaaa43cf8f10ee0ec3aa96cfa0e434758,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Ourique_10062019.json,718,0f2a15775fd8ccbd781ee53c99c6d7e200f37704c14710754adccb5f5bc0598d,"measures, units, labels, weather, about"
+data/real_fires/tune/Ourique_10062019.npz,62013,3434f026ae2134b6578842e9b0ea162f6c90260157404e5608aa8eb3468b9ccf,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(11,) wind_uv(11, 2) ignition(4, 2)"
+data/real_fires/tune/Ourique_10062019_mapped.npz,987,cf3a7ee4d3483061686a483f101f4f15ace5760f408aa900df4700105f2b32b4,"burned(1, 64, 64) minute(1,) moisture_time(11,) moisture(11,)"
+data/real_fires/tune/Ourique_10062019_sources.json,423,a0b2d3d6b7ca775aa1f6bb81edd31f74c2a52e0a76522eda3fb63203519aa324,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/PampilhosadaSerra_06102017.json,728,122c735045f987ec1046d130f389736cf407f16874d4b099fbc09fb0bbfd9f3c,"measures, units, labels, weather, about"
+data/real_fires/tune/PampilhosadaSerra_06102017.npz,63522,f2654eb82384cfb6da93eb628470108758d91a42ba73083ea2d66fd7ba29161e,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(25,) wind_uv(25, 2) ignition(8, 2)"
+data/real_fires/tune/PampilhosadaSerra_06102017_mapped.npz,1144,33bd8c1a6c319dcc05c1890706003271d08020c102193a63c25d023a70673a28,"burned(1, 64, 64) minute(1,) moisture_time(25,) moisture(25,)"
+data/real_fires/tune/PampilhosadaSerra_06102017_sources.json,423,2edeced6913dbcef72eacd459a6d9cd9cf07d5524444100a5f0c8c1199a7ae36,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/PedrogaoGrande_17062017.json,725,4fc65d5a874974f061778286af0857f65ed8adaf33fb8b984d5202bbc31f515a,"measures, units, labels, weather, about"
+data/real_fires/tune/PedrogaoGrande_17062017.npz,62092,26efe533583a378952a482c5a224ac7457bc0037bb8f49fd526b706cbdb378fe,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(10,) wind_uv(10, 2) ignition(8, 2)"
+data/real_fires/tune/PedrogaoGrande_17062017_mapped.npz,945,3a9e9c7d4c12fc9cae939cba9faf564b5a5392fe150a1330a5a47f7538da25fc,"burned(1, 64, 64) minute(1,) moisture_time(10,) moisture(10,)"
+data/real_fires/tune/PedrogaoGrande_17062017_sources.json,423,e076ddc576797ada5e3292b8821016ecd386999eda05af7ec594a08181c990ca,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Penedono_21072019.json,719,739bce6d7a5e4f8d934711e7077365d44f9d9cc49dfaa19d4cb2cfbc82281339,"measures, units, labels, weather, about"
+data/real_fires/tune/Penedono_21072019.npz,62600,aaafb4579858f678459bb2970bf0449d4233848bae0440ce500341b5e533e14c,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(7,) wind_uv(7, 2) ignition(8, 2)"
+data/real_fires/tune/Penedono_21072019_mapped.npz,933,784b4c094b57fd18ad89b0dcbd3b6a79e4316769a1c415f84a3ed2d3b9d9ac98,"burned(1, 64, 64) minute(1,) moisture_time(7,) moisture(7,)"
+data/real_fires/tune/Penedono_21072019_sources.json,423,e7cdd0bdd5b001d37230db042292a20098f2af51f9d0e842a9f2c270c09ef19e,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/PortoMos_06092020.json,719,c746ea287172113bf7612cd7cdd907d43a53c4a69e9ebb8f7690b4c6899ea3c9,"measures, units, labels, weather, about"
+data/real_fires/tune/PortoMos_06092020.npz,63866,9aaee5bc4dffb3897507715c4a44947be15bc75c687514856e6105a0f10320dd,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(22,) wind_uv(22, 2) ignition(3, 2)"
+data/real_fires/tune/PortoMos_06092020_mapped.npz,1103,edec7469ec523942a17258e35fb75d228b2c05bea1b676df8357633858570aa1,"burned(1, 64, 64) minute(1,) moisture_time(22,) moisture(22,)"
+data/real_fires/tune/PortoMos_06092020_sources.json,423,ffd1f166704cbd34791a9956c5cd2a988995bdaabe9aaf541bfb8b2649726e0f,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/ProencaaNova_13092020.json,723,dd39659d11fcae6b5eac80718ac86511a978712484aa59b5f76b7a97bfd477d4,"measures, units, labels, weather, about"
+data/real_fires/tune/ProencaaNova_13092020.npz,63148,73790e1ecd4d0d8d82179d5badcfa15e695c3d4e3dd16342f603b3bd0ae3d7c5,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(11,) wind_uv(11, 2) ignition(8, 2)"
+data/real_fires/tune/ProencaaNova_13092020_mapped.npz,1011,644e55e7f29d3447cf4354dcc9d5383e76f949ddf8edfff8f5ca89e587be8c25,"burned(1, 64, 64) minute(1,) moisture_time(11,) moisture(11,)"
+data/real_fires/tune/ProencaaNova_13092020_sources.json,423,efd06a37846fb01d323c12e97a6116f57a66627a880109d94862f72cd0e83ce2,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Sabugal_29082019.json,718,4b0ad70d7ed9d6ad8545d62ab32dba8d6b57f33427be09a8f41ddb0aa38bb961,"measures, units, labels, weather, about"
+data/real_fires/tune/Sabugal_29082019.npz,62407,e5cdee8e9332820b78aed99e65e0486d1f2a97880046eb0087130dd810907412,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(12,) wind_uv(12, 2) ignition(4, 2)"
+data/real_fires/tune/Sabugal_29082019_mapped.npz,987,6acfcb550be1518546bc166a0ea356ac2754fa5d0452ec37f795a9d5fcc199b1,"burned(1, 64, 64) minute(1,) moisture_time(12,) moisture(12,)"
+data/real_fires/tune/Sabugal_29082019_sources.json,423,3107a789c187e51453bca472cd3df4fe2bb41532611b75567d8db109c84ff347,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/SaoJoaoPesqueira_10072020.json,727,cf72c5f2c32040b02270d38effe3985cb8975f3e84a33e4956eddd032b374cf2,"measures, units, labels, weather, about"
+data/real_fires/tune/SaoJoaoPesqueira_10072020.npz,63138,9f8d2963c43b78a124c8363f325e2157143a37a239e34eb63676e8e5e09c2e1a,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(10,) wind_uv(10, 2) ignition(2, 2)"
+data/real_fires/tune/SaoJoaoPesqueira_10072020_mapped.npz,947,53272cea314de248e0f1fd9b1f32a22f11e1847301d25731d195e7cfac99983a,"burned(1, 64, 64) minute(1,) moisture_time(10,) moisture(10,)"
+data/real_fires/tune/SaoJoaoPesqueira_10072020_sources.json,558,50fb8a029fc25d8c97df9b7c5b077b6e7ab0d511aca61fe4a6110fd58db00ca8,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Sernancelhe_06082020.json,722,ad4dff21d4a59b6f3c2c0aeca558ba06b686735feb10d8cba1c3ec8a777d8111,"measures, units, labels, weather, about"
+data/real_fires/tune/Sernancelhe_06082020.npz,62612,dfcd568431d7c950b55a8f71b60e8b0fb06c06e2812c64e074371f67c43ecc14,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(12,) wind_uv(12, 2) ignition(4, 2)"
+data/real_fires/tune/Sernancelhe_06082020_mapped.npz,995,d67e8d8e58d2c7eab51d0364944a97d18014566adf9368ae4f7ccf1e4f0d128a,"burned(1, 64, 64) minute(1,) moisture_time(12,) moisture(12,)"
+data/real_fires/tune/Sernancelhe_06082020_sources.json,423,6dcf350aa1636ff4dd4863bd6603f3ed283def036a3a8099a6e6b43476218998,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Serta_13092019.json,716,e9cc382f2c8eef6926332df718fd8e67c6b1fb34b0ce85b5c7d28950a1d42479,"measures, units, labels, weather, about"
+data/real_fires/tune/Serta_13092019.npz,62685,1f5144ac1d1f65e7f22abfa77e0bb6311df1a0cdb4ad0e17cb1ef89cf241b00d,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(8,) wind_uv(8, 2) ignition(8, 2)"
+data/real_fires/tune/Serta_13092019_mapped.npz,944,718a61e2e8f123742f3388a7da97bb636c72e2893bf5bc138b28533df86254d3,"burned(1, 64, 64) minute(1,) moisture_time(8,) moisture(8,)"
+data/real_fires/tune/Serta_13092019_sources.json,423,e4e9cfeb5ff054b902a9ae416e765b525a3a65472191310c404648692df3e5c9,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Serta_15102017_2.json,718,fdd086518a0686cd30d1280235bac98b3aaa7d64ffd5fe5b88457f891809d068,"measures, units, labels, weather, about"
+data/real_fires/tune/Serta_15102017_2.npz,63399,09e135cbc32c4633c718f7497a3da2dd75c01973ab3ee901e359edb4197244dd,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(6,) wind_uv(6, 2) ignition(5, 2)"
+data/real_fires/tune/Serta_15102017_2_mapped.npz,907,2f7f90981691293d4fa5a06121a7aea9dc1e1084672d6e15f1d4e4ea328b8369,"burned(1, 64, 64) minute(1,) moisture_time(6,) moisture(6,)"
+data/real_fires/tune/Serta_15102017_2_sources.json,423,929a4dccc888b3f38d84c8f9813aab110de23d8a9fd24bc71ed062cb04271f3c,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/SeverdoVouga_09082016.json,723,829917e3a358486eff4e2d2f5ce9e2b74935bc9fde4245932ac4c385d8d7a86b,"measures, units, labels, weather, about"
+data/real_fires/tune/SeverdoVouga_09082016.npz,63882,ca32aa6824a8e261a51358129b1a12484dd5900eebdc11ae1e762566fd9c649b,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(23,) wind_uv(23, 2) ignition(5, 2)"
+data/real_fires/tune/SeverdoVouga_09082016_mapped.npz,1174,cfc139b23a1ff6f3c5917bb86247f569a1613d989921a04aa654d294c75f060e,"burned(1, 64, 64) minute(1,) moisture_time(23,) moisture(23,)"
+data/real_fires/tune/SeverdoVouga_09082016_sources.json,423,48193e48c78db615d882aefeab59e5b2c7a4d4cdfa05180b99e9cb6a6f657a34,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Silves_06072020.json,717,9b56be61e3671343ad243e855a132300b10d43fc4778be16f0cd9aa96ffd6c12,"measures, units, labels, weather, about"
+data/real_fires/tune/Silves_06072020.npz,62641,3680c8f88d7ddabc5f98452cb584309ff2492b50c301504ccc2e981be651a4b8,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(9,) wind_uv(9, 2) ignition(5, 2)"
+data/real_fires/tune/Silves_06072020_mapped.npz,944,0d1135cb383f39ca85e52c5014ddc9a385719751f3cfaf8c321f11611299c2cc,"burned(1, 64, 64) minute(1,) moisture_time(9,) moisture(9,)"
+data/real_fires/tune/Silves_06072020_sources.json,423,3ab7d133061b3164d5d8dcfd9a893d04911228f67790394a5df4676157f2f017,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Tomar_03082019.json,716,09982efa4b7f56d15dd1f77ef9c8dd709fe0edee04d17a6ae899842c33de2a3d,"measures, units, labels, weather, about"
+data/real_fires/tune/Tomar_03082019.npz,61185,0729439cc4b0003a9d96846d94ee3d7fc7a2a93485ce8d4c5225da67fd238306,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(8,) wind_uv(8, 2) ignition(4, 2)"
+data/real_fires/tune/Tomar_03082019_mapped.npz,945,1d256ff3f89cddb5c3e5750866cfaef85f1951422f96f25e2768c76c9547d1a5,"burned(1, 64, 64) minute(1,) moisture_time(8,) moisture(8,)"
+data/real_fires/tune/Tomar_03082019_sources.json,423,3c259402d8aa24863ee10196db1bab9670c0981305f92ae3ad9c4a8ae2027935,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/TorredeMoncorvo_18072017.json,726,24a49d4dd093f5422c7d1ec2fcf24d18a2dec96befce561ddc10d943841bb3e0,"measures, units, labels, weather, about"
+data/real_fires/tune/TorredeMoncorvo_18072017.npz,63819,43deee64c48da426513bb435e6e24525e8aa10ae97b2c18a13afc0c703d2cfb3,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(10,) wind_uv(10, 2) ignition(4, 2)"
+data/real_fires/tune/TorredeMoncorvo_18072017_mapped.npz,994,6c5216bfc1b674dfa5d609ff9f7136d8a097ecf0b3b2aba1a9242b6131e748bb,"burned(1, 64, 64) minute(1,) moisture_time(10,) moisture(10,)"
+data/real_fires/tune/TorredeMoncorvo_18072017_sources.json,423,b1668e8a44bab2d7033f062101cf9bee5a03f1e34ae1de4ed152ebed090cb69a,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/Valpacos_13092019.json,719,9af6bee7fd8ae55ff0095b44ccb63db2743cc60715274482ebdc8d99366096d5,"measures, units, labels, weather, about"
+data/real_fires/tune/Valpacos_13092019.npz,62048,27758b02f8b1ae9f8f3889ede2a505c54fc086c3c859c3c45cf5af0d725a6a62,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(11,) wind_uv(11, 2) ignition(3, 2)"
+data/real_fires/tune/Valpacos_13092019_mapped.npz,1004,8996df97d4852d002f6fdce26cdbbdcfe563e8580c1a07ad620c7924870fe65a,"burned(1, 64, 64) minute(1,) moisture_time(11,) moisture(11,)"
+data/real_fires/tune/Valpacos_13092019_sources.json,423,4e013259fd2e64728c7faf7a4084920cb187e5215db0db666fe2a18a3eb0a623,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/VieiradoMinho_10082016.json,724,5d0a029fb66b19d2eeb309b76d05b132fa471558c96df23a769407323301f68b,"measures, units, labels, weather, about"
+data/real_fires/tune/VieiradoMinho_10082016.npz,63779,ed4d6b4b0901e500b1e8ef68bfbe04477e81ae804e95529cdb0bacce21251a97,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(14,) wind_uv(14, 2) ignition(13, 2)"
+data/real_fires/tune/VieiradoMinho_10082016_mapped.npz,1067,64a6602a3a09fe15274c2661746bf61af07f62ee6f58de77eea61aef33a91add,"burned(1, 64, 64) minute(1,) moisture_time(14,) moisture(14,)"
+data/real_fires/tune/VieiradoMinho_10082016_sources.json,423,184878ccd8a343a7c69051186fd189e12aebf94973c8de1b83c147d7263c70a7,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/VilaNovadeCerveira_08082015.json,729,09d3a55bc3a86da717cfd529c309f1386e662b57cd1ec5a6796d7beef9ffb91a,"measures, units, labels, weather, about"
+data/real_fires/tune/VilaNovadeCerveira_08082015.npz,63914,374f70f8161bf50bb5bd9a753ad82c4b48d97a5ef3f0d14cc7a170cf5209b1f1,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(12,) wind_uv(12, 2) ignition(47, 2)"
+data/real_fires/tune/VilaNovadeCerveira_08082015_mapped.npz,1044,ef048b21abde06308e2eb1db98b171a55600a3994c73d8e61569184a2c16fc89,"burned(1, 64, 64) minute(1,) moisture_time(12,) moisture(12,)"
+data/real_fires/tune/VilaNovadeCerveira_08082015_sources.json,423,8b65dfab496e74a0080cdcb3d26bdec40615d986fe4a5b6bae8eb3d967b3c89d,"x0, y1, crs, start, maps, sources"
+data/real_fires/tune/ViladeRei_20072019.json,720,5574ff2ec217f775b9449cb807ebc498dc7fe3a51e5a824a25bc257fc15323c2,"measures, units, labels, weather, about"
+data/real_fires/tune/ViladeRei_20072019.npz,62400,af57d067ac674a83600021cdc948f0b057840ce4bf5b93eea1539fc1e34a6a4b,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(10,) wind_uv(10, 2) ignition(4, 2)"
+data/real_fires/tune/ViladeRei_20072019_mapped.npz,1039,c4cdc6357e3835aeea1172c8ed38d175ae650992780831320d8b8f286eadade2,"burned(1, 64, 64) minute(1,) moisture_time(10,) moisture(10,)"
+data/real_fires/tune/ViladeRei_20072019_sources.json,423,df7d3236a998583cb395c26c42164f5539eeb9bfb74482bf6a9d6ec633bcdd1e,"x0, y1, crs, start, maps, sources"
+data/real_fires/vila_real_2022.json,716,6ea36a6152d06ab9cf69e6a5f93ee4823eef1bdfbab267d4c4859ba22c0c5cf6,"measures, units, labels, weather, about"
+data/real_fires/vila_real_2022.npz,63987,68c7609c690b21c24e96a5a0a2f39652bfbf75525ce2dc3179dd885e0efe01c8,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) blocked(64, 64) value(64, 64) road_m(64, 64) wind_time(17,) wind_uv(17, 2) ignition(8, 2)"
+data/real_fires/vila_real_2022_mapped.npz,675,12b9933f34e0b11e8cdadfdc4b80719cfaff3fa845793358f273a691ced46f2a,"burned(2, 64, 64) minute(2,)"
+data/real_fires/vila_real_2022_sources.json,445,210e3cb620f779c21b407968954f7030bdb92e6bb827f8da52bceb29df0c93f4,"x0, y1, crs, start, maps, sources"
+datasets/.gitignore,76,53d4a83446b7b6a194340a7d8d6287e0bb538b5c6e28e1a9acc85dba5fd73571,Provider downloads kept only on the acquisition machine.
+datasets/ACQUIRED_DATA.md,28969,12cd2d6626ec624b1dda96baa5ec7f2460097f2ce843e410b2c32a719034a82b,Acquired FIRELINE datasets | Inventory | Scope and offline use | Unavailable or intentionally skipped | File manifest
+datasets/DATASET_COMPARISON.md,6989,2d2ba2e1f81f175147666e99a4cd409e8bbe5d7313a4688e6086cfa79de5f237,Dataset comparison and role-specific order | Ignition prediction | Short-term fire propagation | Historical validation | Common environmental inputs
+datasets/DATASET_LIMITATIONS.md,3536,b30cca022cf8f662bb85f66d44dea019a95c7c39e56a9cceda553639ef4cb73d,Dataset limitations
+datasets/DATASET_REGISTRY.md,15899,ef6890278faa260cedf635acd9e13ed26ab620a37f9c96501633525066182cc6,Dataset registry
+datasets/DATA_ACQUISITION.md,10561,babf66528ed1dfceef4c75e0f5257f1a5767433e79827ac76a19e04dbd93bd0e,Acquisition and offline storage | Order and sample size | Intake and acceptance | Spatial and temporal contract | Target-grid arithmetic and working storage
+datasets/FINAL_SELECTION.md,3235,8235737a2e35ec55c0ff08c7e2b543ee4328451e6aa51e3a8d093660aa59d890,Current dataset selection
+datasets/README.md,4346,819a6a89ef9737ecd4e9ded255edb378f06abf13e8c26ac22b3b2c1dc966d8b7,THE FIRELINE dataset reference | What to acquire for each component
+datasets/REQUIREMENT_MAPPING.md,9252,958c41b37dc7615c80987e99a550e1ee29089237ab408ea9eb709ee4816804b1,Requirement mapping | Proposed supporting variables
+datasets/alternatives/README.md,2200,9c42d85509b0178e920ab3dd75f5d37d4327cfe94f7c65fc87e5dc622de2ff23,Alternatives and reserve datasets
+datasets/alternatives/abnextfire.md,4787,cf032e9fde203cad9b53d4d8c08bedd1b06bff3ee47da6d751b96f91cb806e5b,H04 — ABNextFire | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/alternatives/airborne_ir_rim_dixie.md,5167,b53e2922dfbdd2ed9ea1663f7dee53936358949536fce96820e3caaa732da434,H12 — Airborne Infrared Perimeters of the Rim Fire (2013) and Dixie Fire (2021) | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/alternatives/dailywildfirecan.md,5996,bc856b7dca6f6b102e3ae6c9fdc5f5ae6c3c2645a4c10bb4b0e1b1d5e2cf0a6c,H02 — DailyWildfireCAN | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/alternatives/firebench.md,5728,94478a27ebe8cfd4c4479d0443109dba91a3fc25ed5fd0b2143d2e0f67afaf2a,H07 — FireBench simulation benchmark | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/alternatives/forest_survey_india.md,5151,ccfa8c0d1ff9a4b2b300ab4e55fe02f16b1ef4c0e3b602591cd894f9472acfe3,H11 — Forest Survey of India historical forest fire alerts | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/alternatives/gofer.md,5188,e49a41ab4f23730b2e513dcad8561ca67cf0f1fe5c0dd6778b3464ed093f098b,H06 — GOES-Observed Fire Event Representation | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/alternatives/google_next_day.md,4899,1c2aa93386e53c98e08dbdb906845e109b5e54e043279ada7abb15bc94464216,H09 — Next Day Wildfire Spread | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/alternatives/mmfire.md,4622,9d2f7bd31da401aa4b9a327a8b1946f6a6af69b4e8575fc412e2d633d7e3f9a0,H08 — MMFire | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/alternatives/nasa_srtm.md,5005,d5e5fb479fe9f58e3bfdab8f5160fdc62064d44fd2671a41e7589e0c60cb2e93,H10 — NASA SRTM Global 1 arc second V003 | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/alternatives/noaa_ghcnh.md,5359,975f0e0cc56dc8fe03c2ef2bde3636596444451457977cfdecdc9f882aa50627,H13 — Global Historical Climatology Network hourly | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/alternatives/pyrostack.md,5137,a2c7fc672084fb9131c475deb0283e0d50e6f88f36566a5bfed2132c20da336e,H01 — PyroStack | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/alternatives/ts_satfire.md,5521,bf8fe4e64532d693c8ff18513993e36caa489d78accf8b04b0d7cd786572ad6a,H05 — TS-SatFire | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/alternatives/wildfire_spread_ts.md,5558,5076ebe8307f3accd7cbfa7624686e90e0c342e8e68e29d5c9f717c43174b7a9,H03 — WildfireSpreadTS | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/common/README.md,1514,f6c3c1e4f22f25e9a27ecbb936dab8198d9f6bbc80a51d809771c21ebe967155,Common environmental and observation inputs
+datasets/common/copernicus_dem.md,7388,34a7cabb4b92c0f6642c86d735a9b028285c89e1f1eccf30c8e65d717da9374d,A02 — Copernicus DEM GLO-30 Public | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification | Acquisition record — 2026-12-20
+datasets/common/copernicus_dem/samples/ooty-glo30.tif,425319,5af199cebd6d1cbd0d119057ac9d82e85572a2b14afd96e29b5698d1234bdc9c,"1 bands (361, 361) EPSG:4326"
+datasets/common/era5.md,7763,afe30eb04a9d6e24224fad15a3387d55158eb48840cff2ca38582c123c6f18e5,A04 — ERA5 hourly data on single levels | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification | Acquisition record — 2026-12-20
+datasets/common/era5/samples/ooty-era5-hourly-2024-03.json,34436,09d39cb2bc2538902272c5b87d2c8898c2e639b6e9a2e5e3c85aeb022eaaa7b2,"latitude, longitude, generationtime_ms, utc_offset_seconds, timezone, timezone_abbreviation, elevation, hourly_units, hourly"
+datasets/common/esa_worldcover.md,7038,4d388c574080200e26391fb206ac306dfd4fbeeaeb0f246a9adf0378d26fd451,A03 — ESA WorldCover 2021 | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification | Acquisition record — 2026-12-20
+datasets/common/esa_worldcover/samples/ooty-worldcover-2021.tif,137997,bc67df36588d13f497539bb6eb9e7d5d93226f813ad3234129ba35060b58eab6,"1 bands (1200, 1200) EPSG:4326"
+datasets/common/nasa_firms.md,7520,b3d653e11cee36bd689325a217d658f63d8dc2575bd4bf20048b6ef4c2325f8f,A07 — NASA FIRMS VIIRS active fire detections | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification | Acquisition record — 2026-12-20
+datasets/common/nasa_firms/samples/nilgiris-viirs-snpp-2022.csv,15053,87e94ec7a49eaf6e427876fe859972001d137a64ebe843bd5efd70252483761d,"192 lines | latitude,longitude,bright_ti4,scan,track,acq_date,acq_time,satellite,instrument,confidence,version,bright_ti5,frp,daynight,type"
+datasets/common/nasa_firms/samples/nilgiris-viirs-snpp-2023.csv,40742,a24476f6de4c2aed9aa84ee0901453cb7c3ad41f4716aa1c27b863ebf5988f69,"519 lines | latitude,longitude,bright_ti4,scan,track,acq_date,acq_time,satellite,instrument,confidence,version,bright_ti5,frp,daynight,type"
+datasets/common/nasa_firms/samples/nilgiris-viirs-snpp-2024.csv,71280,e94c5f4661049655d49fe298befda40166a3d9ae3b74ef9309f99f2977e075d1,"910 lines | latitude,longitude,bright_ti4,scan,track,acq_date,acq_time,satellite,instrument,confidence,version,bright_ti5,frp,daynight,type"
+datasets/common/openstreetmap.md,7136,3fbc8bb369816671849e17a19bf9c887997574a2a15533f1f9992d4c5d82a8f5,A06 — OpenStreetMap regional extracts | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification | Acquisition record — 2026-12-20
+datasets/common/organizer_datasets.md,6946,1ae2651ec3d00927d174b23332b1b50fc9ec5093086c33659a3b57bd3d789145,A01 — Organizer-provided core datasets | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification | Acquisition record — 2026-12-20
+datasets/common/sentinel2.md,7436,4d549ff9ed6ba24eb4ac9d1fde493022368cb8f1ef3b5547dc4c9f1864f69fc2,A05 — Sentinel-2 Level-2A surface reflectance | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification | Acquisition record — 2026-12-20
+datasets/common/sentinel2/samples/S2A_43PFN_20240207_0_L2A_B04.tif,633371,27f2ab9433368ef7846bafad2b1d165ea9f507bb413c41537c4d813c08d747d6,"1 bands (640, 640) EPSG:32643"
+datasets/common/sentinel2/samples/S2A_43PFN_20240207_0_L2A_B08.tif,644319,3873f1fdb9e727a390751c678c59d4fc82c427eacd744c15d497daf32827f492,"1 bands (640, 640) EPSG:32643"
+datasets/common/sentinel2/samples/S2A_43PFN_20240207_0_L2A_B11.tif,170209,1fb13526913a73294715177acadae033eb0fe10fccae817c6246b94536cf673c,"1 bands (320, 320) EPSG:32643"
+datasets/common/sentinel2/samples/S2A_43PFN_20240207_0_L2A_SCL.tif,10815,3a44df0dc0141f15b0672b16c36a672120ceaef2cb624aa29ad421503ded00a7,"1 bands (320, 320) EPSG:32643"
+datasets/common/viirs_fire_masks.md,7081,0d26f5918e5fbcdfb0769ef048e2faa93ef42cb86cd088ba0e0d1d05301c90f9,A08 — VIIRS/NPP Thermal Anomalies and Fire 6-Min L2 Swath 375 m VNP14IMG | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/scenarios/fire_propagation/README.md,2482,e3109567ff48c83a6afa0313c6a35367fb5f8e6c18dfa70e1703c3940a4f0d44,Fire propagation
+datasets/scenarios/fire_propagation/fireline_synthetic_dataset.md,7055,738b97874e4c2ba1b35d890820d73a43813e15dcd0a008172eb7c3388a031a76,C03 — FIRELINE target-domain synthetic propagation dataset | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/scenarios/fire_propagation/google_wildfire_convlstm.md,9040,889491f30bea4719dff4ebb6b39b5abcf71bc2ed9736446bbf4e9ab8d8c23cdd,C01 — Google Wildfire ConvLSTM data | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification | Acquisition record — 2026-12-20
+datasets/scenarios/fire_propagation/sim2real_fire.md,8718,cafd44792283880f6ac4f5958e571024ee87661c06a79d905cd553c9958d30ce,"C02 — Sim2Real-Fire, mini first | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification | Acquisition record — 2026-12-20"
+datasets/scenarios/ignition_prediction/README.md,2189,21232da0b4fe361ec90a94d9e047ded95d64f99c19f510fe27966496f9708f44,Ignition prediction
+datasets/scenarios/ignition_prediction/regional_ignition_dataset.md,6563,9ad24e4894f17a73fe9c3dbc8a76874f163a440008b22b62b8367499e04510fe,B02 — FIRELINE integrated regional ignition dataset | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/scenarios/ignition_prediction/tamil_nadu_karnataka.md,8339,3942569ef7ef9604921228c8f0deef2f12d950cdd8ea45957c211de4c4787667,B01 — Tamil Nadu–Karnataka wildfire WUI-PI supplementary dataset | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification | Acquisition record — 2026-12-20
+datasets/scenarios/multi_agent_coordination/README.md,1807,5dcd421e753007ff664ab3933e5ad2883280e731d79b0f66487da123fa1ef2ad,Multi-agent coordination
+datasets/scenarios/multi_agent_coordination/generated_agent_scenarios.md,5863,e1f97d3c499e5620bff7630f771b1edd1e95fff5ab00b79124909f99fe10295f,F01 — FIRELINE generated multi-agent scenarios | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/scenarios/physics_validation/README.md,2233,68dbfb2dd8295fd8171bba337ef4fcfb9518f0491fdd0c6e8c572f28c54069cb,Physics and historical validation
+datasets/scenarios/physics_validation/canadian_fire_spread.md,6598,92e0d4ef2bc338f773086a2a1990acdbac8f8bc4e0c0e4c3d777409ce195c894,D02 — The Canadian Fire Spread Dataset (CFSDS) | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/scenarios/physics_validation/pt_firesprd.md,8547,36817b4312d78347ec7a6324342cd34903a5a58b0c301e5a9fc13ae6ded459fc,D01 — The Portuguese Large Wildfire Spread Database (PT-FireSprd v2.0) | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification | Acquisition record — 2026-12-20
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2017/Serta_23072017/progression_Serta_230717.dbf,2201,586563276d8d7e54b6e670fa65dce96557adea90cd743cae3a07808cfadc46b7,File signature 035f071a34000000e1002600
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2017/Serta_23072017/progression_Serta_230717.prj,401,211c8fe5b7ab6d0e2e621081afc333a888905f824af9240da965029b40978e1b,"PROJCS[""WGS_1984_UTM_Zone_29N"",GEOGCS[""GCS_WGS_1984"",DATUM[""D_WGS_1984"",SPHEROID[""WGS_1984"",6378137.0,298.257223563]],PR"
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2017/Serta_23072017/progression_Serta_230717.shp,73344,3f9c40d9530e65488a7886d16c6f6546dd340fe9b99b568cd460f207cec7a103,File signature 0000270a0000000000000000
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2017/Serta_23072017/progression_Serta_230717.shx,516,eb10430b29e0d73521b045d2e8be3f1996ae995bb2fd8df514d1e88f7506a6fc,File signature 0000270a0000000000000000
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2018/Monchique_03082018/progression_Monchique_030818_NEW.cpg,5,3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824,UTF-8
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2018/Monchique_03082018/progression_Monchique_030818_NEW.dbf,3833,4498105ddf8ab66ef768324c63c6cbed55f24c0da3c4902b1605ecb85750f6e3,File signature 035f071a58000000e1002900
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2018/Monchique_03082018/progression_Monchique_030818_NEW.prj,389,e295d6b10b41d472b428500b091a4facd928c8033c13faed2c80dc6f5856b5f8,"PROJCS[""WGS_1984_UTM_Zone_29N"",GEOGCS[""GCS_WGS_1984"",DATUM[""D_WGS_1984"",SPHEROID[""WGS_1984"",6378137,298.257223563]],PRIM"
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2018/Monchique_03082018/progression_Monchique_030818_NEW.qpj,598,7e7c04905f8061f1aeaf3633050e407afe16db912d5f4fdf20200f16d83460ae,"PROJCS[""WGS 84 / UTM zone 29N"",GEOGCS[""WGS 84"",DATUM[""WGS_1984"",SPHEROID[""WGS 84"",6378137,298.257223563,AUTHORITY[""EPSG"""
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2018/Monchique_03082018/progression_Monchique_030818_NEW.shp,639972,4a1816ab9fbda7003a2bad2ba307f1b6f610e3c5499e158ef02bdab9c418c366,File signature 0000270a0000000000000000
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2018/Monchique_03082018/progression_Monchique_030818_NEW.shx,804,d6f51c8416ce6c1256a40c1be651aa4c09ccf7188fa718d9ccb516c2dc007892,File signature 0000270a0000000000000000
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2022/VilaReal_21082022/Progression_VilaReal_21082022_v2.cpg,5,3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824,UTF-8
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2022/VilaReal_21082022/Progression_VilaReal_21082022_v2.dbf,720,436a65d475b27f04a7ba3e49bb6412c2dc9cf6a977cd8e6e9e42489f1b458795,File signature 035f071a09000000e1003700
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2022/VilaReal_21082022/Progression_VilaReal_21082022_v2.prj,389,e295d6b10b41d472b428500b091a4facd928c8033c13faed2c80dc6f5856b5f8,"PROJCS[""WGS_1984_UTM_Zone_29N"",GEOGCS[""GCS_WGS_1984"",DATUM[""D_WGS_1984"",SPHEROID[""WGS_1984"",6378137,298.257223563]],PRIM"
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2022/VilaReal_21082022/Progression_VilaReal_21082022_v2.qpj,598,7e7c04905f8061f1aeaf3633050e407afe16db912d5f4fdf20200f16d83460ae,"PROJCS[""WGS 84 / UTM zone 29N"",GEOGCS[""WGS 84"",DATUM[""WGS_1984"",SPHEROID[""WGS 84"",6378137,298.257223563,AUTHORITY[""EPSG"""
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2022/VilaReal_21082022/Progression_VilaReal_21082022_v2.shp,80372,aeb44937710492f522ebece77e976c38ef68dcad0ca9021385ade7e3b7d281e8,File signature 0000270a0000000000000000
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2022/VilaReal_21082022/Progression_VilaReal_21082022_v2.shx,172,46839b1bd4f07f775188fea504012bdcd98e0a2c1a8c8952119c9dcaeffc734b,File signature 0000270a0000000000000000
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2024/Paredes_17092024/Progression_Paredes_17092024.cpg,5,3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824,UTF-8
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2024/Paredes_17092024/Progression_Paredes_17092024.dbf,681,9f22c0bc176625406882fa1a2b2a99e27fc0bf4496f98f5508f54eb9dcae373b,File signature 035f071a08000000e1003900
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2024/Paredes_17092024/Progression_Paredes_17092024.prj,389,e295d6b10b41d472b428500b091a4facd928c8033c13faed2c80dc6f5856b5f8,"PROJCS[""WGS_1984_UTM_Zone_29N"",GEOGCS[""GCS_WGS_1984"",DATUM[""D_WGS_1984"",SPHEROID[""WGS_1984"",6378137,298.257223563]],PRIM"
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2024/Paredes_17092024/Progression_Paredes_17092024.qpj,598,7e7c04905f8061f1aeaf3633050e407afe16db912d5f4fdf20200f16d83460ae,"PROJCS[""WGS 84 / UTM zone 29N"",GEOGCS[""WGS 84"",DATUM[""WGS_1984"",SPHEROID[""WGS 84"",6378137,298.257223563,AUTHORITY[""EPSG"""
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2024/Paredes_17092024/Progression_Paredes_17092024.shp,116084,98aad082863cf09b4b515bf3a73a18ec0701aa5ee0bfa349dd9cfc44474aca3e,File signature 0000270a0000000000000000
+datasets/scenarios/physics_validation/pt_firesprd/samples/L1_FireProgressions/2024/Paredes_17092024/Progression_Paredes_17092024.shx,164,958472643a1c261c21300862a9a388a81868b42b73a27c4c75894472b74c53d2,File signature 0000270a0000000000000000
+datasets/scenarios/physics_validation/pt_firesprd/samples/PT-FireSprd_Metadata_ZENODO.xls,58880,965272ec90c1bd9c62d9ee9a45502eaecd0a0b63c03524ad41f4a502fcde0c9f,File signature d0cf11e0a1b11ae100000000
+datasets/scenarios/resource_optimization/README.md,1841,a9777ea767bcbc14e2b0d843154a7d1af31240b6a40950e8dcae4a5a46cbe6bb,Resource optimization
+datasets/scenarios/resource_optimization/intervention_scenarios.md,5862,62106e372ef22956ca4e1cb16e2e684285631c363fd1376a375d10fea2c5a14c,G01 — FIRELINE paired intervention scenario dataset | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/scenarios/vulnerability_prediction/README.md,1692,d02251fcf8b2a664685d92795e2be5466639c077f847a0a617a7dd40d7839500,Vulnerability prediction
+datasets/scenarios/vulnerability_prediction/vulnerability_layer.md,5989,6918a520bdfebc3df85630ed96c3db335c998949b3c5841e931111dd41c5ec7d,E01 — FIRELINE integrated vulnerability layer | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/templates/DATASET_TEMPLATE.md,3607,3c6e5f00c530a625cb29d6a60a458094e22ce2216f2a935e7a5a00e8c23e3229,Dataset ID — official name | Dataset identity | Purpose | Technical specifications | Data structure | Dataset access | Requirement compatibility | Preprocessing strategy | Training integration | Advantages and limitations | Final selection decision | Evidence and verification
+datasets/templates/SCENARIO_TEMPLATE.md,1404,721ff9e7abdc5665f2784df5bdcef4a378a049f4dc4e58bf8a1df7b7979228b8,Scenario category or family | Objective and dependencies | Scenario-to-dataset mapping | Input and output contract | Workflow and acquisition priority | Validation and metrics | Known gaps
+docs/ANSWERS.md,3282,83ba5f6432b2294ddd021734865540da11dc86c0deb6e2412ef59e9bb2129717,Answers for the judges
+docs/REPORT.md,9488,89e159c6ce77b63a7ddba43d821da99276584a62c72420e5eece7c35e4ccae5d,Fireline: technical report | 1. Method | 2. Results | 3. Assumptions and limits | 4. Sources
+docs/demo.mp4,4928480,adfb427712028ca02d9e0c3c658c11e6b90870b69232da1f6c857c03a066d160,File signature 000000206674797069736f6d
+docs/demo.png,242706,6c8709ffff2ed240fc17dd2e2bf3c8bac6775e9cfcb9f890505558582f34a892,File signature 89504e470d0a1a0a0000000d
+fireline/__init__.py,186,289e0a5adf6c03a716923b1f951695eb0e0bc85fb6315e9cad3795722e51413c,Fireline: offline wildfire simulation and decision tool. | 
+fireline/advice.py,1041,ff0609773d0e605213f5d56746fe37443cff6c9cd0f43b41d6053e50a8af505c,"What waiting costs: the normal planner, asked again with crews that start later. | ask, waiting"
+fireline/ai.py,9007,5dd5a1268707f681c8f9188eaa66928bb2bed04b89bee7f15f3a6e40d816c35d,"Chance that a satellite detects a new fire, per 100 m cell and day, from gradient-boosted trees. | _around, ground, air, features, _logit, _chance, train, _load, predict, saved_score"
+fireline/ai_region.py,9441,552b6b0a996d1cd52bc2abff37d4c74c4c79f90b5b4888875cd21c162149304f,"Fire risk for places whose fire history is known: the Nilgiris model. | past_fires, recent_fires, _calibrate, _chance, _scores, _range, train, _load, predict"
+fireline/demo.py,2824,ac4ab7403377f88cfea2e91a141ae3593d4678fab8caeffa5f0fbf96c46c33af,"Play the demo fire as the screen does and save what happens, with and without a live wind change. | play, main"
+fireline/engine.py,5169,c1a5516a21d36fd8ccce3454e210c3d5dae0b6a8673cee5cc071b04039e4be83,"Fire spread. Stateless: the same inputs always give the same ignition times. | _random, cross, _spread, _run, simulate, forecast, earliest"
+fireline/experiment.py,6897,a2044047ff69d41bd29f6f48c07cb8b88cbc68ebf380b859431973728de2b4b4,"Run tactics on the same fires and compare them. | tactic, set_speed, run_seed, bootstrap, summarise, parse_seeds, main"
+fireline/geo.py,5775,be0c5a8e5deaf0a44cef2410ab7f31a93510b8c4bc4b6c8b91b21f25b6bcd387,"Just enough geography to place outside data on the grid without a GIS library. | to_utm, _lzw, read_geotiff"
+fireline/importer.py,40536,cd23ea2e7e1e19fec47ebff4aa9527986a606adbaaab8b30b520ad28a87d9257,"Turn outside files into a Snapshot, following a YAML settings file. See data/example/import.yaml. | ImportProblem, _check, Report, _records, _grid_rows, _bare_grid, _read_asc, read_table, _columns, Cleaner, _layer, _classes, _fill, _wind, _points, _build, _finish, load_outside, _peek, main"
+fireline/planner.py,14089,3098bcfae228d344b008c514015bd967df276df8fa6edf924404b749b2d63e93,"Choose between keeping the plan, attacking the fire directly and cutting a line further out. | lines, Crews, on_time, turned, describe, Planner"
+fireline/policies.py,1373,bf03777155e5ed03c40f3a0e5f54189e3af59ac7708f591ccccda871d03149bc,"Simple tactics. A policy sees only the Observation and returns {unit id: cell to cut}. | none, fire_edge, nearest"
+fireline/preview.py,2346,04c789eeacb16b8bcd24aa8d1e133fee0ba8bf108acb331e030d8e8ba6a814dc,"Draw one fire: fuel map on the left, ignition time on the right. | write_png, draw, main"
+fireline/regional.py,7687,32fa51ecd07dee7312adbe78a219e76ccaef41ff46f54f677dc5805d98076868,"B01 regional MODIS susceptibility pilot. Separate from the daily ignition model. | read_inputs, partitions, metrics, train"
+fireline/regional_next.py,3020,0dcfc9d999b6c9c557d76acef7bc69ee9a7caf4ba68a8a1b3f91f5deec92ba22,Reproduce the B01 spatially held-out regional logistic benchmark. | train
+fireline/rollout.py,15132,58aad34b722b2ebd77801bf16ebf5aa7c514883baac6536518de09383ba991d8,"Fast forecast of fire and crews together, used to score every choice with the same crew rules. | _tables, tables, opening, _pick, _walk_to, _trace, _rollout, Forecast"
+fireline/server.py,16372,54098a180ad85d6c75191a09addb8de2687b7af6188bbf7808414be47a9e83b5,"Demo server: python -m fireline.server, then open http://127.0.0.1:8000 | risk, Session, Hub, lifespan, always_check, Scenario, Run, Wind, Answer, scenarios, get_map, get_state, set_scenario, set_run, set_wind, set_plan, advice, effort, real_fires, results, ignition_score, updates"
+fireline/snapshot.py,6257,f0f99f127a4120938e2d10f0d2428e73aff145cce7e449e78782d4f6190a9b6f,"One map format for every source: arrays in `name.npz`, the rest in `name.json`. | SnapshotError, _need, Snapshot, save, load, wind_by_step"
+fireline/synthetic.py,2938,46cfb34b06d5062bae27304ab610cf01e99a2c18d360dad309583669aef86e7f,"Made-up maps from a seed: hills, mixed fuels, a wind shift and one ignition point. | make_map"
+fireline/terrain.py,4299,434c2c1510f4d7110d1ab886d4eb7876ec33451a0d830fcb8fca04490bf6e7b1,"Build offline visual detail for a matching simulation snapshot. | lonlat, sample, build, main"
+fireline/units.py,6672,d9e52033c7af54ceefeb04cb257ba2f424733be25ef7c1d2a3754fa33f50bda9,"Crew rules. Nothing here changes state: `advance` returns a new Unit for the world to keep. | Unit, _route, route, _path, cut_minutes, can_finish, _walk, advance"
+fireline/world.py,8147,283ec20f14fe381ebe88cc33c43ff7c44c14f5e11efda62287dd01f4fa953507,"The only owner of fire and crew state. Policies get an Observation and send back orders. | Observation, _locked, _digest, World, write_log, read_log, replay"
+pytest.ini,42,b160d82f7811555051f8966d8e02750a985227c1d022208c784e606946f2eada,"[pytest]
+pythonpath = .
+testpaths = tests"
+requirements.txt,247,116429030e4a974b0a4ae8195de51532cb4721f44656ce534dfc4a8e76ee5e9c,Exact versions the saved results were made with. Needs Python 3.12 or newer.
+runs/clean_machine.txt,504,baad1a9735b6db6f3d222b686db167c8c858db056bfb0b1d647d65b67c33a54c,"Fresh clone of 72525f9 in python:3.12-slim, then everything after the install with the network off.
+Python 3.12.16, inst"
+runs/damp_fix/README.md,440,d8c5b98a3fc9f0b97860ff9d8f5b522ba315e615200d0dbad6ecd77b1820218f,"The damp fuel trial (PLAN.md, 7.6)"
+runs/damp_fix/choose.py,2577,3d2939ad0958fdea321a05762bb2b80b6c3003b92d1c68d6223abc992cc64868," | pick, line, boot"
+runs/damp_fix/engine.patch,2172,0287b53bcd9d0bfd9bbeb8181028df51216f33c0be43ddfcec8ec1af45f8c1d8,"diff -ru a/config.yaml b/config.yaml
+--- a/config.yaml	2026-12-20 07:14:25.000000000 +0530
++++ b/config.yaml	2026-12-20"
+runs/damp_fix/run.py,2364,8df3546930cbf8649bc9ac059f3252e2aca5878a62272f8fa0922e373f852d09, | one
+runs/demo_fire.json,4967,9e6e2ef91525b9d98f5e56012d60acda7f3eb31f4befa9ddbb0851c11370dfbe,"seed, crews, chosen, own_wind, live_wind_changes"
+runs/dev_advice.json,110012,602ca41153839f44c42c734480882f2bad62679e1ee1cc8df22957a899cdae8a,"seeds, fires, waiting, config, crews, deadline, passed, rows"
+runs/dev_baseline.csv,8829,082ce54c566d62ed968b71f2452e641ceb493c6b405700497dc7cb57f29ee7cc,"201 lines | seed,policy,died_early,burned_ha,prevented_ha,contained_min,cells_cut,distance_km,edge_reached,overrun"
+runs/dev_baseline.json,2752,f2b987e1b4aa2a687aea0c2f9e581828d32c12b851bf9d21b6799280b4f75561,"seeds, commit, config, fires, died_early, compared_with, policies"
+runs/dev_cautious_planner.json,19665,79cf5f012b54d61a64e1e82e8289a86deea72c2850fd79e827dcdf82fd2bde4f,200 items
+runs/dev_choice_3.csv,22919,c64cc495f949bcae2a2e6861c5ac95131773717067655a021b7a2a7a556f5c8b,"401 lines | seed,policy,died_early,burned_ha,prevented_ha,contained_min,cells_cut,distance_km,edge_reached,overrun,value_burned"
+runs/dev_choice_3.json,5840,1f50eec72b1da948d21b8073804c8ac3ed4030a3745043af1a77919d047937e0,"seeds, map, crews, crew_speed, commit, config, fires, died_early, compared_with, policies"
+runs/dev_choice_6.csv,23208,8b00a84e6f45cfd273d2a481398a9382e4bad4d633b016a04e90b181370f5adf,"401 lines | seed,policy,died_early,burned_ha,prevented_ha,contained_min,cells_cut,distance_km,edge_reached,overrun,value_burned"
+runs/dev_choice_6.json,5832,ceac3022651d53bab3bd720524bf0c80ca6a538d11667e4ddc24f4ba9482c059,"seeds, map, crews, crew_speed, commit, config, fires, died_early, compared_with, policies"
+runs/dev_learning.csv,17145,9890539e12c45862fc7726ed0e53121b26ee9e517fd70463a7b4d970068bd945,"301 lines | seed,policy,died_early,burned_ha,prevented_ha,contained_min,cells_cut,distance_km,edge_reached,overrun,value_burned"
+runs/dev_learning.json,5160,ebeaa64e18be0eecaf35813dbf2fb667c1ef2abb27cfb72f2dad5b35c9eaf220,"seeds, map, crews, crew_speed, hidden_speeds, commit, config, fires, died_early, compared_with, policies"
+runs/dev_planner_v1.csv,15473,083be57161bf0c4c7622a9ad489ed1f69a8d5989a0bec116a187ba6e385dfddd,"301 lines | seed,policy,died_early,burned_ha,prevented_ha,contained_min,cells_cut,distance_km,edge_reached,overrun,value_burned"
+runs/dev_planner_v1.json,3553,4356e475623bf5ca0fe837451579c34521c9bd676571f811ac959daf1c430848,"seeds, crews, crew_speed, commit, config, fires, died_early, compared_with, policies"
+runs/dev_reserve.json,13298,a482ba6003d847dc49c48d28bc1c5ecabddcd0d3a9806dd3967c9d1227c07aea,"seeds, fires, all_ha, reserve_ha, extra_ha, extra_95_range, crew_hours, saved_share, mean_sent, contained, overrun, passed, rows"
+runs/dev_tune_late_quantile.csv,10898,c30c787fb73006b5d75944b2219e83dddbb72d0221aa80283bf970e07498abaa,"201 lines | seed,policy,died_early,burned_ha,prevented_ha,contained_min,cells_cut,distance_km,edge_reached,overrun,value_burned"
+runs/dev_tune_late_quantile.json,3232,5fd665c7ba5cb38f6dceb2fc009de6ea20f9798684e058f404091f8ec3823a99,"seeds, crews, crew_speed, commit, config, fires, died_early, compared_with, policies"
+runs/dev_tune_switch_gain.csv,10890,875fe85037b79a7bab7115418ecc097238eefea8b8aea447b02e2ae3c6bdb756,"201 lines | seed,policy,died_early,burned_ha,prevented_ha,contained_min,cells_cut,distance_km,edge_reached,overrun,value_burned"
+runs/dev_tune_switch_gain.json,3230,7c8283220e05b1cf0538af1ad9bf8cac54923233ac4c1a68158719ab1e5e08ab,"seeds, crews, crew_speed, commit, config, fires, died_early, compared_with, policies"
+runs/dev_tune_value_weight.csv,10893,1cb989a429f37b126cf17fc6a217595e4661864738fc0d8e24e995a1c1f3bdc7,"201 lines | seed,policy,died_early,burned_ha,prevented_ha,contained_min,cells_cut,distance_km,edge_reached,overrun,value_burned"
+runs/dev_tune_value_weight.json,3231,1f6d08a0c3f1aedaa16b5416e6e36dd78fe1c97b2a981f3d5625090e42168b93,"seeds, crews, crew_speed, commit, config, fires, died_early, compared_with, policies"
+runs/dev_waiting.json,19352,c1083064e173101de18eda1b9d9e9054fe7a9f6f279ad3ea6e5ccbd0b7f928de,"seeds, fires, waits, passed, rows"
+runs/gate_6_crews.csv,16071,4b5d7ef7eba01eedbfd7170081d77f075a68fc761c87d7657efca134df812ed8,"301 lines | seed,policy,died_early,burned_ha,prevented_ha,contained_min,cells_cut,distance_km,edge_reached,overrun,value_burned"
+runs/gate_6_crews.json,3776,83ae8ab5c8f445f6e1ef45c60007073387bc94acf8ae9cf0d33a5d3ffff3e5e4,"seeds, crews, crew_speed, commit, config, fires, died_early, compared_with, policies"
+runs/ignition_model.json,1510,8770279999cda5c5393a0efaa537289127932e24e9bd83707d3f8d7d147846fe,"labels, region, years, split, size, train_detections, test_detections, cell_days_per_detection, guessing, average_precision, average_precision_95_range, simple_average_precision, gain_over_simple_95_range, caught_in_riskiest_5_percent, simple_caught_in_riskiest_5_percent, predicted_per_million, detected_per_million, calibration"
+runs/ignition_region.json,6315,4a59eedac858344b3141e0396d15d6284c08b4b637c13ab29b6d410d6f8ed593,"labels, region, split, development, chosen, passes_development, test"
+runs/model_comparison.json,626,f17fbd5dd9e28272e8a59cbf0d6a7353dfce950e789bf56c20597a937ffdd8ae,"ours, theirs, guessing_ap, ours_minus_theirs_95, theirs_ap_95, test, fires, rows, their_own_test"
+runs/module1_fire_sizes.txt,1111,712026b22aec9babc550b8a3b4edd48edd0152c52f7bd78f54efae333f6a1c77,"360 cells=ha: pct 5,25,50,75,95,max [ 1.  2.  8. 22. 51. 99.] mean 14.805714285714286 <=5 cells 0.424
+720 cells=ha: pct"
+runs/module1_tests.txt,3805,d208154445119fa6080a8d05b2f131700cd4569cdccc9da3714c76b286716d5c,"============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytes"
+runs/module2_tests.txt,6522,37977fb8331e34ccf993d18ad0c25fddfb5e7e249b7061c5d2c8d813fcc5e9a5,"============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytes"
+runs/module3_tests_planner.txt,1474,55f243618158f9d01e31d1b62e888397273f0c426d5716729be07500816a9c03,"============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytes"
+runs/module3_tests_rest.txt,5503,cf413297479c1bf7e83827a3d730dcf1cf215c1409fafe7fd00f82d00138c7c1,"============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytes"
+runs/module3_tests_world.txt,1331,24751621e14e185daeb4a2ed508212c19a4a25c9b8e99c2f56b2c2d85c7efb43,"============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytes"
+runs/module3_timing.txt,764,c676f22ca7436937983fb11178945795cfb37e5af0273fd3b16d3e07bc1b5387,"3,500 fires in 0.07 s
+.3,500 fires in 0.85 s
+.map 8 minute 120: 0.81 s, 59 choices
+map 8 minute 240: 0.69 s, 57 choices"
+runs/module4_browser.txt,395,dfa051ba2376c6028d6ac8be52c7f307824a4d4952c1af34f5acf933f46be83b,"wind change 1: new plan on screen after 0.80 s
+wind change 2: new plan on screen after 0.83 s
+wind change 3: new plan on"
+runs/module4_live.png,190777,8fcc430a6f196de2771b82419891b6b2f73534dbdc1e4f39ecf1cb117bebe71b,File signature 89504e470d0a1a0a0000000d
+runs/module4_offline.txt,108,68f4b33cbe19188628b3d55c109a2805b51417487d3bca04898c193771aa5322,"outside network: [Errno 101] Network is unreachable
+full run played offline: 161 ha nearest, 77 ha Fireline"
+runs/module4_results.png,134991,7cf0e791f776183073bddb78ba63702ab59cdc71dc864b4b05569816ca9c5eeb,File signature 89504e470d0a1a0a0000000d
+runs/module4_tests_planner.txt,1656,5d7f6aed3f69268b982905d59e140711e2f7f2f8627940daf0cee7631e4976d8,"============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytes"
+runs/module4_tests_rest.txt,5525,234c790a5bd744aa0d42404efdd9198023fb9fc0f94c3573abfb38ed5669d288,"============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytes"
+runs/module4_tests_server.txt,1553,6b122c3e513ab26d21aab2ddd8444e254848e97db20af05d51d9e253bc724cf3,"============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytes"
+runs/module4_tests_world.txt,1433,911e5e7816d6ccf33194319804e15f6923fdfd520faf19d228a4d784b02a2e5c,"============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytes"
+runs/module4_timing.txt,1528,9e9e393230f622437450176f3b2ef5e2718f4e9f8904e56f6e73aadbfa1e94c6,"3,500 fires in 0.07 s
+.3,500 fires in 0.81 s
+.map 8 minute 120: 0.81 s, 59 choices
+map 8 minute 240: 0.69 s, 57 choices"
+runs/module5_browser.txt,395,6839e82182ed63a5609af49f143a3abc7b4d3245b742a346d38349405c00e9d0,"wind change 1: new plan on screen after 0.82 s
+wind change 2: new plan on screen after 0.87 s
+wind change 3: new plan on"
+runs/module5_tests_ai.txt,786,64a121ee14b095c72f2fa0093a37cb5ad71a446a01f7bbffe37e2044a5e34673,"============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytes"
+runs/module5_tests_planner.txt,1746,0f9c3215acc028c1c60d1fa0a168e5b297357b8546e3ed1ba77921529d648155,"============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytes"
+runs/module5_tests_rest.txt,9139,85f570a3723bef9b5b5c03626d75eca65b15c41430877a00d2d63e652f7332d3,"============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytes"
+runs/module5_tests_server.txt,1795,00c2ab73b3990b27f7d92ba3a9e95d0e6627b5ec9dd054cd6c2b4e8ea4ff95e5,"============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytes"
+runs/module5_tests_world.txt,1518,db9b38c2c8f1f27a9890b49fbe3e604494ca3ea9a969147356225438df0f53e8,"============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytes"
+runs/module5_timing.txt,1529,e69ab863ccd77f3978a86dc3d7dd9bca274e346de2bcb0b425b3510ea561519d,"3,500 fires in 0.07 s
+.3,500 fires in 0.86 s
+.map 8 minute 120: 0.80 s, 59 choices
+map 8 minute 240: 0.69 s, 57 choices"
+runs/ooty.csv,10799,b6900abfb9962766209e6af3139be0e1349ca37f3567eb19dda1914896accd1f,"201 lines | seed,policy,died_early,burned_ha,prevented_ha,contained_min,cells_cut,distance_km,edge_reached,overrun,value_burned"
+runs/ooty.json,5013,8595d67962bd2ef4bb1b10d1d428792f0a2cd0b22acec8e256cc23b2a9281aa0,"seeds, map, crews, crew_speed, commit, config, fires, died_early, compared_with, policies"
+runs/ooty_harder.json,1661,611108230707d18db4b254e370a8b4c6bfe297351a1676cee20da43a012bf9bb,"map, seeds, windy_peak_m_s, cases"
+runs/preview_seed8.png,29895,b995ec5d69dd3bd8aa22ca64fe0136251b092e2a4c440cf28e92116fd2b1e68c,File signature 89504e470d0a1a0a0000000d
+runs/real_final.json,19939,dd898cef5f7c1ad2823da7725e5dbfee5414497912d90c30d14fc0d0ebdb857e,"fires, simulations_each, mean, median_area_ratio, median_front_ratio, gain_over_distance, gain_95_range, better_than_distance, passes, rows"
+runs/real_final_reference.json,19867,bfa5098c0a3c34104f66db7ffa3334c138ed02ce13bd81d799826bf1b2317dcc,"fires, simulations_each, mean, median_area_ratio, median_front_ratio, gain_over_distance, gain_95_range, better_than_distance, passes, rows"
+runs/real_fires.json,66104,166e3eea655a2bf80f366c644986ade95d53d0a675afd3504937b18ec9310d63,"simulated_fires, fuels, spread, fires"
+runs/real_fires_physics.json,134518,261bc7773aaf3285ce63b0529df089a560993f6665adbc20511bc73b1b1e279f,"physics_commit, blind, wind_note, conditions, base, dry"
+runs/real_tune_current.json,23599,9450e80fb82c53dacf54ba42fb37ac0d3a57cacb9397a22057373d65e4284cbb,"fires, simulations_each, mean, median_area_ratio, median_front_ratio, gain_over_distance, gain_95_range, better_than_distance, passes, rows"
+runs/real_tune_damp_1.json,8197,55ba9398987d7135102f943b99061d3bd1e6002a40ab0ffd84b196859adeac24,"try, passes, sims, gain_average_precision, settings, grid"
+runs/real_tune_damp_2.json,6458,6229df75a9c9c5bd555cd5316a0415a86866182f120aac0790caf2784d8db7a9,"sims, chosen_by_year, chosen_on_all, distance_guess, before, left_out_years, cut_in_log_size_error, gain_average_precision, gain_overlap, gain_over_distance, overlap_minus_circle, passes, settings, grid"
+runs/real_tune_physics_base.json,23594,a38d47b1af8e8ada07dd78827a575c7f5efd288e5f91e01f1e0d2ab542602af7,"fires, simulations_each, mean, median_area_ratio, median_front_ratio, gain_over_distance, gain_95_range, better_than_distance, passes, rows"
+runs/real_tune_physics_dry.json,23611,adedbef58360236ea758063aa21fa561868dfbf4fa477d700309deda5723335c,"fires, simulations_each, mean, median_area_ratio, median_front_ratio, gain_over_distance, gain_95_range, better_than_distance, passes, rows"
+runs/safety_margin.jsonl,1530,3da16895befe6dbc73c7ac773fa8fc7b22a6243c7b32cb20607ecb27fff6e4b9,"{""safety_min"": 0.0, ""fires"": 69, ""mean_ha"": 29.26, ""worst_tenth_ha"": 132.57, ""contained"": 61, ""crew_caught_by_fire"": 14,"
+runs/test_3_crews.csv,15927,cfa66de578e4bd5f2e6f129d60d6f38f6fdd627a153ee81841dfc9609e3c3499,"301 lines | seed,policy,died_early,burned_ha,prevented_ha,contained_min,cells_cut,distance_km,edge_reached,overrun,value_burned"
+runs/test_3_crews.json,3777,aa13bd3094690fb6e297552fe1c4046d92f1484942c01e29ced056a0937106eb,"seeds, crews, crew_speed, commit, config, fires, died_early, compared_with, policies"
+runs/test_choice.txt,862,e84852a6dbda38a2d9c28aaefaf0b47d90f922d0d60576838786c816f9598ee3,"runs/test_choice_6.csv: 65 fires, mean ha {'always_attack': 15.98, 'always_fall_back': 12.71, 'nearest': 16.03, 'planne"
+runs/test_choice_3.csv,23715,28bbb88e394fa07c4cbfda051c25f5e48a1e7269b88639b20b172d7838ef061c,"401 lines | seed,policy,died_early,burned_ha,prevented_ha,contained_min,cells_cut,distance_km,edge_reached,overrun,value_burned"
+runs/test_choice_3.json,5839,87cdf76bfab5848bab0c172d3bf291f5a84e4546dd11d0e2d58101b3160294d4,"seeds, map, crews, crew_speed, commit, config, fires, died_early, compared_with, policies"
+runs/test_choice_6.csv,23997,82380ddf5a6134b49e678619afc22af02cd822412ca418329383ac5da29eec1e,"401 lines | seed,policy,died_early,burned_ha,prevented_ha,contained_min,cells_cut,distance_km,edge_reached,overrun,value_burned"
+runs/test_choice_6.json,5838,b193ac6c22935effb2540b0d70edc7afd8a34d29540c8bbf6fa3f185f46d1407,"seeds, map, crews, crew_speed, commit, config, fires, died_early, compared_with, policies"
+runs/test_double_speed.csv,16027,0529050e1ae85cced092eba6d8b50eb64e8730a82f02af0f16d07cd6ecccded4,"301 lines | seed,policy,died_early,burned_ha,prevented_ha,contained_min,cells_cut,distance_km,edge_reached,overrun,value_burned"
+runs/test_double_speed.json,3771,77a392ed3604a57394cbca167a5bcf410b24a335d676edf6536a5ad730b73fc2,"seeds, crews, crew_speed, commit, config, fires, died_early, compared_with, policies"
+runs/test_half_speed.csv,16017,4aae4075cc986a26967c5d566fdf72bfcbfd7eb4c0be9703b5cba816969d03b0,"301 lines | seed,policy,died_early,burned_ha,prevented_ha,contained_min,cells_cut,distance_km,edge_reached,overrun,value_burned"
+runs/test_half_speed.json,3779,611021c1a92b67af92dcc8b92d3094a01a64b22b9223e3bc169bf8ae61544bef,"seeds, crews, crew_speed, commit, config, fires, died_early, compared_with, policies"
+tests/conftest.py,647,5001aba0cab335ef4c73a18cd7da2bb515f2b9c539bc7d91222d37cb2edbc162, | flat
+tests/data/cover_expected.npy,32528,f238023d4fae6d42dbfc768dc23b0812431266c1cc7f26213a2e59949d60bcb8,"(180, 180)"
+tests/data/cover_lonlat.tif,4037,889468b2b2d5f652a6a6be51ed130aa548a5a289b4176aa3e2dd1a4e505ba42e,"1 bands (180, 180) LOCAL_CS[""unnamed"",UNIT[""unknown"",1],AXIS[""Easting"",EAST],AXIS[""Northing"",NORTH]]"
+tests/data/dem_deflate.tif,15209,465f665024f08fb471df5973e0a73e27bbcaf3c1e1a24651f735c92a10172c1c,"1 bands (64, 64) EPSG:32643"
+tests/data/dem_expected.npy,16512,8f34dda02d72d596b3339109361a71c5354a26cda1de1741094140a293f33f16,"(64, 64)"
+tests/data/dem_lzw.tif,17525,26c59ad0b4378c0352e80c887008503f0a91c2400084dbea5f94b1a40105d615,"1 bands (64, 64) EPSG:32643"
+tests/data/dem_predictor3.tif,11902,0ad920af3a5427be02577de3ff7c31b76bcefc4231de4e8627e3ef1d1f677933,"1 bands (64, 64) EPSG:32643"
+tests/data/dem_raw.tif,16736,c7092f197e44d1da68ea1b7b332cf58866ea0e44e43138d2e4baa3591ae332d0,"1 bands (64, 64) EPSG:32643"
+tests/messy/1/answer.npz,81371,1e7913c74ac0b415b39a72b5702de4c3dbd9fd3d33657a220be5c4874a20c831,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) touched(64, 64) wind_time(72,) wind_uv(72, 2) ignition(1, 2) units(4, 2)"
+tests/messy/1/import.yaml,710,1d7d8b9bda9907d67f6626cf0ed68618a3d5a11e5d68bffc3605a70083736242,"grid: {first_index: 0, first_row: south}
+files:
+  - path: terrain.csv
+    separator: "";""
+    columns: {row: r, col: spal"
+tests/messy/1/incident.json,190,7657abee8d1c5ee0439cd74f6b16154f350cf018c1a4f03e06739ab83bd7be5f,"origin, teams"
+tests/messy/1/notes.txt,366,13e2116215fa23154552a3a03d1a01cd74deac06602f35cf2994f24f4effd9d5,"Data package
+Cells are 100 m, counted from 0; the first row is the south edge.
+Vegetation codes: 80 = water, 30 = grass,"
+tests/messy/1/terrain.csv,125635,cddc45d05009d4ea4fec69500e7510b75b5c9af23a2fab03414cc22e326f8bed,4102 lines | r;spalte;alt;class;cov;fmc
+tests/messy/1/wind.csv,2082,b7aa87238283671cd7040cad31dcec38403f750060c8b646b9c72baed2b4680f,"73 lines | t,wind_spd,wd"
+tests/messy/2/answer.npz,81078,a70c3b2018fa7205c4233c866926cc4b3e043cf0464df52b7b738e46ceeb85a2,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) touched(64, 64) wind_time(72,) wind_uv(72, 2) ignition(1, 2) units(4, 2)"
+tests/messy/2/import.yaml,729,72406123f72e7294f660136407553b2b9bc69087c7d932e0fa5c7434905dc333,"grid: {first_index: 1, first_row: north}
+files:
+  - {path: terrain.csv, columns: {row: zeile, col: sample_no, elevation:"
+tests/messy/2/notes.txt,367,bf08480259d62c3941c09cda88ae7510aac1430a5b48eb7af3434a8f7fab15ab,"Data package
+Cells are 100 m, counted from 1; the first row is the north edge.
+Vegetation codes: 80 = water, 30 = grass,"
+tests/messy/2/origin.csv,13,e25f07a5fe3c5b607d05b76b59cc70865e077c220031b1dcc650d8fdd2380ae9,"2 lines | ROW,COL"
+tests/messy/2/state.csv,84871,f1e264118ca518c9b8e9c71f85f0703d95e2cc88d91851c3de8e0942978943db,"4104 lines | zeile,sample_no,ndens,fmc"
+tests/messy/2/teams.csv,62,68e0db24ccb6c98628e39089749773c915ebfa240d9dd483ced23163587592dc,"5 lines | team,ROW,COL"
+tests/messy/2/terrain.csv,68535,c7fddf22c270b6c10ddffe5c68429efcb8381aed1a26bd35324121939f877f51,"4104 lines | zeile,sample_no,z,lulc"
+tests/messy/2/wind.json,4905,737365e2b5f07c9f9b09493566479c292d2906e2e4617b74046352e28334b26a,"station, readings"
+tests/messy/3/answer.npz,81187,a6d0002ac132513b4c43a978d9a194b94aae8529cfa206dc36af1447e64fcb81,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) touched(64, 64) wind_time(72,) wind_uv(72, 2) ignition(1, 2) units(4, 2)"
+tests/messy/3/import.yaml,721,8a2a0b9b5f49e5d7c67c9c1e4631d1f490ea687922a6c39d39efbca760a0a912,"grid: {first_index: 1, first_row: south}
+files:
+  - path: terrain.json
+    records: grid.cells
+    columns: {row: r, col"
+tests/messy/3/incident.json,187,915e458b4a708cd181c8b694eb2b1e1f5dfeb4597c1e76ebca35d3fbb3c6888c,"origin, teams"
+tests/messy/3/notes.txt,365,a39b31c87cff2524572890912705e0e3e99fd6d374fe3cc0a3ed713e622ecb3d,"Data package
+Cells are 100 m, counted from 1; the first row is the south edge.
+Vegetation codes: 80 = water, 30 = grass,"
+tests/messy/3/terrain.json,409257,28285d52fcabf54f0caa0c63fd7e7a9bb0eca0781b23a6ec542a53927bfb1e5a,"meta, grid"
+tests/messy/3/wind.csv,2249,d102fd0daab477bf63bf8aec771e894110a2b893478ee558e0dadab6fe5e48c2,"73 lines | timestamp,ws,wdir"
+tests/messy/4/answer.npz,81494,a3c540914331421b86a7ab2ef8abcf26ba2eefd09e7bd5a286f1cf2235958755,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) touched(64, 64) wind_time(72,) wind_uv(72, 2) ignition(1, 2) units(4, 2)"
+tests/messy/4/import.yaml,642,266695ebfcceb0d9300f4168cb599b7e707e71ee3bf51700c8f13c3efb1abd47,"grid: {first_index: 0, first_row: south}
+files:
+  - path: terrain.csv
+    columns: {row: y_idx, col: x_idx, elevation: {"
+tests/messy/4/notes.txt,361,a407de7018011b8523cbf8cf1da994f261c21adedad28c32452784f90837be07,"Data package
+Cells are 100 m, counted from 0; the first row is the south edge.
+Vegetation codes: W = water, G = grass, S"
+tests/messy/4/origin.csv,13,c182943b20ad19bdff87e03ee3e31994c0d7c94e1f1727dbd97f5a126be2b791,"2 lines | ROW,COL"
+tests/messy/4/teams.csv,63,e738b5c92b913364da0eaf3a00a12dea1bbe188d6117ca4232775f72fc14a4ee,"5 lines | team,ROW,COL"
+tests/messy/4/terrain.csv,126812,4099d5f2726a75dddea90d58e755ea4a86adca23bc27d609ac053a3756c1a8b1,"4113 lines | y_idx,x_idx,height_asl,class,cov,fmc"
+tests/messy/4/wind.csv,2148,42e522fd6d7199b15c1e4f1df16a5198cb791294987570b9207ae6a830b4e2c3,"73 lines | t,ff,dd"
+tests/messy/5/answer.npz,81056,0d5841467e41d76a3e48b24436aa0622c3c5d4fd30ddacea36a78d91218c1794,"elevation(64, 64) fuel(64, 64) density(64, 64) moisture(64, 64) touched(64, 64) wind_time(72,) wind_uv(72, 2) ignition(1, 2) units(4, 2)"
+tests/messy/5/import.yaml,714,16ff3c2693231e409e43ff0892d0d4abea85ab7bdc76c0733d0e15c6d935c005,"grid: {first_index: 1, first_row: north}
+files:
+  - path: terrain.csv
+    separator: "";""
+    columns: {row: r, col: c, e"
+tests/messy/5/incident.json,189,987653c2430fc1f70ad23b882a591b458f936c9d186f6b82daa46d1abb8aeb9b,"origin, teams"
+tests/messy/5/notes.txt,362,c64ce83878bffc052e93f83d7dee3c368c15e0da77e2f40351cb8b2faa7a6990,"Data package
+Cells are 100 m, counted from 1; the first row is the north edge.
+Vegetation codes: 80 = water, 30 = grass,"
+tests/messy/5/terrain.csv,132521,0d5a90eedd2b1cd1c871331df2fc7eb447efca17a0df45658b6fb66684a74781,4129 lines | r;c;height_asl;cover_type;cov;dfm
+tests/messy/5/wind.csv,2374,59f0f35342dd15d270ec8153456ff171da597cf0bd18412d54d798a7ecec92bd,"74 lines | obs_time,ff,wd"
+tests/test_advice.py,711,58085ca028cb0e4cf90998726e70381bc72e88b2c57e06599b8f4d0cbc4c36e2," | test_waiting_costs_land_and_asking_changes_nothing, test_no_advice_without_fire_or_crews"
+tests/test_ai.py,3355,21e17297acfb79cd53bf8a7f6ca1e3af7b08f4e365ce4dfa29fab152e18f3912," | made_up_table, test_years_never_overlap_and_the_test_comes_last, test_training_finds_a_known_pattern_and_is_repeatable, test_a_table_with_other_features_is_refused, test_saved_score_belongs_to_the_saved_table, test_air_gets_cooler_and_damper_with_height, test_prediction_reacts_the_right_way"
+tests/test_ai_region.py,3367,7335f9ec8e82db9104788306d47190341caf78a91727a22f4e195fd5fcd0aaa3," | test_history_never_sees_this_year_or_later, test_recent_fires_leave_out_the_last_days_and_the_future, test_calibration_recovers_a_known_chance, test_development_never_opens_the_test_years, test_a_table_with_other_features_is_refused, test_only_the_ooty_map_uses_it, test_saved_score_belongs_to_the_saved_table"
+tests/test_config.py,202,f838dd30c597e36ffd7354a18825ca90f266370e1988b40588b7b81c9a90f3d0, | test_config_has_every_fuel_class
+tests/test_demo.py,573,fd6e45ab1e9b29c7d503b17dbfee89774779993b7f0dec88bebbc0fdd4ba13be, | test_the_saved_demo_fire_plays_the_same_again
+tests/test_engine.py,7248,2d2e96e5ca23af2ea243e4e38349249eadb9b1ad1782a0fc913c060a9d6e653e," | run, offsets, test_west_wind_pushes_fire_east, test_south_wind_pushes_fire_north, test_fire_climbs_faster_than_it_descends, test_wetter_fuel_is_slower_and_smaller, test_cell_cut_before_ignition_never_burns, test_closed_line_holds_the_fire, test_same_inputs_give_identical_output, test_longer_run_does_not_change_the_first_six_hours, test_cut_changes_nothing_before_it, test_water_and_non_burnable_cells_never_burn, test_spread_matches_hand_worked_time, test_spread_chance_matches_formula, test_speed_gate_3500_fires_under_2_seconds, test_forecast_with_true_wind_and_seed_continues_the_real_fire, test_forecast_keeps_the_past_and_ignores_later_times, test_forecast_treats_overdue_neighbours_as_failed, test_forecast_respects_cuts_but_not_on_burned_cells, test_earliest_bounds_the_real_fire_while_the_wind_holds"
+tests/test_experiment.py,3243,195d469ea229f922e9b3155661533d2bd75d4b692bba295368b81a58d973129a," | row, test_run_seed_metrics_are_consistent, test_summary_by_hand, test_fires_that_die_early_are_left_out_for_every_policy, test_test_seeds_are_locked, test_parallel_run_saves_files_and_matches_serial, test_bootstrap_range, test_imported_map_runs, test_runs_without_git"
+tests/test_importer.py,26339,bd98193529ecbafd50ff934f6306ca1d996b6870e26b794f2c7166757ce75531," | settings, cells, one, said, test_utm_matches_pyproj, test_geotiff_reader_matches_tifffile, test_geotiff_with_tiles_lzw_and_predictor, test_labels_weather_and_credits_come_from_the_settings, height_files, test_every_plausible_shape_gives_the_same_heights, test_bigger_cells_and_a_smaller_area, test_single_values_and_points_in_json, test_esri_text_grid_by_position_and_by_coordinates, test_fire_start_numbered_on_a_bigger_map, test_one_map_out_of_a_stack, test_wind_written_in_every_cell_is_averaged_only_when_asked, test_decimal_commas_with_three_digits_are_not_thousands, test_a_crew_on_water_is_moved_to_land, test_messy_1_mixed_units_duplicates_and_gaps, test_messy_2_semicolons_decimal_commas_names_and_one_based_south_first, test_messy_3_wind_with_mixed_dates_units_order_and_repeats, test_messy_4_rasters_in_two_projections, test_messy_5_npz_with_percent_and_flags, break_it, test_broken_input_gives_a_message, test_random_damage_never_crashes, test_command_saves_map_and_report"
+tests/test_messy.py,1953,91da891c06b2cfbeb52fb6e6423fe8acc743f38854a93120bb5eccb410fc974f,"Five packages from tools/make_messy.py. Their settings were written before the answers were opened. | test_blind_package_matches_its_answer, test_the_ooty_map_is_what_its_settings_say"
+tests/test_planner.py,9047,7ad8c91dee0dc82895229167bee71cf290817c922114892878a26197c74600c0," | view, winds, test_lines_are_4_connected_and_clear_of_the_fire, test_full_ring_never_leaks, test_split_gives_every_cell_to_one_crew, test_late_lines_are_dropped, test_rollout_without_crews_is_exactly_the_engine_forecast, test_rollout_of_direct_attack_matches_the_real_world, test_forecast_never_shares_randomness_with_a_world, test_leak_future_wind_does_not_change_the_decision, test_decision_takes_under_2_seconds, test_replans_on_time_and_when_the_wind_changes, test_small_gain_does_not_switch, test_planner_run_replays_and_is_repeatable, test_explanation_is_complete_and_consistent, test_turned_wind, test_choices_in_plain_words, test_a_person_can_choose_another_option, test_crews_wait_near_likely_new_fires_once_contained, test_one_kind_of_tactic_only"
+tests/test_policies.py,1111,f1abd743d08fd8691041a27c981c12c8ded279eeac3998ad31962d163175797f," | view, test_none_gives_no_orders, test_nearest_sends_each_crew_to_its_own_edge_cell, test_nearest_leaves_busy_crews_and_their_cells_alone"
+tests/test_preview.py,349,9518694cca5e824919c2333877ccb0d63c1e4002ee3a387eeb53f11d2e30e783, | test_preview_writes_a_png
+tests/test_real_fires.py,1735,0cd5d0dfd30024d43ce13f7fea7007f33a3cd88288498459ed634f67f71e1ee2," | test_years_never_mix_and_seen_fires_stay_out_of_the_test, test_tuning_fires_load_and_begin_inside_their_map, test_scores_of_known_cases"
+tests/test_regional.py,753,0cf2084bf4b1cc985343edda2959474c7c53c0a4f7a19a192f3bf0f3b06375a7," | test_eastern_holdout_and_buffers, test_feature_contract, test_ranking_metrics"
+tests/test_server.py,7238,0ca3b84ceb332e0d59ff7f0f26c4b176c47fed52a6a5bc3806ce0844170d2529," | client, wait_for, test_both_sides_play_the_same_fire_and_left_is_plain_nearest, test_right_side_plays_exactly_like_the_tested_planner, test_state_never_shows_the_future, test_updates_are_numbered_and_play_moves_time, test_wind_change_while_playing_gives_a_new_plan_within_3_seconds, test_manual_mode_waits_then_approve_reject_edit, test_bad_input_is_refused, test_results_show_saved_runs_with_losses, test_page_uses_nothing_from_the_network, test_risk_layers_and_waiting_crews, test_imported_map_shows_its_warnings, test_ignition_score_is_served, test_browser_never_keeps_an_old_page, test_waiting_cost_is_served_once_per_moment, test_effort_and_real_fires_are_shown_good_or_bad, test_every_listed_map_loads_and_ooty_has_its_terrain"
+tests/test_snapshot.py,2709,481c7ca86bf709863f0a9462d1b7bb081c8b5ef340850ffd3539a9dfa3b26afc," | test_round_trip, bad, test_bad_data_is_rejected_with_a_clear_message, test_unburnable_ignition_rejected, test_bad_files_are_rejected, test_wind_is_held_between_readings"
+tests/test_synthetic.py,1138,ed32f8e4a5bfa404049b6ba48fb7ddc99e2990f31f71040e52edebf43df536c2," | test_same_seed_same_map_and_other_seed_differs, test_every_dev_map_is_valid_and_varied, test_crew_count_does_not_change_the_fire"
+tests/test_terrain.py,1304,1bc66c013ef1a12d17a363857dbe35304949747175115bcc00a3a9b3211555e6," | test_rejects_missing_pixels_and_partial_coverage, test_worldcover_and_dem_alignment"
+tests/test_units.py,2947,0f1b7412f55789079be50cb3630cfadf98ffcadbb4c6ab7716bec2d1664c7f0c," | work, test_travel_speed_on_flat_ground, test_steep_ground_is_slower_to_cross_and_to_cut, test_route_goes_around_water_and_fire, test_route_avoids_cells_about_to_burn, test_travel_then_cut_takes_the_right_time, test_part_hops_carry_over_between_steps, test_rest_after_eight_cells, test_never_starts_a_cut_it_cannot_finish, test_idle_crew_moves_out_of_danger"
+tests/test_world.py,6706,0dfc3afabb5b7b762743a8d108317fcaa329734a68f4541699efcc25af794bf2," | worlds, test_no_orders_gives_the_plain_fire, test_crews_never_enter_fire, test_no_cell_is_taken_twice_and_cut_cells_do_not_burn, test_two_crews_never_hold_the_same_target, test_rest_and_capacity_are_respected, test_replay_matches_exactly, test_replay_refuses_the_wrong_map, test_observation_hides_the_future_and_is_read_only, test_same_view_whatever_the_hidden_future_is, test_bad_orders_are_refused_not_fatal, test_contained_means_no_later_ignition, test_overrun_counts_a_crew_caught_mid_step_once, test_changed_wind_keeps_the_past_and_replays, test_waiting_crews_walk_there_and_the_run_replays"
+tools/check_advice.py,2312,b364a4e285bafe53980a1e7c0d4f75dbe2c6552ee5eb313783e5bf7df2524320,"Is the forecast cost of waiting right? python tools/check_advice.py 0-99 runs/dev_waiting | burned, one, main"
+tools/check_demo.py,2108,9f711843cc639d20eae4c4e3337c4120b4723491b54c49aaf4e294a4f3e7ba19,"Run the README demo against a running server, without a browser: python tools/check_demo.py [port] | get, state, post, play"
+tools/choice_report.py,1042,b8f1f4ec74373fa1c058057f64d5d7a42eb742eb2c4dd5c5b1dd8b4a128df2ba,What choosing between attack and fall back is worth: python tools/choice_report.py runs/x.csv [more.csv] | 
+tools/compare_models.py,3399,0c223766883db7d6819d2ba0d655a2874ad42121dfc80e03276f05f43e33ae2c,Score the regional model (training/) and our ignition model on the same fires of 2024 and 2025. | sub
+tools/get_nilgiris.py,35056,5259f1556a63ebc7a80c0f67db01960a1822129cf479f6dce615f31a0df2575f,"Download the open data for the Nilgiris map and its fire history. Needs the internet, run once. | note, patiently, fires, weather, region_grid, land, roads, fuel_classes, table, history, layers"
+tools/get_real_fires.py,6824,57d1f8fc54677b6524caede5ee28ce718b819539bb8886a9042486b447be7f06,"Build the maps of two real Portuguese fires, once, online: python tools/get_real_fires.py | fuel_of, ask, build"
+tools/get_real_set.py,4101,1cf240c6883537ead6541bb8b8a1ba32b1d4225f015f0e8847fdeda287c58cf9,"Build many real Portuguese fires for tuning and one final test, once, online: python tools/get_real_set.py L2.shp | outline, window, main"
+tools/make_messy.py,6565,a081b1715622cd9ae9c49e42a1b51188af4e9f52d58151f4fd1f01a77c53fdca,"Make five messy data packages with problems picked at random, for a blind test of the importer. | package"
+tools/ooty_harder.py,2978,523031168eed21f55533a8cc862fc743bb8d7e0a6e9809bdf31759a533bd8df8,"Is Fireline useful on the Ooty map when fires are harder? Four fixed cases, all reported. | peak, one"
+tools/record_demo.py,9331,c5580bf71942ba1d4c1db6346a4f05024216d81576db6eed9970ded9b1a60c86,"Play the README demo in a real browser and film it: docs/demo.mp4 and docs/demo.png. | wait_for, film, main"
+tools/replay_real_fires.py,2780,4986e6f5d01de7d5e092d06cd48c836f08e495e44f0e7482a881a0d093837169,"Play two real fires with the present settings and compare with the mapped burned area: python tools/replay_real_fires.py | overlap, circle, replay"
+tools/score_real_fires.py,3796,72c405b6029de9d23ebe7f8e9c233b65acdbb1fe77e1892807a975de40d82206,"Score the fire engine on many real fires: python tools/score_real_fires.py runs/real_tune.json | judge, one, main"
+training/README.md,1211,21fef8805176bd1654e8868da1eac11d7ddc3f706ba29d7c1cf93edec7ae7550,Regional training experiment
+training/next-run/regional_logistic.joblib,1181,84df26f1f7e8ddeaa819c9ead27465629e1b5a34c7d7a37a195581046c5dc441,File signature 785e8d555d685c4514ceef66
+training/next-run/results.json,1536,ff35c87c890b0e145d0feb23eecc202ecbe666e1346f193bd819252dfa1b6646,"source, source_commit, split, training_pixels, validation_pixels, test_pixels, test_detected_pixels, validation_selection, chosen_alpha, test, previous_tree_test, previous_logistic_test, limitations"
+training/regional.json,7320,bb95535a035a5d4ca289878168104c055a0f3d03cd2fb332b9a581e0b26a936f,"source, source_commit, target, bands, features, excluded, valid_pixels, dropped_pixels, buffer_pixels, split, groups, selection, chosen, caveats, test"
+web/app.js,32996,87b0f16419f7d985ee5acfef7e6fa74415bc3589c8fa1fa0e72e9579ba829923,"""use strict"";
+const $ = id => document.getElementById(id);
+const FUEL = [""#38667c"", ""#53674d"", ""#415b48"", ""#304b3c"", ""#4"
+web/forest.js,5564,9c61f40e57e9c7c2c593f36c2887dfb94b6dc0fe0d6c9ce7adbf9a869da80dae,"""use strict"";
+// Visual samples only. No generated tree or ember is fed back to the simulation.
+function randomStream(se"
+web/index.html,7219,899e97f2843ea99c890ef6dd718748ce051492da6706900b90bf6a92aecfb1e6,"<!doctype html>
+<html lang=""en"">
+<head>
+<meta charset=""utf-8"">
+<meta name=""viewport"" content=""width=device-width, initia"
+web/relief.js,8638,481e914182988464737c4a0a22ab7f3c8e05a69284b9f16ba144e8c43cf3ce61,"""use strict"";
+const TALL = 1;
+const camera = { turn: 0, tilt: .58 };
+const reliefs = {};
+const SHADERS = [`
+  attribute"
+web/style.css,11068,4a83cd0b2321d14f29f04a9e0805954acd1b1aff4d4a4fb6d486c5e2b1b52937,:root{--sheet:#f4f4ee;--panel:#fffefa;--ink:#182e29;--quiet:#586c65;--rule:#d7dcd3;--pine:#10483d;--fire:#f97940;--line:

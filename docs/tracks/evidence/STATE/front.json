@@ -1,0 +1,28 @@
+{
+ "seeds": [
+  2000,
+  2039
+ ],
+ "simulated": true,
+ "30_minutes": {
+  "distance_skill": 0.0175,
+  "carry_skill": 0.07,
+  "carry_expected_over_true": 0.64,
+  "gain_mean_low_high": [
+   0.0525,
+   0.0435,
+   0.0617
+  ]
+ },
+ "60_minutes": {
+  "distance_skill": 0.0339,
+  "carry_skill": 0.1221,
+  "carry_expected_over_true": 0.643,
+  "gain_mean_low_high": [
+   0.0882,
+   0.0726,
+   0.1042
+  ]
+ },
+ "passes": true
+}

@@ -1,0 +1,63 @@
+{
+  "independent_baseline": {
+    "events": 48,
+    "missed_observed_total": 4630,
+    "median_area_ratio": 0.4644097222222222,
+    "mean_iou": 0.1876697005453217,
+    "median_runtime_ms": 172.76,
+    "p95_runtime_ms": 181.67260000000002
+  },
+  "engine_earliest": {
+    "events": 48,
+    "missed_observed_total": 4630,
+    "median_area_ratio": 0.4644097222222222,
+    "mean_iou": 0.1876697005453217,
+    "median_runtime_ms": 3.4059999999999997,
+    "p95_runtime_ms": 3.7111
+  },
+  "flat_elevation": {
+    "events": 48,
+    "missed_observed_total": 4730,
+    "median_area_ratio": 0.46726190476190477,
+    "mean_iou": 0.16482400854273063,
+    "median_runtime_ms": 172.433,
+    "p95_runtime_ms": 179.15985
+  },
+  "neutral_wind": {
+    "events": 48,
+    "missed_observed_total": 5158,
+    "median_area_ratio": 0.3335231586940015,
+    "mean_iou": 0.11275810911368339,
+    "median_runtime_ms": 172.4015,
+    "p95_runtime_ms": 180.36794999999998
+  },
+  "first_wind_held": {
+    "events": 48,
+    "missed_observed_total": 4676,
+    "median_area_ratio": 0.4910522548317824,
+    "mean_iou": 0.18514183722781338,
+    "median_runtime_ms": 172.692,
+    "p95_runtime_ms": 180.43904999999998
+  },
+  "uniform_mean_moisture": {
+    "events": 48,
+    "missed_observed_total": 4631,
+    "median_area_ratio": 0.4549089566929134,
+    "mean_iou": 0.18651883770112263,
+    "median_runtime_ms": 173.292,
+    "p95_runtime_ms": 179.73225
+  },
+  "one_minute_wind_sampling": {
+    "events": 48,
+    "missed_observed_total": 4629,
+    "median_area_ratio": 0.4644097222222222,
+    "mean_iou": 0.18769680711472733,
+    "median_runtime_ms": 173.15800000000002,
+    "p95_runtime_ms": 179.1334
+  },
+  "decomposition": {
+    "observed_nonburnable": 49,
+    "topology_disconnected": 319,
+    "timed_unreachable": 4311
+  }
+}

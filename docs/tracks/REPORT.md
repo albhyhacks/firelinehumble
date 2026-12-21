@@ -171,6 +171,41 @@ showed 15 to 25% near the front (seen before scoring).
 
 V0-lite has the best figures here. It is not promoted: this is exposed data and it failed its gate on independent fires.
 
+## State estimator v4 (22 Dec, after the CAL01 diagnostic): experimental
+
+**Simulated fires only.** Nothing below is real-world accuracy, CAL01 was not scored again, and the organiser default and
+frozen v3 predictions are unchanged. Criteria were declared first (`PROTOCOL_STATE.md`).
+
+**Method** (`tools/fire_state.py`). In 16 directions from the ignition, the front's distance over time is a hidden Markov
+chain; the depth of the burning band is unknown; each sensor's hot-reading rates are estimated from the packets that had
+arrived. A first design, one chain per cell, failed on development fires (it marked nearly everything burned).
+
+**40 test fires, seeds 1000-1039, frozen code** (`evidence/STATE/test.json`; chance 0.5 or more):
+
+| | Burning IoU / precision / recall | Affected IoU / precision / recall | Affected area error | 60 min skill, distance model |
+|---|---|---|---|---|
+| v3 (current) | 0.155 / 0.468 / 0.188 | 0.459 / 0.975 / 0.466 | 0.520 | 0.035 |
+| v4 | 0.262 / 0.437 / 0.401 | 0.738 / 0.872 / 0.832 | 0.123 | 0.033 |
+
+All four declared criteria passed: burning IoU gain 0.108 (95% 0.083 to 0.132), affected IoU gain 0.279 (0.224 to 0.336),
+smaller area error, and 60-minute skill not lower by more than the 0.01 margin (-0.002, -0.006 to 0.002). The gain holds
+with spot fires, clustered false alarms and weak sensors. With good sensors the 60-minute skill is slightly lower
+(-0.007), and at 30 minutes it is slightly lower overall (-0.003).
+
+**Front velocity** (`fire_state.carry`, 40 new fires, seeds 2000-2039, `evidence/STATE/front.json`): Brier skill 0.070
+against 0.018 for the distance model at 30 minutes, and 0.122 against 0.034 at 60. Both gains have 95% ranges above 0. It
+still expects only 64% of the true new area.
+
+**Real inputs, no truth** (`evidence/STATE/sensors.json`, CAL01 packets, not gated): the state built without one sensor
+foretells its hot readings better with v4 for all four sensors (burning AUC 0.65 to 0.70, v3 0.58 to 0.63).
+
+**Weaknesses.** One front from the ignition is assumed: spot fires are missed and barriers do not stop the estimate.
+The simulator's fronts are smooth, which favours this method and front velocity. The designer had seen CAL01 scores.
+v4 expects more area than v3 but is less precise. It is not wired into the app.
+
+**Demo, offline:** `PYTHONPATH=. python tools/state_demo.py`, then open `datasets/processed/state/demo.html`. It also writes
+unscored experimental forecasts for the 15 organiser checkpoints (at most 0.15 s each).
+
 ## Tests
 
 | Check (sprint code) | Result |
@@ -195,7 +230,7 @@ and `requirements.txt` installed once.
 
 ## Waiting for you
 
-1. Decide whether to build the state estimate recommended above.
+1. v4 state and front velocity passed on simulations only. To qualify them: fires with real truth never scored.
 2. From the organisers: task statement and output format; may `historical_transitions.csv` be fitted on; how long a cell
    burns; what the crew resources mean.
 3. Send `requests/data_request.md` (add your name and contact).

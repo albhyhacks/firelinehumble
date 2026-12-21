@@ -1,0 +1,9 @@
+Baseline capture environment, 20 December 2026
+Workspace CPU allocation: 8 logical CPUs (`nproc`)
+Memory observed: 14 GiB total, about 6.9 GiB available (`free -h`)
+GPU: `nvidia-smi` unavailable. No GPU used.
+Python used: 3.12.16 from `/home/visshal/firelinehumble/.venv/bin/python`
+Python system default: 3.14.4
+Dependency pins: `requirements.txt`; no package lockfile beyond exact versions there.
+Test collection: 184 tests. `demo_test.log` records the independently rerun fixture failure.
+Prior audit's web-client test and historical replay logs were temporary and not promoted as this sprint's new evidence.

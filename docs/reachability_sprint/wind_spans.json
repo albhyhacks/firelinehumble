@@ -1,0 +1,342 @@
+[
+  {
+    "part": "Planner.decide",
+    "ms": 7483.37
+  },
+  {
+    "part": "Session.think",
+    "ms": 7671.7
+  },
+  {
+    "part": "server.risk",
+    "ms": 13.72
+  },
+  {
+    "part": "Session.side",
+    "ms": 14.09
+  },
+  {
+    "part": "server.risk",
+    "ms": 13.77
+  },
+  {
+    "part": "Session.side",
+    "ms": 14.1
+  },
+  {
+    "part": "Session.state",
+    "ms": 28.43
+  },
+  {
+    "part": "Hub._publish",
+    "ms": 36.56
+  },
+  {
+    "part": "Hub.change",
+    "ms": 8764.2
+  },
+  {
+    "part": "Planner.decide",
+    "ms": 1381.88
+  },
+  {
+    "part": "Session.think",
+    "ms": 1533.15
+  },
+  {
+    "part": "server.risk",
+    "ms": 23.67
+  },
+  {
+    "part": "Session.side",
+    "ms": 24.14
+  },
+  {
+    "part": "server.risk",
+    "ms": 23.92
+  },
+  {
+    "part": "Session.side",
+    "ms": 24.62
+  },
+  {
+    "part": "Session.state",
+    "ms": 49.13
+  },
+  {
+    "part": "Hub._publish",
+    "ms": 56.42
+  },
+  {
+    "part": "Hub.change",
+    "ms": 1617.29
+  },
+  {
+    "part": "server.risk",
+    "ms": 25.38
+  },
+  {
+    "part": "Session.side",
+    "ms": 26.18
+  },
+  {
+    "part": "server.risk",
+    "ms": 23.42
+  },
+  {
+    "part": "Session.side",
+    "ms": 24.12
+  },
+  {
+    "part": "Session.state",
+    "ms": 50.7
+  },
+  {
+    "part": "Hub._publish",
+    "ms": 58.32
+  },
+  {
+    "part": "Hub.change",
+    "ms": 62.72
+  },
+  {
+    "part": "Session.think",
+    "ms": 0.07
+  },
+  {
+    "part": "server.risk",
+    "ms": 23.23
+  },
+  {
+    "part": "Session.side",
+    "ms": 24.05
+  },
+  {
+    "part": "server.risk",
+    "ms": 22.83
+  },
+  {
+    "part": "Session.side",
+    "ms": 23.52
+  },
+  {
+    "part": "Session.state",
+    "ms": 47.96
+  },
+  {
+    "part": "Hub._publish",
+    "ms": 55.36
+  },
+  {
+    "part": "Hub.change",
+    "ms": 122.47
+  },
+  {
+    "part": "Session.think",
+    "ms": 0.07
+  },
+  {
+    "part": "server.risk",
+    "ms": 23.14
+  },
+  {
+    "part": "Session.side",
+    "ms": 23.77
+  },
+  {
+    "part": "server.risk",
+    "ms": 21.8
+  },
+  {
+    "part": "Session.side",
+    "ms": 22.41
+  },
+  {
+    "part": "Session.state",
+    "ms": 46.54
+  },
+  {
+    "part": "Hub._publish",
+    "ms": 53.32
+  },
+  {
+    "part": "Hub.change",
+    "ms": 93.04
+  },
+  {
+    "part": "Planner.decide",
+    "ms": 2000.39
+  },
+  {
+    "part": "Session.think",
+    "ms": 2097.47
+  },
+  {
+    "part": "server.risk",
+    "ms": 15.45
+  },
+  {
+    "part": "Session.side",
+    "ms": 15.78
+  },
+  {
+    "part": "server.risk",
+    "ms": 15.3
+  },
+  {
+    "part": "Session.side",
+    "ms": 15.64
+  },
+  {
+    "part": "Session.state",
+    "ms": 31.63
+  },
+  {
+    "part": "Hub._publish",
+    "ms": 38.32
+  },
+  {
+    "part": "Hub.change",
+    "ms": 2168.46
+  },
+  {
+    "part": "Planner.decide",
+    "ms": 1117.04
+  },
+  {
+    "part": "Session.think",
+    "ms": 1325.06
+  },
+  {
+    "part": "server.risk",
+    "ms": 15.8
+  },
+  {
+    "part": "Session.side",
+    "ms": 16.17
+  },
+  {
+    "part": "server.risk",
+    "ms": 15.47
+  },
+  {
+    "part": "Session.side",
+    "ms": 15.82
+  },
+  {
+    "part": "Session.state",
+    "ms": 32.16
+  },
+  {
+    "part": "Hub._publish",
+    "ms": 40.74
+  },
+  {
+    "part": "Hub.change",
+    "ms": 1394.99
+  },
+  {
+    "part": "Planner.decide",
+    "ms": 1354.33
+  },
+  {
+    "part": "Session.think",
+    "ms": 1505.3
+  },
+  {
+    "part": "Session.wind",
+    "ms": 1519.9
+  },
+  {
+    "part": "server.risk",
+    "ms": 15.58
+  },
+  {
+    "part": "Session.side",
+    "ms": 15.97
+  },
+  {
+    "part": "server.risk",
+    "ms": 14.63
+  },
+  {
+    "part": "Session.side",
+    "ms": 14.95
+  },
+  {
+    "part": "Session.state",
+    "ms": 31.16
+  },
+  {
+    "part": "Hub._publish",
+    "ms": 35.45
+  },
+  {
+    "part": "Hub.change",
+    "ms": 2954.76
+  },
+  {
+    "part": "Session.think",
+    "ms": 0.03
+  },
+  {
+    "part": "server.risk",
+    "ms": 22.81
+  },
+  {
+    "part": "Session.side",
+    "ms": 23.44
+  },
+  {
+    "part": "server.risk",
+    "ms": 20.35
+  },
+  {
+    "part": "Session.side",
+    "ms": 20.82
+  },
+  {
+    "part": "Session.state",
+    "ms": 44.37
+  },
+  {
+    "part": "Hub._publish",
+    "ms": 52.48
+  },
+  {
+    "part": "Hub.change",
+    "ms": 1616.49
+  },
+  {
+    "part": "Session.think",
+    "ms": 0.03
+  },
+  {
+    "part": "server.risk",
+    "ms": 22.81
+  },
+  {
+    "part": "Session.side",
+    "ms": 23.21
+  },
+  {
+    "part": "server.risk",
+    "ms": 20.83
+  },
+  {
+    "part": "Session.side",
+    "ms": 21.15
+  },
+  {
+    "part": "Session.state",
+    "ms": 44.64
+  },
+  {
+    "part": "Hub._publish",
+    "ms": 51.08
+  },
+  {
+    "part": "Hub.change",
+    "ms": 72.23
+  }
+]
