@@ -16,6 +16,7 @@ from pathlib import Path
 KINDS = ("weather", "perimeter")
 QUALITY = ("measured", "analysed", "forecast", "estimated")
 WEATHER = {"wind_speed_ms": (0, 60), "wind_from_deg": (0, 360), "temp_c": (-40, 60), "humidity_pct": (0, 100)}
+EXTRA = {"gust_ms": (0, 100), "days_since_rain": (0, 400), "rain_30d_mm": (0, 5000)}  # checked when given
 
 
 class IngestError(ValueError):
@@ -51,7 +52,7 @@ class Record:
         if not (math.isfinite(self.resolution_m) and self.resolution_m > 0):
             raise IngestError("resolution must be above 0 m")
         if self.kind == "weather":
-            for name, (low, high) in WEATHER.items():
+            for name, (low, high) in {**WEATHER, **{n: r for n, r in EXTRA.items() if n in self.values}}.items():
                 x = self.values.get(name)
                 if not isinstance(x, (int, float)) or not low <= x <= high:
                     raise IngestError(f"{name} must be {low} to {high}, got {x!r}")
