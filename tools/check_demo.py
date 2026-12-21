@@ -90,3 +90,8 @@ mine["records"][1]["values"].update(gust_ms=8.0, rain_30d_mm=0.0)
 assert ask(mine)["tier"] == "V0"
 assert state()["seed"] == kept
 print("research: imported map with typed weather forecasts; the demo session is unchanged")
+assert any(s["id"] == "sim:1000" for s in json.loads(get("/api/research/state-sources")))
+get("/state.html"), get("/state.js")
+compared = json.loads(get("/api/research/state?source=sim:1000&step=42"))
+assert compared["experimental"] and len(compared["panels"]) == 3 and state()["seed"] == kept
+print("experimental fire-state comparison loads; the demo session is unchanged")

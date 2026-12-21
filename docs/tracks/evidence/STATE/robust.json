@@ -1,0 +1,69 @@
+{
+ "simulated": true,
+ "fires_per_case": 12,
+ "cases": {
+  "typical": {
+   "v3_burning_iou": 0.211,
+   "v3_affected_iou": 0.589,
+   "v4_burning_iou": 0.332,
+   "v4_affected_iou": 0.798,
+   "distance60_skill": 0.037,
+   "front60_skill": 0.191,
+   "v4_affected_precision": 0.892
+  },
+  "irregular fuel": {
+   "v3_burning_iou": 0.123,
+   "v3_affected_iou": 0.436,
+   "v4_burning_iou": 0.131,
+   "v4_affected_iou": 0.63,
+   "distance60_skill": 0.022,
+   "front60_skill": 0.05,
+   "v4_affected_precision": 0.839
+  },
+  "barrier": {
+   "v3_burning_iou": 0.136,
+   "v3_affected_iou": 0.436,
+   "v4_burning_iou": 0.274,
+   "v4_affected_iou": 0.753,
+   "distance60_skill": 0.038,
+   "front60_skill": 0.148,
+   "v4_affected_precision": 0.85
+  },
+  "spot fire": {
+   "v3_burning_iou": 0.179,
+   "v3_affected_iou": 0.568,
+   "v4_burning_iou": 0.31,
+   "v4_affected_iou": 0.779,
+   "distance60_skill": 0.035,
+   "front60_skill": 0.163,
+   "v4_affected_precision": 0.895
+  },
+  "wind reversal": {
+   "v3_burning_iou": 0.219,
+   "v3_affected_iou": 0.591,
+   "v4_burning_iou": 0.323,
+   "v4_affected_iou": 0.788,
+   "distance60_skill": 0.038,
+   "front60_skill": 0.153,
+   "v4_affected_precision": 0.899
+  },
+  "one sensor only": {
+   "v3_burning_iou": 0.016,
+   "v3_affected_iou": 0.115,
+   "v4_burning_iou": 0.096,
+   "v4_affected_iou": 0.5,
+   "distance60_skill": 0.025,
+   "front60_skill": 0.075,
+   "v4_affected_precision": 0.91
+  },
+  "silent 12 steps": {
+   "v3_burning_iou": 0.147,
+   "v3_affected_iou": 0.448,
+   "v4_burning_iou": 0.274,
+   "v4_affected_iou": 0.76,
+   "distance60_skill": 0.035,
+   "front60_skill": 0.156,
+   "v4_affected_precision": 0.907
+  }
+ }
+}

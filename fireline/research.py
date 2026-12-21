@@ -166,6 +166,62 @@ def ignition():
         return {"chance": chance.reshape(64, 64), "valid_date": str(z["valid_date"]), "weather_date": str(z["weather_date"])}
 
 
+# ---------- experimental comparison of fire-state estimates (docs/tracks/PROTOCOL_STATE.md); read-only, beside everything else
+
+STATE_STEPS = (18, 30, 42, 54, 66)
+
+
+def state_sources():
+    """Simulated fires (truth known, offline) and, when the organisers' package is here, its scenarios (no truth)."""
+    from tools import ps1
+    out = [{"id": f"sim:{seed}", "name": f"Simulated fire {seed}"} for seed in range(1000, 1006)]
+    if ps1.PACKAGE.exists():
+        out += [{"id": f"organiser:{n}", "name": f"Organiser inputs: {n}"} for n in ("CAL01", "BLIND01", "BLIND02")]
+    return out
+
+
+@lru_cache(maxsize=1)
+def _package():
+    import zipfile
+
+    import pandas as pd
+
+    from tools import ps1
+    with zipfile.ZipFile(ps1.PACKAGE) as z:
+        catalog = pd.read_csv(z.open("scenario_catalog.csv")).set_index("scenario_id")
+        return ps1.terrain(z), ps1.thermal(z), catalog
+
+
+@lru_cache(maxsize=64)
+def state_compare(source, step):
+    """Current (v3) and experimental (v4) estimates from the same packets, each with its 60-minute forecast."""
+    if source not in {s["id"] for s in state_sources()} or step not in STATE_STEPS:
+        raise ResearchError(f"no such source or step: {source}, {step}")
+    from tools import fire_state, ps1
+    from tools import synthetic_fires
+    kind, name = source.split(":")
+    if kind == "sim":
+        fire = synthetic_fires.make(int(name))
+        readings, scenario, ignition, burnable = fire["readings"], "S", fire["ignition"], fire["burnable"]
+    else:
+        land, readings, catalog = _package()
+        scenario, ignition, burnable = name, int(catalog.loc[name, "initial_ignition_cell"][1:]), land["burnable"]
+    burning, affected = ps1.front(readings, scenario, step, ignition, burnable)[:2]
+    made = fire_state.estimate(readings, scenario, step, ignition, burnable)
+    north_up = lambda grid: np.flipud(np.round(np.asarray(grid, float), 3)).ravel().tolist()
+    panel = lambda title, b, a, new: {"title": title, "burning": north_up(b), "affected": north_up(a),
+                                      "new60": None if new is None else north_up(new),
+                                      "burning_cells": int((np.asarray(b) >= 0.5).sum()), "affected_cells": int((np.asarray(a) >= 0.5).sum())}
+    panels = [panel("Current estimate (v3) + distance model", burning, affected,
+                    ps1.by_distance(ps1.distance_model(), burning, affected, {"burnable": burnable})[1]),
+              panel("Experimental (v4) + front velocity", made["burning"], made["affected"], fire_state.carry(made)[1])]
+    if kind == "sim":
+        true_burning, true_affected, _, new60 = synthetic_fires.truth(fire, step)
+        panels.insert(0, panel("Simulated truth", true_burning, true_affected, new60))
+    return {"experimental": True, "simulated": kind == "sim", "source": source, "step": step, "minutes": step * 10,
+            "burnable": north_up(burnable), "panels": panels}
+
+
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     a.add_argument("map", nargs="?")

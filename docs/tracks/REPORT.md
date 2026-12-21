@@ -201,10 +201,42 @@ foretells its hot readings better with v4 for all four sensors (burning AUC 0.65
 
 **Weaknesses.** One front from the ignition is assumed: spot fires are missed and barriers do not stop the estimate.
 The simulator's fronts are smooth, which favours this method and front velocity. The designer had seen CAL01 scores.
-v4 expects more area than v3 but is less precise. It is not wired into the app.
+v4 expects more area than v3 but is less precise. It rounds off irregular edges.
 
 **Demo, offline:** `PYTHONPATH=. python tools/state_demo.py`, then open `datasets/processed/state/demo.html`. It also writes
 unscored experimental forecasts for the 15 organiser checkpoints (at most 0.15 s each).
+
+### Robustness, after freezing (`evidence/STATE/robust.json`, 12 simulated fires a case, nothing changed afterwards)
+
+| Case | Burning IoU v3 / v4 | Affected IoU v3 / v4 | 60 min skill: distance / front velocity |
+|---|---|---|---|
+| Typical | 0.211 / 0.332 | 0.589 / 0.798 | 0.037 / 0.191 |
+| Irregular fuel and front | 0.123 / 0.131 | 0.436 / 0.630 | 0.022 / 0.050 |
+| Barrier with a gap | 0.136 / 0.274 | 0.436 / 0.753 | 0.038 / 0.148 |
+| Spot fire | 0.179 / 0.310 | 0.568 / 0.779 | 0.035 / 0.163 |
+| Sudden wind reversal | 0.219 / 0.323 | 0.591 / 0.788 | 0.038 / 0.153 |
+| One sensor only | 0.016 / 0.096 | 0.115 / 0.500 | 0.025 / 0.075 |
+| All sensors silent 2 h | 0.147 / 0.274 | 0.448 / 0.760 | 0.035 / 0.156 |
+
+With irregular fronts v4 is barely better at burning cells and front velocity loses most of its lead. With one sensor the
+state is poor under both. A spot fire is small beside the main fire, so pooled figures hide that v4 cannot find it.
+
+### Comparison mode and saved predictions
+
+`http://127.0.0.1:8000/state.html` (linked from research mode, not from the demo) shows v3 and v4 side by side, on six
+simulated fires with their truth, and on the organisers' scenarios, without truth, when the package is present.
+
+`tools/verify_predictions.py` checked five organiser-format files (four v3 candidates and v4): 61,440 rows each, all 15
+checkpoints, every cell id in order, chances within 0-1, none on unburnable cells, 30 minutes never above 60, recorded
+hashes matched (`evidence/STATE/predictions_check.json`). They are kept in `dist/fireline-predictions-ed4ded8.tar.gz`, outside git.
+No organiser output format is known: the columns follow `calibration_truth.csv`. v4's file is experimental and unscored.
+
+## Start it
+
+    pip install -r requirements.txt          # Python 3.12, once
+    python -m fireline.server                # demo http://127.0.0.1:8000, research mode /research.html, comparison /state.html
+
+Offline. For the comparison on organiser inputs, put their zip in the folder first.
 
 ## Tests
 

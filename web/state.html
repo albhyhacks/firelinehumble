@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIRELINE · Fire-state comparison (experimental)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+  #compare{padding:16px var(--pad)}
+  .warn{border:2px solid #b33;border-radius:8px;padding:10px 14px}
+  #panels{display:flex;flex-wrap:wrap;gap:20px}
+  #panels figure{margin:0;width:min(30%,420px);min-width:260px}
+  #panels canvas{width:100%;image-rendering:pixelated;border:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<header><h1>FIRELINE</h1><span class="mission">FIRE-STATE COMPARISON</span>
+  <nav aria-label="Pages"><a href="/">Back to the demo</a><a href="research.html">Research mode</a></nav><span class="badge">Experimental</span></header>
+<main id="compare">
+  <p class="warn"><b>Experimental. Not for firefighting, evacuation or any life-safety use.</b> The new estimate (v4) and the
+  front-velocity forecast have been judged on <b>simulated fires only</b>. Organiser inputs show no truth and no score.
+  This page does not change the demo, its engine or its planner.</p>
+  <p class="row"><label>Fire <select id="source"></select></label>
+    <label>Time <select id="step"><option value="18">3 h</option><option value="30">5 h</option><option value="42" selected>7 h</option><option value="54">9 h</option><option value="66">11 h</option></select></label>
+    <span id="status" role="status"></span></p>
+  <div id="panels"></div>
+  <p class="note">North up. Red: burning. Orange: affected. Blue: chance of newly burning in the next 60 minutes (for the
+  simulated truth, what did). Grey: cannot burn. Paler means less likely.</p>
+</main>
+<script src="state.js"></script>
+</body>
+</html>

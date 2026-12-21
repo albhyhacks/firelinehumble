@@ -93,7 +93,7 @@ to the simulator (restart the server). Nothing is learned from the package and `
 and the 30-minute figures rest on an assumption: see `docs/tracks/REPORT.md`.
 
 **Experimental** fire-state estimate and front velocity, judged on simulated fires only: `PYTHONPATH=. .venv/bin/python
-tools/state_demo.py`, then open `datasets/processed/state/demo.html`.
+tools/state_demo.py`, then open `datasets/processed/state/demo.html`. In the running app: `/state.html`.
 
 ## Check it yourself
 

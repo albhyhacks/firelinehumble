@@ -332,6 +332,7 @@ Newest last.
   frozen, unscored. Sealed fires not scored.
 - 2026-12-22: CAL01 diagnostic approved and run once. Bottleneck: fire-state estimate. Nothing selected from it.
 - 2026-12-22: State v4 and front velocity passed declared criteria on simulated fires; experimental, not integrated.
+- 2026-12-22: v4 frozen; robustness cases run once; added as the experimental page /state.html; predictions verified.
 
 ## Reproduce (from the repository root, Python with `requirements.txt`)
 

@@ -96,3 +96,16 @@ def test_distance_inputs_at_serving_are_the_ones_it_was_trained_on():
     cells, far, near = P.candidates(fire, known, 1.0)
     x = P.features(fire, 1.0, cells, far, near, known, P.weather(fire, known["t"]))
     np.testing.assert_allclose(x[:, F.DISC], np.c_[np.log(far[cells]), np.zeros(cells.sum())], rtol=1e-6)
+
+
+def test_state_comparison_is_labelled_experimental_and_leaves_the_demo_alone():
+    with TestClient(server.app) as client:
+        before = client.get("/api/state").json()["seed"]
+        assert any(s["id"] == "sim:1000" for s in client.get("/api/research/state-sources").json())
+        out = client.get("/api/research/state?source=sim:1000&step=30").json()
+        assert out["experimental"] and out["simulated"] and [p["title"][:9] for p in out["panels"]] == ["Simulated", "Current e", "Experimen"]
+        assert all(len(p[key]) == 4096 and 0 <= min(p[key]) and max(p[key]) <= 1 for p in out["panels"] for key in ("burning", "affected", "new60"))
+        assert client.get("/api/research/state?source=sim:7&step=30").status_code == 400
+        assert client.get("/api/research/state?source=sim:1000&step=31").status_code == 400
+        assert client.get("/api/state").json()["seed"] == before
+    assert "state.html" not in (research.ROOT / "web" / "index.html").read_text()

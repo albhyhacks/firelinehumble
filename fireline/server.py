@@ -434,6 +434,16 @@ def research_outcome(map: str, step: int = 0, horizon_h: int = 3):
     return _research(research.outcome, map, step, horizon_h)
 
 
+@app.get("/api/research/state-sources")
+def research_state_sources():
+    return research.state_sources()
+
+
+@app.get("/api/research/state")
+def research_state(source: str, step: int = 42):
+    return _research(research.state_compare, source, step)
+
+
 @app.websocket("/ws")
 async def updates(page: WebSocket):
     await page.accept()

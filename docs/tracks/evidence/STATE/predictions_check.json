@@ -1,0 +1,47 @@
+{
+ "v3 none": {
+  "sha256": "e97885da1edda4f7699be91bcdbbe6c9eca778c642f5635e7d2ba6eb1e60bc97",
+  "rows": 61440,
+  "checkpoints": 15,
+  "burning_above_affected": 0,
+  "30_min_above_60_min": 0,
+  "affected_plus_new_above_1": 0,
+  "chance_on_unburnable": 0
+ },
+ "v3 distance": {
+  "sha256": "342e048542d91bee205f7f4158b7b3d2be733e700f16eb8b85ddf46b72560baf",
+  "rows": 61440,
+  "checkpoints": 15,
+  "burning_above_affected": 0,
+  "30_min_above_60_min": 0,
+  "affected_plus_new_above_1": 0,
+  "chance_on_unburnable": 0
+ },
+ "v3 engine": {
+  "sha256": "099712ea6ceff7492d3eca2eb69cb70e541c40a0b6b0ff21fe6becbc464f44e2",
+  "rows": 61440,
+  "checkpoints": 15,
+  "burning_above_affected": 0,
+  "30_min_above_60_min": 0,
+  "affected_plus_new_above_1": 0,
+  "chance_on_unburnable": 0
+ },
+ "v3 trees_lite": {
+  "sha256": "4962563ee64bfff6a37d9639bf52e9bd7f916816d86f709eed8bd10a72a73397",
+  "rows": 61440,
+  "checkpoints": 15,
+  "burning_above_affected": 0,
+  "30_min_above_60_min": 0,
+  "affected_plus_new_above_1": 0,
+  "chance_on_unburnable": 0
+ },
+ "v4 front velocity (experimental)": {
+  "sha256": "bdfdd3e12c727e59f8868e5548332d6b67fa0c1a0cb352f24339a92a5d848283",
+  "rows": 61440,
+  "checkpoints": 15,
+  "burning_above_affected": 0,
+  "30_min_above_60_min": 0,
+  "affected_plus_new_above_1": 0,
+  "chance_on_unburnable": 0
+ }
+}
