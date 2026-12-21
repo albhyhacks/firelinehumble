@@ -13,32 +13,74 @@ Results go in the status board and the log.
 
 The owner asked for a full audit, open research data, benchmarked alternatives and qualification, still research only.
 This supersedes the earlier "no ML before a qualified physical baseline" for **benchmarking**; adoption in the product stays gated.
-Issues: `ISSUES.md`. Rules of the new benchmark: `PROTOCOL.md`. Sealed fires: `holdout.json`.
+Issues: `ISSUES.md`. Current rules: `PROTOCOL_P3.md` (`PROTOCOL.md` is P2, history). Sealed fires: `holdout.json`, **not scored**.
 
 | ID | Module | Depends | Done when | Status |
 |---|---|---|---|---|
 | A5 | Audit and issue register | none | code, data and models read; findings reproducible | **done** for engine, evaluator, data builders, ignition code |
-| A6 | Full progression dataset | A5 | checksummed source, all mapped times, unknown mask, manifest | **built**: 145 fires, 1,018 intervals |
-| A7 | Next-interval benchmark with baselines | A6, protocol | all models in the protocol scored on the same folds | TODO |
-| A8 | Candidate and sealed holdout | A7 GO | one sealed scoring of a committed candidate | gate |
+| A6 | Full progression dataset | A5 | checksummed source, all mapped times, unknown mask, manifest | **done**: 145 fires; weather at the first map (I16) |
+| A7 | Benchmarks G and F with baselines (P3) | A6, protocol | all models scored on the same purged folds | **done** |
+| A8 | Candidate and sealed holdout | A7 GO, owner | one sealed scoring of a committed candidate | **NOT REACHED: P3 is NO-GO** |
 | A9 | Outside-region test (US airborne perimeters) | A8 | frozen candidate scored once | gate |
-| B5 | Observation updating: skill against forecast age | A7 | newer map beats older map on held-out fires | TODO |
-| B6 | Area intervals and refusal on unfamiliar inputs | A7 | coverage measured on held-out fires | TODO |
-| B7 | Archived forecast weather in place of reanalysis | A7 | skill loss measured on fires from 2022 | TODO |
+| B5 | Observation updating: skill against forecast age | A7 | newer map beats older map on held-out fires | partly: skill by horizon reported |
+| B6 | Area intervals and refusal on unfamiliar inputs | A7 | coverage measured on held-out fires | NOT STARTED |
+| B7 | Archived forecast weather in place of reanalysis | A7 | skill loss measured on fires from 2022 | TODO; GFS, GEFS, ECMWF open data and Open-Meteo previous runs answer |
 | B8 | Ignition model with knowable-time weather (I08) | B1 | same rule as its first test | TODO, needs the history download again |
-| C5 | Compile cache keyed on engine source (I11) | C3 | stale-cache test cannot reproduce | TODO |
-| C6 | Versioned ingestion: source, observed, available, resolution, quality; staleness and outage tests | A6 | failure injection tests pass | TODO |
-| C7 | Sealed-input integration, stress and latency on the chosen model | A8, C6 | p95 and memory reported | gate |
+| C5 | Compile cache keyed on engine source (I11) | C3 | stale-cache test cannot reproduce | **done** |
+| C6 | Versioned ingestion: source, observed, available, resolution, quality; staleness and outage tests | A6 | failure injection tests pass | **core done** (`fireline/ingest.py`); not connected to any feed |
+| C7 | Integration, stress and latency on the chosen model | A8, C6 | p95 and memory reported | gate; model latency measured |
 
-## Checkpoint, 21 Dec 2026 13:27 IST
+## P3 result, 21 Dec 2026: NO-GO
 
-- Independent review: points handled under `PROTOCOL_P3.md` (issues I16-I24). Sealed fires **not scored**.
-- A7 is historical (P2 flaws). A7b was stopped before any variant reported.
-- **Running offline:** P3 benchmarks G and F as user service `fireline-p3`. Resume and check: `evidence/P3/RESUME.md`.
-- Done since programme 1: C5 compile cache (I11 closed), observation log with failure tests (C6 core), India detection check
-  (`evidence/IN/`: 6% of Nilgiris fire clusters were seen at 3 or more times).
-- Not done: P3 verdict, latency, idle-machine timing tests (the service runs them last), area intervals (B6), archived
-  forecasts (B7).
+Evidence: `evidence/P3/` (`results_G.json`, `results_F.json`, `rows_*.json`, `diagnose.txt`, `latency.json`, `tests_idle.log`).
+Development fires only, archived replay, Portugal. Chosen model: **V0** boosted trees.
+
+| | F: IoU | F: Brier skill | F: area ratio | G: IoU | G: Brier skill | G: area ratio |
+|---|---|---|---|---|---|---|
+| Trees V0 (chosen) | 0.144 | 0.148 | 0.99 | 0.225 | 0.215 | 1.39 |
+| Trees V3 (calibrated) | 0.152 | 0.177 | 1.69 | 0.224 | 0.215 | 1.64 |
+| Wind ellipse | 0.121 | -0.379 | 1.26 | 0.174 | 0.073 | 1.88 |
+| Frozen engine | 0.123 | -0.314 | 0.97 | 0.138 | -0.051 | 0.67 |
+| Disc | 0.100 | 0.022 | 1.43 | 0.130 | 0.066 | 2.02 |
+| Persistence | 0.063 | 0.051 | 1.59 | 0.075 | 0.054 | 1.38 |
+
+F: 75 fires, 571 cases (350 with growth). G: 99 fires, 747 cases.
+
+| GO check | Verdict |
+|---|---|
+| Brier skill above each simple model, range above 0 (F and G) | pass |
+| IoU above each simple model, range above 0, G | pass (smallest: over wind ellipse 0.051, 0.037 to 0.065) |
+| IoU above each simple model, range above 0, F | **FAIL**: over wind ellipse 0.023 (-0.000 to 0.048), over engine 0.021 (-0.005 to 0.048) |
+| Median expected-area ratio 0.67 to 1.5 | pass (0.99) |
+| Both gains above 0 forward in time | **FAIL**: IoU -0.008 against the frozen engine; area ratio 1.75 |
+| p95 one forecast under 5 s, idle | pass: 0.27 s at load 1.8 (0.54 s at load 5); data loading not timed |
+
+**Selection.** V3 had the best F Brier skill and its gain over V0 was above 0 (0.029, 0.007 to 0.052), but its G IoU was
+lower by 0.001, so the rule kept V0. It would also have failed the area check.
+
+**What holds up.** On growth cases V0 beats every simple model, with a band of latitude left out too (F: all but the engine's
+IoU range). **What does not.** Whether a fire keeps growing: in 76% of quiet cases V0 calls at least one cell (median expected
+35 ha), though it ranks growth against none with AUC 0.82. With a 30 km buffer the IoU gain over the wind ellipse and engine
+is not above 0. Chances above 0.35 are too high (0.80 said, 0.64 happened).
+
+**Read with care.** The large F Brier gain over the wind ellipse comes mostly from 3 of 75 fires (without them the ellipse
+scores +0.006, not -0.38).
+
+**Little new growth (I20).** Where 10 ha was mapped (G median) V0 expected 178 ha; even the best threshold picked afterwards
+gives IoU 0.14. Nothing known at issue time separates these from larger growth well enough. Early fires are not the weak
+case: G IoU 0.25 under 50 ha burned at issue, 0.18 over 500 ha.
+
+**Tests** (idle run after P3): 218 passed, 1 failed (`test_demo`, known), 1 skipped (needs the research environment, where
+`test_progression` and `test_ingest` pass, 15).
+
+**Run note.** The P3 run was suspended for 6 h 12 min when the laptop lid closed, and resumed by itself. No stage was repeated.
+
+## Next for programme 2
+
+1. **Owner:** data with real revisit times and quiet periods is what F lacks (FSI or state forest department; I13, I22).
+2. A new protocol, not a retry of P3, for the stopping problem: first predict whether it grows, then where. Declare before running.
+3. B6 intervals and B7 archived forecasts can be measured on V0 as a research model. Neither lifts the NO-GO.
+4. The sealed fires stay sealed until a candidate passes and you approve.
 
 ## Status board (programme 1)
 

@@ -1,4 +1,4 @@
-# Checkpoint, 21 Dec 2026 13:2x IST (internet about to drop)
+# Checkpoint, 21 Dec 2026: P3 finished 20:45 IST. Result in ../../TRACKER.md. The notes below are for re-running.
 
 Running offline as the user service `fireline-p3`: growth benchmark G, forecasting benchmark F (with year, region and 30 km
 checks), latency, then the test suite. Nothing needs the network. **The sealed fires are not scored; do not run

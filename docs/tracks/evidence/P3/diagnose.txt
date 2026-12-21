@@ -1,0 +1,12 @@
+1. Why the wind ellipse's Brier skill on F is below zero
+  wind_ellipse  skill -0.378; without its 3 worst fires +0.006; fires worse than no spread 35/75; worst ['Seixal_11092024', 'Ourem_03082023', 'Alvaiazere_11092024']
+  engine_frozen skill -0.314; without its 3 worst fires -0.248; fires worse than no spread 60/75; worst ['SeverdoVouga_15092024_2', 'CastroMarim_16082021', 'Nelas_16092024']
+  disc          skill +0.022; without its 3 worst fires +0.030; fires worse than no spread 31/75; worst ['Lousa_15102017', 'Arouca_08082016', 'Covilha_06082022']
+  V0            skill +0.148; without its 3 worst fires +0.164; fires worse than no spread 29/75; worst ['Fundao_25082023', 'Silves_25072022', 'Nelas_16092024']
+2. New growth under 20 ha (known only afterwards): expected area against mapped
+  G V0            cases 55  median mapped 10 ha  median expected 178 ha  median cells called 144
+  G wind_ellipse  cases 55  median mapped 10 ha  median expected 326 ha  median cells called 606
+  G V0 over 200 ha: median mapped 520  expected 443
+  F V0            cases 33  median mapped 14 ha  median expected 92 ha  median cells called 407
+  F wind_ellipse  cases 33  median mapped 14 ha  median expected 260 ha  median cells called 914
+  F V0 over 200 ha: median mapped 495  expected 409

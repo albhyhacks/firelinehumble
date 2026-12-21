@@ -1,0 +1,15 @@
+  /home/visshal/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=2261675) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/test_importer.py::test_random_damage_never_crashes
+tests/test_importer.py::test_random_damage_never_crashes
+tests/test_importer.py::test_random_damage_never_crashes
+tests/test_importer.py::test_random_damage_never_crashes
+tests/test_importer.py::test_random_damage_never_crashes
+  /home/visshal/humblehack/firelinehumble/fireline/geo.py:104: RuntimeWarning: invalid value encountered in cast
+    out[r:r + h, c:c + w] = part[:high - r, :wide - c]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_demo.py::test_the_saved_demo_fire_plays_the_same_again - As...
+1 failed, 218 passed, 1 skipped, 30 warnings in 272.76s (0:04:32)

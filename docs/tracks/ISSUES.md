@@ -5,7 +5,7 @@ Severity: **S1** makes results or decisions wrong, **S2** biases or limits claim
 
 | ID | Sev | Issue | Evidence | Where | Proposed fix | Closed when | State |
 |---|---|---|---|---|---|---|---|
-| I01 | S1 | Spread chance is below the self-sustaining level: at cover 0.75 and no wind, 95-100% of shrub, forest, plantation and shola fires go out before 100 ha | verified, `evidence/AUD/engine_checks.txt` | `config.yaml` fuels, `engine.cross` | fit chance and speed to observed intervals | a model passes P2 GO | open |
+| I01 | S1 | Spread chance is below the self-sustaining level: at cover 0.75 and no wind, 95-100% of shrub, forest, plantation and shola fires go out before 100 ha | verified, `evidence/AUD/engine_checks.txt` | `config.yaml` fuels, `engine.cross` | fit chance and speed to observed intervals | a model passes P2 GO | open: engine Brier skill is below no-growth in P3 (G -0.05, F -0.31); the product still uses it |
 | I02 | S2 | Grid bias: wind-driven fire head up to 17 degrees off the wind (22.5 degrees off the grid axes) | verified, same file | `engine._spread` 8 neighbours | 16 neighbours, or a level-set / minimum-travel-time front | head error under 5 degrees at all bearings | open |
 | I03 | S2 | Spread speed uses the burning cell's fuel, chance the target's | read | `engine.cross` | decide from P2 fit, not by taste | measured both ways | open |
 | I04 | S1 | Each fire was reduced to one window on a 6.4 km map; larger fires and later progress dropped | verified, `tools/get_real_set.py` | data builder | full progression dataset | built | **closed**, `tools/build_progressions.py` |
@@ -15,7 +15,7 @@ Severity: **S1** makes results or decisions wrong, **S2** biases or limits claim
 | I08 | S2 | Ignition model's weather features use the detection day itself | verified, `evidence/B1/` | `tools/get_nilgiris.py` | day-before or forecast weather | rebuilt and re-scored | open |
 | I09 | S2 | Ooty risk screen reuses one day's inputs; land cover 2021 applied to 2012-2020 | verified | `ai_region.predict` | daily inputs, staleness flag | stale input is refused or flagged | open |
 | I10 | S2 | No forecast uncertainty or "unfamiliar conditions" refusal anywhere | read | product | interval coverage from held-out errors; input range checks | coverage measured; refusal tested | open |
-| I11 | S1 | A numba compile cache can keep old engine code in the planner after an edit | verified, `evidence/C3/stale_cache.txt` | `rollout.py` | key the cache on the engine source hash | test cannot reproduce it | open |
+| I11 | S1 | A numba compile cache can keep old engine code in the planner after an edit | verified, `evidence/C3/stale_cache.txt` | `rollout.py` | key the cache on the engine source hash | test cannot reproduce it | **closed**: cache dropped on engine change, test |
 | I12 | S2 | Saved demo cannot be reproduced; one test fails | verified, `evidence/C2/` | `runs/demo_fire.json` | owner approves a new fixture | suite passes | waiting on owner |
 | I13 | S2 | No public timestamped fire perimeters for India: nothing about Indian accuracy can be validated | searched 21 Dec 2026 | data | request from FSI / state forest department | data received | **blocked**, owner |
 | I14 | S3 | Weather and elevation services used are free for non-commercial use (Open-Meteo); a department deployment needs its own licence or ECMWF/IMD access | provider terms, not yet read in full | data pipeline | read terms, choose source | written decision | open |
@@ -26,11 +26,15 @@ Severity: **S1** makes results or decisions wrong, **S2** biases or limits claim
 | ID | Sev | Issue | Evidence | Where | Proposed fix | Closed when | State |
 |---|---|---|---|---|---|---|---|
 | I16 | S1 | Weather was read at the middle of the final fire extent, which is future information | verified; correcting it moved the point a median 2.8 km, at most 26.6 km | `tools/build_progressions.py` | read at the first mapped cells | rebuilt, layers unchanged | **closed** |
-| I17 | S1 | No-growth cases were dropped by looking at the future | verified | `tools/benchmark.py` | benchmark F keeps them; G is labelled conditional | F reported | fixed in P3; mid-fire pauses still barely tested (I22) |
-| I18 | S1 | Folds chained 68 of 99 fires into one group | verified | P2 splits | start-date folds with a 1-day and 10 km purge; year, region and 30 km checks | P3 reported | fixed in P3 |
+| I17 | S1 | No-growth cases were dropped by looking at the future | verified | `tools/benchmark.py` | benchmark F keeps them; G is labelled conditional | F reported | **closed** in P3; F shows the model handles quiet cases poorly (I25) |
+| I18 | S1 | Folds chained 68 of 99 fires into one group | verified | P2 splits | start-date folds with a 1-day and 10 km purge; year, region and 30 km checks | P3 reported | **closed** in P3 |
 | I19 | S2 | Unknown-time cells were removed before predicting | verified | P2 `truth` | predict every candidate, mask afterwards; test | test passes | **closed** |
-| I20 | S2 | Little new growth scores near zero IoU | under 20 ha of NEW growth (by truth, not small fires): 0.047 in A7 | model | measured apart in P3 | cause reported | open |
+| I20 | S2 | Little new growth scores near zero IoU | under 20 ha of NEW growth (by truth, not small fires): 0.047 in A7 | model | measured apart in P3 | cause reported | cause reported (`TRACKER.md`, P3); not fixed |
 | I21 | S1 | Holdout scorer excluded training fires by final-extent centroids | verified, never run | `tools/holdout_score.py` | first-map positions; gated on GO and owner approval | code review | **closed** |
 | I22 | S2 | Exact truth at a fixed horizon mostly exists at or after a fire's last map (86% of progressions are contiguous) | label counts, `PROTOCOL_P3.md` | data | observations with real revisit times | such data used | open |
 | I23 | S1 | The benchmark chose its cases by exact name, so a sealed G run would have scored F cases | found by smoke test before any real run | `tools/benchmark.py` | match the prefix; test | test passes | **closed** |
 | I24 | S2 | The growth benchmark's horizon is the time of the next map, which follows fire activity | read | G | report F as the forecasting result | stated | open, by design |
+| I25 | S1 | The forecaster cannot tell when a fire has stopped: a cell called in 76% of quiet cases | P3, `results_F.json` | tree model | predict growth first, then place; data with quiet periods | P3-style GO | open |
+| I26 | S2 | The wind-ellipse baseline gives near-certain spread on a few fires, which inflates Brier gains over it | `evidence/P3/diagnose.txt` | `benchmark.columns` | bounded wind terms, declared in a new protocol | baseline stable | open |
+| I27 | S2 | Probabilities are too high above 0.35; isotonic recalibration fixes the average error but triples expected area on quiet cases | P3 calibration tables | tree model | calibrate after the growth step | reliability and area both pass | open |
+| I28 | S2 | P3 candidate fails IoU against two simple models on F and against the engine forward in time | `evidence/P3/` | model | see I25 | GO | open, NO-GO |
