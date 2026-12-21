@@ -6,7 +6,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 - **Current module:** 7 - Prove it and make it useful
 - **Last finished task:** all Module 7 tasks
-- **Next step:** work continues in three tracks, see `docs/tracks/TRACKER.md`. A3 calibration was NO-GO; the owner decides on a second attempt and on the demo fixture. Module 6 still needs a teammate to run the demo
+- **Next step:** owner items in `docs/tracks/REPORT.md`; the versioned demo fixture is in place. Module 6 still needs a teammate to run the demo
 - **Tests:** 209 passed, 1 failed (`test_demo`: saved fixture cannot be reproduced, see the tracker)
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
@@ -53,6 +53,7 @@ Only numbers from saved runs. Give the file in `runs/`.
 | 2026-12-20 | 5 | Map packages of Cell2Fire (outside project, real forests), settings only | 4, then 3 unseen | first try: fire start silently wrong in 2 of 4. Fixed, then 3 of 3 right | not in git, see Decisions |
 | 2026-12-20 | 5 | Five blind messy packages | script, hidden random choices | 5 of 5 match their answers at the first try | tests/test_messy.py |
 | 2026-12-20 | 6 | Demo fire 29, chosen to show the difference | dev 29, own wind and 64 wind changes | 43 vs 100 ha; less in 59, same 2, more 3; median 22 ha saved | runs/demo_fire.json |
+| 2026-12-21 | 6 | Demo fire 29, versioned fixture (owner approved) | dev 29, own wind and 64 wind changes, two runs identical | 39 vs 100 ha; less in 59, same 1, more 4; median 24 ha saved | runs/demo_fire_v2.json |
 | 2026-12-20 | 6 | Clean machine: fresh clone, install, then demo and tests with no network | container, Python 3.12 | demo works, 161 tests pass. First try: 2 tests failed without git, fixed | runs/clean_machine.txt |
 | 2026-12-20 | 6 | Our ignition model vs the UI branch's regional model, same fires | 2024-2025, 319 fires both can score | average precision 0.0494 vs 0.0172 (guessing 0.0184); riskiest 5% holds 22% vs 3%. Kept ours | runs/model_comparison.json |
 | 2026-12-20 | 7 | RULE NOT MET, 6 crews: Fireline vs always fall back vs always attack | 1000-1099, 65 compared | 12.42 vs 12.71 vs 15.98 ha. Gain over always fall back 0.29 (-0.37 to 0.86) | runs/test_choice_6.csv, test_choice.txt |
