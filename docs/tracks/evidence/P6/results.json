@@ -1,0 +1,124 @@
+{
+ "uncertainty": {
+  "V0": {
+   "cross_fold": {
+    "cases": 571,
+    "covered": 0.792,
+    "by_horizon": {
+     "1": 0.79,
+     "3": 0.789,
+     "6": 0.763,
+     "12": 0.813
+    },
+    "growth_brier": 0.177,
+    "base_rate_brier": 0.2385
+   },
+   "forward": {
+    "cases": 295,
+    "covered": 0.688,
+    "by_horizon": {
+     "1": 0.72,
+     "3": 0.708,
+     "6": 0.671,
+     "12": 0.673
+    },
+    "growth_brier": 0.1886,
+    "base_rate_brier": 0.2524
+   },
+   "qualified": false
+  },
+  "distance only": {
+   "cross_fold": {
+    "cases": 571,
+    "covered": 0.827,
+    "by_horizon": {
+     "1": 0.79,
+     "3": 0.821,
+     "6": 0.835,
+     "12": 0.842
+    },
+    "growth_brier": 0.2276,
+    "base_rate_brier": 0.2385
+   },
+   "forward": {
+    "cases": 295,
+    "covered": 0.749,
+    "by_horizon": {
+     "1": 0.64,
+     "3": 0.769,
+     "6": 0.753,
+     "12": 0.785
+    },
+    "growth_brier": 0.2397,
+    "base_rate_brier": 0.2524
+   },
+   "qualified": false
+  }
+ },
+ "replay_tiers": {
+  "V0": 571
+ },
+ "worst_difference_from_benchmark": 0.0,
+ "updates": {
+  "current": {
+   "cases": 571,
+   "iou": 0.1441,
+   "brier_skill": 0.1477,
+   "current_on_same_cases": {
+    "iou": 0.1441,
+    "brier_skill": 0.1477
+   }
+  },
+  "weather 6 h old": {
+   "cases": 571,
+   "iou": 0.1365,
+   "brier_skill": 0.0412,
+   "current_on_same_cases": {
+    "iou": 0.1441,
+    "brier_skill": 0.1477
+   }
+  },
+  "weather 24 h old": {
+   "cases": 571,
+   "iou": 0.1324,
+   "brier_skill": -0.0425,
+   "current_on_same_cases": {
+    "iou": 0.1441,
+    "brier_skill": 0.1477
+   }
+  },
+  "perimeter one map old": {
+   "cases": 510,
+   "iou": 0.0995,
+   "brier_skill": 0.0768,
+   "current_on_same_cases": {
+    "iou": 0.1485,
+    "brier_skill": 0.1545
+   }
+  },
+  "distance only": {
+   "cases": 571,
+   "iou": 0.1004,
+   "brier_skill": 0.0219,
+   "current_on_same_cases": {
+    "iou": 0.1441,
+    "brier_skill": 0.1477
+   }
+  }
+ },
+ "envelope": {
+  "wind_speed_ms": [
+   0.13999999802547053,
+   11.03999996586564
+  ],
+  "temp_c": [
+   11.699999809265137,
+   38.29999923706055
+  ],
+  "humidity_pct": [
+   12.0,
+   100.0
+  ]
+ },
+ "model_sha256": "b1e73c55ca9003cc225d0a8d5c56a4c642123dd17cf23a3318536cfc230f27ee"
+}

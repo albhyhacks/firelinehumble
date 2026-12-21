@@ -23,12 +23,35 @@ Issues: `ISSUES.md`. Current rules: `PROTOCOL_P3.md` (`PROTOCOL.md` is P2, histo
 | A8 | Candidate and sealed holdout | A7 GO, owner | one sealed scoring of a committed candidate | **NOT REACHED: P3 is NO-GO** |
 | A9 | Outside-region test (US airborne perimeters) | A8 | frozen candidate scored once | gate |
 | B5 | Observation updating: skill against forecast age | A7 | newer map beats older map on held-out fires | partly: skill by horizon reported |
-| B6 | Area intervals and refusal on unfamiliar inputs | A7 | coverage measured on held-out fires | NOT STARTED |
+| B6 | Forecast intervals on V0 | P3 | declared coverage test | **measured** in P6: not reliable forward in time |
 | B7 | Archived forecast weather in place of reanalysis | A7 | skill loss measured on fires from 2022 | TODO; GFS, GEFS, ECMWF open data and Open-Meteo previous runs answer |
 | B8 | Ignition model with knowable-time weather (I08) | B1 | same rule as its first test | **done** in P5: rebuilt from the saved table, no download |
 | C5 | Compile cache keyed on engine source (I11) | C3 | stale-cache test cannot reproduce | **done** |
 | C6 | Versioned ingestion: source, observed, available, resolution, quality; staleness and outage tests | A6 | failure injection tests pass | **core done** (`fireline/ingest.py`); not connected to any feed |
 | C7 | Integration, stress and latency on the chosen model | A8, C6 | p95 and memory reported | gate; model latency measured |
+
+## P6 and P7 results, 21 Dec 2026: working research forecaster; its ranges are not reliable
+
+Protocol `PROTOCOL_P6.md`, committed before the run. Code `tools/forecaster.py`, evidence `evidence/P6/`.
+
+- Tiers: V0, else distance only (no weather needed), else abstain. A model file that fails its checksum is not loaded.
+- Checks passed: all 571 cases replayed from the log match the benchmark exactly (difference 0.0); late records change
+  nothing; tiers trigger as declared. One forecast: median 0.18 s, p95 0.89 s.
+- Uncertainty **failed** its gate: the 80% range covers 79% cross-fold but 69% forward in time. Printed as "not reliable".
+
+| Inputs (replay, development fires) | Cases | IoU | Brier skill | Current inputs, same cases |
+|---|---|---|---|---|
+| Current | 571 | 0.144 | 0.148 | |
+| Weather 6 h old | 571 | 0.137 | 0.041 | 0.144 / 0.148 |
+| Weather 24 h old | 571 | 0.132 | -0.043 | 0.144 / 0.148 |
+| Perimeter one map old | 510 | 0.100 | 0.077 | 0.149 / 0.155 |
+| Distance only (no weather) | 571 | 0.100 | 0.022 | 0.144 / 0.148 |
+
+Fresh inputs matter: an old perimeter costs a third of the overlap, old weather most of the probability skill.
+
+P7: two crash bugs in the forecaster fixed with a test (I33). Product server script passed (scenario, wind change, plan
+approval, results). The product engine and product ignition model are unchanged: nothing passed a gate that would
+replace them.
 
 ## P5 result, 21 Dec 2026: leakage removed, no accuracy gain
 

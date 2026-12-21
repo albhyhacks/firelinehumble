@@ -1,0 +1,6 @@
+{
+ "forecasts": 200,
+ "p50_s": 0.184,
+ "p95_s": 0.891,
+ "note": "assess, state, features and model; map already loaded"
+}

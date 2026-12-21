@@ -68,3 +68,15 @@ def test_model_file_must_match_its_checksum(tmp_path):
     (tmp_path / "m.sha256").write_text("0" * 64)
     assert F.load(tmp_path / "m.pkl", tmp_path / "m.sha256") is None
     assert F.load(tmp_path / "absent", tmp_path / "m.sha256") is None
+
+
+def test_cells_off_the_map_and_two_reports_of_one_time(tmp_path):
+    f = fire()
+    maps = [F.perimeter_record(f, 0), F.perimeter_record(f, 1)]
+    off = Record("perimeter", "bad", F.when(f, 125), F.when(f, 125), 100.0, "measured",
+                 {"cells": maps[1].values["cells"] + [[N, 3]]})
+    out, _, p = run(tmp_path, [*maps, off, weather(f, 120)])
+    assert out["tier"] == "abstain" and p is None and "outside the map" in out["reasons"][-1]
+    once = run(tmp_path, [*maps, weather(f, 120)])[2]
+    twice = run(tmp_path, [*maps, maps[1], weather(f, 120)])[2]
+    assert np.array_equal(once, twice)

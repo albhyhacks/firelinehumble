@@ -114,5 +114,5 @@ def assess(log, issue_at, max_age_min, envelope=None):
     for name, (low, high) in (envelope or {}).items():
         x = latest.get("weather") and latest["weather"].values.get(name)
         if x is not None and not low <= x <= high:
-            reasons.append(f"{name} {x} is outside what the model was fitted on ({low} to {high})")
+            reasons.append(f"{name} {x} is outside what the model was fitted on ({low:g} to {high:g})")
     return latest, reasons

@@ -55,13 +55,14 @@ def perimeter_record(fire, i):
 def known_state(fire, perimeters, issue_min):
     """The state P.state would give, rebuilt from perimeter records alone."""
     times, arrival = [], np.full(fire["fuel"].shape, np.nan)
-    for r in perimeters:
+    for r in perimeters:        # oldest first; reports of one time count as one map
         t = minute(fire, r.observed_at)
         cells = tuple(np.array(r.values["cells"]).T)
         new = np.zeros(arrival.shape, bool)
         new[cells] = True
         arrival[new & np.isnan(arrival)] = t
-        times.append(t)
+        if not times or t > times[-1]:
+            times.append(t)
     known = P.state({**fire, "arrival": arrival, "times": times}, len(times) - 1)
     return {**known, "t": issue_min, "map_t": times[-1]}
 
@@ -92,6 +93,10 @@ class Forecaster:
             return out, None, None
         issue_min = minute(fixed, issue_at)
         perimeters = [r for r in log.as_of(issue_at) if r.kind == "perimeter" and minute(fixed, r.observed_at) <= issue_min]
+        rows, cols = fixed["fuel"].shape
+        if any(r >= rows or c >= cols for q in perimeters for r, c in q.values["cells"]):
+            out["reasons"] = [*reasons, "a perimeter has cells outside the map"]
+            return out, None, None
         known = known_state(fixed, perimeters, issue_min)
         weather = latest.get("weather")
         missing = [n for n in ("gust_ms", "days_since_rain", "rain_30d_mm") if weather and n not in weather.values]
