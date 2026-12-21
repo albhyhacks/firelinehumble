@@ -1,0 +1,87 @@
+{
+ "viirs-snpp_2015.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2015/viirs-snpp_2015_Portugal.csv",
+  "bytes": 460144,
+  "sha256": "f77b2a72e78a307fcff1e80a2048462ad0b42c69308fd0aa37fb2051ab1806a0"
+ },
+ "viirs-snpp_2016.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2016/viirs-snpp_2016_Portugal.csv",
+  "bytes": 1090617,
+  "sha256": "51968fba030d9a386a292184c5d74283630a1e4b987bfde67d723517c968e9f9"
+ },
+ "viirs-snpp_2017.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2017/viirs-snpp_2017_Portugal.csv",
+  "bytes": 1504115,
+  "sha256": "d05e7bf3f202a75e1ea88a77cc8c8f8e81b911d0308c778d0ec479d41293625b"
+ },
+ "viirs-snpp_2018.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2018/viirs-snpp_2018_Portugal.csv",
+  "bytes": 299634,
+  "sha256": "8cb80293d22bf0c697e856d8756ca443bdeed0706776d49f39c5928f9a567a3d"
+ },
+ "viirs-snpp_2019.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2019/viirs-snpp_2019_Portugal.csv",
+  "bytes": 297234,
+  "sha256": "79cab83d9a05741935c7f24b680613b7794987e2bc1d0dab7ac02031f8fb909a"
+ },
+ "viirs-snpp_2020.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2020/viirs-snpp_2020_Portugal.csv",
+  "bytes": 295151,
+  "sha256": "b7161890d33f3aa3ecb0670bb5282fb3d6a25ca1a7f2c693210e2a9dffe04c80"
+ },
+ "viirs-snpp_2021.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2021/viirs-snpp_2021_Portugal.csv",
+  "bytes": 203155,
+  "sha256": "fca5d2baf848553b38c7d97749c95e2d8ecda567b168cd1bb20157c4d25e86b8"
+ },
+ "viirs-snpp_2022.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2022/viirs-snpp_2022_Portugal.csv",
+  "bytes": 397984,
+  "sha256": "0ad346b221ee68d53d817186b7bfafa2ed981635f7cc5c2a0920597a5c32d3e2"
+ },
+ "viirs-snpp_2023.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2023/viirs-snpp_2023_Portugal.csv",
+  "bytes": 231545,
+  "sha256": "9814ab8bbd6466a529ade2357fa26eae6c900510c674f1d365ba3777db120500"
+ },
+ "viirs-snpp_2024.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2024/viirs-snpp_2024_Portugal.csv",
+  "bytes": 946487,
+  "sha256": "1f1524c8f621c234ab216098988a6f2bbfbef62aa482be27684e74fa0103e0a5"
+ },
+ "viirs-jpss1_2018.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-jpss1/2018/viirs-jpss1_2018_Portugal.csv",
+  "bytes": 295333,
+  "sha256": "6f38e5bda394d16196bc828bc106248cbc9b60cb9c8acdf7d75830dc613a48dc"
+ },
+ "viirs-jpss1_2019.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-jpss1/2019/viirs-jpss1_2019_Portugal.csv",
+  "bytes": 289171,
+  "sha256": "0b692c2a7602e0db78cefdf3c30638d32a50487a6cad972c8acf588b003f048d"
+ },
+ "viirs-jpss1_2020.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-jpss1/2020/viirs-jpss1_2020_Portugal.csv",
+  "bytes": 320762,
+  "sha256": "915748d97cd8367cc48cd8ab59fa7892fced5c288e320275a59862e1e65dfc71"
+ },
+ "viirs-jpss1_2021.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-jpss1/2021/viirs-jpss1_2021_Portugal.csv",
+  "bytes": 200957,
+  "sha256": "13be9621acd55e33a293ad65e93e10a921de0afbcb89c91fded8c13811969679"
+ },
+ "viirs-jpss1_2022.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-jpss1/2022/viirs-jpss1_2022_Portugal.csv",
+  "bytes": 471146,
+  "sha256": "746eacbf638a9ce3194cf828ecaff27e3e019a29569a8f1177ba8587cbb671ae"
+ },
+ "viirs-jpss1_2023.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-jpss1/2023/viirs-jpss1_2023_Portugal.csv",
+  "bytes": 271978,
+  "sha256": "79ae1fa715e5594b4a27c7f35d573ba630dcd87da3c68af84c5d84cbe310e574"
+ },
+ "viirs-jpss1_2024.csv": {
+  "url": "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-jpss1/2024/viirs-jpss1_2024_Portugal.csv",
+  "bytes": 966085,
+  "sha256": "03d4d578a1d955255c13975af563c5d2364c2bf0105d94c320d8d17ae628482f"
+ }
+}

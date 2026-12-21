@@ -1,0 +1,5800 @@
+{
+ "detections": 98469,
+ "rule": [
+  500,
+  5000,
+  2
+ ],
+ "summary": [
+  {
+   "grew": false,
+   "record": "inside record",
+   "satellite": "no pass",
+   "cases": 5
+  },
+  {
+   "grew": false,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "cases": 4
+  },
+  {
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "cases": 21
+  },
+  {
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "cases": 107
+  },
+  {
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "cases": 33
+  },
+  {
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "cases": 51
+  },
+  {
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "cases": 51
+  },
+  {
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "cases": 66
+  },
+  {
+   "grew": true,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "cases": 10
+  },
+  {
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "cases": 79
+  },
+  {
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "cases": 90
+  },
+  {
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "cases": 24
+  },
+  {
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "cases": 30
+  }
+ ],
+ "cases": [
+  {
+   "key": "Agueda_05092019__5__12",
+   "fire": "Agueda_05092019",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 68,
+   "hotspots_old": 32
+  },
+  {
+   "key": "Agueda_05092019__13__1",
+   "fire": "Agueda_05092019",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 4,
+   "hotspots_old": 6
+  },
+  {
+   "key": "Agueda_15102017__5__6",
+   "fire": "Agueda_15102017",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 51,
+   "hotspots_old": 47
+  },
+  {
+   "key": "Agueda_15102017__8__3",
+   "fire": "Agueda_15102017",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 69,
+   "hotspots_old": 106
+  },
+  {
+   "key": "Agueda_15102017__10__1",
+   "fire": "Agueda_15102017",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 15,
+   "hotspots_old": 77
+  },
+  {
+   "key": "Alijo_24072019__0__12",
+   "fire": "Alijo_24072019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 1
+  },
+  {
+   "key": "Alijo_24072019__1__3",
+   "fire": "Alijo_24072019",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alijo_24072019__1__6",
+   "fire": "Alijo_24072019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alijo_24072019__1__12",
+   "fire": "Alijo_24072019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 11,
+   "hotspots_old": 3
+  },
+  {
+   "key": "Alijo_24072019__2__1",
+   "fire": "Alijo_24072019",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alijo_24072019__2__6",
+   "fire": "Alijo_24072019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alijo_24072019__2__12",
+   "fire": "Alijo_24072019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 11,
+   "hotspots_old": 3
+  },
+  {
+   "key": "Alijo_24072019__3__1",
+   "fire": "Alijo_24072019",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alijo_24072019__3__3",
+   "fire": "Alijo_24072019",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alijo_24072019__3__6",
+   "fire": "Alijo_24072019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alijo_24072019__3__12",
+   "fire": "Alijo_24072019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 8,
+   "hotspots_old": 6
+  },
+  {
+   "key": "Alijo_24072019__4__3",
+   "fire": "Alijo_24072019",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alijo_24072019__4__6",
+   "fire": "Alijo_24072019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alijo_24072019__4__12",
+   "fire": "Alijo_24072019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 14
+  },
+  {
+   "key": "Alijo_24072019__5__1",
+   "fire": "Alijo_24072019",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alijo_24072019__5__3",
+   "fire": "Alijo_24072019",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alijo_24072019__5__6",
+   "fire": "Alijo_24072019",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 13
+  },
+  {
+   "key": "Alijo_24072019__5__12",
+   "fire": "Alijo_24072019",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 14
+  },
+  {
+   "key": "Aljezur_19062020__9__1",
+   "fire": "Aljezur_19062020",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Aljezur_19062020__9__3",
+   "fire": "Aljezur_19062020",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Aljezur_19062020__9__6",
+   "fire": "Aljezur_19062020",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 2
+  },
+  {
+   "key": "Aljezur_19062020__9__12",
+   "fire": "Aljezur_19062020",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 2
+  },
+  {
+   "key": "Alvaiazere_11082017__10__3",
+   "fire": "Alvaiazere_11082017",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 11
+  },
+  {
+   "key": "Alvaiazere_11082017__11__12",
+   "fire": "Alvaiazere_11082017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 50
+  },
+  {
+   "key": "Alvaiazere_11082017__12__1",
+   "fire": "Alvaiazere_11082017",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alvaiazere_11082017__12__3",
+   "fire": "Alvaiazere_11082017",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 27
+  },
+  {
+   "key": "Alvaiazere_11082017__12__6",
+   "fire": "Alvaiazere_11082017",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 27
+  },
+  {
+   "key": "Alvaiazere_11082017__12__12",
+   "fire": "Alvaiazere_11082017",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 27
+  },
+  {
+   "key": "Alvaiazere_11092024__0__1",
+   "fire": "Alvaiazere_11092024",
+   "h": 1.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alvaiazere_11092024__0__3",
+   "fire": "Alvaiazere_11092024",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alvaiazere_11092024__0__6",
+   "fire": "Alvaiazere_11092024",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alvaiazere_11092024__0__12",
+   "fire": "Alvaiazere_11092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alvaiazere_11092024__1__1",
+   "fire": "Alvaiazere_11092024",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alvaiazere_11092024__1__3",
+   "fire": "Alvaiazere_11092024",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alvaiazere_11092024__1__6",
+   "fire": "Alvaiazere_11092024",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Alvaiazere_11092024__1__12",
+   "fire": "Alvaiazere_11092024",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arganil_15102017__1__12",
+   "fire": "Arganil_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 7,
+   "hotspots_old": 3
+  },
+  {
+   "key": "Arganil_15102017__2__12",
+   "fire": "Arganil_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 47,
+   "hotspots_old": 1
+  },
+  {
+   "key": "Arganil_15102017__3__12",
+   "fire": "Arganil_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 92,
+   "hotspots_old": 10
+  },
+  {
+   "key": "Arganil_15102017__4__6",
+   "fire": "Arganil_15102017",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arganil_15102017__4__12",
+   "fire": "Arganil_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 133,
+   "hotspots_old": 19
+  },
+  {
+   "key": "Arganil_15102017__5__6",
+   "fire": "Arganil_15102017",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arganil_15102017__5__12",
+   "fire": "Arganil_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 182,
+   "hotspots_old": 33
+  },
+  {
+   "key": "Arganil_15102017__6__6",
+   "fire": "Arganil_15102017",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arganil_15102017__6__12",
+   "fire": "Arganil_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 208,
+   "hotspots_old": 51
+  },
+  {
+   "key": "Arganil_15102017__7__3",
+   "fire": "Arganil_15102017",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arganil_15102017__7__6",
+   "fire": "Arganil_15102017",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 128,
+   "hotspots_old": 51
+  },
+  {
+   "key": "Arganil_15102017__7__12",
+   "fire": "Arganil_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 245,
+   "hotspots_old": 68
+  },
+  {
+   "key": "Arganil_15102017__8__3",
+   "fire": "Arganil_15102017",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arganil_15102017__8__6",
+   "fire": "Arganil_15102017",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 255,
+   "hotspots_old": 75
+  },
+  {
+   "key": "Arganil_15102017__8__12",
+   "fire": "Arganil_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 255,
+   "hotspots_old": 75
+  },
+  {
+   "key": "Arganil_15102017__9__1",
+   "fire": "Arganil_15102017",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arganil_15102017__9__3",
+   "fire": "Arganil_15102017",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arganil_15102017__9__6",
+   "fire": "Arganil_15102017",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 254,
+   "hotspots_old": 91
+  },
+  {
+   "key": "Arganil_15102017__9__12",
+   "fire": "Arganil_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 254,
+   "hotspots_old": 91
+  },
+  {
+   "key": "Arganil_15102017__10__1",
+   "fire": "Arganil_15102017",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arganil_15102017__10__3",
+   "fire": "Arganil_15102017",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 77,
+   "hotspots_old": 117
+  },
+  {
+   "key": "Arganil_15102017__10__6",
+   "fire": "Arganil_15102017",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 245,
+   "hotspots_old": 140
+  },
+  {
+   "key": "Arganil_15102017__10__12",
+   "fire": "Arganil_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 245,
+   "hotspots_old": 140
+  },
+  {
+   "key": "Arganil_15102017__11__1",
+   "fire": "Arganil_15102017",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arganil_15102017__11__3",
+   "fire": "Arganil_15102017",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 216,
+   "hotspots_old": 173
+  },
+  {
+   "key": "Arganil_15102017__11__6",
+   "fire": "Arganil_15102017",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 216,
+   "hotspots_old": 173
+  },
+  {
+   "key": "Arganil_15102017__11__12",
+   "fire": "Arganil_15102017",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 216,
+   "hotspots_old": 173
+  },
+  {
+   "key": "Arouca_08082016__13__12",
+   "fire": "Arouca_08082016",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 15
+  },
+  {
+   "key": "Arouca_08082016__14__1",
+   "fire": "Arouca_08082016",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arouca_08082016__14__3",
+   "fire": "Arouca_08082016",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arouca_08082016__14__6",
+   "fire": "Arouca_08082016",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arouca_08082016__14__12",
+   "fire": "Arouca_08082016",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 18
+  },
+  {
+   "key": "Arouca_28052024__0__1",
+   "fire": "Arouca_28052024",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arouca_28052024__0__3",
+   "fire": "Arouca_28052024",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arouca_28052024__0__6",
+   "fire": "Arouca_28052024",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arouca_28052024__0__12",
+   "fire": "Arouca_28052024",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arouca_28052024__1__1",
+   "fire": "Arouca_28052024",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arouca_28052024__1__3",
+   "fire": "Arouca_28052024",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arouca_28052024__1__6",
+   "fire": "Arouca_28052024",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Arouca_28052024__1__12",
+   "fire": "Arouca_28052024",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Avis_21072020__0__1",
+   "fire": "Avis_21072020",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 1
+  },
+  {
+   "key": "Avis_21072020__1__1",
+   "fire": "Avis_21072020",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Avis_21072020__1__3",
+   "fire": "Avis_21072020",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Baiao_04092019__3__3",
+   "fire": "Baiao_04092019",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 2,
+   "hotspots_old": 6
+  },
+  {
+   "key": "Boticas_05092016__2__12",
+   "fire": "Boticas_05092016",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 5,
+   "hotspots_old": 27
+  },
+  {
+   "key": "Boticas_05092016__3__1",
+   "fire": "Boticas_05092016",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Boticas_05092016__3__3",
+   "fire": "Boticas_05092016",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Boticas_05092016__3__6",
+   "fire": "Boticas_05092016",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 35
+  },
+  {
+   "key": "Boticas_05092016__3__12",
+   "fire": "Boticas_05092016",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 35
+  },
+  {
+   "key": "CabeceirasdeBasto_06092016__2__12",
+   "fire": "CabeceirasdeBasto_06092016",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 61
+  },
+  {
+   "key": "CabeceirasdeBasto_06092016__3__1",
+   "fire": "CabeceirasdeBasto_06092016",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 2
+  },
+  {
+   "key": "CabeceirasdeBasto_06092016__3__3",
+   "fire": "CabeceirasdeBasto_06092016",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 4
+  },
+  {
+   "key": "CabeceirasdeBasto_06092016__3__6",
+   "fire": "CabeceirasdeBasto_06092016",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 4
+  },
+  {
+   "key": "CabeceirasdeBasto_06092016__3__12",
+   "fire": "CabeceirasdeBasto_06092016",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 4
+  },
+  {
+   "key": "CarrazedaAnsiaes_07072022__9__1",
+   "fire": "CarrazedaAnsiaes_07072022",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CarrazedaAnsiaes_07072022__9__3",
+   "fire": "CarrazedaAnsiaes_07072022",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CarrazedaAnsiaes_07072022__9__6",
+   "fire": "CarrazedaAnsiaes_07072022",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CarrazedaAnsiaes_07072022__9__12",
+   "fire": "CarrazedaAnsiaes_07072022",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CasteloBranco_04082023__6__12",
+   "fire": "CasteloBranco_04082023",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 12,
+   "hotspots_old": 40
+  },
+  {
+   "key": "CasteloBranco_04082023__7__1",
+   "fire": "CasteloBranco_04082023",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 2,
+   "hotspots_old": 39
+  },
+  {
+   "key": "CasteloBranco_04082023__7__3",
+   "fire": "CasteloBranco_04082023",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 2,
+   "hotspots_old": 39
+  },
+  {
+   "key": "CasteloBranco_04082023__7__6",
+   "fire": "CasteloBranco_04082023",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 2,
+   "hotspots_old": 39
+  },
+  {
+   "key": "CasteloBranco_04082023__7__12",
+   "fire": "CasteloBranco_04082023",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 2,
+   "hotspots_old": 39
+  },
+  {
+   "key": "CasteloBranco_13082017__7__12",
+   "fire": "CasteloBranco_13082017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 15
+  },
+  {
+   "key": "CasteloBranco_13082017__8__1",
+   "fire": "CasteloBranco_13082017",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CasteloBranco_13082017__8__3",
+   "fire": "CasteloBranco_13082017",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CasteloBranco_13082017__8__6",
+   "fire": "CasteloBranco_13082017",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 35
+  },
+  {
+   "key": "CasteloBranco_13082017__8__12",
+   "fire": "CasteloBranco_13082017",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 35
+  },
+  {
+   "key": "CasteloBranco_29082020__0__6",
+   "fire": "CasteloBranco_29082020",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CasteloBranco_29082020__0__12",
+   "fire": "CasteloBranco_29082020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 2,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CasteloBranco_29082020__1__3",
+   "fire": "CasteloBranco_29082020",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CasteloBranco_29082020__1__6",
+   "fire": "CasteloBranco_29082020",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CasteloBranco_29082020__1__12",
+   "fire": "CasteloBranco_29082020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 2
+  },
+  {
+   "key": "CasteloBranco_29082020__2__3",
+   "fire": "CasteloBranco_29082020",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CasteloBranco_29082020__2__6",
+   "fire": "CasteloBranco_29082020",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CasteloBranco_29082020__2__12",
+   "fire": "CasteloBranco_29082020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 2
+  },
+  {
+   "key": "CasteloBranco_29082020__3__1",
+   "fire": "CasteloBranco_29082020",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CasteloBranco_29082020__3__3",
+   "fire": "CasteloBranco_29082020",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CasteloBranco_29082020__3__6",
+   "fire": "CasteloBranco_29082020",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 2
+  },
+  {
+   "key": "CasteloBranco_29082020__3__12",
+   "fire": "CasteloBranco_29082020",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 2
+  },
+  {
+   "key": "CastroDaire_05102017__0__6",
+   "fire": "CastroDaire_05102017",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 44,
+   "hotspots_old": 1
+  },
+  {
+   "key": "CastroDaire_05102017__0__12",
+   "fire": "CastroDaire_05102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 44,
+   "hotspots_old": 1
+  },
+  {
+   "key": "CastroDaire_05102017__1__6",
+   "fire": "CastroDaire_05102017",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 15,
+   "hotspots_old": 30
+  },
+  {
+   "key": "CastroDaire_05102017__1__12",
+   "fire": "CastroDaire_05102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 15,
+   "hotspots_old": 30
+  },
+  {
+   "key": "CastroDaire_05102017__2__3",
+   "fire": "CastroDaire_05102017",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CastroDaire_05102017__2__6",
+   "fire": "CastroDaire_05102017",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CastroDaire_05102017__2__12",
+   "fire": "CastroDaire_05102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CastroDaire_05102017__3__1",
+   "fire": "CastroDaire_05102017",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CastroDaire_05102017__3__3",
+   "fire": "CastroDaire_05102017",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CastroDaire_05102017__3__6",
+   "fire": "CastroDaire_05102017",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CastroDaire_05102017__3__12",
+   "fire": "CastroDaire_05102017",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CastroMarim_16082021__7__12",
+   "fire": "CastroMarim_16082021",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 6,
+   "hotspots_old": 7
+  },
+  {
+   "key": "CastroMarim_16082021__14__3",
+   "fire": "CastroMarim_16082021",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 50,
+   "hotspots_old": 25
+  },
+  {
+   "key": "CastroMarim_16082021__14__6",
+   "fire": "CastroMarim_16082021",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 128,
+   "hotspots_old": 43
+  },
+  {
+   "key": "CastroMarim_16082021__14__12",
+   "fire": "CastroMarim_16082021",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 128,
+   "hotspots_old": 43
+  },
+  {
+   "key": "CastroMarim_16082021__15__12",
+   "fire": "CastroMarim_16082021",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 109,
+   "hotspots_old": 62
+  },
+  {
+   "key": "CastroMarim_16082021__16__1",
+   "fire": "CastroMarim_16082021",
+   "h": 1.0,
+   "grew": false,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 75
+  },
+  {
+   "key": "CastroMarim_16082021__16__12",
+   "fire": "CastroMarim_16082021",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 171
+  },
+  {
+   "key": "CastroMarim_16082021__17__6",
+   "fire": "CastroMarim_16082021",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CastroMarim_16082021__17__12",
+   "fire": "CastroMarim_16082021",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CastroMarim_16082021__18__1",
+   "fire": "CastroMarim_16082021",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CastroMarim_16082021__18__3",
+   "fire": "CastroMarim_16082021",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CastroMarim_16082021__18__6",
+   "fire": "CastroMarim_16082021",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "CastroMarim_16082021__18__12",
+   "fire": "CastroMarim_16082021",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Chaves_29082022__0__12",
+   "fire": "Chaves_29082022",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 6
+  },
+  {
+   "key": "Chaves_29082022__1__6",
+   "fire": "Chaves_29082022",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Chaves_29082022__1__12",
+   "fire": "Chaves_29082022",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 16,
+   "hotspots_old": 1
+  },
+  {
+   "key": "Chaves_29082022__2__3",
+   "fire": "Chaves_29082022",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Chaves_29082022__2__6",
+   "fire": "Chaves_29082022",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Chaves_29082022__2__12",
+   "fire": "Chaves_29082022",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 10,
+   "hotspots_old": 7
+  },
+  {
+   "key": "Chaves_29082022__3__1",
+   "fire": "Chaves_29082022",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Chaves_29082022__3__3",
+   "fire": "Chaves_29082022",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Chaves_29082022__3__6",
+   "fire": "Chaves_29082022",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 13
+  },
+  {
+   "key": "Chaves_29082022__3__12",
+   "fire": "Chaves_29082022",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 17
+  },
+  {
+   "key": "Chaves_30072020__0__12",
+   "fire": "Chaves_30072020",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 11,
+   "hotspots_old": 2
+  },
+  {
+   "key": "Chaves_30072020__1__12",
+   "fire": "Chaves_30072020",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 23,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Chaves_30072020__2__6",
+   "fire": "Chaves_30072020",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Chaves_30072020__2__12",
+   "fire": "Chaves_30072020",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 28,
+   "hotspots_old": 5
+  },
+  {
+   "key": "Chaves_30072020__3__6",
+   "fire": "Chaves_30072020",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Chaves_30072020__3__12",
+   "fire": "Chaves_30072020",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 16,
+   "hotspots_old": 17
+  },
+  {
+   "key": "Chaves_30072020__4__6",
+   "fire": "Chaves_30072020",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Chaves_30072020__4__12",
+   "fire": "Chaves_30072020",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 15,
+   "hotspots_old": 18
+  },
+  {
+   "key": "Chaves_30072020__5__3",
+   "fire": "Chaves_30072020",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Chaves_30072020__5__6",
+   "fire": "Chaves_30072020",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 3,
+   "hotspots_old": 12
+  },
+  {
+   "key": "Chaves_30072020__5__12",
+   "fire": "Chaves_30072020",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 8,
+   "hotspots_old": 25
+  },
+  {
+   "key": "Chaves_30072020__6__1",
+   "fire": "Chaves_30072020",
+   "h": 1.0,
+   "grew": false,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Chaves_30072020__6__3",
+   "fire": "Chaves_30072020",
+   "h": 3.0,
+   "grew": false,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Chaves_30072020__6__6",
+   "fire": "Chaves_30072020",
+   "h": 6.0,
+   "grew": false,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 32
+  },
+  {
+   "key": "Chaves_30072020__6__12",
+   "fire": "Chaves_30072020",
+   "h": 12.0,
+   "grew": false,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 32
+  },
+  {
+   "key": "Cinfaes_08082016__2__1",
+   "fire": "Cinfaes_08082016",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 2,
+   "hotspots_old": 17
+  },
+  {
+   "key": "Cinfaes_08082016__2__3",
+   "fire": "Cinfaes_08082016",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 6,
+   "hotspots_old": 41
+  },
+  {
+   "key": "Cinfaes_08082016__2__6",
+   "fire": "Cinfaes_08082016",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 6,
+   "hotspots_old": 41
+  },
+  {
+   "key": "Cinfaes_08082016__2__12",
+   "fire": "Cinfaes_08082016",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 7,
+   "hotspots_old": 46
+  },
+  {
+   "key": "Covilha_06082022__41__1",
+   "fire": "Covilha_06082022",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Covilha_06082022__41__3",
+   "fire": "Covilha_06082022",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Covilha_06082022__41__6",
+   "fire": "Covilha_06082022",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Covilha_06082022__41__12",
+   "fire": "Covilha_06082022",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Covilha_11082023__0__3",
+   "fire": "Covilha_11082023",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Covilha_11082023__0__6",
+   "fire": "Covilha_11082023",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Covilha_11082023__0__12",
+   "fire": "Covilha_11082023",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Covilha_11082023__1__1",
+   "fire": "Covilha_11082023",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Covilha_11082023__1__3",
+   "fire": "Covilha_11082023",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Covilha_11082023__1__6",
+   "fire": "Covilha_11082023",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Covilha_11082023__1__12",
+   "fire": "Covilha_11082023",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "FreixodeEspadaaCinta_06092016__3__1",
+   "fire": "FreixodeEspadaaCinta_06092016",
+   "h": 1.0,
+   "grew": false,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 1
+  },
+  {
+   "key": "FreixodeEspadaaCinta_06092016__3__12",
+   "fire": "FreixodeEspadaaCinta_06092016",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 22,
+   "hotspots_old": 7
+  },
+  {
+   "key": "FreixodeEspadaaCinta_06092016__4__12",
+   "fire": "FreixodeEspadaaCinta_06092016",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "FreixodeEspadaaCinta_06092016__5__1",
+   "fire": "FreixodeEspadaaCinta_06092016",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "FreixodeEspadaaCinta_06092016__5__3",
+   "fire": "FreixodeEspadaaCinta_06092016",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "FreixodeEspadaaCinta_06092016__5__6",
+   "fire": "FreixodeEspadaaCinta_06092016",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 12
+  },
+  {
+   "key": "FreixodeEspadaaCinta_06092016__5__12",
+   "fire": "FreixodeEspadaaCinta_06092016",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 12
+  },
+  {
+   "key": "Fundao_06082020__0__3",
+   "fire": "Fundao_06082020",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 7,
+   "hotspots_old": 3
+  },
+  {
+   "key": "Fundao_06082020__0__12",
+   "fire": "Fundao_06082020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 7,
+   "hotspots_old": 3
+  },
+  {
+   "key": "Fundao_06082020__1__1",
+   "fire": "Fundao_06082020",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Fundao_06082020__1__6",
+   "fire": "Fundao_06082020",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Fundao_06082020__1__12",
+   "fire": "Fundao_06082020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 13,
+   "hotspots_old": 25
+  },
+  {
+   "key": "Fundao_06082020__2__6",
+   "fire": "Fundao_06082020",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Fundao_06082020__2__12",
+   "fire": "Fundao_06082020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 11,
+   "hotspots_old": 27
+  },
+  {
+   "key": "Fundao_06082020__3__3",
+   "fire": "Fundao_06082020",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Fundao_06082020__3__6",
+   "fire": "Fundao_06082020",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 5,
+   "hotspots_old": 23
+  },
+  {
+   "key": "Fundao_06082020__3__12",
+   "fire": "Fundao_06082020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 5,
+   "hotspots_old": 33
+  },
+  {
+   "key": "Fundao_06082020__4__1",
+   "fire": "Fundao_06082020",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Fundao_06082020__4__3",
+   "fire": "Fundao_06082020",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Fundao_06082020__4__6",
+   "fire": "Fundao_06082020",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 37
+  },
+  {
+   "key": "Fundao_06082020__4__12",
+   "fire": "Fundao_06082020",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 37
+  },
+  {
+   "key": "Fundao_07082020__0__12",
+   "fire": "Fundao_07082020",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 13,
+   "hotspots_old": 11
+  },
+  {
+   "key": "Fundao_13092024__1__12",
+   "fire": "Fundao_13092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 9
+  },
+  {
+   "key": "Fundao_25082023__0__1",
+   "fire": "Fundao_25082023",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Fundao_25082023__3__1",
+   "fire": "Fundao_25082023",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Gois_17062017__91__12",
+   "fire": "Gois_17062017",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 3,
+   "hotspots_old": 49
+  },
+  {
+   "key": "Gois_17062017__92__12",
+   "fire": "Gois_17062017",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 3,
+   "hotspots_old": 49
+  },
+  {
+   "key": "Gois_17062017__97__6",
+   "fire": "Gois_17062017",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Gois_17062017__98__6",
+   "fire": "Gois_17062017",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Gois_17062017__100__3",
+   "fire": "Gois_17062017",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Gois_17062017__101__3",
+   "fire": "Gois_17062017",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Gois_17062017__102__1",
+   "fire": "Gois_17062017",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Gois_17062017__102__12",
+   "fire": "Gois_17062017",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 6
+  },
+  {
+   "key": "Gois_17062017__103__1",
+   "fire": "Gois_17062017",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Gois_17062017__103__12",
+   "fire": "Gois_17062017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 6
+  },
+  {
+   "key": "Gois_17062017__104__12",
+   "fire": "Gois_17062017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 6
+  },
+  {
+   "key": "Gois_17062017__105__12",
+   "fire": "Gois_17062017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 6
+  },
+  {
+   "key": "Gois_17062017__106__1",
+   "fire": "Gois_17062017",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Gois_17062017__106__3",
+   "fire": "Gois_17062017",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Gois_17062017__106__6",
+   "fire": "Gois_17062017",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Gois_17062017__106__12",
+   "fire": "Gois_17062017",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Guarda_23082017__2__12",
+   "fire": "Guarda_23082017",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 33,
+   "hotspots_old": 57
+  },
+  {
+   "key": "IdanhaaNova_30062020__0__3",
+   "fire": "IdanhaaNova_30062020",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__0__6",
+   "fire": "IdanhaaNova_30062020",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__0__12",
+   "fire": "IdanhaaNova_30062020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__1__1",
+   "fire": "IdanhaaNova_30062020",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__1__6",
+   "fire": "IdanhaaNova_30062020",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__1__12",
+   "fire": "IdanhaaNova_30062020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__2__6",
+   "fire": "IdanhaaNova_30062020",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__2__12",
+   "fire": "IdanhaaNova_30062020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__3__1",
+   "fire": "IdanhaaNova_30062020",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__3__3",
+   "fire": "IdanhaaNova_30062020",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__3__6",
+   "fire": "IdanhaaNova_30062020",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__3__12",
+   "fire": "IdanhaaNova_30062020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__4__3",
+   "fire": "IdanhaaNova_30062020",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__4__6",
+   "fire": "IdanhaaNova_30062020",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__4__12",
+   "fire": "IdanhaaNova_30062020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__5__1",
+   "fire": "IdanhaaNova_30062020",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__5__3",
+   "fire": "IdanhaaNova_30062020",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__5__6",
+   "fire": "IdanhaaNova_30062020",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "IdanhaaNova_30062020__5__12",
+   "fire": "IdanhaaNova_30062020",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Lousa_15102017__28__12",
+   "fire": "Lousa_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Lousa_15102017__29__12",
+   "fire": "Lousa_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Lousa_15102017__30__12",
+   "fire": "Lousa_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Lousa_15102017__31__1",
+   "fire": "Lousa_15102017",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Lousa_15102017__31__3",
+   "fire": "Lousa_15102017",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Lousa_15102017__31__6",
+   "fire": "Lousa_15102017",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Lousa_15102017__31__12",
+   "fire": "Lousa_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 5
+  },
+  {
+   "key": "Lousa_15102017__32__1",
+   "fire": "Lousa_15102017",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Lousa_15102017__32__3",
+   "fire": "Lousa_15102017",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Lousa_15102017__32__6",
+   "fire": "Lousa_15102017",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Lousa_15102017__32__12",
+   "fire": "Lousa_15102017",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 5
+  },
+  {
+   "key": "Melgaco_04092024__0__3",
+   "fire": "Melgaco_04092024",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Melgaco_04092024__0__6",
+   "fire": "Melgaco_04092024",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Melgaco_04092024__0__12",
+   "fire": "Melgaco_04092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Melgaco_04092024__1__1",
+   "fire": "Melgaco_04092024",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Melgaco_04092024__1__3",
+   "fire": "Melgaco_04092024",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Melgaco_04092024__1__6",
+   "fire": "Melgaco_04092024",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Melgaco_04092024__1__12",
+   "fire": "Melgaco_04092024",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 1
+  },
+  {
+   "key": "MirandadoCorvo_13092019__0__12",
+   "fire": "MirandadoCorvo_13092019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 92,
+   "hotspots_old": 3
+  },
+  {
+   "key": "MirandadoCorvo_13092019__1__3",
+   "fire": "MirandadoCorvo_13092019",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "MirandadoCorvo_13092019__1__12",
+   "fire": "MirandadoCorvo_13092019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 89,
+   "hotspots_old": 6
+  },
+  {
+   "key": "MirandadoCorvo_13092019__2__6",
+   "fire": "MirandadoCorvo_13092019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 26,
+   "hotspots_old": 69
+  },
+  {
+   "key": "MirandadoCorvo_13092019__2__12",
+   "fire": "MirandadoCorvo_13092019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 26,
+   "hotspots_old": 69
+  },
+  {
+   "key": "MirandadoCorvo_13092019__3__1",
+   "fire": "MirandadoCorvo_13092019",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 46
+  },
+  {
+   "key": "MirandadoCorvo_13092019__3__3",
+   "fire": "MirandadoCorvo_13092019",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 67
+  },
+  {
+   "key": "MirandadoCorvo_13092019__3__6",
+   "fire": "MirandadoCorvo_13092019",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 67
+  },
+  {
+   "key": "MirandadoCorvo_13092019__3__12",
+   "fire": "MirandadoCorvo_13092019",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 67
+  },
+  {
+   "key": "Mirandela_16072017__3__1",
+   "fire": "Mirandela_16072017",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mirandela_16072017__3__3",
+   "fire": "Mirandela_16072017",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mirandela_16072017__3__6",
+   "fire": "Mirandela_16072017",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mirandela_16072017__3__12",
+   "fire": "Mirandela_16072017",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__0__1",
+   "fire": "Mogadouro_20072021",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__0__3",
+   "fire": "Mogadouro_20072021",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__0__6",
+   "fire": "Mogadouro_20072021",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__0__12",
+   "fire": "Mogadouro_20072021",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__1__1",
+   "fire": "Mogadouro_20072021",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__1__3",
+   "fire": "Mogadouro_20072021",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__1__6",
+   "fire": "Mogadouro_20072021",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__1__12",
+   "fire": "Mogadouro_20072021",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__2__3",
+   "fire": "Mogadouro_20072021",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__2__6",
+   "fire": "Mogadouro_20072021",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__2__12",
+   "fire": "Mogadouro_20072021",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__3__1",
+   "fire": "Mogadouro_20072021",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__3__3",
+   "fire": "Mogadouro_20072021",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__3__6",
+   "fire": "Mogadouro_20072021",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__3__12",
+   "fire": "Mogadouro_20072021",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__4__1",
+   "fire": "Mogadouro_20072021",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__4__3",
+   "fire": "Mogadouro_20072021",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__4__6",
+   "fire": "Mogadouro_20072021",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Mogadouro_20072021__4__12",
+   "fire": "Mogadouro_20072021",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Moncao_06092016__2__3",
+   "fire": "Moncao_06092016",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 4,
+   "hotspots_old": 18
+  },
+  {
+   "key": "Murca_17072022__5__12",
+   "fire": "Murca_17072022",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 49,
+   "hotspots_old": 70
+  },
+  {
+   "key": "Nelas_16092024__5__6",
+   "fire": "Nelas_16092024",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 77,
+   "hotspots_old": 144
+  },
+  {
+   "key": "Nelas_16092024__5__12",
+   "fire": "Nelas_16092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 77,
+   "hotspots_old": 144
+  },
+  {
+   "key": "Nelas_16092024__6__3",
+   "fire": "Nelas_16092024",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 8,
+   "hotspots_old": 137
+  },
+  {
+   "key": "Nelas_16092024__6__6",
+   "fire": "Nelas_16092024",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 8,
+   "hotspots_old": 137
+  },
+  {
+   "key": "Nelas_16092024__6__12",
+   "fire": "Nelas_16092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 8,
+   "hotspots_old": 137
+  },
+  {
+   "key": "Nelas_16092024__7__1",
+   "fire": "Nelas_16092024",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nelas_16092024__7__3",
+   "fire": "Nelas_16092024",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nelas_16092024__7__6",
+   "fire": "Nelas_16092024",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nelas_16092024__7__12",
+   "fire": "Nelas_16092024",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 34
+  },
+  {
+   "key": "Nelas_23082023__2__3",
+   "fire": "Nelas_23082023",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nelas_23082023__3__1",
+   "fire": "Nelas_23082023",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__0__6",
+   "fire": "Nisa_01082019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 8,
+   "hotspots_old": 2
+  },
+  {
+   "key": "Nisa_01082019__0__12",
+   "fire": "Nisa_01082019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 8,
+   "hotspots_old": 2
+  },
+  {
+   "key": "Nisa_01082019__1__3",
+   "fire": "Nisa_01082019",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__1__6",
+   "fire": "Nisa_01082019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__1__12",
+   "fire": "Nisa_01082019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__2__3",
+   "fire": "Nisa_01082019",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__2__6",
+   "fire": "Nisa_01082019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__2__12",
+   "fire": "Nisa_01082019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__3__3",
+   "fire": "Nisa_01082019",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__3__6",
+   "fire": "Nisa_01082019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__3__12",
+   "fire": "Nisa_01082019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__4__3",
+   "fire": "Nisa_01082019",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__4__6",
+   "fire": "Nisa_01082019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__4__12",
+   "fire": "Nisa_01082019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__5__1",
+   "fire": "Nisa_01082019",
+   "h": 1.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__5__3",
+   "fire": "Nisa_01082019",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__5__6",
+   "fire": "Nisa_01082019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__5__12",
+   "fire": "Nisa_01082019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__6__1",
+   "fire": "Nisa_01082019",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__6__3",
+   "fire": "Nisa_01082019",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__6__6",
+   "fire": "Nisa_01082019",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Nisa_01082019__6__12",
+   "fire": "Nisa_01082019",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Odemira_18082021__8__12",
+   "fire": "Odemira_18082021",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 2,
+   "hotspots_old": 61
+  },
+  {
+   "key": "Odemira_18082021__9__12",
+   "fire": "Odemira_18082021",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 25
+  },
+  {
+   "key": "Odemira_18082021__10__1",
+   "fire": "Odemira_18082021",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Odemira_18082021__10__3",
+   "fire": "Odemira_18082021",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Odemira_18082021__10__6",
+   "fire": "Odemira_18082021",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Odemira_18082021__10__12",
+   "fire": "Odemira_18082021",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Oleiros_03082015__1__12",
+   "fire": "Oleiros_03082015",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 49
+  },
+  {
+   "key": "Oleiros_03082015__2__1",
+   "fire": "Oleiros_03082015",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 2
+  },
+  {
+   "key": "Oleiros_03082015__2__3",
+   "fire": "Oleiros_03082015",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 2
+  },
+  {
+   "key": "Oleiros_03082015__2__6",
+   "fire": "Oleiros_03082015",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 2
+  },
+  {
+   "key": "Oleiros_03082015__2__12",
+   "fire": "Oleiros_03082015",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 2
+  },
+  {
+   "key": "Oleiros_25072020__4__12",
+   "fire": "Oleiros_25072020",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 18,
+   "hotspots_old": 292
+  },
+  {
+   "key": "Oleiros_25072020__6__12",
+   "fire": "Oleiros_25072020",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 3,
+   "hotspots_old": 42
+  },
+  {
+   "key": "OliveiraFrades_07092020__11__3",
+   "fire": "OliveiraFrades_07092020",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "OliveiraFrades_15102017__6__12",
+   "fire": "OliveiraFrades_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 63,
+   "hotspots_old": 0
+  },
+  {
+   "key": "OliveiraFrades_15102017__12__1",
+   "fire": "OliveiraFrades_15102017",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "OliveiraFrades_15102017__14__12",
+   "fire": "OliveiraFrades_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "OliveiraFrades_15102017__15__12",
+   "fire": "OliveiraFrades_15102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "OliveiraFrades_15102017__16__1",
+   "fire": "OliveiraFrades_15102017",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "OliveiraFrades_15102017__16__3",
+   "fire": "OliveiraFrades_15102017",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "OliveiraFrades_15102017__16__6",
+   "fire": "OliveiraFrades_15102017",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "OliveiraFrades_15102017__16__12",
+   "fire": "OliveiraFrades_15102017",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "OliveiradeAzemeis_14092024__12__12",
+   "fire": "OliveiradeAzemeis_14092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 330,
+   "hotspots_old": 222
+  },
+  {
+   "key": "OliveiradeAzemeis_14092024__14__12",
+   "fire": "OliveiradeAzemeis_14092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 21,
+   "hotspots_old": 46
+  },
+  {
+   "key": "Ourem_03082023__0__3",
+   "fire": "Ourem_03082023",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Ourem_03082023__0__6",
+   "fire": "Ourem_03082023",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Ourem_03082023__0__12",
+   "fire": "Ourem_03082023",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Ourem_03082023__1__1",
+   "fire": "Ourem_03082023",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Ourem_03082023__1__3",
+   "fire": "Ourem_03082023",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Ourem_03082023__1__6",
+   "fire": "Ourem_03082023",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Ourem_03082023__1__12",
+   "fire": "Ourem_03082023",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Ourique_10062019__1__3",
+   "fire": "Ourique_10062019",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 3,
+   "hotspots_old": 11
+  },
+  {
+   "key": "Ourique_10062019__2__1",
+   "fire": "Ourique_10062019",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Ourique_10062019__4__1",
+   "fire": "Ourique_10062019",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "PampilhosadaSerra_06102017__8__1",
+   "fire": "PampilhosadaSerra_06102017",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "PampilhosadaSerra_06102017__8__12",
+   "fire": "PampilhosadaSerra_06102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 7,
+   "hotspots_old": 21
+  },
+  {
+   "key": "PampilhosadaSerra_06102017__9__6",
+   "fire": "PampilhosadaSerra_06102017",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 27
+  },
+  {
+   "key": "PampilhosadaSerra_06102017__9__12",
+   "fire": "PampilhosadaSerra_06102017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 27
+  },
+  {
+   "key": "PampilhosadaSerra_06102017__10__1",
+   "fire": "PampilhosadaSerra_06102017",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "PampilhosadaSerra_06102017__10__3",
+   "fire": "PampilhosadaSerra_06102017",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "PampilhosadaSerra_06102017__10__6",
+   "fire": "PampilhosadaSerra_06102017",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "PampilhosadaSerra_06102017__10__12",
+   "fire": "PampilhosadaSerra_06102017",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 27
+  },
+  {
+   "key": "PedrogaoGrande_17062017__26__12",
+   "fire": "PedrogaoGrande_17062017",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 261,
+   "hotspots_old": 72
+  },
+  {
+   "key": "PenalvadoCastelo_16092024__7__3",
+   "fire": "PenalvadoCastelo_16092024",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 9,
+   "hotspots_old": 49
+  },
+  {
+   "key": "PenalvadoCastelo_16092024__7__12",
+   "fire": "PenalvadoCastelo_16092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 25,
+   "hotspots_old": 70
+  },
+  {
+   "key": "PenalvadoCastelo_16092024__8__12",
+   "fire": "PenalvadoCastelo_16092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 11,
+   "hotspots_old": 26
+  },
+  {
+   "key": "PenalvadoCastelo_16092024__9__1",
+   "fire": "PenalvadoCastelo_16092024",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "PenalvadoCastelo_16092024__9__3",
+   "fire": "PenalvadoCastelo_16092024",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "PenalvadoCastelo_16092024__9__6",
+   "fire": "PenalvadoCastelo_16092024",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 48,
+   "hotspots_old": 24
+  },
+  {
+   "key": "PenalvadoCastelo_16092024__9__12",
+   "fire": "PenalvadoCastelo_16092024",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 48,
+   "hotspots_old": 24
+  },
+  {
+   "key": "Penedono_21072019__2__1",
+   "fire": "Penedono_21072019",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 3,
+   "hotspots_old": 3
+  },
+  {
+   "key": "Penedono_21072019__2__3",
+   "fire": "Penedono_21072019",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 3,
+   "hotspots_old": 3
+  },
+  {
+   "key": "Penedono_21072019__2__12",
+   "fire": "Penedono_21072019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 3,
+   "hotspots_old": 3
+  },
+  {
+   "key": "Penedono_21072019__3__12",
+   "fire": "Penedono_21072019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Penedono_21072019__4__12",
+   "fire": "Penedono_21072019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Penedono_21072019__5__6",
+   "fire": "Penedono_21072019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Penedono_21072019__5__12",
+   "fire": "Penedono_21072019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Penedono_21072019__6__1",
+   "fire": "Penedono_21072019",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Penedono_21072019__6__3",
+   "fire": "Penedono_21072019",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Penedono_21072019__6__6",
+   "fire": "Penedono_21072019",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Penedono_21072019__6__12",
+   "fire": "Penedono_21072019",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Pombal_17072024__0__1",
+   "fire": "Pombal_17072024",
+   "h": 1.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Pombal_17072024__0__3",
+   "fire": "Pombal_17072024",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Pombal_17072024__0__6",
+   "fire": "Pombal_17072024",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Pombal_17072024__0__12",
+   "fire": "Pombal_17072024",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Pombal_17072024__1__1",
+   "fire": "Pombal_17072024",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Pombal_17072024__1__3",
+   "fire": "Pombal_17072024",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Pombal_17072024__1__6",
+   "fire": "Pombal_17072024",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Pombal_17072024__1__12",
+   "fire": "Pombal_17072024",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "PortoMos_06092020__7__12",
+   "fire": "PortoMos_06092020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 45
+  },
+  {
+   "key": "PortoMos_06092020__8__1",
+   "fire": "PortoMos_06092020",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 6
+  },
+  {
+   "key": "PortoMos_06092020__8__3",
+   "fire": "PortoMos_06092020",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 13
+  },
+  {
+   "key": "PortoMos_06092020__8__6",
+   "fire": "PortoMos_06092020",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 13
+  },
+  {
+   "key": "PortoMos_06092020__8__12",
+   "fire": "PortoMos_06092020",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 13
+  },
+  {
+   "key": "Sabugal_29082019__0__3",
+   "fire": "Sabugal_29082019",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 17,
+   "hotspots_old": 2
+  },
+  {
+   "key": "Sabugal_29082019__0__12",
+   "fire": "Sabugal_29082019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 39,
+   "hotspots_old": 4
+  },
+  {
+   "key": "Sabugal_29082019__1__1",
+   "fire": "Sabugal_29082019",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 3
+  },
+  {
+   "key": "Sabugal_29082019__1__3",
+   "fire": "Sabugal_29082019",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 9,
+   "hotspots_old": 18
+  },
+  {
+   "key": "Sabugal_29082019__1__6",
+   "fire": "Sabugal_29082019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 9,
+   "hotspots_old": 18
+  },
+  {
+   "key": "Sabugal_29082019__1__12",
+   "fire": "Sabugal_29082019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 9,
+   "hotspots_old": 18
+  },
+  {
+   "key": "Sabugal_29082019__2__1",
+   "fire": "Sabugal_29082019",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 2,
+   "hotspots_old": 22
+  },
+  {
+   "key": "Sabugal_29082019__2__6",
+   "fire": "Sabugal_29082019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 2,
+   "hotspots_old": 22
+  },
+  {
+   "key": "Sabugal_29082019__2__12",
+   "fire": "Sabugal_29082019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 2,
+   "hotspots_old": 22
+  },
+  {
+   "key": "Sabugal_29082019__3__1",
+   "fire": "Sabugal_29082019",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sabugal_29082019__3__3",
+   "fire": "Sabugal_29082019",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sabugal_29082019__3__6",
+   "fire": "Sabugal_29082019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sabugal_29082019__3__12",
+   "fire": "Sabugal_29082019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sabugal_29082019__4__3",
+   "fire": "Sabugal_29082019",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sabugal_29082019__4__6",
+   "fire": "Sabugal_29082019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sabugal_29082019__4__12",
+   "fire": "Sabugal_29082019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sabugal_29082019__5__1",
+   "fire": "Sabugal_29082019",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sabugal_29082019__5__3",
+   "fire": "Sabugal_29082019",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sabugal_29082019__5__6",
+   "fire": "Sabugal_29082019",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sabugal_29082019__5__12",
+   "fire": "Sabugal_29082019",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "SaoJoaoPesqueira_10072020__4__12",
+   "fire": "SaoJoaoPesqueira_10072020",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 27
+  },
+  {
+   "key": "SaoJoaoPesqueira_10072020__5__12",
+   "fire": "SaoJoaoPesqueira_10072020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 3
+  },
+  {
+   "key": "SaoJoaoPesqueira_10072020__6__1",
+   "fire": "SaoJoaoPesqueira_10072020",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "SaoJoaoPesqueira_10072020__6__3",
+   "fire": "SaoJoaoPesqueira_10072020",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "SaoJoaoPesqueira_10072020__6__6",
+   "fire": "SaoJoaoPesqueira_10072020",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "SaoJoaoPesqueira_10072020__6__12",
+   "fire": "SaoJoaoPesqueira_10072020",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Seixal_11092024__0__12",
+   "fire": "Seixal_11092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 3,
+   "hotspots_old": 8
+  },
+  {
+   "key": "Seixal_11092024__1__6",
+   "fire": "Seixal_11092024",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Seixal_11092024__1__12",
+   "fire": "Seixal_11092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 4,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Seixal_11092024__2__6",
+   "fire": "Seixal_11092024",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Seixal_11092024__2__12",
+   "fire": "Seixal_11092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 6,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Seixal_11092024__3__3",
+   "fire": "Seixal_11092024",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Seixal_11092024__3__6",
+   "fire": "Seixal_11092024",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Seixal_11092024__3__12",
+   "fire": "Seixal_11092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 5
+  },
+  {
+   "key": "Seixal_11092024__4__1",
+   "fire": "Seixal_11092024",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Seixal_11092024__4__3",
+   "fire": "Seixal_11092024",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Seixal_11092024__4__6",
+   "fire": "Seixal_11092024",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 3
+  },
+  {
+   "key": "Seixal_11092024__4__12",
+   "fire": "Seixal_11092024",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 6
+  },
+  {
+   "key": "Sernancelhe_06082020__0__12",
+   "fire": "Sernancelhe_06082020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 48,
+   "hotspots_old": 6
+  },
+  {
+   "key": "Sernancelhe_06082020__1__3",
+   "fire": "Sernancelhe_06082020",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 23,
+   "hotspots_old": 26
+  },
+  {
+   "key": "Sernancelhe_06082020__1__6",
+   "fire": "Sernancelhe_06082020",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 23,
+   "hotspots_old": 26
+  },
+  {
+   "key": "Sernancelhe_06082020__1__12",
+   "fire": "Sernancelhe_06082020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 23,
+   "hotspots_old": 26
+  },
+  {
+   "key": "Sernancelhe_06082020__2__1",
+   "fire": "Sernancelhe_06082020",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 13,
+   "hotspots_old": 14
+  },
+  {
+   "key": "Sernancelhe_06082020__2__12",
+   "fire": "Sernancelhe_06082020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 42,
+   "hotspots_old": 14
+  },
+  {
+   "key": "Sernancelhe_06082020__3__12",
+   "fire": "Sernancelhe_06082020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 90,
+   "hotspots_old": 2
+  },
+  {
+   "key": "Sernancelhe_06082020__4__3",
+   "fire": "Sernancelhe_06082020",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sernancelhe_06082020__4__6",
+   "fire": "Sernancelhe_06082020",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sernancelhe_06082020__4__12",
+   "fire": "Sernancelhe_06082020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 109,
+   "hotspots_old": 9
+  },
+  {
+   "key": "Sernancelhe_06082020__5__3",
+   "fire": "Sernancelhe_06082020",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sernancelhe_06082020__5__6",
+   "fire": "Sernancelhe_06082020",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sernancelhe_06082020__5__12",
+   "fire": "Sernancelhe_06082020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 33,
+   "hotspots_old": 85
+  },
+  {
+   "key": "Sernancelhe_06082020__6__1",
+   "fire": "Sernancelhe_06082020",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sernancelhe_06082020__6__3",
+   "fire": "Sernancelhe_06082020",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sernancelhe_06082020__6__6",
+   "fire": "Sernancelhe_06082020",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 14,
+   "hotspots_old": 78
+  },
+  {
+   "key": "Sernancelhe_06082020__6__12",
+   "fire": "Sernancelhe_06082020",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 20,
+   "hotspots_old": 98
+  },
+  {
+   "key": "Sernancelhe_06082020__7__1",
+   "fire": "Sernancelhe_06082020",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sernancelhe_06082020__7__3",
+   "fire": "Sernancelhe_06082020",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Sernancelhe_06082020__7__6",
+   "fire": "Sernancelhe_06082020",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 118
+  },
+  {
+   "key": "Sernancelhe_06082020__7__12",
+   "fire": "Sernancelhe_06082020",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 118
+  },
+  {
+   "key": "Serta_13092019__2__12",
+   "fire": "Serta_13092019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 47,
+   "hotspots_old": 22
+  },
+  {
+   "key": "Serta_13092019__3__12",
+   "fire": "Serta_13092019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 28,
+   "hotspots_old": 47
+  },
+  {
+   "key": "Serta_13092019__4__12",
+   "fire": "Serta_13092019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 28,
+   "hotspots_old": 47
+  },
+  {
+   "key": "Serta_13092019__5__12",
+   "fire": "Serta_13092019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 24,
+   "hotspots_old": 51
+  },
+  {
+   "key": "Serta_13092019__6__12",
+   "fire": "Serta_13092019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 10,
+   "hotspots_old": 65
+  },
+  {
+   "key": "Serta_13092019__7__6",
+   "fire": "Serta_13092019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 10,
+   "hotspots_old": 65
+  },
+  {
+   "key": "Serta_13092019__7__12",
+   "fire": "Serta_13092019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 10,
+   "hotspots_old": 69
+  },
+  {
+   "key": "Serta_13092019__8__3",
+   "fire": "Serta_13092019",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 11
+  },
+  {
+   "key": "Serta_13092019__8__6",
+   "fire": "Serta_13092019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 11
+  },
+  {
+   "key": "Serta_13092019__8__12",
+   "fire": "Serta_13092019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 19
+  },
+  {
+   "key": "Serta_13092019__9__1",
+   "fire": "Serta_13092019",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Serta_13092019__9__3",
+   "fire": "Serta_13092019",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Serta_13092019__9__6",
+   "fire": "Serta_13092019",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Serta_13092019__9__12",
+   "fire": "Serta_13092019",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 8
+  },
+  {
+   "key": "Serta_15102017_2__1__6",
+   "fire": "Serta_15102017_2",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Serta_15102017_2__2__6",
+   "fire": "Serta_15102017_2",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 13,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Serta_15102017_2__4__3",
+   "fire": "Serta_15102017_2",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Serta_15102017_2__5__3",
+   "fire": "Serta_15102017_2",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 11,
+   "hotspots_old": 2
+  },
+  {
+   "key": "Serta_15102017_2__5__6",
+   "fire": "Serta_15102017_2",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 46,
+   "hotspots_old": 27
+  },
+  {
+   "key": "Serta_15102017_2__6__1",
+   "fire": "Serta_15102017_2",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Serta_15102017_2__7__1",
+   "fire": "Serta_15102017_2",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 12
+  },
+  {
+   "key": "Serta_15102017_2__8__3",
+   "fire": "Serta_15102017_2",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 14,
+   "hotspots_old": 48
+  },
+  {
+   "key": "SeverdoVouga_09082016__5__6",
+   "fire": "SeverdoVouga_09082016",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 3
+  },
+  {
+   "key": "SeverdoVouga_09082016__5__12",
+   "fire": "SeverdoVouga_09082016",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 3
+  },
+  {
+   "key": "SeverdoVouga_09082016__6__1",
+   "fire": "SeverdoVouga_09082016",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "SeverdoVouga_09082016__6__3",
+   "fire": "SeverdoVouga_09082016",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "SeverdoVouga_09082016__6__6",
+   "fire": "SeverdoVouga_09082016",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "SeverdoVouga_09082016__6__12",
+   "fire": "SeverdoVouga_09082016",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 6
+  },
+  {
+   "key": "SeverdoVouga_15092024__10__12",
+   "fire": "SeverdoVouga_15092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 53,
+   "hotspots_old": 21
+  },
+  {
+   "key": "SeverdoVouga_15092024__11__1",
+   "fire": "SeverdoVouga_15092024",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 96,
+   "hotspots_old": 43
+  },
+  {
+   "key": "SeverdoVouga_15092024__11__3",
+   "fire": "SeverdoVouga_15092024",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 96,
+   "hotspots_old": 43
+  },
+  {
+   "key": "SeverdoVouga_15092024__11__6",
+   "fire": "SeverdoVouga_15092024",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 96,
+   "hotspots_old": 43
+  },
+  {
+   "key": "SeverdoVouga_15092024__11__12",
+   "fire": "SeverdoVouga_15092024",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 111,
+   "hotspots_old": 50
+  },
+  {
+   "key": "SeverdoVouga_15092024_2__7__12",
+   "fire": "SeverdoVouga_15092024_2",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 820,
+   "hotspots_old": 249
+  },
+  {
+   "key": "SeverdoVouga_15092024_2__8__12",
+   "fire": "SeverdoVouga_15092024_2",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 409,
+   "hotspots_old": 178
+  },
+  {
+   "key": "SeverdoVouga_15092024_2__9__1",
+   "fire": "SeverdoVouga_15092024_2",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "SeverdoVouga_15092024_2__9__3",
+   "fire": "SeverdoVouga_15092024_2",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 42,
+   "hotspots_old": 16
+  },
+  {
+   "key": "SeverdoVouga_15092024_2__9__6",
+   "fire": "SeverdoVouga_15092024_2",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 104,
+   "hotspots_old": 44
+  },
+  {
+   "key": "SeverdoVouga_15092024_2__9__12",
+   "fire": "SeverdoVouga_15092024_2",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 104,
+   "hotspots_old": 44
+  },
+  {
+   "key": "Silves_06072020__1__1",
+   "fire": "Silves_06072020",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Silves_06072020__1__3",
+   "fire": "Silves_06072020",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Silves_25072022__0__3",
+   "fire": "Silves_25072022",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 8,
+   "hotspots_old": 2
+  },
+  {
+   "key": "Silves_25072022__2__1",
+   "fire": "Silves_25072022",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Silves_25072022__3__1",
+   "fire": "Silves_25072022",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Silves_25072022__4__12",
+   "fire": "Silves_25072022",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 47,
+   "hotspots_old": 7
+  },
+  {
+   "key": "Silves_25072022__5__12",
+   "fire": "Silves_25072022",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 53
+  },
+  {
+   "key": "Silves_25072022__6__3",
+   "fire": "Silves_25072022",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Silves_25072022__6__6",
+   "fire": "Silves_25072022",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Silves_25072022__6__12",
+   "fire": "Silves_25072022",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Silves_25072022__7__1",
+   "fire": "Silves_25072022",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Silves_25072022__7__3",
+   "fire": "Silves_25072022",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Silves_25072022__7__6",
+   "fire": "Silves_25072022",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Silves_25072022__7__12",
+   "fire": "Silves_25072022",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "TerrasBouro_05092024__1__12",
+   "fire": "TerrasBouro_05092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "TerrasBouro_05092024__2__3",
+   "fire": "TerrasBouro_05092024",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "TerrasBouro_05092024__2__6",
+   "fire": "TerrasBouro_05092024",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "TerrasBouro_05092024__2__12",
+   "fire": "TerrasBouro_05092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 2
+  },
+  {
+   "key": "TerrasBouro_05092024__3__1",
+   "fire": "TerrasBouro_05092024",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "TerrasBouro_05092024__3__3",
+   "fire": "TerrasBouro_05092024",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "TerrasBouro_05092024__3__6",
+   "fire": "TerrasBouro_05092024",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "TerrasBouro_05092024__3__12",
+   "fire": "TerrasBouro_05092024",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 2
+  },
+  {
+   "key": "Tomar_03082019__4__1",
+   "fire": "Tomar_03082019",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "TorredeMoncorvo_18072017__0__1",
+   "fire": "TorredeMoncorvo_18072017",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "TorredeMoncorvo_18072017__0__12",
+   "fire": "TorredeMoncorvo_18072017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 13,
+   "hotspots_old": 1
+  },
+  {
+   "key": "TorredeMoncorvo_18072017__1__12",
+   "fire": "TorredeMoncorvo_18072017",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 14
+  },
+  {
+   "key": "TorredeMoncorvo_18072017__2__1",
+   "fire": "TorredeMoncorvo_18072017",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "TorredeMoncorvo_18072017__2__3",
+   "fire": "TorredeMoncorvo_18072017",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "TorredeMoncorvo_18072017__2__6",
+   "fire": "TorredeMoncorvo_18072017",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 19
+  },
+  {
+   "key": "TorredeMoncorvo_18072017__2__12",
+   "fire": "TorredeMoncorvo_18072017",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 19
+  },
+  {
+   "key": "Valpacos_13092019__1__1",
+   "fire": "Valpacos_13092019",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Valpacos_13092019__3__3",
+   "fire": "Valpacos_13092019",
+   "h": 3.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "VieiradoMinho_10082016__2__6",
+   "fire": "VieiradoMinho_10082016",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 4,
+   "hotspots_old": 42
+  },
+  {
+   "key": "VieiradoMinho_10082016__2__12",
+   "fire": "VieiradoMinho_10082016",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 9,
+   "hotspots_old": 43
+  },
+  {
+   "key": "VieiradoMinho_10082016__3__1",
+   "fire": "VieiradoMinho_10082016",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "VieiradoMinho_10082016__3__3",
+   "fire": "VieiradoMinho_10082016",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "VieiradoMinho_10082016__3__6",
+   "fire": "VieiradoMinho_10082016",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 2
+  },
+  {
+   "key": "VieiradoMinho_10082016__3__12",
+   "fire": "VieiradoMinho_10082016",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 2,
+   "hotspots_old": 4
+  },
+  {
+   "key": "ViladeRei_20072019__19__12",
+   "fire": "ViladeRei_20072019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 2,
+   "hotspots_old": 18
+  },
+  {
+   "key": "ViladeRei_20072019__20__6",
+   "fire": "ViladeRei_20072019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "ViladeRei_20072019__20__12",
+   "fire": "ViladeRei_20072019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "new ground",
+   "hotspots_new": 3,
+   "hotspots_old": 0
+  },
+  {
+   "key": "ViladeRei_20072019__21__1",
+   "fire": "ViladeRei_20072019",
+   "h": 1.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "ViladeRei_20072019__21__6",
+   "fire": "ViladeRei_20072019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "ViladeRei_20072019__21__12",
+   "fire": "ViladeRei_20072019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 2
+  },
+  {
+   "key": "ViladeRei_20072019__22__3",
+   "fire": "ViladeRei_20072019",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "ViladeRei_20072019__22__6",
+   "fire": "ViladeRei_20072019",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "ViladeRei_20072019__22__12",
+   "fire": "ViladeRei_20072019",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 1,
+   "hotspots_old": 2
+  },
+  {
+   "key": "ViladeRei_20072019__23__1",
+   "fire": "ViladeRei_20072019",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "ViladeRei_20072019__23__3",
+   "fire": "ViladeRei_20072019",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "ViladeRei_20072019__23__6",
+   "fire": "ViladeRei_20072019",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "ViladeRei_20072019__23__12",
+   "fire": "ViladeRei_20072019",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 3
+  },
+  {
+   "key": "Vimioso_10082023__0__6",
+   "fire": "Vimioso_10082023",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Vimioso_10082023__0__12",
+   "fire": "Vimioso_10082023",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Vimioso_10082023__1__3",
+   "fire": "Vimioso_10082023",
+   "h": 3.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Vimioso_10082023__1__6",
+   "fire": "Vimioso_10082023",
+   "h": 6.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Vimioso_10082023__1__12",
+   "fire": "Vimioso_10082023",
+   "h": 12.0,
+   "grew": true,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Vimioso_10082023__2__1",
+   "fire": "Vimioso_10082023",
+   "h": 1.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Vimioso_10082023__2__3",
+   "fire": "Vimioso_10082023",
+   "h": 3.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Vimioso_10082023__2__6",
+   "fire": "Vimioso_10082023",
+   "h": 6.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Vimioso_10082023__2__12",
+   "fire": "Vimioso_10082023",
+   "h": 12.0,
+   "grew": false,
+   "record": "past last map",
+   "satellite": "nothing near",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Vinhais_01092024__1__12",
+   "fire": "Vinhais_01092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 12,
+   "hotspots_old": 3
+  },
+  {
+   "key": "Vinhais_01092024__2__12",
+   "fire": "Vinhais_01092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 9,
+   "hotspots_old": 6
+  },
+  {
+   "key": "Vinhais_01092024__3__12",
+   "fire": "Vinhais_01092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "new ground",
+   "hotspots_new": 9,
+   "hotspots_old": 6
+  },
+  {
+   "key": "Vinhais_01092024__4__6",
+   "fire": "Vinhais_01092024",
+   "h": 6.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 15
+  },
+  {
+   "key": "Vinhais_01092024__4__12",
+   "fire": "Vinhais_01092024",
+   "h": 12.0,
+   "grew": true,
+   "record": "inside record",
+   "satellite": "only old ground",
+   "hotspots_new": 0,
+   "hotspots_old": 15
+  },
+  {
+   "key": "Vinhais_01092024__5__1",
+   "fire": "Vinhais_01092024",
+   "h": 1.0,
+   "grew": false,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Vinhais_01092024__5__3",
+   "fire": "Vinhais_01092024",
+   "h": 3.0,
+   "grew": false,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  },
+  {
+   "key": "Vinhais_01092024__5__6",
+   "fire": "Vinhais_01092024",
+   "h": 6.0,
+   "grew": false,
+   "record": "inside record",
+   "satellite": "no pass",
+   "hotspots_new": 0,
+   "hotspots_old": 0
+  }
+ ]
+}
