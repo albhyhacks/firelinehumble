@@ -119,13 +119,12 @@ at most 0.15 s per checkpoint. `tools/ps1_score.py` refuses to run without the o
 
 ## Tests
 
-| Check (code of commit b2a174a) | Result |
+| Check (sprint code) | Result |
 |---|---|
-| Full app suite, run inside a fresh extraction of the package | 232 passed, 0 failed, 3 skipped (research tests that need `rasterio`) |
+| Full app suite, in a fresh copy of the commit with the research ignition model | 240 passed, 0 failed, 3 skipped (research tests that need `rasterio`) |
 | Research tests, in the repository | 20 passed |
-| `tools/check_demo.py` from the package, network blocked | demo, approval, results, research replay, fallback, abstention, imported map: all passed |
-| `tools/ps1.py` from the package | to be repeated for the sprint package |
-| P6 and P5 reruns (at P8) | identical, apart from the last digit of one figure |
+| `tools/check_demo.py` on that copy, network refused | exit 0: demo, approval, results, research replay, fallback, abstention, imported map; no outside connection |
+| `tools/ps1.py` on that copy, network refused | prediction hashes identical to the frozen ones |
 
 Package: `sh tools/package.sh` writes `dist/fireline-<commit>.tar.gz` (about 75 MB) with everything committed and the
 research ignition model, and never replaces an earlier package. The organisers' files are not in it. It needs Python 3.12
