@@ -1,32 +1,34 @@
-"""The organisers' wind-shift package: cleaned arrivals to forecasts, and the map for the app (docs/tracks/PROTOCOL_PS1.md).
+"""The organisers' wind-shift package to forecasts, with nothing learned from it (docs/tracks/PROTOCOL_PS1V2.md).
 
-    PYTHONPATH=. python tools/ps1.py [package.zip] [--app]      app environment, offline
+    PYTHONPATH=. python tools/ps1.py [package.zip] [--app]      app environment, offline. Never reads calibration_truth.csv
 
-Writes datasets/processed/ps1/predictions.csv, data/organiser/ps1.npz (research mode lists it) and
-docs/tracks/evidence/PS1/results.json. With --app the map also goes to data/, where the simulator lists it.
+Writes datasets/processed/ps1v2/ (one prediction file per candidate, states, manifest), data/organiser/ps1.npz (research
+mode lists it; with --app also data/) and docs/tracks/evidence/PS1v2/manifest.json.
 """
 import json
+import pickle
 import sys
+import time
 import zipfile
 from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.ndimage import maximum_filter, uniform_filter
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import average_precision_score
+from scipy.ndimage import binary_fill_holes, distance_transform_edt, uniform_filter
 
-from fireline import CONFIG
+from fireline.ai import air
+from fireline.engine import BASE, CELL, CHANCE, PARAMS, _spread
 from fireline.snapshot import LAYERS, Snapshot, save
 
 ROOT = Path(__file__).parent.parent
 PACKAGE = ROOT / "PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip"
-OUT = ROOT / "docs" / "tracks" / "evidence" / "PS1"
-MADE = ROOT / "datasets" / "processed" / "ps1"
-N, CELL = 64, 100.0
+MADE = ROOT / "datasets" / "processed" / "ps1v2"
+OUT = ROOT / "docs" / "tracks" / "evidence" / "PS1v2"
+N = 64
 FUEL = {"forest": 3, "grass": 1, "shrub": 2, "rock": 0}          # our classes; "forest" taken as dry forest
-TARGETS = ["burning_now", "affected_now", "new_affected_3", "new_affected_6"]
+HOT, QUALITY_FLOOR, BURN_STEPS, BURN_RANGE, SEEDS = 0.70, 0.1, 9, (3, 18), 30
+CANDIDATES, PRIMARY = ("none", "distance", "engine"), "distance"   # primary: evidence/H1, independent data
 
 
 def speed_ms(value, unit):
@@ -35,26 +37,28 @@ def speed_ms(value, unit):
 
 
 def terrain(z):
-    t = pd.read_csv(z.open("core_reference/terrain.csv")).drop_duplicates("cell_id").sort_values("cell_id")
-    assert len(t) == N * N, "terrain does not cover the grid"
+    t = pd.read_csv(z.open("core_reference/terrain.csv")).drop_duplicates().sort_values("cell_id")
+    assert len(t) == N * N and t["cell_id"].nunique() == N * N, "terrain must give every cell once"
     t = t.replace(-999.0, np.nan)
     t["elevation"] = np.where(t["elevation_unit"] == "ft", t["elevation"] * 0.3048, t["elevation"])
     for c in ("fuel_density", "fuel_moisture"):
         t.loc[(t[c] < 0) | (t[c] > 1), c] = np.nan
         t[c] = t[c].fillna(t.groupby("land_cover")[c].transform("median"))
     index = t["cell_id"].str[1:].astype(int)
-    assert (index == np.arange(N * N)).all() and (t["x_m"] == CELL * (index % N)).all() and (t["y_m"] == CELL * (index // N)).all()
-    grid = lambda c: t[c].to_numpy().reshape(N, N)        # [y, x]
+    assert (index == np.arange(N * N)).all() and (t["x_m"] == 100 * (index % N)).all() and (t["y_m"] == 100 * (index // N)).all()
+    grid = lambda c: t[c].to_numpy().reshape(N, N)        # [y, x], y towards north
     return {"elevation": grid("elevation"), "density": grid("fuel_density"), "moisture": grid("fuel_moisture"),
             "land": grid("land_cover"), "burnable": grid("land_cover") != "rock"}
 
 
 def thermal(z):
+    """One row per reading of a source, cell and time: the valid ones, as a fraction."""
     d = pd.read_csv(z.open("thermal_packets.csv")).drop_duplicates(["scenario_id", "packet_id"])
     top = np.where(d["thermal_unit"] == "pct", 100.0, 1.0)
     ok = d["thermal_value"].between(0, top)
-    d = d[ok].assign(value=(d["thermal_value"] / top)[ok], cell=d["cell_id"][ok].str[1:].astype(int))
-    return d[["scenario_id", "cell", "event_step", "available_step", "value", "quality_hint"]]
+    d = d[ok].assign(value=(d["thermal_value"] / top)[ok], cell=d["cell_id"][ok].str[1:].astype(int),
+                     quality=d["quality_hint"][ok].fillna(0).clip(QUALITY_FLOOR, 1))
+    return d[["scenario_id", "source_id", "cell", "event_step", "available_step", "value", "quality"]]
 
 
 def weather(z):
@@ -63,201 +67,172 @@ def weather(z):
     w.loc[~w["wind_from_deg"].between(0, 360), "wind_from_deg"] = np.nan
     a = np.radians(w["wind_from_deg"])
     w["u"], w["v"] = -w["speed"] * np.sin(a), -w["speed"] * np.cos(a)        # towards east, towards north
-    return w.dropna(subset=["u", "v"])
+    w.loc[~w["temp_c"].between(-40, 60), "temp_c"] = np.nan
+    w.loc[~w["humidity_pct"].between(0, 100), "humidity_pct"] = np.nan
+    return w
 
 
-def wind_at(w, scenario, k):
-    """Mean wind of the six newest event steps that had arrived by step k."""
+def weather_at(w, scenario, k):
+    """Median of the newest three event steps that had arrived by step k. A median is not moved by a spike."""
     known = w[(w["scenario_id"] == scenario) & (w["available_step"] <= k)]
-    recent = known[known["event_step"] > known["event_step"].max() - 6]
-    return float(recent["u"].mean()), float(recent["v"].mean())
+    newest = lambda c: known[known[c].notna() & (known["event_step"] > known.loc[known[c].notna(), "event_step"].max() - 3)][c]
+    return {c: float(newest(c).median()) for c in ("u", "v", "temp_c", "humidity_pct")}
 
 
-def cell_features(t, scenario, k, ignition):
-    """One row per cell from the thermal readings that had arrived by step k."""
-    d = t[(t["scenario_id"] == scenario) & (t["available_step"] <= k)].sort_values(["event_step", "available_step"])
-    latest, age, quality, peak, seen = np.zeros(N * N), np.full(N * N, 72.0), np.zeros(N * N), np.zeros(N * N), np.zeros(N * N)
-    last = d.groupby("cell").tail(1)
-    latest[last["cell"]], age[last["cell"]], quality[last["cell"]], seen[last["cell"]] = last["value"], k - last["event_step"], last["quality_hint"], 1
-    recent = d[d["event_step"] > k - 12].groupby("cell")["value"].max()
-    peak[recent.index] = recent
-    ever = np.zeros(N * N)
-    most = d.groupby("cell")["value"].max()
-    ever[most.index] = most
-    grid = lambda a: a.reshape(N, N)
-    y, x = np.divmod(np.arange(N * N), N)
-    far = np.hypot(y - ignition // N, x - ignition % N)
-    columns = [latest, seen, age / 72, quality, peak, ever, maximum_filter(grid(peak), 3).ravel(), uniform_filter(grid(ever), 5).ravel(),
-               uniform_filter(grid(ever), 11).ravel(), far / 64, np.full(N * N, k / 72), far / 64 * k / 72]
-    return np.stack(columns, axis=1)
+def fuse(t, scenario, k, ignition, burnable):
+    """The fire as the readings that had arrived by step k show it.
+
+    Returns chance burning, chance affected (grids), and per cell the age of the last reading (-1: never seen), the number
+    of sources that saw it, and the burn duration used.
+    """
+    d = t[(t["scenario_id"] == scenario) & (t["available_step"] <= k)]
+    d = d.assign(wv=d["value"] * d["quality"])
+    at = d.groupby(["cell", "event_step"])[["wv", "quality"]].sum()     # sources agree by quality weight
+    at = at.assign(value=at["wv"] / at["quality"], hot=lambda a: a["value"] >= HOT).reset_index()
+    hot = at[at["hot"]].groupby("cell").agg(first=("event_step", "min"), last=("event_step", "max"), times=("event_step", "size"),
+                                            quality=("quality", "max"))
+    last_seen = at.groupby("cell")["event_step"].max()
+    # how long a cell stays hot: first cool reading after the last hot one, minus the first hot one
+    cool = at[~at["hot"]].join(hot[["first", "last"]], on="cell", how="inner").reset_index(drop=True)
+    ended = cool[cool["event_step"] > cool["last"]].groupby("cell").agg(cooled=("event_step", "min"), first=("first", "first"),
+                                                                        last=("last", "first"))
+    spans = ((ended["cooled"] + ended["last"]) / 2 - ended["first"])
+    duration = float(np.clip(spans.median(), *BURN_RANGE)) if len(spans) >= 10 else float(BURN_STEPS)
+
+    affected, burning, age = np.zeros(N * N), np.zeros(N * N), np.full(N * N, -1.0)
+    sources = np.zeros(N * N, int)
+    seen = d.groupby("cell")["source_id"].nunique()
+    sources[seen.index] = seen
+    age[last_seen.index] = k - last_seen
+    sure = np.where(hot["times"] >= 2, 0.95, 0.5 + 0.4 * hot["quality"].clip(0, 1))
+    affected[hot.index] = sure
+    left = np.clip(1 - (k - hot["first"]) / duration, 0.1, 1.0)
+    left = np.where(hot.index.isin(ended.index), 0.05, left)
+    burning[hot.index] = sure * left
+    affected[ignition] = 1.0
+
+    a, b = affected.reshape(N, N), burning.reshape(N, N)
+    was_seen = age.reshape(N, N) >= 0
+    fresh_cool = (age.reshape(N, N) >= 0) & (age.reshape(N, N) <= 6) & (a == 0)
+    near = uniform_filter((a >= 0.5).astype(float), 3, mode="constant") * 9 / 8      # share of the neighbours affected
+    inside = binary_fill_holes(a >= 0.5) & (a < 0.5)
+    # Silence is not proof of no fire: an unseen or long unseen cell takes after its neighbours.
+    unknown = (a == 0) & ~fresh_cool
+    a = np.where(unknown & inside, 0.8, np.where(unknown, 0.5 * np.minimum(near, 1), a))
+    b = np.where((affected.reshape(N, N) == 0) & ~was_seen, 0.3 * uniform_filter(b, 3, mode="constant"), b)
+    a = np.where(fresh_cool, 0.02, a)
+    a = np.where(np.abs(a) < 1e-9, 0.0, np.clip(a, 0, 1)) * burnable           # filters leave values like -2e-17
+    b = np.minimum(np.clip(b, 0, 1), a)
+    return b, a, age.reshape(N, N), sources.reshape(N, N), duration
 
 
-def transition_model(z):
-    h = pd.read_csv(z.open("core_reference/historical_transitions.csv"))
-    h["moisture"] = h["moisture"].fillna(h["moisture"].median())
-    columns = ["fuel_density", "moisture", "slope_deg", "wind_toward_target_ms", "distance_m"]
-    return LogisticRegression(C=1.0, max_iter=2000).fit(h[columns].to_numpy(), h["ignited_next_step"]), float(h["ignited_next_step"].mean())
+def distance_model():
+    blob = (ROOT / "data" / "research" / "v0.pkl").read_bytes()
+    assert sha256(blob).hexdigest() == (ROOT / "data" / "research" / "v0.sha256").read_text().strip(), "model file changed"
+    return pickle.loads(blob)["fitted"]["distance only"]
 
 
-def chances_between(model, land, wind, north):
-    """For each of 8 directions, the chance that a burning neighbour lights each cell in one step. north: sign of y."""
-    u, v = wind
-    out = []
-    for dy, dx in [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b]:    # from the source to the target
-        dist = CELL * np.hypot(dy, dx)
-        source = np.roll(land["elevation"], (dy, dx), (0, 1))
-        slope = np.degrees(np.arctan((land["elevation"] - source) / dist))
-        along = (u * dx + v * dy * north) / np.hypot(dy, dx)
-        x = np.stack([land["density"], land["moisture"], np.clip(slope, -30, 30), np.full((N, N), np.clip(along, -12, 12)),
-                      np.full((N, N), dist)], axis=-1).reshape(N * N, 5)
-        out.append(((dy, dx), model.predict_proba(x)[:, 1].reshape(N, N)))
-    return out
+def by_distance(model, burning, affected, land):
+    """New-affected chances at 30 and 60 minutes from distance to the affected area alone."""
+    seen = affected >= 0.5
+    if not seen.any():
+        return np.zeros((N, N)), np.zeros((N, N))
+    far = distance_transform_edt(~seen) * CELL
+    cells = ~seen & land["burnable"]
+    hour = np.zeros((N, N))
+    hour[cells] = model.predict_proba(np.c_[np.log(far[cells]), np.zeros(cells.sum())])[:, 1]      # log(1 h) = 0
+    hour *= (1 - affected) * land["burnable"]
+    half = 1 - np.sqrt(1 - hour)        # assumption: a constant hazard over the hour
+    return half, hour
 
 
-def shifted(a, dy, dx):
-    out = np.roll(a, (dy, dx), (0, 1))
-    if dy:
-        out[0 if dy > 0 else -1] = 0
-    if dx:
-        out[:, 0 if dx > 0 else -1] = 0
-    return out
+def by_engine(burning, affected, land, wx):
+    """Share of stock-engine fires, lit at the cells estimated burning, that reach each cell in 30 and 60 minutes."""
+    lit = np.where((burning >= 0.5) & land["burnable"], 0.0, np.inf)
+    if not np.isfinite(lit).any():
+        return np.zeros((N, N)), np.zeros((N, N))
+    fuel = np.where(land["burnable"], np.vectorize(FUEL.get)(land["land"]), 0)
+    fuel = np.where((affected >= 0.5) & (burning < 0.5), 0, fuel)                  # burned out: cannot light again
+    dead = air(wx["temp_c"], wx["humidity_pct"], 0.0, 0.0)[2]
+    wet = np.full((N, N), max(float(dead), 0.01))
+    wind, cut = np.array([[wx["u"], wx["v"]]]), np.full((N, N), np.inf)
+    north = lambda a: np.flipud(a).copy()                                           # the engine has row 0 north
+    total = {30: np.zeros((N, N)), 60: np.zeros((N, N))}
+    for seed in range(SEEDS):
+        out = _spread(north(lit), -1.0, north(land["elevation"]).astype(float), north(fuel), north(land["density"]).astype(float),
+                      north(wet), north(fuel) > 0, wind, cut, seed, 60.0, PARAMS, BASE, CHANCE, CELL, 10, False)
+        for minutes in total:
+            total[minutes] += np.flipud(out <= minutes)
+    keep = (1 - affected) * (fuel > 0) * (lit == np.inf)
+    return total[30] / SEEDS * keep, total[60] / SEEDS * keep
 
 
-def spread(burning, affected, steps, burnable):
-    """New-affected chances after 3 and 6 steps, cells treated as independent."""
-    q, a, out = burning.copy(), affected.copy(), {}
-    for k in range(1, 7):
-        miss = np.ones((N, N))
-        for (dy, dx), p in steps:
-            miss *= 1 - shifted(q, dy, dx) * p
-        new = (1 - a) * (1 - miss) * burnable
-        a, q = a + new, np.minimum(q + new, 1)
-        if k in (3, 6):
-            out[k] = a - affected
-    return out
+def table(scenario, k, burning, affected, new30, new60, burnable):
+    return pd.DataFrame({"scenario_id": scenario, "cutoff_step": k, "cell_id": [f"C{i:04d}" for i in range(N * N)],
+                         "burning_now": burning.ravel().round(4), "affected_now": affected.ravel().round(4),
+                         "new_affected_3": new30.ravel().round(4), "new_affected_6": new60.ravel().round(4),
+                         "burnable": burnable.ravel().astype(int)})
 
 
-def level(p, y):
-    """Two numbers that move chances to the calibration's level (protocol addendum). Returns a function."""
-    z = lambda v: np.log(np.clip(v, 1e-6, 1 - 1e-6) / (1 - np.clip(v, 1e-6, 1 - 1e-6))).reshape(-1, 1)
-    model = LogisticRegression(C=1e6, max_iter=5000).fit(z(p), y)
-    return lambda v: model.predict_proba(z(v))[:, 1]
-
-
-def score(y, p):
-    y, p = np.asarray(y, float), np.asarray(p, float)
-    said, true = p >= 0.5, y == 1
-    zero = float(np.mean(y))         # Brier of saying nothing happens
-    return {"brier": round(float(np.mean((p - y) ** 2)), 5), "skill_over_nothing": round(float(1 - np.mean((p - y) ** 2) / zero), 3),
-            "average_precision": round(float(average_precision_score(y, p)), 3) if 0 < y.sum() else None,
-            "iou_at_half": round(float((said & true).sum() / max((said | true).sum(), 1)), 3),
-            "expected_cells": round(float(p.sum()), 1), "true_cells": int(y.sum())}
-
-
-def main(path=PACKAGE, into_app=False):
-    with zipfile.ZipFile(path) as z:
-        land, t, w = terrain(z), thermal(z), weather(z)
-        model, rate = transition_model(z)
-        checkpoints = pd.read_csv(z.open("checkpoints.csv"))
-        catalog = pd.read_csv(z.open("scenario_catalog.csv")).set_index("scenario_id")
-        truth = pd.read_csv(z.open("calibration_truth.csv"))
-        resources = pd.read_csv(z.open("core_reference/resources.csv"))
-    burnable = land["burnable"]
-    ignition = {s: int(c[1:]) for s, c in catalog["initial_ignition_cell"].items()}
-    features = {(r.scenario_id, r.cutoff_step): cell_features(t, r.scenario_id, r.cutoff_step, ignition[r.scenario_id])
-                for r in checkpoints.itertuples()}
-    truth = {(s, k): g.sort_values("cell_id") for (s, k), g in truth.groupby(["scenario_id", "cutoff_step"])}
-    assert all((g["burnable"].to_numpy() == burnable.ravel()).all() for g in truth.values()), "burnable differs from the truth file"
-
-    def state_model(keys, target):
-        x = np.concatenate([features[key][burnable.ravel()] for key in keys])
-        y = np.concatenate([truth[key][target].to_numpy()[burnable.ravel()] for key in keys])
-        return LogisticRegression(C=1.0, max_iter=5000).fit(x, y)
-
-    def forecast(key, training, north=1):
-        state = {n: np.where(burnable.ravel(), state_model(training, n).predict_proba(features[key])[:, 1], 0) for n in TARGETS[:2]}
-        burning, affected = state["burning_now"], np.maximum(state["affected_now"], state["burning_now"])
-        wind = wind_at(w, key[0], key[1])
-        steps = chances_between(model, land, wind, north)
-        flat = [(d, np.full((N, N), rate)) for d, _ in steps]
-        b, a = burning.reshape(N, N), affected.reshape(N, N)
-        return burning, affected, spread(b, a, steps, burnable), spread(b, a, flat, burnable), wind
-
-    calibration = sorted(truth)
-    rows = {n: [] for n in ("y_burning", "y_affected", "burning", "affected", "y3", "y6", "model3", "model6", "flat3", "flat6", "south3", "south6")}
-    each = []
-    for key in calibration:
-        others = [k for k in calibration if k != key]
-        burning, affected, made, flat, wind = forecast(key, others)
-        south = forecast(key, others, north=-1)[2]
-        y = truth[key]
-        keep = burnable.ravel()
-        for name, v in (("y_burning", y["burning_now"].to_numpy()), ("y_affected", y["affected_now"].to_numpy()), ("burning", burning),
-                        ("affected", affected), ("y3", y["new_affected_3"].to_numpy()), ("y6", y["new_affected_6"].to_numpy())):
-            rows[name].append(v[keep])
-        for h in (3, 6):
-            rows[f"model{h}"].append(made[h].ravel()[keep])
-            rows[f"flat{h}"].append(flat[h].ravel()[keep])
-            rows[f"south{h}"].append(south[h].ravel()[keep])
-        each.append({"cutoff_step": key[1], "wind_towards_east_north_ms": [round(v, 2) for v in wind],
-                     "true_new_6": int(y["new_affected_6"].sum()), "expected_new_6": round(float(made[6].sum()), 1)})
-    every = {n: np.concatenate(v) for n, v in rows.items()}
-    result = {"package_sha256": sha256(Path(path).read_bytes()).hexdigest(), "scored": "CAL01, five checkpoints, one left out in turn",
-              "burning_now": score(every["y_burning"], every["burning"]), "affected_now": score(every["y_affected"], every["affected"])}
-    for h in (3, 6):
-        y = every[f"y{h}"]
-        result[f"new_affected_{h}"] = {"model": score(y, every[f"model{h}"]), "fixed_chance": score(y, every[f"flat{h}"]),
-                                       "no_new_spread": score(y, np.zeros_like(y)), "model_with_y_south": score(y, every[f"south{h}"])}
-    result["by_checkpoint"] = each
-
-    keep = burnable.ravel()
-    for h in (3, 6):        # post-hoc: see the protocol addendum
-        y, p = rows[f"y{h}"], rows[f"model{h}"]
-        left_out = [level(np.concatenate(p[:i] + p[i + 1:]), np.concatenate(y[:i] + y[i + 1:]))(p[i]) for i in range(len(y))]
-        result[f"new_affected_{h}"]["levelled_post_hoc"] = score(every[f"y{h}"], np.concatenate(left_out))
-
-    def fix(key, h, chance):
-        use = [i for i, k in enumerate(calibration) if k != key]
-        f = level(np.concatenate([rows[f"model{h}"][i] for i in use]), np.concatenate([rows[f"y{h}"][i] for i in use]))
-        return np.where(keep, f(chance), 0.0)
-
-    out, raw = [], []
-    cells = [f"C{k:04d}" for k in range(N * N)]
-    for r in checkpoints.itertuples():
-        key = (r.scenario_id, r.cutoff_step)
-        training = [k for k in calibration if k != key]          # CAL01 checkpoints are left out of their own fit
-        burning, affected, made, _, _ = forecast(key, training)
-        out.append(pd.DataFrame({"scenario_id": key[0], "cutoff_step": key[1], "cell_id": cells, "burning_now": burning.round(4),
-                                 "affected_now": affected.round(4), "new_affected_3": fix(key, 3, made[3].ravel()).round(4),
-                                 "new_affected_6": fix(key, 6, made[6].ravel()).round(4), "burnable": burnable.ravel().astype(int)}))
-        raw.append(out[-1].assign(new_affected_3=made[3].ravel().round(4), new_affected_6=made[6].ravel().round(4)))
-    MADE.mkdir(parents=True, exist_ok=True)
-    predictions = pd.concat(out)
-    predictions.to_csv(MADE / "predictions.csv", index=False)
-    pd.concat(raw).to_csv(MADE / "predictions_uncorrected.csv", index=False)
-    result["predictions_rows"] = len(predictions)
-
-    # The same map for the app: row 0 north. The organisers' ground and crews, the wind that had arrived at step 18.
-    north = lambda a: np.flipud(a)
-    u, v = wind_at(w, "CAL01", 18)
+def organiser_map(z, land, w, into_app):
+    """The organisers' ground and crews for the app: row 0 north, the wind that had arrived at step 18."""
+    catalog = pd.read_csv(z.open("scenario_catalog.csv")).set_index("scenario_id")
+    resources = pd.read_csv(z.open("core_reference/resources.csv"))
+    at, wx = int(catalog.loc["CAL01", "initial_ignition_cell"][1:]), weather_at(w, "CAL01", 18)
+    fuel = np.flipud(np.vectorize(FUEL.get)(land["land"]))
     units = [{"id": r.unit_id, "row": N - 1 - int(r.start_cell[1:]) // N, "col": int(r.start_cell[1:]) % N} for r in resources.itertuples()]
-    fuel = north(np.vectorize(FUEL.get)(land["land"]))
     for unit in units:
         if fuel[unit["row"], unit["col"]] == 0:
             unit["row"] = max(unit["row"] - 1, 0)
     labels = {n: "organiser" for n in LAYERS}
     labels.update(value="modelled", road_m="modelled")
-    at = ignition["CAL01"]
-    snap = Snapshot(elevation=north(land["elevation"]), fuel=fuel, density=north(land["density"]), moisture=north(land["moisture"]),
-                    blocked=np.zeros((N, N), int), value=np.ones((N, N)), wind_time=np.array([0.0]), wind_uv=np.array([[u, v]]),
+    snap = Snapshot(elevation=np.flipud(land["elevation"]), fuel=fuel, density=np.flipud(land["density"]),
+                    moisture=np.flipud(land["moisture"]), blocked=np.zeros((N, N), int), value=np.ones((N, N)),
+                    wind_time=np.array([0.0]), wind_uv=np.array([[wx["u"], wx["v"]]]),
                     ignition=np.array([[N - 1 - at // N, at % N]]), units=units, labels=labels,
-                    about="Organiser wind-shift package (PS1). Land value and road distance are placeholders; y taken as north.")
+                    about="Organiser wind-shift package (PS1). Land value and road distance are placeholders.")
     for folder in [ROOT / "data" / "organiser", *([ROOT / "data"] if into_app else [])]:
         folder.mkdir(exist_ok=True)
         save(snap, folder / "ps1.npz")
+
+
+def main(path=PACKAGE, into_app=False):
+    began = time.time()
+    model = distance_model()
+    with zipfile.ZipFile(path) as z:
+        land, t, w = terrain(z), thermal(z), weather(z)
+        checkpoints = pd.read_csv(z.open("checkpoints.csv"))
+        catalog = pd.read_csv(z.open("scenario_catalog.csv")).set_index("scenario_id")
+        organiser_map(z, land, w, into_app)
+    out, states, took = {n: [] for n in CANDIDATES}, [], []
+    for r in checkpoints.itertuples():
+        start = time.perf_counter()
+        ignition = int(catalog.loc[r.scenario_id, "initial_ignition_cell"][1:])
+        burning, affected, age, sources, duration = fuse(t, r.scenario_id, r.cutoff_step, ignition, land["burnable"])
+        wx = weather_at(w, r.scenario_id, r.cutoff_step)
+        zero = np.zeros((N, N))
+        made = {"none": (zero, zero), "distance": by_distance(model, burning, affected, land),
+                "engine": by_engine(burning, affected, land, wx)}
+        for name, (new30, new60) in made.items():
+            out[name].append(table(r.scenario_id, r.cutoff_step, burning, affected, new30, new60, land["burnable"]))
+        took.append(time.perf_counter() - start)
+        states.append({"scenario_id": r.scenario_id, "cutoff_step": r.cutoff_step, "burn_steps": round(duration, 1),
+                       "cells_never_seen": int((age < 0).sum()), "cells_two_or_more_sources": int((sources >= 2).sum()),
+                       "expected_affected": round(float(affected.sum())), "expected_burning": round(float(burning.sum())),
+                       "wind_to_east_north_ms": [round(wx["u"], 2), round(wx["v"], 2)],
+                       **{f"new60_{n}": round(float(made[n][1].sum())) for n in CANDIDATES}})
+    MADE.mkdir(parents=True, exist_ok=True)
+    files = {}
+    for name in CANDIDATES:
+        pd.concat(out[name]).to_csv(MADE / f"predictions_{name}.csv", index=False)
+        files[name] = sha256((MADE / f"predictions_{name}.csv").read_bytes()).hexdigest()
+    (MADE / "predictions.csv").write_bytes((MADE / f"predictions_{PRIMARY}.csv").read_bytes())
+    manifest = {"package_sha256": sha256(Path(path).read_bytes()).hexdigest(), "primary": PRIMARY, "predictions_sha256": files,
+                "truth_read": False, "learned_from_package": False, "rows_each": int(len(checkpoints) * N * N),
+                "seconds_per_checkpoint_max": round(max(took), 2), "seconds_total": round(time.time() - began, 1), "states": states}
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "results.json").write_text(json.dumps(result, indent=1))
-    print(json.dumps(result, indent=1))
+    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1))
+    print(json.dumps(manifest, indent=1))
 
 
 if __name__ == "__main__":

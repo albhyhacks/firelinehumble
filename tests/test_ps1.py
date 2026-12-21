@@ -1,28 +1,79 @@
-"""The organiser-data adapter: what counts as arrived, and what counts as a bad reading."""
+"""The organiser-data pipeline: arrivals, bad readings, silence, and the physics it must keep. Made-up inputs only."""
+import inspect
+
 import numpy as np
 import pandas as pd
+import pytest
 
-from tools import ps1
+from tools import ps1, ps1_score
+
+LAND = {"elevation": np.zeros((64, 64)), "density": np.full((64, 64), 0.8), "moisture": np.full((64, 64), 0.1),
+        "land": np.full((64, 64), "grass"), "burnable": np.ones((64, 64), bool)}
+AT = 32 * 64 + 32
+
+
+def packets(*rows):
+    return pd.DataFrame(rows, columns=["scenario_id", "source_id", "cell", "event_step", "available_step", "value", "quality"])
 
 
 def test_a_reading_that_has_not_arrived_changes_nothing():
-    rows = [("A", 100, 3, 3, .9, 1.0), ("A", 101, 8, 30, .9, 1.0)]
-    t = pd.DataFrame(rows, columns=["scenario_id", "cell", "event_step", "available_step", "value", "quality_hint"])
-    early = ps1.cell_features(t.iloc[:1], "A", 10, 0)
-    np.testing.assert_array_equal(ps1.cell_features(t, "A", 10, 0), early)
-    assert not np.array_equal(ps1.cell_features(t, "A", 30, 0)[101], early[101])
+    early = [("A", "S", AT, 3, 3, .9, 1.0)]
+    late = ("A", "S", AT + 1, 8, 30, .9, 1.0)
+    for now, later in zip(ps1.fuse(packets(*early), "A", 10, AT, LAND["burnable"]), ps1.fuse(packets(*early, late), "A", 10, AT, LAND["burnable"])):
+        np.testing.assert_array_equal(now, later)
+    assert ps1.fuse(packets(*early, late), "A", 30, AT, LAND["burnable"])[1][32, 33] > 0.5
 
 
-def test_wind_units_and_impossible_values():
+def test_silence_is_not_proof_and_fire_burns_out():
+    ring = [("A", "S", AT + 64 * dr + dc, 2, 2, .9, 1.0) for dr in (-1, 0, 1) for dc in (-1, 0, 1) if dr or dc]
+    burning, affected, age, _, _ = ps1.fuse(packets(*ring), "A", 4, 0, LAND["burnable"])
+    assert affected[32, 32] >= 0.8 and age[32, 32] == -1           # enclosed and never seen
+    assert affected[32, 35] == 0                                    # nothing near it
+    late = ps1.fuse(packets(*ring), "A", 60, 0, LAND["burnable"])[0]
+    assert late[31, 31] < burning[31, 31] and (burning <= affected + 1e-12).all()
+
+
+def test_conflicting_readings_are_weighed_by_quality_whatever_their_order():
+    a, b = ("A", "S", AT, 3, 3, .95, 0.9), ("A", "T", AT, 3, 3, .05, 0.1)
+    one, two = (ps1.fuse(packets(*r), "A", 5, 0, LAND["burnable"])[1] for r in ((a, b), (b, a)))
+    np.testing.assert_array_equal(one, two)
+    assert one[32, 32] > 0.5
+
+
+def test_units_and_impossible_values():
     out = ps1.speed_ms(np.array([36.0, 10.0, -999.0, 342.0]), np.array(["km/h", "m/s", "m/s", "m/s"]))
     np.testing.assert_allclose(out[:2], [10.0, 10.0])
     assert np.isnan(out[2:]).all()
 
 
-def test_spread_needs_a_burning_neighbour_and_goes_with_the_offset():
-    none, one = np.zeros((64, 64)), np.zeros((64, 64))
-    one[10, 10] = 1
-    steps = [((0, 1), np.ones((64, 64)))]                      # only eastwards, certain
-    assert not ps1.spread(none, none, steps, np.ones((64, 64), bool))[6].any()
-    made = ps1.spread(one, one, steps, np.ones((64, 64), bool))
-    assert np.flatnonzero(made[3][10]).tolist() == [11, 12, 13] and made[3].sum() == 3 and made[6].sum() == 6
+def state():
+    a = np.zeros((64, 64))
+    a[30:35, 30:35] = 1
+    return a.copy(), a
+
+
+@pytest.mark.parametrize("name", ["distance", "engine"])
+def test_forecasts_are_probabilities_grow_with_time_spare_rock_and_repeat(name):
+    land = {**LAND, "burnable": LAND["burnable"].copy()}
+    land["burnable"][:, 36] = False
+    wx = {"u": 8.0, "v": 0.0, "temp_c": 30.0, "humidity_pct": 30.0}
+    model = ps1.distance_model()
+    make = lambda: ps1.by_distance(model, *state(), land) if name == "distance" else ps1.by_engine(*state(), land, wx)
+    half, hour = make()
+    assert (half >= 0).all() and (hour <= 1).all() and (half <= hour + 1e-12).all()
+    assert not hour[:, 36].any() and not hour[state()[1] == 1].any()
+    np.testing.assert_array_equal(make()[1], hour)
+    far = ps1.by_distance(model, *[np.pad(np.ones((1, 1)), ((0, 63), (0, 63)))] * 2, LAND)[1]
+    assert far[0, 63] < far[0, 1]                                  # no wraparound at the edge
+
+
+def test_the_engine_turns_with_the_wind_and_north_is_up_in_y():
+    reach = lambda u, v: ps1.by_engine(*state(), LAND, {"u": u, "v": v, "temp_c": 30.0, "humidity_pct": 30.0})[1]
+    east, west, north = reach(12.0, 0.0), reach(-12.0, 0.0), reach(0.0, 12.0)
+    assert east[:, 35:].sum() > east[:, :30].sum() and west[:, :30].sum() > west[:, 35:].sum()
+    assert north[35:].sum() > north[:30].sum()                     # larger y is north
+
+
+def test_nothing_but_the_approved_scorer_reads_the_truth():
+    assert "calibration_truth" not in inspect.getsource(ps1).split('"""', 2)[2]
+    assert "--owner-approved" in inspect.getsource(ps1_score)

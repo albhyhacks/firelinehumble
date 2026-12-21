@@ -1,0 +1,34 @@
+# Organiser data, version 2: nothing learned from the organiser files. Declared 21 Dec 2026, about 23:30 IST
+
+Owner's rule: the package is evaluation-only. No fitting, calibration or selection on its outcomes, including
+`historical_transitions.csv`; no scoring without approval. The first pipeline (`PROTOCOL_PS1.md`) broke this and is
+quarantined. **Contamination:** its CAL01 scores were seen before this design.
+
+## Input audit (inputs only; truth values not read)
+| Requirement | Before | Defect | Severity | Fix |
+|---|---|---|---|---|
+| 4096 cells from 4186 rows | dedupe by cell | none (90 exact copies, no conflicts) | - | - |
+| Feet, km/h, pct | converted | none | - | - |
+| Thermal hot | learned from truth | used truth | high | 0.70, the valley of the input distribution |
+| Conflicting readings (200 same cell and step differ by over 0.5) | latest wins, tie arbitrary | not deterministic by rule | medium | quality-weighted mean |
+| Cell never seen | zero features | silence read as cool | high | neighbours and enclosed holes; marked unknown |
+| Burnout | none | burning accumulates | high | burn duration from arrived readings |
+| Wind (abrupt shifts near steps 24, 48; spikes to 55 m/s) | mean | spikes move it | medium | median of the newest 3 steps |
+| North direction, wind "from" | assumed | unchecked | medium | confirmed: new hot cells drift with +y after +v wind |
+| Gust, rain history | absent | V0 cannot run | high | none; not invented |
+| 30-minute horizon | simulated | no real data supports it | high | stated; constant-hazard split of 60 minutes |
+
+For the organisers: output format and threshold, whether transitions may be used to fit, burn duration, crew rules.
+
+## Candidates (none learned from the package)
+`none` (no new spread); `distance` (V0's distance-only fallback, learned in Portugal at 1 h and longer);
+`engine` (the product engine, stock settings, from the cells estimated burning).
+
+## Primary candidate: chosen on independent data only
+Portuguese development fires, 1-hour horizon, same cases for all: highest Brier skill of `none` (0), `distance`,
+`engine`; ties by IoU. This is the only real evidence at 60 minutes; it is not evidence about the organiser world.
+
+## Frozen, then scored only with approval
+Predictions and their checksums are written first. `tools/ps1_score.py --owner-approved` scores them on CAL01: IoU at 0.5
+and 0.2, precision, recall, average precision, Brier and skill, false alarms, misses, area error, calibration error; and
+again with the true present state in place of the estimate, to see which error dominates. No candidate is promoted on it.
