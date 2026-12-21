@@ -1,0 +1,11 @@
+{
+ "frozen_at_commit": "1898443",
+ "sha256": {
+  "tools/fire_state.py": "f0f8b35327fc2bc713b75cfe3a7feee86334afe05aa656c72564e8c35697147a",
+  "tools/synthetic_fires.py": "3bfe0d8fb1d452a0be2a4d031d6c215d7b3a8a319c776c6add9e824aa4bee696",
+  "tools/state_eval.py": "5938d229da490cfab8f88b0a982392ea0006f2a541901fa9682543d6e532bc2b",
+  "tools/ps1.py": "3c12ffc3e037b4f4e2a70dde8220c895ea2413c3bc1d3e7b339ba967405752a2",
+  "data/research/v0.pkl": "b1e73c55ca9003cc225d0a8d5c56a4c642123dd17cf23a3318536cfc230f27ee"
+ },
+ "v4_predictions_sha256": "bdfdd3e12c727e59f8868e5548332d6b67fa0c1a0cb352f24339a92a5d848283"
+}

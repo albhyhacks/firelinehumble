@@ -39,3 +39,8 @@ Frozen at about 00:11 after development runs: prior move chances 0.85, 0.13, 0.0
 `fire_state.carry` against the distance model, both on the v4 state, on new simulated fires (seeds 2000-2039, once, same
 frozen code). It passes only if the Brier-skill gain's 95% range is above 0 at both 30 and 60 minutes. The first test
 seeds showed it ahead, which is why it gets this check. Simulation only.
+
+## Addendum, about 00:26: v4 and front velocity frozen; robustness cases fixed before their run
+Hashes in `evidence/STATE/frozen.json`. `tools/state_robust.py`, 12 simulated fires per case, run once, no change after:
+typical, irregular fuel, barrier across the fire, spot fire, sudden wind reversal, one sensor only, all sensors silent for
+12 steps. Reported, not gated: burning and affected IoU (v3, v4), 60-minute skill (distance on v4, front velocity).
