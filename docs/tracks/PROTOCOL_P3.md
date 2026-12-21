@@ -1,6 +1,6 @@
 # P3: protocol after independent review (21 Dec 2026, before any P3 run)
 
-Replaces `PROTOCOL.md` (P2) for new work. A7's results stay as historical evidence, produced at commit `5cca5b5`'s successors
+Replaces `PROTOCOL.md` (P2) for new work. A7's results stay as historical evidence, run at commit 8709dbf, results committed in a51cb6b,
 with P2's flaws: weather read at the middle of the final extent, no-growth cases excluded by future truth, one group of 68 of
 99 fires, scored cells that dropped unknown-time cells before predicting. A7b was stopped before any variant reported.
 Known before writing this: A7's results, and label-availability counts on development fires (no model).

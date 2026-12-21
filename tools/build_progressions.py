@@ -8,7 +8,7 @@ sized to its fire (100 m cells), so large fires are not dropped as they were by 
 arrival    minutes after the first mapped time by which the cell had burned; inf never; nan burned at an unknown time
 after      minutes after which it burned (start of its progression polygon), same codes
 Land cover is CORINE of 2012 for fires up to 2018 and 2018 later, so it never shows the fire's own scar.
-Weather is ERA5 at the middle of the map: reanalysis, not what was known at the time.
+Weather is ERA5 at the first mapped cells: reanalysis, not what was known at the time.
 """
 import json
 import sys
@@ -83,6 +83,12 @@ def burn_times(rows, grid, shape):
         arrival[inside] = (end - t0).total_seconds() / 60
         after[inside] = (begin - t0).total_seconds() / 60 if begin else np.nan
     return arrival, after, t0
+
+
+def first_place(arrival, first, x0, y1):
+    """Projected position of the middle of the cells of the first map."""
+    rows, cols = np.nonzero(arrival == first)
+    return float(x0 + CELL * (cols.mean() + 0.5)), float(y1 - CELL * (rows.mean() + 0.5))
 
 
 def heights(grid, shape, box):
@@ -166,7 +172,9 @@ def one(name, rows):
     elevation, dem = heights(grid, shape, box)
     year = 2012 if t0.year <= 2018 else 2018
     codes, clc = cover(year, grid, shape, box)
-    lon, lat = Transformer.from_crs(CRS, 4326, always_xy=True).transform((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
+    # Weather is read where the fire was FIRST mapped: known at every issue time. The map's middle depends on the final extent.
+    east, north = first_place(arrival, times[0], x0, y1)
+    lon, lat = Transformer.from_crs(CRS, 4326, always_xy=True).transform(east, north)
     end = t0 + timedelta(minutes=float(times[-1]))
     hours, ref_height, meteo = weather(lat, lon, t0 - timedelta(days=60), end + timedelta(days=2))
     stamp = np.array([(datetime.fromisoformat(t) - t0).total_seconds() / 60 for t in hours["time"]], np.float64)
