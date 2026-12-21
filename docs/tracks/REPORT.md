@@ -240,12 +240,11 @@ Offline. For the comparison on organiser inputs, put their zip in the folder fir
 
 ## Tests
 
-| Check (sprint code) | Result |
+| Check (final code, 22 Dec 00:38) | Result |
 |---|---|
-| Full app suite, in a fresh copy of the commit with the research ignition model | 240 passed, 0 failed, 3 skipped (research tests that need `rasterio`) |
+| Full app suite, fresh copy of the commit with the research ignition model, network refused | 245 passed, 0 failed, 3 skipped (research tests that need `rasterio`) |
 | Research tests, in the repository | 20 passed |
-| `tools/check_demo.py` on that copy, network refused | exit 0: demo, approval, results, research replay, fallback, abstention, imported map; no outside connection |
-| `tools/ps1.py` on that copy, network refused | prediction hashes identical to the frozen ones |
+| `tools/check_demo.py` on that copy, network refused | exit 0: demo, approval, results, research replay, fallback, abstention, imported map, experimental comparison; no outside connection |
 
 Package: `sh tools/package.sh` writes `dist/fireline-<commit>.tar.gz` (about 75 MB) with everything committed and the
 research ignition model, and never replaces an earlier package. The organisers' files are not in it. It needs Python 3.12
