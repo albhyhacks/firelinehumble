@@ -4,3 +4,4 @@ __pycache__/
 data/nilgiris/region/
 datasets/raw/
 datasets/processed/
+data/ignition_region_asof.joblib

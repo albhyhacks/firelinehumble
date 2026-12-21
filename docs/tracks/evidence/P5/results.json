@@ -1,0 +1,222 @@
+{
+ "rows": 113495,
+ "development": {
+  "leaky": {
+   "mean": {
+    "auc": 0.8229,
+    "average_precision": 0.1129,
+    "caught_in_riskiest_5_percent": 0.3744,
+    "same_day_auc": 0.7615
+   },
+   "average_precision_by_year": [
+    0.0876,
+    0.1051,
+    0.1774,
+    0.081,
+    0.0691,
+    0.1235,
+    0.1466
+   ]
+  },
+  "A0": {
+   "mean": {
+    "auc": 0.8165,
+    "average_precision": 0.1078,
+    "caught_in_riskiest_5_percent": 0.3768,
+    "same_day_auc": 0.766
+   },
+   "average_precision_by_year": [
+    0.0808,
+    0.0945,
+    0.1453,
+    0.0938,
+    0.0782,
+    0.1094,
+    0.1524
+   ]
+  },
+  "K1": {
+   "mean": {
+    "auc": 0.8209,
+    "average_precision": 0.095,
+    "caught_in_riskiest_5_percent": 0.3744,
+    "same_day_auc": 0.7738
+   },
+   "average_precision_by_year": [
+    0.0618,
+    0.0819,
+    0.1246,
+    0.1036,
+    0.0676,
+    0.0933,
+    0.1319
+   ],
+   "against_A0": {
+    "ap_gain_95": [
+     -0.0251,
+     -0.0041
+    ],
+    "years_better": 1,
+    "passes": false
+   }
+  },
+  "K2": {
+   "mean": {
+    "auc": 0.8242,
+    "average_precision": 0.1037,
+    "caught_in_riskiest_5_percent": 0.3861,
+    "same_day_auc": 0.7751
+   },
+   "average_precision_by_year": [
+    0.0697,
+    0.0906,
+    0.1383,
+    0.1031,
+    0.0751,
+    0.107,
+    0.1422
+   ],
+   "against_A0": {
+    "ap_gain_95": [
+     -0.0145,
+     0.0023
+    ],
+    "years_better": 1,
+    "passes": false
+   }
+  },
+  "K3": {
+   "mean": {
+    "auc": 0.826,
+    "average_precision": 0.1065,
+    "caught_in_riskiest_5_percent": 0.3745,
+    "same_day_auc": 0.7763
+   },
+   "average_precision_by_year": [
+    0.0779,
+    0.0952,
+    0.1204,
+    0.1038,
+    0.0856,
+    0.1057,
+    0.157
+   ],
+   "against_A0": {
+    "ap_gain_95": [
+     -0.0153,
+     0.0056
+    ],
+    "years_better": 4,
+    "passes": false
+   }
+  },
+  "A0_without_greenness": {
+   "mean": {
+    "auc": 0.8124,
+    "average_precision": 0.1055,
+    "caught_in_riskiest_5_percent": 0.3689,
+    "same_day_auc": 0.7586
+   },
+   "average_precision_by_year": [
+    0.0786,
+    0.0971,
+    0.1471,
+    0.0887,
+    0.0712,
+    0.102,
+    0.154
+   ]
+  }
+ },
+ "chosen": "A0",
+ "leaky_minus_chosen_ap_95": [
+  -0.0026,
+  0.0133
+ ],
+ "calibration": {
+  "leaky": {
+   "by_year": [
+    {
+     "year": 2020,
+     "predicted_over_detected": 1.1106051932566772,
+     "log_loss": 0.17364760493598994,
+     "brier": 0.01276606004887378
+    },
+    {
+     "year": 2021,
+     "predicted_over_detected": 1.8180444305777599,
+     "log_loss": 0.0959280923455266,
+     "brier": 0.007083669224806525
+    },
+    {
+     "year": 2022,
+     "predicted_over_detected": 1.2517521664901916,
+     "log_loss": 0.10648982503156035,
+     "brier": 0.007886229809100665
+    },
+    {
+     "year": 2023,
+     "predicted_over_detected": 0.7519983239910811,
+     "log_loss": 0.21856243552588817,
+     "brier": 0.01672559488826489
+    }
+   ],
+   "predicted_over_detected": 1.2331,
+   "log_loss": 0.14866,
+   "brier": 0.01112
+  },
+  "A0": {
+   "by_year": [
+    {
+     "year": 2020,
+     "predicted_over_detected": 1.1220711579901104,
+     "log_loss": 0.17232919595903476,
+     "brier": 0.012760941413159607
+    },
+    {
+     "year": 2021,
+     "predicted_over_detected": 1.8242224991955365,
+     "log_loss": 0.0980873938398067,
+     "brier": 0.007065353500522875
+    },
+    {
+     "year": 2022,
+     "predicted_over_detected": 1.3329864175683275,
+     "log_loss": 0.10635492510086408,
+     "brier": 0.00791820523801747
+    },
+    {
+     "year": 2023,
+     "predicted_over_detected": 0.7695149378540707,
+     "log_loss": 0.22175062091587056,
+     "brier": 0.016717561258097716
+    }
+   ],
+   "predicted_over_detected": 1.2622,
+   "log_loss": 0.14963,
+   "brier": 0.01112
+  }
+ },
+ "second_look_2024_2025": {
+  "rows": 16244,
+  "detections": 244,
+  "leaky": {
+   "auc": 0.833,
+   "average_precision": 0.097,
+   "caught_in_riskiest_5_percent": 0.373,
+   "same_day_auc": 0.7866,
+   "predicted_over_detected": 0.914
+  },
+  "A0": {
+   "auc": 0.826,
+   "average_precision": 0.0895,
+   "caught_in_riskiest_5_percent": 0.3648,
+   "same_day_auc": 0.775,
+   "predicted_over_detected": 0.925
+  },
+  "leaky_minus_chosen_ap_95": [
+   -0.0115,
+   0.0193
+  ]
+ }
+}

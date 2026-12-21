@@ -25,10 +25,28 @@ Issues: `ISSUES.md`. Current rules: `PROTOCOL_P3.md` (`PROTOCOL.md` is P2, histo
 | B5 | Observation updating: skill against forecast age | A7 | newer map beats older map on held-out fires | partly: skill by horizon reported |
 | B6 | Area intervals and refusal on unfamiliar inputs | A7 | coverage measured on held-out fires | NOT STARTED |
 | B7 | Archived forecast weather in place of reanalysis | A7 | skill loss measured on fires from 2022 | TODO; GFS, GEFS, ECMWF open data and Open-Meteo previous runs answer |
-| B8 | Ignition model with knowable-time weather (I08) | B1 | same rule as its first test | TODO, needs the history download again |
+| B8 | Ignition model with knowable-time weather (I08) | B1 | same rule as its first test | **done** in P5: rebuilt from the saved table, no download |
 | C5 | Compile cache keyed on engine source (I11) | C3 | stale-cache test cannot reproduce | **done** |
 | C6 | Versioned ingestion: source, observed, available, resolution, quality; staleness and outage tests | A6 | failure injection tests pass | **core done** (`fireline/ingest.py`); not connected to any feed |
 | C7 | Integration, stress and latency on the chosen model | A8, C6 | p95 and memory reported | gate; model latency measured |
+
+## P5 result, 21 Dec 2026: leakage removed, no accuracy gain
+
+Protocol `PROTOCOL_P5.md`, committed before the run. Evidence `evidence/P5/`. One run.
+
+| Ignition model, Nilgiris | AP 2017-23 | same-day AUC | AP 2024-25 (second look) |
+|---|---|---|---|
+| Shipped, detection-day weather (leaky) | 0.113 | 0.762 | 0.097 |
+| A0, same forest, day-before weather | 0.108 | 0.766 | 0.090 |
+| K1 boosted | 0.095 | 0.774 | not scored |
+| K2 forest + boosted | 0.104 | 0.775 | not scored |
+| K3 forest + boosted + logistic | 0.107 | 0.776 | not scored |
+
+No candidate passed, so A0 is the leakage-free model. Leaky minus A0: 95% range -0.003 to 0.013 (2017-23) and -0.012 to
+0.019 (2024-25), so removing the leak costs no measurable accuracy. It does not improve it either. Calibration is about
+the same for both and poor year to year (predicted over detected 0.77 to 1.82 in 2020-23). Without `greenness` A0 gives
+0.106. Weather is reanalysis: a live system would need yesterday's observed or analysed weather. The product model is
+unchanged; the owner decides on the swap.
 
 ## P4 result, 21 Dec 2026: NO-GO
 
