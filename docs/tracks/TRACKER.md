@@ -30,6 +30,21 @@ Issues: `ISSUES.md`. Current rules: `PROTOCOL_P3.md` (`PROTOCOL.md` is P2, histo
 | C6 | Versioned ingestion: source, observed, available, resolution, quality; staleness and outage tests | A6 | failure injection tests pass | **core done** (`fireline/ingest.py`); not connected to any feed |
 | C7 | Integration, stress and latency on the chosen model | A8, C6 | p95 and memory reported | gate; model latency measured |
 
+## P9 result, 21 Dec 2026: ignition leakage audit and serving inputs
+
+Protocol `PROTOCOL_P9.md`, evidence `evidence/P9/`. No 2024-2025 scoring.
+
+| Model, day-before weather | AP 2017-23 | AP 2022-23 (all layers in the past) |
+|---|---|---|
+| A0, all features (served) | 0.108 | 0.131 |
+| A1, no land cover, greenness or roads | 0.086 | 0.090 |
+| History only | 0.053 | 0.053 |
+| Old simple model | 0.040 | 0.048 |
+
+A1 qualified but lost more than the allowed 0.01 to A0, so A0 is served (`data/ignition_research.joblib`), with inputs
+`data/ooty_fire_asof.npz` carrying 30 March weather for 31 March (rebuilt for all 4096 cells). Its static layers are free of
+future information only from 2022. Also found: I35, I37. Shipped model and inputs unchanged.
+
 ## P8, 21 Dec 2026: final report
 
 `REPORT.md`: baseline against final, test results, limits, what waits for the owner. No experiment after P6.

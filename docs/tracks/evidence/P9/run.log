@@ -1,0 +1,121 @@
+fold 2017
+fold 2018
+fold 2019
+fold 2020
+fold 2021
+fold 2022
+fold 2023
+{
+ "grouping": {
+  "detections": 7026,
+  "first_when_seen": 2638,
+  "first_after_grouping_all": 2508,
+  "differ": 130
+ },
+ "removed_from_A1": [
+  "density",
+  "road_m",
+  "grass",
+  "shrub",
+  "dry forest",
+  "plantation",
+  "shola",
+  "built_2km",
+  "greenness",
+  "crop_1km",
+  "tree_1km"
+ ],
+ "development": {
+  "A0": {
+   "2017_2023": {
+    "auc": 0.8165,
+    "average_precision": 0.1078,
+    "caught_in_riskiest_5_percent": 0.3768,
+    "same_day_auc": 0.766
+   },
+   "2022_2023": {
+    "auc": 0.8337,
+    "average_precision": 0.1309,
+    "caught_in_riskiest_5_percent": 0.4259,
+    "same_day_auc": 0.7864
+   }
+  },
+  "A1": {
+   "2017_2023": {
+    "auc": 0.7914,
+    "average_precision": 0.0863,
+    "caught_in_riskiest_5_percent": 0.3284,
+    "same_day_auc": 0.7283
+   },
+   "2022_2023": {
+    "auc": 0.8044,
+    "average_precision": 0.0902,
+    "caught_in_riskiest_5_percent": 0.3659,
+    "same_day_auc": 0.739
+   }
+  },
+  "history_only": {
+   "2017_2023": {
+    "auc": 0.7252,
+    "average_precision": 0.0531,
+    "caught_in_riskiest_5_percent": 0.2542,
+    "same_day_auc": 0.7209
+   },
+   "2022_2023": {
+    "auc": 0.767,
+    "average_precision": 0.0533,
+    "caught_in_riskiest_5_percent": 0.2953,
+    "same_day_auc": 0.7483
+   }
+  },
+  "old_simple": {
+   "2017_2023": {
+    "auc": 0.7163,
+    "average_precision": 0.04,
+    "caught_in_riskiest_5_percent": 0.2232,
+    "same_day_auc": 0.6276
+   },
+   "2022_2023": {
+    "auc": 0.745,
+    "average_precision": 0.0478,
+    "caught_in_riskiest_5_percent": 0.2448,
+    "same_day_auc": 0.6606
+   }
+  }
+ },
+ "A1_ap_gain_95_over": {
+  "history_only": [
+   0.016,
+   0.0428
+  ],
+  "old_simple": [
+   0.0292,
+   0.0557
+  ],
+  "A0": [
+   -0.0332,
+   -0.0126
+  ]
+ },
+ "A1_qualified": true,
+ "A1_within_0_01_of_A0": false,
+ "served": "A0",
+ "serving": {
+  "feature_names_match_shipped_model": true,
+  "cells_whose_weather_rebuilds": 4096,
+  "cells": 4096,
+  "non_weather_columns_unchanged": true,
+  "median_change_to_day_before": {
+   "temp_c": -0.2,
+   "humidity": 4.357,
+   "wind_speed": 1.09,
+   "dry_days": -1.0
+  }
+ },
+ "sha256": {
+  "ignition_research.joblib": "8d9cfed6d05572f49eaf85a8366a565641831d3d25c7864fa466459c2182c931",
+  "ooty_fire_asof.npz": "79ba359b543c49feaa5ef5542e036654e8edbb4ef6ca2a46d2a0ab81a692da23",
+  "ignition_region.joblib": "5cfaa65eb250902a3ea2b20d4a141354b808d46d328ffd0d34555e6844b0e0d2",
+  "ooty_fire.npz": "bbec7aa490584edf715f02f397818b366bba2d1a01acbb1385246a2fd5711218"
+ }
+}

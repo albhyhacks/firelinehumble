@@ -10,13 +10,17 @@ from urllib.parse import urlencode
 from urllib.request import urlopen
 
 import numpy as np
-import rasterio
-import shapefile
-from pyproj import Transformer
-from rasterio.features import rasterize
-from rasterio.transform import from_origin
-from rasterio.warp import Resampling, reproject
-from shapely.geometry import shape
+
+try:    # only the map building needs these; fuel_of() is also used where they are not installed
+    import rasterio
+    import shapefile
+    from pyproj import Transformer
+    from rasterio.features import rasterize
+    from rasterio.transform import from_origin
+    from rasterio.warp import Resampling, reproject
+    from shapely.geometry import shape
+except ImportError:
+    pass
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))

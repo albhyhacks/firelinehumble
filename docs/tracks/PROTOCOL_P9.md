@@ -1,4 +1,4 @@
-# P9: static-layer leakage and serving compatibility of the ignition model. Declared before running, 21 Dec 2026, 22:35 IST
+# P9: static-layer leakage and serving compatibility of the ignition model. Declared before running, 21 Dec 2026, about 22:25 IST
 
 Found by reading: greenness is from February-March 2019-2021, land cover (fuel shares, density, built_2km, crop_1km,
 tree_1km) from 2021 and roads (road_m) from 2026. Backtest years before those dates saw later layers. In serving today
