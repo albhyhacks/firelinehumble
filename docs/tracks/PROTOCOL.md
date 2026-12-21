@@ -41,3 +41,14 @@ fires that started within 1 day of, and lie within 50 km of, any sealed fire.
 
 **Budget.** 5 GB disk, 5 GB download, this laptop; at most 2 h wall clock per benchmark run; at most 12 engine settings and
 6 boosted-tree settings. No paid or credentialed service.
+
+## Addendum A7b (written after A7's results, before any of this ran)
+
+A7 gave: trees over the best simple baseline (wind ellipse) IoU +0.035, Brier skill +0.128. Its flaws: one group holds 68
+of the 99 fires, and chances above 0.35 are too high. Before the holdout, four tree variants on the same nested folds:
+- V0: A7 trees. V1: V0 plus spread-direction, upwind-distance, path-terrain and fire-weather features.
+- V2: V1 with 63 leaves and 300 rounds. V3: V1 with isotonic recalibration fitted on inner out-of-fold forecasts.
+**Adopt** the variant with the best Brier skill if its paired gain over V0 has a 95% range above 0 and its IoU is not lower;
+otherwise V0.
+**Sensitivity, never used to choose:** leave-one-year-out for the adopted model and the wind ellipse (IoU at threshold 0.15,
+ranges redrawing start dates).

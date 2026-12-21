@@ -15,7 +15,11 @@ CELL, LONGEST_H, REACH_M, REACH_M_PER_H, FURTHEST_M = 100, 24.0, 500.0, 3000.0, 
 FEATURES = ["log_d", "log_d_front", "cos_wind", "side_wind", "cos_front", "wind", "gust", "temp", "humidity", "dead_moisture",
             "days_since_rain", "rain_30d", "hour_sin", "hour_cos", "log_h", "slope", "rise", "fuel", "density",
             "path_burnable", "path_cover", "open_share", "burned_500m", "burned_2km", "upwind_300m", "upwind_600m",
-            "upwind_1200m", "upwind_2400m", "log_area", "log_speed", "log_growth", "age_h", "since_burned_h", "log_need"]
+            "upwind_1200m", "upwind_2400m", "log_area", "log_speed", "log_growth", "age_h", "since_burned_h", "log_need",
+            # added for A7b; the first BASIC columns are the A7 model's
+            "cos_growth", "log_upwind_distance", "path_climb", "path_top", "fosberg", "wind_along", "gust_along",
+            "fresh_share", "front_ratio"]
+BASIC = FEATURES.index("cos_growth")
 
 
 def names(sealed=False):
@@ -136,4 +140,28 @@ def features(fire, i, h, cells, far, near, known, wx):
                same(np.log(burned.sum())), same(np.log(max(speed, 1.0)) if np.isfinite(speed) else np.nan),
                same(np.log(max(known["growth"], 1.0)) if np.isfinite(known["growth"]) else np.nan),
                same(known["t"] / 60), age_of_nearest, np.log(d) - np.log(h) - (np.log(max(speed, 1.0)) if np.isfinite(speed) else np.nan)]
+    # Which way the fire last grew: from the middle of what had burned before to the middle of what is new.
+    fresh = known["front"]
+    old = known["burned"] & ~fresh
+    cos_growth = same(np.nan)
+    if old.any():
+        (fy, fx), (oy, ox) = (np.argwhere(m).mean(axis=0) for m in (fresh, old))
+        gx, gy = fx - ox, oy - fy
+        x_, y_ = (c - nc).astype(float), (nr - r).astype(float)
+        cos_growth = (x_ * gx + y_ * gy) / np.maximum(np.hypot(x_, y_) * np.hypot(gx, gy), 1e-9)
+    # How far against the wind the nearest burned cell is: what a wind-driven front would have to cross.
+    upwind_far = np.full(n, np.nan)
+    for k in range(60, 0, -1):
+        sr, sc = np.rint(r + k * north).astype(int), np.rint(c - k * east).astype(int)
+        inside = (sr >= 0) & (sr < rows) & (sc >= 0) & (sc < cols)
+        hit = np.zeros(n, bool)
+        hit[inside] = known["burned"][sr[inside], sc[inside]]
+        upwind_far[hit] = k
+    path_height = np.column_stack([fire["elevation"][nr, nc], fire["elevation"][pr, pc], fire["elevation"][r, c]])
+    climb = np.maximum(np.diff(path_height, axis=1), 0).sum(axis=1) / d
+    top = path_height.max(axis=1) - path_height[:, -1]
+    damp = np.clip(float(moisture) / 0.30, 0, 1)
+    fosberg = (1 - 2 * damp + 1.5 * damp**2 - 0.5 * damp**3) * np.sqrt(1 + (wind * 2.237) ** 2) / 0.3002
+    columns += [cos_growth, np.log(upwind_far * CELL), climb, top, same(fosberg), wind * cos_w, wx["gust"] * cos_w,
+                same(fresh.sum() / known["burned"].sum()), np.log(np.maximum(df, CELL) / d)]
     return np.stack(columns, axis=1).astype(np.float32)

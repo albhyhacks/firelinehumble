@@ -188,10 +188,12 @@ class Bench:
         x, y, w = (np.concatenate([p[k] for p in parts]) for k in range(3))
         x, w = x.astype(np.float32), w * len(w) / w.sum()
         if kind == "trees":
+            setting = dict(setting)
+            used = setting.pop("columns", P.BASIC)
             model = HistGradientBoostingClassifier(**setting, learning_rate=0.05, min_samples_leaf=200, l2_regularization=5.0,
                                                    early_stopping=False, random_state=0, categorical_features=[COLUMN["fuel"]])
-            model.fit(x, y, sample_weight=w)
-            return lambda x: model.predict_proba(x.astype(np.float32))[:, 1]
+            model.fit(x[:, :used], y, sample_weight=w)
+            return lambda x: model.predict_proba(x[:, :used].astype(np.float32))[:, 1]
         model = make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression(max_iter=2000, C=10.0))
         model.fit(columns(x, kind), y, logisticregression__sample_weight=w)
         return lambda x: model.predict_proba(columns(x.astype(np.float32), kind))[:, 1]
