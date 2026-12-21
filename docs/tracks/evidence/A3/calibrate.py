@@ -19,7 +19,9 @@ from pathlib import Path
 
 import numpy as np
 
-from fireline.engine import BASE, CHANCE, PARAMS
+from fireline.engine import BASE, CELL, CHANCE, PARAMS, _spread
+from fireline.snapshot import STEP
+from tests.conftest import flat
 from tools.evaluate import FOLDS, ROOT, SPLITS, frozen_hashes, gain_range, paths, replay, score_all, summary
 
 HERE = Path(__file__).parent
@@ -54,6 +56,35 @@ def job(args):
     return replay(path, *tables(plan, setting))
 
 
+def warm_seconds(plan, settings, every):
+    """Seconds for each fire in one warm process. A pool's first call loads compiled code, which is not engine time."""
+    replay(every[0], seeds=2)
+    return [replay(p, *(tables(plan, s) if s else (BASE, CHANCE, PARAMS)))[2] for p, s in zip(every, settings)]
+
+
+def invariants(plan, setting):
+    """Physical checks of the engine with one candidate's tables."""
+    base, chance, params = tables(plan, setting)
+
+    def grow(snap, seed=1, certain=False):
+        start = np.full((64, 64), np.inf)
+        start[tuple(snap.ignition.T)] = 0
+        return _spread(start, -1.0, snap.elevation, snap.fuel, snap.density, snap.moisture, snap.burnable,
+                       np.ascontiguousarray(snap.wind_uv), np.full((64, 64), np.inf), seed, 120.0, params, base, chance,
+                       CELL, STEP, certain)
+
+    calm = grow(flat(), certain=True)[1:, 1:]  # centred on the start
+    east, west = (grow(flat(wind=(u, 0.0)), certain=True)[1:, 1:] for u in (5.0, -5.0))
+    walled = flat()
+    walled = type(walled)(**{**walled.__dict__, "blocked": np.arange(64)[None, :].repeat(64, 0) == 40})
+    gone = grow(walled, certain=True)
+    return {"seeded repeat": bool(np.array_equal(grow(flat()), grow(flat()))),
+            "non-burnable stays unburned": bool(np.isinf(gone[:, 40:]).all()),
+            "calm flat ground is symmetric": bool(np.allclose(calm, np.rot90(calm)) and np.allclose(calm, calm.T)),
+            "reversing the wind mirrors the fire": bool(np.allclose(east, west[:, ::-1])),
+            "rates are finite": bool(np.isfinite(base).all() and np.isfinite(chance).all())}
+
+
 def run():
     plan = json.loads((HERE / "candidates.json").read_text())
     assert plan["hashes"] == frozen_hashes(), "frozen inputs changed since the candidates were declared"
@@ -71,7 +102,7 @@ def run():
 
     ids = [r["id"] for r in done[0]["rows"]]
     fold = np.array([split[i]["fold"] for i in ids])
-    chosen, rows, seconds = [], [None] * len(ids), [None] * len(ids)
+    chosen, rows, used = [], [None] * len(ids), [None] * len(ids)
     for f in range(FOLDS):
         def rank(k):
             s = summary([r for r, g in zip(done[k]["rows"], fold) if g != f])
@@ -80,7 +111,7 @@ def run():
         best = max(range(len(done)), key=rank)
         chosen.append(done[best]["setting"])
         for j in np.flatnonzero(fold == f):
-            rows[j], seconds[j] = done[best]["rows"][j], done[best]["seconds"][j]
+            rows[j], used[j] = done[best]["rows"][j], done[best]["setting"]
 
     frozen, disc = base["models"]["frozen_engine"]["rows"], base["models"]["disc_fitted"]["rows"]
     assert [r["id"] for r in frozen] == ids == [r["id"] for r in disc]
@@ -95,9 +126,11 @@ def run():
                 "iou_gain_over_disc": round(float(np.mean(gain(disc, "iou"))), 4), "iou_gain_over_disc_95": gain_range(gain(disc, "iou"), group),
                 "fires_better_than_frozen": sum(g > 0 for g in gain(frozen, "iou")), "fires_worse_than_frozen": sum(g < 0 for g in gain(frozen, "iou"))}
 
-    out = {"label": "development evidence, archived-input replay, held out by spatial fold", "chosen_by_fold": chosen,
+    before, seconds = warm_seconds(plan, [None] * len(ids), every), warm_seconds(plan, used, every)
+    checked = [invariants(plan, s) for s in {json.dumps(c, sort_keys=True): c for c in chosen}.values()]
+    out = {"invariants": checked, "label": "development evidence, archived-input replay, held out by spatial fold", "chosen_by_fold": chosen,
            "all": compare(None), "tune_2015_2021": compare("tune"), "test_2022_2024": compare("test"),
-           "p95_runtime_ms": round(1000 * float(np.percentile(seconds, 95)), 1), "baseline_p95_runtime_ms": base["runtime_ms"]["p95"],
+           "p95_runtime_ms": round(1000 * float(np.percentile(seconds, 95)), 1), "baseline_p95_runtime_ms": round(1000 * float(np.percentile(before, 95)), 1),
            "wall_s": round(time.time() - began), "settings_run": len(done),
            "every_setting": [{**d["setting"], **summary(d["rows"])} for d in done], "rows": rows}
     a, rule = out["all"], plan["go"]
@@ -107,7 +140,8 @@ def run():
         "3 median area ratio 0.5 to 2": rule["median_area_ratio"][0] <= a["candidate"]["median_area_ratio"] <= rule["median_area_ratio"][1],
         "4a average precision falls at most 0.02": a["candidate"]["average_precision"] >= a["frozen_engine"]["average_precision"] - rule["average_precision_drop_at_most"],
         "4b brier rises at most 0.005": a["candidate"]["brier"] <= a["frozen_engine"]["brier"] + rule["brier_rise_at_most"],
-        "5 p95 runtime at most twice": out["p95_runtime_ms"] <= rule["p95_runtime_factor_at_most"] * out["baseline_p95_runtime_ms"]}
+        "5 p95 runtime at most twice": out["p95_runtime_ms"] <= rule["p95_runtime_factor_at_most"] * out["baseline_p95_runtime_ms"],
+        "6 invariants": all(all(c.values()) for c in checked)}
     (HERE / "results.json").write_text(json.dumps(out, indent=1))
     print(json.dumps({k: v for k, v in out.items() if k not in ("rows", "every_setting")}, indent=1))
 
