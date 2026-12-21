@@ -13,7 +13,8 @@ Portugal only. All of it is replay evidence, not operational skill.
 **Weather.** Primary: `issue` mode, wind and air as at t, held over the interval. Secondary, reported apart and never used to
 pick a model: `perfect` mode, ERA5 over the interval.
 
-**Scored cells.** Not burned by t, burn time not unknown, and within 500 m + 3000 m per hour of h from a burned cell. Newly
+**Scored cells.** Not burned by t, burn time not unknown, and within 500 m + 3000 m per hour of h from a burned cell, at most 10 km (the maps reach 10 km past the final fire, so
+their edges say nothing inside the zone). Newly
 burned cells outside this zone count as misses in IoU and recall.
 
 **Scores.** Per interval, averaged per fire, then over fires, so long fires do not dominate. 95% ranges redraw whole groups.

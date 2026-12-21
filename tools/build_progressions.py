@@ -35,7 +35,7 @@ from get_real_set import ROOT, outline  # noqa: E402
 
 L2 = ROOT / "datasets" / "raw" / "pt_firesprd_v2" / "x" / "L2_FireBehavior" / "PT-FireProg_v2.0_L2.shp"
 OUT = ROOT / "datasets" / "processed" / "ptfs"
-CRS, CELL, MARGIN, WIDEST = "EPSG:32629", 100, 3000, 640  # metres of margin, most cells a side
+CRS, CELL, MARGIN, WIDEST = "EPSG:32629", 100, 10_000, 800  # metres of margin (no map edge inside a scored zone), most cells a side
 HOURLY = "temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
 
 
