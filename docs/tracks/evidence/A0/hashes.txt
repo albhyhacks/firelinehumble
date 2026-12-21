@@ -1,0 +1,17 @@
+match  /config_sha256 config.yaml
+match  /requirements_sha256 requirements.txt
+match  /plan_sha256 Fireline_Intelligence_Engineering_Plan.md
+match  /models/general/model_sha256 data/ignition_model.joblib
+match  /models/general/table_sha256 data/nilgiris/ignition.npz
+match  /models/general/score_sha256 recomputed general scores
+match  /models/ooty/model_sha256 data/ignition_region.joblib
+match  /models/ooty/table_sha256 data/nilgiris/ignition_region.npz
+DIFFER /models/ooty/score_sha256 
+match  /historical_reference_sha256 runs/real_final_reference.json
+match  /historical_candidate_sha256 runs/real_final.json
+match  /synthetic_six_crew_csv_sha256 runs/gate_6_crews.csv
+match  /synthetic_six_crew_json_sha256 runs/gate_6_crews.json
+ooty AP 0.0970134061 saved 0.0970134061
+ooty AUC 0.8330062756 saved 0.8330062756
+distinct score hashes in 5 threaded runs: 5 | largest difference from one thread: 1.0164395367051604e-19
+one-thread hash equals the saved one: False

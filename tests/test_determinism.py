@@ -4,10 +4,11 @@ import time
 
 import pytest
 
-from fireline import server
+from fireline import ai_region, server
 from fireline.engine import BASE, CELL, CHANCE, PARAMS, cross
 from fireline.planner import Superseded
 from fireline.rollout import tables
+from fireline.snapshot import load
 from fireline.synthetic import make_map
 
 
@@ -66,3 +67,8 @@ def test_a_decision_that_is_given_up_leaves_the_planner_as_it_was():
         with pytest.raises(Superseded):
             p.decide(obs)
         assert (p.name, p.queues, p.planned_at, p.options, p.decisions) == before
+
+
+def test_the_ooty_risk_is_the_same_to_the_last_bit():
+    snap = load(ai_region.ROOT / "data" / "ooty.npz")
+    assert len({ai_region.predict(snap, 3.0).tobytes() for _ in range(5)}) == 1

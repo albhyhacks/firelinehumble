@@ -11,22 +11,81 @@ Results go in the status board and the log.
 
 ## Status board
 
-| ID | Task | Depends on | Status | Evidence |
+| ID | Task | Depends on | Status | Evidence (under `docs/tracks/`) |
 |---|---|---|---|---|
-| A0 | Reconcile receipts, freeze baseline identity (H0) | none | TODO | |
-| A1 | Validate historical measurements | A0 | TODO | |
-| A2 | Independent evaluator and frozen splits (H1) | A0, fixtures; A1 for the real-fire run | TODO | |
-| A3 | Calibrate and compare propagation models (H3) | A1, A2 | TODO | |
-| A4 | Unseen geographic regions | A3 GO; fresh data for a real claim | NOT STARTED | |
-| B1 | Audit ignition model leakage | none | TODO | |
-| B2 | Dynamic weather and observation updates | A3 GO | NOT STARTED | |
-| B3 | Forecast uncertainty | A3 GO, B2 | NOT STARTED | |
-| B4 | Hybrid ML corrections | A3 GO, A4, B2, B3 | BLOCKED | no qualified physical baseline |
-| C1 | Shared-lock contention | none | TODO | |
-| C2 | Replay discrepancy | none | TODO | |
-| C3 | Deterministic execution | none | TODO | |
-| C4 | Offline integration | C1, C3 | TODO | |
+| A0 | Reconcile receipts, freeze baseline identity (H0) | none | **PASS**, one hash reconciled | `evidence/A0/`, `evidence/A2/baseline.json` |
+| A1 | Validate historical measurements | A0 | **PASS** for archived-input replay only | `evidence/A1/` |
+| A2 | Independent evaluator and frozen splits (H1) | A0, A1 | **PASS** | `splits.json`, `evidence/A2/`, `tools/evaluate.py`, `tests/test_evaluate.py` |
+| A3 | Calibrate and compare propagation models (H3) | A1, A2 | **NO-GO**, baseline stays | `evidence/A3/` |
+| A4 | Unseen geographic regions | A3 GO; fresh data for a real claim | NOT STARTED (gate) | |
+| B1 | Audit ignition model leakage | none | **PASS** (audit done), one finding open | `evidence/B1/`, `tests/test_leakage.py` |
+| B2 | Dynamic weather and observation updates | A3 GO | NOT STARTED (gate) | |
+| B3 | Forecast uncertainty | A3 GO, B2 | NOT STARTED (gate) | |
+| B4 | Hybrid ML corrections | A3 GO, A4, B2, B3 | BLOCKED, no qualified physical baseline | |
+| C1 | Shared-lock contention | none | **PASS**, fixed | `evidence/C1/` |
+| C2 | Replay discrepancy | none | **PASS** as "cause not recoverable"; the failing test stays a release blocker | `evidence/C2/` |
+| C3 | Deterministic execution | none | **PASS** after one fix; one hazard caught by test, not prevented | `evidence/C3/`, `tests/test_determinism.py` |
+| C4 | Offline integration | C1, C3 | **PASS** | `evidence/C4/`, `evidence/final_tests.log` |
 | R | Release and organiser benchmark (H7) | all above, organiser package, fresh fires | BLOCKED | |
+
+## Results by gate
+
+| Module | Claim | Frozen baseline | Candidate | Split / count | Uncertainty | Verdict |
+|---|---|---|---|---|---|---|
+| A0 | Receipts hold | 13 manifest hashes | 12 reproduced bit for bit | n/a | Ooty score array differs by 1e-19 (thread order); AP and AUC equal to 10 places | PASS |
+| A1 | Mapped fires can be replayed | n/a | minutes match 105/105, start inside burned 105/105, none on edge, 0.375% of new cells on non-burnable ground | 105 fires, 80 spatial groups | rasterisation checked on 1 fire only | PASS (replay) |
+| A2 | Evaluator reproduces the saved scores | IoU 0.042, AP 0.211, area 0.102 | same within 0.00005 on each fire | 48 fires | | PASS |
+| A3 | Scaled dry-day speeds beat the engine | IoU 0.040, AP 0.201, Brier 0.043, area 0.07, p95 9.5 ms | IoU 0.220, AP 0.361, Brier 0.062, area 1.29, p95 121 ms | 105 fires, 5 spatial folds | IoU gain 0.180 (0.156 to 0.203); over fitted disc 0.080 (0.056 to 0.101) | NO-GO |
+| B1 | History features do not look ahead | AP 0.113 (same-day weather) | AP 0.108 (day-before weather) | 2017-2023, year by year | difference -0.003 to 0.013 | PASS |
+| C1 | A wind change meets 3 s during playback | p95 3.07 s, max 3.79, 2 of 20 over | p95 1.60 s, max 1.68, 0 of 20 over | 20 changes | one machine | PASS |
+
+## Findings
+
+**Track A**
+- The dev set is 105 fires, not 48. The 57 fires of 2015-2021 had also been used. The earlier tune/test split was not
+  spatially disjoint: 6 map groups held fires from both.
+- The frozen engine is far below a disc with one fitted growth rate (IoU 0.040 against 0.141).
+- A3 failed two of its checks. **Brier** rose from 0.043 to 0.062, which is also worse than predicting no spread (0.046):
+  the candidate finds far more of the burned ground but its chances are overconfident. **Runtime** rose 13 times. That
+  limit was badly chosen, since a fire that spreads 18 times as far costs more, but it was the rule. Neither is waived.
+- Chosen settings sit at the grid's edge (speed scale 0.25-0.35, chance 1.5-2.0), so the best setting may lie outside it.
+- The candidate speeds come from the unmerged physics branch; their origin is not in this checkout, and they were judged
+  on the 2015-2021 fires before. On 2022-2024 alone the gain is 0.178 and median area ratio 1.73.
+- Every number is a replay with weather fetched after the fact, fires that crews fought, and no unobserved-cell mask.
+
+**Track B**
+- Fire-history features use earlier years only, and recent fires stop 4 days before (tests).
+- Temperature, humidity, wind, moisture and the rolling rain and dryness windows use the detection day itself, which is
+  not known when the day starts. Measured effect on development years is small. The saved model was not retrained.
+- Land cover (2021) and greenness (2019-21) are applied to earlier years, and the Ooty screen reuses one day's inputs.
+- History carries much of the skill: AP 0.090 without past years, 0.053 with history alone.
+
+**Track C**
+- A replanning tick held the lock for up to 2 s, then the wind request planned again. Now the forecasts run on up to 4
+  threads (25-35% faster, identical results) and a plan made for replaced wind is abandoned before it changes anything.
+  Behaviour differs only when a wind change arrives during a replanning tick.
+- Demo replay: at minute 240 direct attack beats the present line by 1.7%, under the 3% needed to switch. The fixture
+  switched there. Threads, CPU features, hash seed, compile cache and the fixture's own commit all give 39 ha, not 43.
+  Lower thresholds give 46 ha. `runs/demo_fire.json` is unchanged.
+- **Stale compiled code:** after an edit to `engine.py` the planner keeps the old physics from numba's cache. A test now
+  fails when that happens; delete `fireline/__pycache__` (or the `NUMBA_CACHE_DIR`) after editing the engine.
+- The Ooty risk model gave different last bits on every run. Fixed by predicting on one thread.
+
+## Deviations from the written budgets
+
+- A3: runtime was to be taken from the pool runs. The baseline's included compile loading (p95 1.8 s), so both were
+  timed warm and serial. Changed, and invariant checks added, before the A3 run.
+- C1: a third condition (request at a random moment) was added, because requests sent right after an update never met
+  the lock. The probe was run several times while fixing; all runs that carry a number are kept.
+- A0: recomputing the two saved score arrays read 2024-2025 once more. Nothing was fitted or chosen from it.
+
+## Next actions
+
+1. **Owner:** decide whether to open a second calibration (A3b). It needs a new rule written first: an absolute runtime
+   budget, a calibration step for the burn chance, and a wider speed range. Changing these after seeing A3 is your call.
+2. **Owner:** approve a new demo fixture (`python -m fireline.demo`), or leave the test failing.
+3. Get fires nobody has looked at, the organiser brief and scoring rule. A4 and release cannot be claimed without them.
+4. Ignition model: rebuild with day-before or forecast weather when `data/nilgiris/region/` is made again.
 
 ## Acceptance criteria and budgets
 
@@ -68,3 +127,21 @@ Secondary: average precision, Brier, precision, recall, area ratio, |ln area rat
 ## Log
 
 Newest last.
+
+- 2026-12-21: Criteria committed (2008cff). Baseline suite 183 passed, 1 failed (demo fixture).
+- 2026-12-21: A1, A2, C1, C2, C3, B1, C4 run. A3 declared, then run once: 20 settings, 33 s, NO-GO.
+
+## Reproduce (from the repository root, Python with `requirements.txt`)
+
+```sh
+PYTHONPATH=. python docs/tracks/evidence/A0/verify.py
+python tools/evaluate.py baseline
+PYTHONPATH=. python docs/tracks/evidence/A1/validate.py        # add rasterio to the path for the outline check
+PYTHONPATH=. python docs/tracks/evidence/A3/calibrate.py run
+PYTHONPATH=. python docs/tracks/evidence/B1/audit.py
+PYTHONPATH=. python docs/tracks/evidence/C1/lock_probe.py after.json
+sh docs/tracks/evidence/C4/run.sh python
+python -m pytest -q
+```
+
+`evaluate.py baseline` and `calibrate.py run` stop if the evaluator, engine, config or data differ from what was frozen.

@@ -6,8 +6,8 @@ Update after every task, not only after every module. Keep it under 120 lines.
 
 - **Current module:** 7 - Prove it and make it useful
 - **Last finished task:** all Module 7 tasks
-- **Next step:** branches `ml` and `UI` are merged. 7.6: final real-fire test run once, failed on size. User decides on merging `physics`; if merged, rerun all fire results. Module 6 still needs a teammate to run the demo from the README
-- **Tests:** 184 passed
+- **Next step:** work continues in three tracks, see `docs/tracks/TRACKER.md`. A3 calibration was NO-GO; the owner decides on a second attempt and on the demo fixture. Module 6 still needs a teammate to run the demo
+- **Tests:** 209 passed, 1 failed (`test_demo`: saved fixture cannot be reproduced, see the tracker)
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
 ## Modules

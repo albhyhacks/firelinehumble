@@ -1,0 +1,28 @@
+................F....................................................... [ 34%]
+........................................................................ [ 68%]
+.................................................................        [100%]
+=================================== FAILURES ===================================
+________________ test_the_saved_demo_fire_plays_the_same_again _________________
+
+    def test_the_saved_demo_fire_plays_the_same_again():
+        saved = json.loads(demo.OUT.read_text())
+        first = CONFIG["demo"]["scenarios"][0]
+        assert saved["seed"] == first["seed"] < 100  # a development fire, never a test fire
+        assert "chosen to show the difference" in first["note"] and "Not evidence" in saved["chosen"]
+>       assert demo.play() == saved["own_wind"]
+E       AssertionError: assert {'nearest_ha'...at': 480, ...} == {'nearest_ha'...at': 530, ...}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'fireline_contained_at': 480} != {'fireline_contained_at': 530}
+E         {'fireline_ha': 39} != {'fireline_ha': 43}
+E         {'minute_nearest_fireline_ha': [[120, 11, 11], [180, 19, 19], [240, 30, 30], [300, 42, 38], [360, 58, 39], [420, 62, 39], ...]} != {'minute_nearest_fireline_ha': [[120, 11, 11], [180, 19, 19], [240, 30, 30], [300, 42, 39], [360, 58, 40], [420, 62, 41], ...]}
+E         {'calls': [{'minute': 120, 'call': 'FALL BACK', 'reason': 'Fall back and cut a line 400 m out, on the north-east side:...'ATTACK', 'reason': 'Attack the ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_demo.py:11: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_demo.py::test_the_saved_demo_fire_plays_the_same_again - As...
+1 failed, 208 passed in 386.38s (0:06:26)
+pytest exit 1
