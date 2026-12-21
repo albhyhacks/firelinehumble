@@ -4,6 +4,7 @@
     PYTHONPATH=. python tools/benchmark.py run G|F       fit, pick and score; writes docs/tracks/evidence/P3/
 """
 import json
+import pickle
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -373,12 +374,27 @@ def outer(bench, name, km=BUFFER_KM, settings=None):
     return scores, picks
 
 
+def saved(bench, label, make):
+    """Keep each finished step on disk, so an interrupted run goes on where it stopped. A change of code or cases starts over."""
+    source = b"".join(p.read_bytes() for p in (P.ROOT / "tools" / "benchmark.py", P.ROOT / "tools" / "progression.py",
+                                                bench.dir / "index.json"))
+    path = bench.dir / f"step_{sha256(source).hexdigest()[:12]}_{label}.pkl"
+    if path.exists():
+        return pickle.loads(path.read_bytes())      # written by this program only
+    out = make()
+    tmp = path.with_suffix(".tmp")
+    tmp.write_bytes(pickle.dumps(out))
+    tmp.rename(path)
+    print("saved", label, flush=True)
+    return out
+
+
 def run(which):
     began = time.time()
     bench = Bench(which)
     scores, picks = {}, {}
     for name in MODELS:
-        scores[name], picks[name] = outer(bench, name)
+        scores[name], picks[name] = saved(bench, name, lambda: outer(bench, name))
         s = summary(bench, scores[name], False)
         print(name, "iou", s["iou"], "skill", s["brier_skill"], "area", s["median_area_ratio"], round(time.time() - began), "s", flush=True)
     zero = {j: {**measure(np.zeros(len(d["y"])), d["y"], int(d["missed"])), "iou": 0.0 if d["y"].sum() + d["missed"] else np.nan,
@@ -414,15 +430,15 @@ def run(which):
             past = {f for f in bench.fires if bench.where[f]["year"] < year}
             now = {f for f in bench.fires if bench.where[f]["year"] == year}
             for n in names:
-                later[n].update(split_run(bench, n, past, now, settings=fixed[n])[0])
+                later[n].update(saved(bench, f"year{year}_{n}", lambda: split_run(bench, n, past, now, settings=fixed[n])[0]))
         secondary["forward_in_time"] = later
         away = {n: {} for n in names}
         for low, high in ((40.8, 90), (39.2, 40.8), (-90, 39.2)):
             now = {f for f in bench.fires if low <= bench.where[f]["lat"] < high}
             for n in names:
-                away[n].update(split_run(bench, n, bench.fires, now, settings=fixed[n])[0])
+                away[n].update(saved(bench, f"band{low}_{n}", lambda: split_run(bench, n, bench.fires, now, settings=fixed[n])[0]))
         secondary["latitude_band_out"] = away
-        secondary["buffer_30_km"] = {n: outer(bench, n, 30, fixed[n])[0] for n in names}
+        secondary["buffer_30_km"] = {n: saved(bench, f"buffer30_{n}", lambda: outer(bench, n, 30, fixed[n])[0]) for n in names}
         result["secondary"] = {k: {"all": {n: summary(bench, s) for n, s in v.items()},
                                    "gain_over": {s: compare(bench, v[adopted], v[s]) for s in SIMPLE}} for k, v in secondary.items()}
         ratio = result["all"][adopted]["median_area_ratio"]
