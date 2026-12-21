@@ -4,13 +4,14 @@
  "predictions_sha256": {
   "none": "8a7ab654a6c318495d654d52ea5841c14e2958092bd7b790d61ab05e17557482",
   "distance": "fcceeb41093ea1dcabc41ed678d9aeed10d671ef8e791dd9f2ff1bda73740497",
-  "engine": "0ef8bca6465aae15ca9a87fb54869bf54bfbe43397f6c2d06c984ac5274ed419"
+  "engine": "0ef8bca6465aae15ca9a87fb54869bf54bfbe43397f6c2d06c984ac5274ed419",
+  "trees_lite": "3f558c48d3585b57d67188e87e4a9893db99deca4c5ce7d9076a99d1a97c4201"
  },
  "truth_read": false,
  "learned_from_package": false,
  "rows_each": 61440,
- "seconds_per_checkpoint_max": 0.17,
- "seconds_total": 1.1,
+ "seconds_per_checkpoint_max": 0.71,
+ "seconds_total": 2.4,
  "states": [
   {
    "scenario_id": "CAL01",
@@ -26,7 +27,8 @@
    ],
    "new60_none": 0,
    "new60_distance": 154,
-   "new60_engine": 7
+   "new60_engine": 7,
+   "new60_trees_lite": 183
   },
   {
    "scenario_id": "CAL01",
@@ -42,7 +44,8 @@
    ],
    "new60_none": 0,
    "new60_distance": 161,
-   "new60_engine": 13
+   "new60_engine": 13,
+   "new60_trees_lite": 131
   },
   {
    "scenario_id": "CAL01",
@@ -58,7 +61,8 @@
    ],
    "new60_none": 0,
    "new60_distance": 164,
-   "new60_engine": 13
+   "new60_engine": 13,
+   "new60_trees_lite": 237
   },
   {
    "scenario_id": "CAL01",
@@ -74,7 +78,8 @@
    ],
    "new60_none": 0,
    "new60_distance": 159,
-   "new60_engine": 10
+   "new60_engine": 10,
+   "new60_trees_lite": 135
   },
   {
    "scenario_id": "CAL01",
@@ -90,7 +95,8 @@
    ],
    "new60_none": 0,
    "new60_distance": 152,
-   "new60_engine": 10
+   "new60_engine": 10,
+   "new60_trees_lite": 233
   },
   {
    "scenario_id": "BLIND01",
@@ -106,7 +112,8 @@
    ],
    "new60_none": 0,
    "new60_distance": 151,
-   "new60_engine": 8
+   "new60_engine": 8,
+   "new60_trees_lite": 386
   },
   {
    "scenario_id": "BLIND01",
@@ -122,7 +129,8 @@
    ],
    "new60_none": 0,
    "new60_distance": 162,
-   "new60_engine": 6
+   "new60_engine": 6,
+   "new60_trees_lite": 156
   },
   {
    "scenario_id": "BLIND01",
@@ -138,7 +146,8 @@
    ],
    "new60_none": 0,
    "new60_distance": 164,
-   "new60_engine": 5
+   "new60_engine": 5,
+   "new60_trees_lite": 236
   },
   {
    "scenario_id": "BLIND01",
@@ -154,7 +163,8 @@
    ],
    "new60_none": 0,
    "new60_distance": 153,
-   "new60_engine": 15
+   "new60_engine": 15,
+   "new60_trees_lite": 100
   },
   {
    "scenario_id": "BLIND01",
@@ -170,7 +180,8 @@
    ],
    "new60_none": 0,
    "new60_distance": 150,
-   "new60_engine": 7
+   "new60_engine": 7,
+   "new60_trees_lite": 131
   },
   {
    "scenario_id": "BLIND02",
@@ -186,7 +197,8 @@
    ],
    "new60_none": 0,
    "new60_distance": 147,
-   "new60_engine": 6
+   "new60_engine": 6,
+   "new60_trees_lite": 274
   },
   {
    "scenario_id": "BLIND02",
@@ -202,7 +214,8 @@
    ],
    "new60_none": 0,
    "new60_distance": 159,
-   "new60_engine": 10
+   "new60_engine": 10,
+   "new60_trees_lite": 123
   },
   {
    "scenario_id": "BLIND02",
@@ -218,7 +231,8 @@
    ],
    "new60_none": 0,
    "new60_distance": 163,
-   "new60_engine": 8
+   "new60_engine": 8,
+   "new60_trees_lite": 126
   },
   {
    "scenario_id": "BLIND02",
@@ -234,7 +248,8 @@
    ],
    "new60_none": 0,
    "new60_distance": 157,
-   "new60_engine": 5
+   "new60_engine": 5,
+   "new60_trees_lite": 191
   },
   {
    "scenario_id": "BLIND02",
@@ -250,7 +265,8 @@
    ],
    "new60_none": 0,
    "new60_distance": 148,
-   "new60_engine": 6
+   "new60_engine": 6,
+   "new60_trees_lite": 163
   }
  ]
 }

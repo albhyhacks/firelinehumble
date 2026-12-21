@@ -40,7 +40,8 @@ def main():
     with zipfile.ZipFile(ps1.PACKAGE) as z:
         assert sha256(ps1.PACKAGE.read_bytes()).hexdigest() == manifest["package_sha256"]
         truth = pd.read_csv(z.open("calibration_truth.csv")).sort_values(["cutoff_step", "cell_id"])
-        land, w = ps1.terrain(z), ps1.weather(z)
+        land, w, t = ps1.terrain(z), ps1.weather(z), ps1.thermal(z)
+        catalog = pd.read_csv(z.open("scenario_catalog.csv")).set_index("scenario_id")
     keep = truth["burnable"].to_numpy() == 1
     result = {"approved": True, "scored": "CAL01", "candidates": {}, "true_present_state": {}}
     for name in manifest["predictions_sha256"]:
@@ -51,11 +52,17 @@ def main():
                                       for c in ("burning_now", "affected_now", "new_affected_3", "new_affected_6")}
     # The same spreading from the true present state: what is left is the spread model's own error. Diagnostic only.
     model = ps1.distance_model()
-    made = {"distance": [], "engine": []}
+    lite, ignition = ps1.lite_model(), int(catalog.loc["CAL01", "initial_ignition_cell"][1:])
+    made = {"distance": [], "engine": [], "trees_lite": []}
     for k, g in truth.groupby("cutoff_step"):
         b, a = (g[c].to_numpy().reshape(ps1.N, ps1.N).astype(float) for c in ("burning_now", "affected_now"))
         made["distance"].append(ps1.by_distance(model, b, a, land))
-        made["engine"].append(ps1.by_engine(b, a, land, ps1.weather_at(w, "CAL01", k)))
+        wx = ps1.weather_at(w, "CAL01", k)
+        made["engine"].append(ps1.by_engine(b, a, land, wx))
+        earlier = truth[truth["cutoff_step"] < k]["cutoff_step"]
+        before = (truth[truth["cutoff_step"] == earlier.max()]["affected_now"].to_numpy().reshape(ps1.N, ps1.N).astype(float)
+                  if len(earlier) else ps1.estimator()(t, "CAL01", k - 6, ignition, land["burnable"])[1])
+        made["trees_lite"].append(ps1.by_trees(lite, before, a, land, wx, k))
     for name, parts in made.items():
         result["true_present_state"][name] = {f"new_affected_{h}": score(truth[f"new_affected_{h}"].to_numpy()[keep],
                                               np.concatenate([x[i].ravel() for x in parts])[keep]) for i, h in ((0, 3), (1, 6))}

@@ -39,3 +39,14 @@ lacks. **V0-lite** is V0's procedure (same folds, purge, settings and threshold 
 Portuguese development fires only. **Gate against `distance`, 1-hour cases:** Brier skill gain with a 95% range above 0,
 and IoU not lower. Pass: it becomes the organiser primary, supported at 60 minutes. Fail: `distance` stays. One run.
 Contamination note: these development fires have been used many times; this is not an untouched test.
+
+## Addendum 2, about 23:50: a fire estimate that expects false readings (v3 fusion). Declared before running
+Seen in CAL01 **inputs**: hot readings form a front moving out from the ignition, inside a background of false ones that
+the quality hint does not separate. v2 treats any hot reading as fire and gives speckle over the whole map.
+**v3:** false-hot rate from readings of cells farther from the ignition than one cell per step could reach; for every
+6-step window, hot and all readings in the 5x5 cells around each cell, likelihood ratio against a hot rate of 0.5 in fire,
+prior 0.02; affected = chance 0.5 or more in any window, only the region connected to the ignition, holes filled;
+burning = the newest window. These constants are set by this reasoning, not tried out.
+**Gate, truth-free, CAL01 only:** state built without one sensor source must rank that source's readings of the last 6
+steps (hot or not) with higher AUC than v2's, for burning, for all four sources held out. Pass: v3 feeds the organiser
+forecasts. Fail: v2 stays. It tests agreement with sensors, not with the fire.
