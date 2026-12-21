@@ -5,3 +5,4 @@ data/nilgiris/region/
 datasets/raw/
 datasets/processed/
 data/ignition_region_asof.joblib
+data/ignition_research.joblib
