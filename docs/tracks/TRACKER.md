@@ -9,7 +9,28 @@ Status words: **PASS**, **FAIL**, **NO-GO** (ran, did not meet its rule), **BLOC
 Criteria and budgets below were written on 21 Dec 2026 before any experiment of this sprint. They are not edited afterwards.
 Results go in the status board and the log.
 
-## Status board
+## Programme 2 (21 Dec 2026): validated forecasting
+
+The owner asked for a full audit, open research data, benchmarked alternatives and qualification, still research only.
+This supersedes the earlier "no ML before a qualified physical baseline" for **benchmarking**; adoption in the product stays gated.
+Issues: `ISSUES.md`. Rules of the new benchmark: `PROTOCOL.md`. Sealed fires: `holdout.json`.
+
+| ID | Module | Depends | Done when | Status |
+|---|---|---|---|---|
+| A5 | Audit and issue register | none | code, data and models read; findings reproducible | **done** for engine, evaluator, data builders, ignition code |
+| A6 | Full progression dataset | A5 | checksummed source, all mapped times, unknown mask, manifest | **built**: 145 fires, 1,018 intervals |
+| A7 | Next-interval benchmark with baselines | A6, protocol | all models in the protocol scored on the same folds | TODO |
+| A8 | Candidate and sealed holdout | A7 GO | one sealed scoring of a committed candidate | gate |
+| A9 | Outside-region test (US airborne perimeters) | A8 | frozen candidate scored once | gate |
+| B5 | Observation updating: skill against forecast age | A7 | newer map beats older map on held-out fires | TODO |
+| B6 | Area intervals and refusal on unfamiliar inputs | A7 | coverage measured on held-out fires | TODO |
+| B7 | Archived forecast weather in place of reanalysis | A7 | skill loss measured on fires from 2022 | TODO |
+| B8 | Ignition model with knowable-time weather (I08) | B1 | same rule as its first test | TODO, needs the history download again |
+| C5 | Compile cache keyed on engine source (I11) | C3 | stale-cache test cannot reproduce | TODO |
+| C6 | Versioned ingestion: source, observed, available, resolution, quality; staleness and outage tests | A6 | failure injection tests pass | TODO |
+| C7 | Sealed-input integration, stress and latency on the chosen model | A8, C6 | p95 and memory reported | gate |
+
+## Status board (programme 1)
 
 | ID | Task | Depends on | Status | Evidence (under `docs/tracks/`) |
 |---|---|---|---|---|
