@@ -30,6 +30,11 @@ Issues: `ISSUES.md`. Current rules: `PROTOCOL_P3.md` (`PROTOCOL.md` is P2, histo
 | C6 | Versioned ingestion: source, observed, available, resolution, quality; staleness and outage tests | A6 | failure injection tests pass | **core done** (`fireline/ingest.py`); not connected to any feed |
 | C7 | Integration, stress and latency on the chosen model | A8, C6 | p95 and memory reported | gate; model latency measured |
 
+## P12, 21 Dec 2026: fixture, regression, package
+
+`runs/demo_fire_v2.json` versioned (43 ha file unchanged). 232 passed, 0 failed, 3 skipped inside a fresh extraction of the
+package; 20 research tests passed. `tools/package.sh`. Details in `REPORT.md`.
+
 ## Organiser data (PS1, wind shift), 21 Dec 2026: ingested; spread forecasts are not usable
 
 `PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip` appeared in the repository at 22:31. Method declared first

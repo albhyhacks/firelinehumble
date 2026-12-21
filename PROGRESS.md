@@ -7,7 +7,7 @@ Update after every task, not only after every module. Keep it under 120 lines.
 - **Current module:** 7 - Prove it and make it useful
 - **Last finished task:** all Module 7 tasks
 - **Next step:** owner items in `docs/tracks/REPORT.md`; the versioned demo fixture is in place. Module 6 still needs a teammate to run the demo
-- **Tests:** 209 passed, 1 failed (`test_demo`: saved fixture cannot be reproduced, see the tracker)
+- **Tests:** 232 passed, 0 failed, 3 skipped (research environment), 21 Dec 2026
 - **How to run:** `uv venv .venv && uv pip install -r requirements.txt`, then `.venv/bin/python -m fireline.server` and open http://127.0.0.1:8000. Tests: `.venv/bin/pytest -q`
 
 ## Modules
