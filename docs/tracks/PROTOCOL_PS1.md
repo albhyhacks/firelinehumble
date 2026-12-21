@@ -1,4 +1,4 @@
-# Organiser data (PS1, wind shift): one method, declared before reading the calibration truth. 21 Dec 2026, about 23:00 IST
+# Organiser data (PS1, wind shift): one method, declared before reading the calibration truth. 21 Dec 2026, about 22:55 IST
 
 The package has no task statement or output format. Assumed: at each checkpoint of `checkpoints.csv`, from packets that
 had ARRIVED by the cutoff step, give for every cell the chance it is burning now, has been affected, and is newly affected
@@ -15,3 +15,10 @@ had ARRIVED by the cutoff step, give for every cell the chance it is burning now
 - Compared with: no new spread, and the same spreading with one fixed chance (the historical rate, no terrain or wind).
 - One run, no settings tried. BLIND01 and BLIND02 have no truth here and are only forecast.
 - Organiser files are not committed. Not scored by us: anything about crews or resources, which needs the task statement.
+
+## Addendum, about 22:57, written AFTER the first result (`evidence/PS1/results_first.json`)
+
+The declared spread forecast was worse than predicting no spread (about six times too many new cells). One correction, no
+other: for each horizon, `logit(p') = a + b * logit(p)` fitted on CAL01, scored leaving one checkpoint out. It can fix the
+level of the chances, not which cells rank high. Its scores are post-hoc; the first result stands as the declared one.
+The submitted file uses the corrected chances; the uncorrected ones are kept beside it.

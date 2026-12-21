@@ -78,6 +78,17 @@ With your own map and weather:
 `updates.json` holds the records: put in your perimeter cells and weather. Without `gust_ms`, `days_since_rain` and
 `rain_30d_mm` it uses the distance-only fallback. The page has a form for the same values.
 
+## The organisers' wind-shift package
+
+With `PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip` in this folder:
+
+```
+PYTHONPATH=. .venv/bin/python tools/ps1.py
+```
+
+It cleans the delayed sensor packets, writes forecasts to `datasets/processed/ps1/predictions.csv` and adds "Imported map:
+ps1" to the app (restart the server). **The spread forecasts are not reliable**: see `docs/tracks/REPORT.md`.
+
 ## Check it yourself
 
 ```

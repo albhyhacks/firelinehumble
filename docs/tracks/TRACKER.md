@@ -30,14 +30,29 @@ Issues: `ISSUES.md`. Current rules: `PROTOCOL_P3.md` (`PROTOCOL.md` is P2, histo
 | C6 | Versioned ingestion: source, observed, available, resolution, quality; staleness and outage tests | A6 | failure injection tests pass | **core done** (`fireline/ingest.py`); not connected to any feed |
 | C7 | Integration, stress and latency on the chosen model | A8, C6 | p95 and memory reported | gate; model latency measured |
 
+## Organiser data (PS1, wind shift), 21 Dec 2026: ingested; spread forecasts are not usable
+
+`PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip` appeared in the repository at 22:31. Method declared first
+(`PROTOCOL_PS1.md`), code `tools/ps1.py`, evidence `evidence/PS1/`. The files are not committed. No task statement came with
+them, so the output format is assumed to be that of `calibration_truth.csv`.
+
+| CAL01, five checkpoints, one left out in turn | Result |
+|---|---|
+| Affected so far | average precision 0.93, overlap 0.74 |
+| Burning now | average precision 0.12: poor |
+| New in 6 steps, declared method | **worse than no spread**: 10,284 cells expected, 1,693 true |
+| New in 6 steps, recalibrated after seeing that | totals right (1,822), skill 0.07 over nothing, no cell reaches 50% |
+
+Predictions for CAL01, BLIND01 and BLIND02 (61,440 rows): `datasets/processed/ps1/predictions.csv`, not in git. BLIND has no
+truth here and is unscored. The app loads the organisers' ground as "Imported map: ps1". Crew resources are not used.
+
 ## P10 and P11, 21 Dec 2026: experimental research mode in the app
 
 - `web/research.html` and `/api/research/*` (`fireline/research.py`): V0 from timestamped records, distance-only fallback,
   abstention, user weather form, replay of three packaged development fires, any imported map. Command line:
   `python -m fireline.research`. The default engine, planner and session are untouched (tested).
 - Offline end to end (network blocked): `tools/check_demo.py` covers the old demo and the research mode.
-- Outsider data: the five messy packages in `tests/messy/` go from import to forecast. **The organisers' own dataset has
-  not arrived**, so compatibility with it is untested.
+- Outsider data: the five messy packages in `tests/messy/` go from import to forecast. The organisers' package arrived later: see above.
 - A user map is outside the training region: accuracy there is unknown, and every answer says so.
 
 ## P9 result, 21 Dec 2026: ignition leakage audit and serving inputs

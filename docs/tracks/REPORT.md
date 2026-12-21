@@ -5,11 +5,12 @@ Research results only. **Nothing here is ready for operational use**, and nothin
 
 ## Summary
 
-- **Spread forecasting accuracy did not improve.** V0 is still the best candidate. P4 failed 6 of its 8 gates.
-- **Ignition accuracy did not improve.** A data leak was removed at no measurable cost.
-- **New and working:** a research forecaster that takes timestamped updates, falls back or abstains, and runs offline.
+- **Spread forecasting accuracy did not improve.** V0 is still the best candidate on Portuguese fires. P4 failed.
+- **On the organisers' data the spread forecast is not usable**: see the last table below.
+- **Ignition accuracy did not improve.** A data leak was removed; the corrected inputs are now served correctly.
+- **New and working:** an experimental research mode in the app, user maps and weather, fallback and abstention, offline.
 - **Uncertainty ranges are not reliable** forward in time, and are printed as such.
-- The product (engine, planner, server, shipped ignition model) behaves as before. The sealed fires were not scored.
+- The default engine, planner and shipped ignition model behave as before. The sealed fires were not scored.
 
 ## Spread forecasting (development fires, Portugal, archived replay)
 
@@ -57,16 +58,32 @@ ranges from 0.77 to 1.82 predicted per detection for both.
 Replay of all 571 cases through the log gives exactly the benchmark's chances. In replay, weather 6 h old drops Brier skill
 from 0.148 to 0.041, and a perimeter one map old drops IoU from 0.149 to 0.100.
 
+## After P8
+
+**Ignition (P9, `evidence/P9/`).** Served: day-before weather with all features, AP 0.131 on 2022-23, where every static
+layer predates the day. Without land cover, greenness and roads it falls to 0.090, so that model was rejected. Before 2022
+the layers are later than the fires (I34).
+
+**Research mode (P10, P11).** <http://127.0.0.1:8000/research.html> and `python -m fireline.research`.
+
+**Organiser package (`evidence/PS1/`), CAL01 only, one checkpoint left out in turn.**
+
+| Target | Declared method | Recalibrated afterwards |
+|---|---|---|
+| Affected so far, average precision | 0.93 | |
+| Burning now, average precision | 0.12 | |
+| New in 3 steps, skill over predicting no spread | -2.02 | 0.04 |
+| New in 6 steps, skill over predicting no spread | -3.52 | 0.07 |
+
+The declared method predicts about six times too many new cells. Recalibration fixes the total, not which cells: average
+precision stays at or below the base rate. Predictions for the blind scenarios are written but cannot be scored here.
+
+**Demo fixture (P12).** `runs/demo_fire_v2.json` (39 vs 100 ha, identical over two runs). The 43 ha file is unchanged; it
+does not reproduce even at its own commit (`runs/demo_fire_versions.md`).
+
 ## Tests
 
-| Check | Result |
-|---|---|
-| App test suite | 218 passed, **1 failed** (`test_demo`, known), 3 skipped (research tests that need `rasterio`) |
-| Research tests (progression, ingest, P4, forecaster) | 20 passed |
-| Product server script, network blocked | scenario, wind change, plan approval and results all passed |
-| P6 rerun, network blocked | results and model file byte-identical |
-| P5 rerun, network blocked | same numbers; one calibration figure differs in the 16th digit |
-| Demo rebuilt, network blocked | same forecasts; only the printed timings differ. No scripts or outside links |
+TESTS
 
 ## Limits
 
@@ -79,9 +96,9 @@ from 0.148 to 0.041, and a perimeter one map old drops IoU from 0.149 to 0.100.
 
 ## Waiting for you
 
-1. Send `requests/data_request.md` (add your name and contact).
-2. Decide whether the product should use the leak-free ignition model.
-3. Approve a new demo fixture: `tests/test_demo.py` still fails.
+1. **The organisers' task statement**: output format, which way is north, what the crew resources are for.
+2. Send `requests/data_request.md` (add your name and contact).
+3. Decide whether the product should use the leak-free ignition model.
 4. The sealed fires need no decision: no candidate has qualified.
 
 ## Reproduce (repository root, offline once the data is built)
@@ -90,6 +107,8 @@ from 0.148 to 0.041, and a perimeter one map old drops IoU from 0.149 to 0.100.
     PYTHONPATH=. python tools/p5.py                                          # P5, about 5 min, app environment with pandas
     PYTHONPATH=. datasets/raw/.venv/bin/python tools/forecaster.py evaluate  # P6, about 17 min
     PYTHONPATH=. datasets/raw/.venv/bin/python tools/demo_forecast.py        # docs/tracks/demo/forecast_demo.html
+    PYTHONPATH=. python tools/p9.py                                          # P9, app environment
+    PYTHONPATH=. python tools/ps1.py                                         # organiser package
 
 `datasets/` is not in git. It is rebuilt by `tools/build_progressions.py` and `tools/benchmark.py cache F`
 (`PROTOCOL_P3.md`); the P3 step files it loads come from `tools/benchmark.py run F`, which takes hours.

@@ -17,7 +17,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score
 
 from fireline import CONFIG
-from fireline.snapshot import Snapshot, save
+from fireline.snapshot import LAYERS, Snapshot, save
 
 ROOT = Path(__file__).parent.parent
 PACKAGE = ROOT / "PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip"
@@ -136,6 +136,13 @@ def spread(burning, affected, steps, burnable):
     return out
 
 
+def level(p, y):
+    """Two numbers that move chances to the calibration's level (protocol addendum). Returns a function."""
+    z = lambda v: np.log(np.clip(v, 1e-6, 1 - 1e-6) / (1 - np.clip(v, 1e-6, 1 - 1e-6))).reshape(-1, 1)
+    model = LogisticRegression(C=1e6, max_iter=5000).fit(z(p), y)
+    return lambda v: model.predict_proba(z(v))[:, 1]
+
+
 def score(y, p):
     y, p = np.asarray(y, float), np.asarray(p, float)
     said, true = p >= 0.5, y == 1
@@ -202,18 +209,31 @@ def main(path=PACKAGE):
                                        "no_new_spread": score(y, np.zeros_like(y)), "model_with_y_south": score(y, every[f"south{h}"])}
     result["by_checkpoint"] = each
 
-    out = []
+    keep = burnable.ravel()
+    for h in (3, 6):        # post-hoc: see the protocol addendum
+        y, p = rows[f"y{h}"], rows[f"model{h}"]
+        left_out = [level(np.concatenate(p[:i] + p[i + 1:]), np.concatenate(y[:i] + y[i + 1:]))(p[i]) for i in range(len(y))]
+        result[f"new_affected_{h}"]["levelled_post_hoc"] = score(every[f"y{h}"], np.concatenate(left_out))
+
+    def fix(key, h, chance):
+        use = [i for i, k in enumerate(calibration) if k != key]
+        f = level(np.concatenate([rows[f"model{h}"][i] for i in use]), np.concatenate([rows[f"y{h}"][i] for i in use]))
+        return np.where(keep, f(chance), 0.0)
+
+    out, raw = [], []
     cells = [f"C{k:04d}" for k in range(N * N)]
     for r in checkpoints.itertuples():
         key = (r.scenario_id, r.cutoff_step)
         training = [k for k in calibration if k != key]          # CAL01 checkpoints are left out of their own fit
         burning, affected, made, _, _ = forecast(key, training)
         out.append(pd.DataFrame({"scenario_id": key[0], "cutoff_step": key[1], "cell_id": cells, "burning_now": burning.round(4),
-                                 "affected_now": affected.round(4), "new_affected_3": made[3].ravel().round(4),
-                                 "new_affected_6": made[6].ravel().round(4), "burnable": burnable.ravel().astype(int)}))
+                                 "affected_now": affected.round(4), "new_affected_3": fix(key, 3, made[3].ravel()).round(4),
+                                 "new_affected_6": fix(key, 6, made[6].ravel()).round(4), "burnable": burnable.ravel().astype(int)}))
+        raw.append(out[-1].assign(new_affected_3=made[3].ravel().round(4), new_affected_6=made[6].ravel().round(4)))
     MADE.mkdir(parents=True, exist_ok=True)
     predictions = pd.concat(out)
     predictions.to_csv(MADE / "predictions.csv", index=False)
+    pd.concat(raw).to_csv(MADE / "predictions_uncorrected.csv", index=False)
     result["predictions_rows"] = len(predictions)
 
     # The same map for the app: row 0 north. The organisers' ground and crews, the wind that had arrived at step 18.
@@ -224,7 +244,7 @@ def main(path=PACKAGE):
     for unit in units:
         if fuel[unit["row"], unit["col"]] == 0:
             unit["row"] = max(unit["row"] - 1, 0)
-    labels = {n: "organiser" for n in ("elevation", "fuel", "density", "moisture", "blocked", "value", "wind", "ignition", "units", "road_m")}
+    labels = {n: "organiser" for n in LAYERS}
     labels.update(value="modelled", road_m="modelled")
     at = ignition["CAL01"]
     snap = Snapshot(elevation=north(land["elevation"]), fuel=fuel, density=north(land["density"]), moisture=north(land["moisture"]),
