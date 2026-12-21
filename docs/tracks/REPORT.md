@@ -6,7 +6,7 @@ Research results only. **Nothing here is ready for operational use**, and nothin
 ## Summary
 
 - **Spread forecasting accuracy did not improve.** V0 is still the best candidate on Portuguese fires. P4 failed.
-- **On the organisers' data forecast accuracy is unknown**: predictions are frozen and unscored.
+- **On the organisers' data the forecast is weak** (one exposed fire): the fire-state estimate is the main cause.
 - **Ignition accuracy did not improve.** A data leak was removed; the corrected inputs are now served correctly.
 - **New and working:** an experimental research mode in the app, user maps and weather, fallback and abstention, offline.
 - **Uncertainty ranges are not reliable** forward in time, and are printed as such.
@@ -73,8 +73,8 @@ does not reproduce even at its own commit (`runs/demo_fire_versions.md`).
 
 ## Accuracy sprint (about 23:00 to 00:30): the organisers' package
 
-**No accuracy on the organisers' data is claimed.** Nothing has been scored there under the current method, and no
-organiser model or score is available to compare with.
+**No accuracy claim is made for the organisers' data.** The one scoring there is the diagnostic below, and no organiser
+model or score is available to compare with.
 
 **Rule change.** The first pipeline was fitted on `calibration_truth.csv`. It is quarantined (`evidence/PS1/QUARANTINE.md`)
 and its figures are not results. The current one learns nothing from the package. CAL01 scores of earlier versions had
@@ -117,6 +117,60 @@ These cases have one perimeter map per fire state and do not represent the organ
 **Frozen predictions.** `datasets/processed/ps1v3/`, hashes in `evidence/PS1v3/manifest.json`; 61,440 rows per candidate,
 at most 0.15 s per checkpoint. `tools/ps1_score.py` refuses to run without the owner's approval.
 
+## CAL01 diagnostic (22 Dec, approved by the owner, run once)
+
+**Previously exposed data, not independent validation.** One fire, five checkpoints, neighbouring cells strongly alike, so
+no uncertainty range is given. No organiser rules were found that permit or forbid it. Nothing was retrained,
+recalibrated, selected or promoted from it. Hashes, scenarios, checkpoints, cell ids and burnable cells were checked
+first. All figures: `evidence/PS1v3/scores.json`; burnable cells, five checkpoints pooled.
+
+**New area from the estimated state.** IoU is at a 0.2 threshold.
+
+| Model | 30 min AP | 30 min skill | 30 min IoU | 60 min AP | 60 min skill | 60 min IoU |
+|---|---|---|---|---|---|---|
+| No spread | 0.046 | 0.000 | 0.000 | 0.087 | 0.000 | 0.000 |
+| Distance only (primary) | 0.096 | 0.017 | 0.000 | 0.163 | 0.030 | 0.000 |
+| Engine | 0.046 | -0.010 | 0.003 | 0.087 | -0.008 | 0.002 |
+| V0-lite (experimental) | 0.128 | 0.044 | 0.023 | 0.211 | 0.069 | 0.078 |
+
+A random ranking has AP equal to the base rate: 0.046 and 0.087. The primary's chances never reach 0.2, so its map of
+cells to expect is empty.
+
+**From the true present state** (same spread models):
+
+| Model | 30 min AP | 30 min skill | 60 min AP | 60 min skill | 60 min IoU | 60 min expected / true new cells |
+|---|---|---|---|---|---|---|
+| Distance only | 0.617 | 0.060 | 0.750 | 0.096 | 0.000 | 201 / 1693 |
+| Engine | 0.419 | 0.208 | 0.524 | 0.222 | 0.291 | 256 / 1693 |
+| V0-lite | 0.359 | 0.229 | 0.571 | 0.374 | 0.404 | 1044 / 1693 |
+
+**State estimate itself.**
+
+| Target | AP | Base rate | Precision at 0.5 | Recall at 0.5 |
+|---|---|---|---|---|
+| Affected so far | 0.851 | 0.356 | 0.983 | 0.519 |
+| Burning now | 0.197 | 0.074 | 0.399 | 0.058 |
+
+**Dominant bottleneck: the fire-state estimate.** It misses 3331 of 6930 affected cells and almost all burning ones.
+So 54% of the primary's 60-minute forecast mass sits on cells that had already burned
+(`evidence/PS1v3/decomposition.json`). With the true state, ranking rises from AP 0.16 to 0.75.
+**Second: amount of spread.** Even from the true state every model expects too little new area (38% to 88% short).
+
+A likely cause of the first, not tested: the v3 rule assumes half the readings inside a fire are hot, while the inputs
+showed 15 to 25% near the front (seen before scoring).
+
+**Recommendations, in order, none run:**
+
+1. Ask the organisers for the sensor detection and false-alarm rates, how long a cell burns, the exact meaning of
+   `burning_now`, and whether CAL01 truth and `historical_transitions.csv` may be fitted on.
+2. Replace the fixed hot-rate rule with one estimate of each cell's arrival time over space and time, its rates estimated
+   from the inputs. Develop and gate it on simulated fires with injected sensor errors, not on CAL01.
+3. After the state: carry the front speed seen in successive estimates into the forecast, to close the area shortfall.
+4. Test the result on data never scored (BLIND fires by the organisers, or new fires). Another CAL01 score would be
+   weaker evidence still.
+
+V0-lite has the best figures here. It is not promoted: this is exposed data and it failed its gate on independent fires.
+
 ## Tests
 
 | Check (sprint code) | Result |
@@ -141,7 +195,7 @@ and `requirements.txt` installed once.
 
 ## Waiting for you
 
-1. **Approval to score the frozen predictions** on CAL01.
+1. Decide whether to build the state estimate recommended above.
 2. From the organisers: task statement and output format; may `historical_transitions.csv` be fitted on; how long a cell
    burns; what the crew resources mean.
 3. Send `requests/data_request.md` (add your name and contact).

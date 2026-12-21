@@ -330,6 +330,7 @@ Newest last.
 - 2026-12-21: Accuracy sprint. Truth-fitted organiser pipeline quarantined; v2 declared, learning nothing from the
   package. V0-lite declared, run once: gate failed. v3 state estimate declared, truth-free gate passed; predictions
   frozen, unscored. Sealed fires not scored.
+- 2026-12-22: CAL01 diagnostic approved and run once. Bottleneck: fire-state estimate. Nothing selected from it.
 
 ## Reproduce (from the repository root, Python with `requirements.txt`)
 

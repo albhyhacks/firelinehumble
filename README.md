@@ -89,8 +89,8 @@ PYTHONPATH=. .venv/bin/python tools/ps1.py
 It cleans the delayed sensor packets, estimates what is burning, writes forecasts to
 `datasets/processed/ps1v3/predictions.csv` and adds "Imported map: ps1" to research mode. `tools/ps1.py --app` also adds it
 to the simulator (restart the server). Nothing is learned from the package and `calibration_truth.csv` is not read.
-`tools/ps1_score.py` scores against it only with `--owner-approved`. **Accuracy on this data is unknown**, and the
-30-minute figures are not supported by any data: see `docs/tracks/REPORT.md`.
+`tools/ps1_score.py` scores against it only with `--owner-approved`. **Forecast accuracy on this data is weak** (one diagnostic on CAL01),
+and the 30-minute figures rest on an assumption: see `docs/tracks/REPORT.md`.
 
 ## Check it yourself
 
