@@ -30,6 +30,39 @@ Issues: `ISSUES.md`. Current rules: `PROTOCOL_P3.md` (`PROTOCOL.md` is P2, histo
 | C6 | Versioned ingestion: source, observed, available, resolution, quality; staleness and outage tests | A6 | failure injection tests pass | **core done** (`fireline/ingest.py`); not connected to any feed |
 | C7 | Integration, stress and latency on the chosen model | A8, C6 | p95 and memory reported | gate; model latency measured |
 
+## P4 result, 21 Dec 2026: NO-GO
+
+Protocol `PROTOCOL_P4.md`, committed before any model. One run, no rerun, no tuning. Evidence in `evidence/P4/`.
+Sealed holdout not scored. Product engine unchanged. Development evidence, archived replay, quiet labels unverified.
+
+Label audit first: of 221 quiet fixed-horizon cases only 9 lie inside a fire's mapped record; 212 are past the last map.
+VIIRS contradicts 21 of them (dropped from the primary set), and could not see 112 (no pass).
+
+| Primary set, 74 fires, 550 cases (350 growth) | IoU | Brier skill | Calibration error | Quiet cases with a cell called |
+|---|---|---|---|---|
+| V0 (research candidate) | 0.144 | 0.146 | 0.0053 | 75% |
+| P4 | 0.136 | -0.020 | 0.0075 | 68% |
+| P4 without its area step (ablation) | 0.155 | 0.163 | 0.0044 | 77% |
+| Wind ellipse | 0.121 | -0.368 | 0.0128 | 97% |
+| Frozen engine | 0.123 | -0.319 | 0.0163 | 100% |
+| Disc | 0.100 | 0.023 | 0.0041 | 95% |
+| Persistence | 0.063 | 0.050 | 0.0021 | 57% |
+
+Gates: passed 4 (expected-area ratio 1.16) and 8 (p95 latency 0.34 s). Failed 1, 2, 3, 5, 6, 7.
+P4 minus V0: IoU -0.008 (95% -0.024 to 0.009), Brier skill -0.17 (-0.35 to -0.03). Forward in time P4 is much worse
+(skill -0.78, expected area 3.1 times mapped). Its growth classifier (AUC 0.78) ranks growth worse than V0's own expected
+area (0.83).
+
+The ablation beat V0 on these cases. That is an observation made after seeing results, on incidents already used: it is
+not adopted, and could only be tested on new fires under a new protocol.
+
+Limits of V0, the candidate kept: IoU 0.14 at fixed horizons; calls spread in three quiet cases of four; new growth under
+20 ha is over-predicted about 7 times; forward in time it predicts 1.7 times the mapped area; Portugal only; reanalysis
+weather and maps made afterwards, not an operational feed; no sealed or Indian test.
+
+Demo: `docs/tracks/demo/forecast_demo.html` (opens offline), remade by `tools/demo_forecast.py`.
+Data request for FSI and the Tamil Nadu Forest Department: `requests/data_request.md`, drafted, not sent.
+
 ## P3 result, 21 Dec 2026: NO-GO
 
 Evidence: `evidence/P3/` (`results_G.json`, `results_F.json`, `rows_*.json`, `diagnose.txt`, `latency.json`, `tests_idle.log`).
@@ -77,10 +110,10 @@ case: G IoU 0.25 under 50 ha burned at issue, 0.18 over 500 ha.
 
 ## Next for programme 2
 
-1. **Owner:** data with real revisit times and quiet periods is what F lacks (FSI or state forest department; I13, I22).
-2. A new protocol, not a retry of P3, for the stopping problem: first predict whether it grows, then where. Declare before running.
-3. B6 intervals and B7 archived forecasts can be measured on V0 as a research model. Neither lifts the NO-GO.
-4. The sealed fires stay sealed until a candidate passes and you approve.
+1. **Owner:** send the data request (`requests/data_request.md`; add your name and contact). Verified quiet periods are what is missing (I29).
+2. No further experiments on these development incidents for the stopping problem. A new protocol needs new fires.
+3. The sealed fires stay sealed: no candidate has passed its gates, so there is nothing to approve.
+4. **Owner:** `tests/test_demo.py` still fails; a new demo fixture needs your approval.
 
 ## Status board (programme 1)
 
