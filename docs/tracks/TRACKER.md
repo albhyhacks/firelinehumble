@@ -30,6 +30,16 @@ Issues: `ISSUES.md`. Rules of the new benchmark: `PROTOCOL.md`. Sealed fires: `h
 | C6 | Versioned ingestion: source, observed, available, resolution, quality; staleness and outage tests | A6 | failure injection tests pass | TODO |
 | C7 | Sealed-input integration, stress and latency on the chosen model | A8, C6 | p95 and memory reported | gate |
 
+## Checkpoint, 21 Dec 2026 13:27 IST
+
+- Independent review: points handled under `PROTOCOL_P3.md` (issues I16-I24). Sealed fires **not scored**.
+- A7 is historical (P2 flaws). A7b was stopped before any variant reported.
+- **Running offline:** P3 benchmarks G and F as user service `fireline-p3`. Resume and check: `evidence/P3/RESUME.md`.
+- Done since programme 1: C5 compile cache (I11 closed), observation log with failure tests (C6 core), India detection check
+  (`evidence/IN/`: 6% of Nilgiris fire clusters were seen at 3 or more times).
+- Not done: P3 verdict, latency, idle-machine timing tests (the service runs them last), area intervals (B6), archived
+  forecasts (B7).
+
 ## Status board (programme 1)
 
 | ID | Task | Depends on | Status | Evidence (under `docs/tracks/`) |
