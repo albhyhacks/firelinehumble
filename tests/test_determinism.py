@@ -1,6 +1,11 @@
 """Compiled code matches its source, and a wind change does not wait out a slow replanning tick."""
 import asyncio
+import os
+import shutil
+import subprocess
+import sys
 import time
+from pathlib import Path
 
 import pytest
 
@@ -13,7 +18,7 @@ from fireline.synthetic import make_map
 
 
 def test_the_planner_tables_are_not_stale():
-    """numba does not see that engine.cross, compiled into rollout.py, changed. If this fails, delete __pycache__."""
+    """engine.cross is compiled into rollout.py, so its cache is dropped when engine.py changes (next test)."""
     snap = make_map(0, 4)
     wind = snap.wind_uv[0]
     _, odds, minutes, _ = tables(snap, wind)
@@ -30,6 +35,36 @@ def test_the_planner_tables_are_not_stale():
                 assert minutes[r * 64 + c, d] == want[1] or abs(minutes[r * 64 + c, d] - want[1]) < 1e-9
                 checked += 1
     assert checked > 500
+
+
+PROBE = """
+from fireline.engine import BASE, CHANCE, PARAMS, cross
+from fireline.rollout import tables
+from fireline.synthetic import make_map
+snap = make_map(0, 4)
+wind = snap.wind_uv[0]
+direct = cross.py_func(snap.elevation, snap.fuel, snap.density, snap.moisture, 32, 32, 0, 1, *wind, PARAMS, BASE, CHANCE, 100.0)[1]
+assert abs(tables(snap, wind)[2][32 * 64 + 32, 4] - direct) < 1e-9, (tables(snap, wind)[2][32 * 64 + 32, 4], direct)
+"""
+
+
+def test_editing_the_engine_reaches_the_planner_even_with_a_warm_cache(tmp_path):
+    """In a copy of the code: compile, double the spread speed in engine.py, compile again from the same cache."""
+    root = Path(__file__).parent.parent
+    shutil.copytree(root / "fireline", tmp_path / "fireline", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copy(root / "config.yaml", tmp_path)
+    env = {**os.environ, "PYTHONPATH": str(tmp_path), "NUMBA_CACHE_DIR": str(tmp_path / "cache")}
+
+    def probe():
+        done = subprocess.run([sys.executable, "-c", PROBE], cwd=tmp_path, env=env, capture_output=True, text=True)
+        assert done.returncode == 0, done.stderr[-800:]
+
+    probe()
+    engine = tmp_path / "fireline" / "engine.py"
+    source = engine.read_text()
+    assert "speed = base[fuel[r, c]] *" in source
+    engine.write_text(source.replace("speed = base[fuel[r, c]] *", "speed = 2 * base[fuel[r, c]] *"))
+    probe()
 
 
 def test_a_wind_change_during_a_replanning_tick_is_answered_within_3_seconds():
