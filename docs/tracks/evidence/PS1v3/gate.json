@@ -1,0 +1,33 @@
+{
+ "passes": true,
+ "held_out": {
+  "DRONE_A": {
+   "readings": 1653,
+   "fuse_burning_auc": 0.487,
+   "fuse_affected_auc": 0.495,
+   "front_burning_auc": 0.595,
+   "front_affected_auc": 0.502
+  },
+  "DRONE_B": {
+   "readings": 1654,
+   "fuse_burning_auc": 0.515,
+   "fuse_affected_auc": 0.549,
+   "front_burning_auc": 0.627,
+   "front_affected_auc": 0.544
+  },
+  "GROUND_A": {
+   "readings": 2320,
+   "fuse_burning_auc": 0.517,
+   "fuse_affected_auc": 0.544,
+   "front_burning_auc": 0.604,
+   "front_affected_auc": 0.532
+  },
+  "SAT_A": {
+   "readings": 1642,
+   "fuse_burning_auc": 0.555,
+   "fuse_affected_auc": 0.558,
+   "front_burning_auc": 0.582,
+   "front_affected_auc": 0.562
+  }
+ }
+}

@@ -77,3 +77,35 @@ def test_the_engine_turns_with_the_wind_and_north_is_up_in_y():
 def test_nothing_but_the_approved_scorer_reads_the_truth():
     assert "calibration_truth" not in inspect.getsource(ps1).split('"""', 2)[2]
     assert "--owner-approved" in inspect.getsource(ps1_score)
+
+
+def test_v0_lite_runs_on_two_states_and_keeps_the_same_rules():
+    wx = {"u": 8.0, "v": 0.0, "temp_c": 30.0, "humidity_pct": 30.0}
+    before, after = np.zeros((64, 64)), state()[1]
+    before[30:35, 30:33] = 1
+    land = {**LAND, "burnable": LAND["burnable"].copy()}
+    land["burnable"][:, 36] = False
+    half, hour = ps1.by_trees(ps1.lite_model(), before, after, land, wx, 18)
+    assert (half >= 0).all() and (hour <= 1).all() and (half <= hour + 1e-12).all()
+    assert hour.any() and not hour[:, 36].any() and not hour[after == 1].any()
+
+
+def test_lone_false_readings_are_not_taken_for_fire_and_a_front_is():
+    """A block of hot cells round the ignition is fire; 5% of scattered hot readings elsewhere are not."""
+    rng = np.random.default_rng(0)
+    cell = rng.integers(0, 64 * 64, 6000)
+    step = rng.integers(1, 31, 6000)
+    row, col = cell // 64, cell % 64
+    block = (abs(row - 32) <= 4) & (abs(col - 32) <= 4)
+    hot = block | (rng.random(6000) < 0.05)
+    t = pd.DataFrame({"scenario_id": "S", "cell": cell, "event_step": step, "available_step": step,
+                      "value": np.where(hot, 0.9, 0.2), "quality": 0.8, "source_id": "A"})
+    land = np.ones((64, 64))
+    affected = ps1.front(t, "S", 30, 32 * 64 + 32, land)[1]
+    assert (affected[30:35, 30:35] >= 0.5).all()
+    far = np.ones((64, 64), bool)
+    far[24:41, 24:41] = False
+    assert (affected[far] >= 0.5).sum() == 0
+    later = t.assign(available_step=np.where(t["event_step"] > 20, 99, t["available_step"]))
+    assert np.array_equal(ps1.front(later, "S", 20, 32 * 64 + 32, land)[1],
+                          ps1.front(t[t["event_step"] <= 20], "S", 20, 32 * 64 + 32, land)[1])

@@ -3,6 +3,7 @@ import json
 import shutil
 from pathlib import Path
 
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
@@ -86,3 +87,12 @@ def test_outsider_packages_go_from_import_to_forecast(k, tmp_path, monkeypatch):
     out = research.forecast("map:theirs", given["records"], given["issue_at"])
     assert out["tier"] in ("V0", "distance only"), out["reasons"]
     assert out["expected_new_ha"] >= 0 and len(out["chance_percent"]) == 4096
+
+
+def test_distance_inputs_at_serving_are_the_ones_it_was_trained_on():
+    from tools import forecaster as F, progression as P
+    fire = research.replay_fire(research.DIR / "fires" / "Mogadouro_20072021.npz")
+    known = P.state(fire, 2)
+    cells, far, near = P.candidates(fire, known, 1.0)
+    x = P.features(fire, 1.0, cells, far, near, known, P.weather(fire, known["t"]))
+    np.testing.assert_allclose(x[:, F.DISC], np.c_[np.log(far[cells]), np.zeros(cells.sum())], rtol=1e-6)
