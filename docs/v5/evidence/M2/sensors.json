@@ -1,0 +1,34 @@
+{
+ "DRONE_A": {
+  "v3_burning": 0.595,
+  "v4_burning": 0.699,
+  "v5_burning": 0.686,
+  "v3_affected": 0.502,
+  "v4_affected": 0.507,
+  "v5_affected": 0.568
+ },
+ "DRONE_B": {
+  "v3_burning": 0.627,
+  "v4_burning": 0.688,
+  "v5_burning": 0.674,
+  "v3_affected": 0.544,
+  "v4_affected": 0.566,
+  "v5_affected": 0.61
+ },
+ "GROUND_A": {
+  "v3_burning": 0.604,
+  "v4_burning": 0.653,
+  "v5_burning": 0.648,
+  "v3_affected": 0.532,
+  "v4_affected": 0.573,
+  "v5_affected": 0.595
+ },
+ "SAT_A": {
+  "v3_burning": 0.582,
+  "v4_burning": 0.657,
+  "v5_burning": 0.63,
+  "v3_affected": 0.562,
+  "v4_affected": 0.582,
+  "v5_affected": 0.614
+ }
+}
