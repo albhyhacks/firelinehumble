@@ -227,7 +227,7 @@ PYTHONPATH=. .venv/bin/python tools/blackout_live.py  # data for the page
 The page shows the current model, the filter and, for CAL01, the truth side by side for each checkpoint and target, plays
 through time, and scores both live in the browser as you move the cut-off.
 
-![Blackout live page on the blind scenario BLIND01](docs/architecture/blackout_live_page.png)
+![Blackout live page on unseen test fire 7, 11 h after ignition: new fire within 60 minutes, older model, particle filter and the answer](docs/architecture/blackout_live_page.png)
 `tools/ps1_score.py` scores against it only with `--owner-approved`. **Forecast accuracy on this data is weak** (one diagnostic on CAL01),
 and the 30-minute figures rest on an assumption: see `docs/tracks/REPORT.md`.
 
