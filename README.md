@@ -5,7 +5,9 @@
 It simulates a wildfire on a 64 x 64 map (100 m cells, 10-minute steps), tests attacking the fire against falling back to cut
 a line, picks the better one, says why, and shows the same fire fought by simple dispatch next to it. It runs offline.
 
-![Fireline on the demo fire](docs/demo.png)
+![Fireline in 3D on imported Ooty terrain: nearest-crew dispatch on the left, the Fireline planner on the right](docs/demo_3d_ooty.png)
+
+*The app on imported Ooty terrain in its 3D view: real elevation; the trees and flames are drawn by the app. Left, crews sent to the nearest fire; right, the Fireline planner. The 2D view and the Blackout page show the same 100 m grid cells the organisers' data uses.*
 
 On 65 unseen computer-made fires it burned **12.4 ha** on average, against **16.0 ha** for sending the nearest crew: 29 wins,
 11 losses, 25 ties. How, and where it does not help: [docs/REPORT.md](docs/REPORT.md). Likely questions:
