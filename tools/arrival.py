@@ -22,7 +22,7 @@ START = np.array([[0.55, 0.25, 0.10, 0.05, 0.03, 0.02],        # unburned
                   [0.08, 0.10, 0.12, 0.18, 0.26, 0.26],        # burning
                   [0.45, 0.27, 0.13, 0.07, 0.05, 0.03]])       # burned, still warm (hardly different from unburned)
 WEIGHT = 10.0
-ESS = 0.35                                  # share of particles the temperature step keeps
+ESS = 0.30                                  # share of particles the temperature step keeps
 A0, G, HS, FS, LD, T0, CL = 0, 1, 2, 3, 6, 9, 10
 MEAN = {A0: np.log(0.3), G: 0.1, HS: 2.0}
 SD = {A0: 0.8, G: 0.1, HS: 1.5}
@@ -159,7 +159,7 @@ BLUR, SCALE = 3.0, 0.7                      # front position uncertainty (cells)
 DRAWS = 4
 
 
-def run(readings, k, ignition, burnable, fuel, elevation, wind_u, wind_v, particles=96, sweeps=2, seed=0, rounds=3, future_sd=None):
+def run(readings, k, ignition, burnable, fuel, elevation, wind_u, wind_v, particles=64, sweeps=2, seed=0, rounds=3, future_sd=None):
     """Chances at step k, arrival statistics and forecasts, from readings that had arrived by k."""
     rng = np.random.default_rng(seed)
     d = readings[(readings["available_step"] <= k) & (readings["event_step"] >= 0)]
@@ -225,6 +225,8 @@ def run(readings, k, ignition, burnable, fuel, elevation, wind_u, wind_v, partic
                 else:
                     new[A0] += rng.normal(0, 0.06)
                     new[FS:FS + 3] += rng.normal(0, 0.1, 3)
+            if np.array_equal(new, theta):
+                continue                                            # nothing was proposed: no evaluation
             lp_old = prior(theta, sources, kmax) + beta * ll_now
             lp_new, ll_new, _ = posterior(new, table, beta)
             if np.isfinite(lp_new) and np.log(rng.random()) < lp_new - lp_old:
