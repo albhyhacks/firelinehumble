@@ -26,7 +26,7 @@ A deterministic variant (always one run, or a fixed rule on the size of the prob
 - Rerun alone on a quiet machine (load about 1.8, mostly desktop and unrelated background processes) six times: **it fails every time**, 2.16 to 2.58 s against the 2 s gate;
   the `maps` case of the same test takes 0.19-0.21 s. The documented figures from 19-20 Dec on the original machine state were 0.07 s (maps) and 0.79 s (storm): the same code now takes about 2.9 times as long on both cases.
   The CPU governor was `powersave` with cores reported at 0.7-1.5 GHz. This points to the machine's power state, not the code (`fireline/engine.py` is unchanged since 20 Dec; no v5 change touches it), but **I could not change the governor and have not shown that it is the cause**. The gate and the test are unchanged; the failure stands as an open, environment-dependent item.
-- v5.x modules and tests: `tests/test_arrival*.py` 5+6+4+5 = 20 tests pass.
+- v5.x modules and tests: `tests/test_arrival*.py` (6 + 4 + 5 + 4 = 19 tests) pass.
 
 ## Offline operation
 Network refused by a socket guard (`sitecustomize` that blocks every connection that is not to the local machine; an outside URL raised `URLError`): the server started, `tools/check_demo.py` exit 0
