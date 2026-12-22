@@ -18,6 +18,7 @@ from typing import Literal
 
 import numpy as np
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -442,6 +443,15 @@ def research_state_sources():
 @app.get("/api/research/state")
 def research_state(source: str, step: int = 42):
     return _research(research.state_compare, source, step)
+
+
+@app.get("/api/blackout")
+def blackout():
+    """Data for web/blackout.html, written by tools/blackout_live.py (old forecast, particle filter, CAL01 truth)."""
+    path = ROOT / "datasets" / "processed" / "ps1v3" / "blackout_view.json"
+    if not path.exists():
+        raise HTTPException(404, "Run tools/ps1.py, tools/ps1_spread.py and tools/blackout_live.py first.")
+    return FileResponse(path, media_type="application/json")
 
 
 @app.websocket("/ws")

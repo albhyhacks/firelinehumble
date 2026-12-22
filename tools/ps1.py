@@ -286,7 +286,8 @@ def organiser_map(z, land, w, into_app):
     """The organisers' ground and crews for the app: row 0 north, the wind that had arrived at step 18."""
     catalog = pd.read_csv(z.open("scenario_catalog.csv")).set_index("scenario_id")
     resources = pd.read_csv(z.open("core_reference/resources.csv"))
-    at, wx = int(catalog.loc["CAL01", "initial_ignition_cell"][1:]), weather_at(w, "CAL01", 18)
+    first = "CAL01" if "CAL01" in catalog.index else catalog.index[0]        # a judge's package may have no CAL01
+    at, wx = int(catalog.loc[first, "initial_ignition_cell"][1:]), weather_at(w, first, 18)
     fuel = np.flipud(np.vectorize(FUEL.get)(land["land"]))
     units = [{"id": r.unit_id, "row": N - 1 - int(r.start_cell[1:]) // N, "col": int(r.start_cell[1:]) % N} for r in resources.itertuples()]
     for unit in units:
