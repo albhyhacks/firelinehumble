@@ -32,3 +32,8 @@ A deterministic variant (always one run, or a fixed rule on the size of the prob
 Network refused by a socket guard (`sitecustomize` that blocks every connection that is not to the local machine; an outside URL raised `URLError`): the server started, `tools/check_demo.py` exit 0
 (demo, approval, results, research replay, fallback, abstention, imported map, experimental comparison), and the research and v5.x test files passed (31 tests). No part of `fireline/` or `web/` loads an outside resource.
 A kernel network namespace (`unshare -n`) was not permitted on this machine, so the guard works inside Python only.
+
+## Clean-clone check (branch `visshal`, final commit before push)
+A fresh `git clone` of the branch into an empty folder, run with the app environment and the network guard above: `tools/check_demo.py` exit 0; full suite **263 passed, 4 skipped, 0 failed** (5 min 37 s).
+**The speed gate passed in this run** (the machine was under sustained load from the suite itself), while the same test fails on its own on this machine (above): the result depends on the machine's CPU state, which supports the environment explanation without proving it.
+The four skips: three need `rasterio` (the research environment); one (`tests/test_research.py:74`) needs `data/ignition_research.joblib`, which is **not in git** (gitignored with `data/ignition_region_asof.joblib`; large, rebuilt offline from the tracked tables by `PYTHONPATH=. python tools/p9.py`). Nothing else required for the demo, the tests or research mode was missing from the clone.
