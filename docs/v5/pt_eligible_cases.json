@@ -1,0 +1,16 @@
+{
+ "0.5": {
+  "cases": 73,
+  "fires": 61,
+  "growth_cases": 16,
+  "growth_fires": 12,
+  "median_new_cells": 79
+ },
+ "1.0": {
+  "cases": 100,
+  "fires": 65,
+  "growth_cases": 43,
+  "growth_fires": 29,
+  "median_new_cells": 119
+ }
+}

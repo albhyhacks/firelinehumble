@@ -1,0 +1,359 @@
+{
+ "zenodo": {
+  "14642378": {
+   "role": "GOFER, hourly GOES fire progression, 28 California fires",
+   "title": "GOES-Observed Fire Event Representation (GOFER) product for 28 California wildfires from 2019-2021",
+   "license": "cc-by-4.0",
+   "published": "2025-01-13",
+   "files": [
+    {
+     "name": "GOFER.zip",
+     "mb": 75.71
+    }
+   ]
+  },
+  "18309021": {
+   "role": "Hourly progression of large US wildfires from GOES-16",
+   "title": "Hourly progression of large U.S. wildfires based on GOES-16",
+   "license": "cc-by-4.0",
+   "published": "2026-01-20",
+   "files": [
+    {
+     "name": "progression_factor_csv.zip",
+     "mb": 2.42
+    }
+   ]
+  },
+  "20434804": {
+   "role": "PyroStack, 12-hourly US fire progression with covariates",
+   "title": "PyroStack",
+   "license": "cc-by-4.0",
+   "published": "2026-06-10",
+   "files": [
+    {
+     "name": "fires_2020.zip",
+     "mb": 4972.39
+    },
+    {
+     "name": "fires_2021.zip",
+     "mb": 4752.74
+    },
+    {
+     "name": "fires_2022.zip",
+     "mb": 2077.38
+    },
+    {
+     "name": "fires_2023.zip",
+     "mb": 955.29
+    },
+    {
+     "name": "fires_2024.zip",
+     "mb": 701.08
+    },
+    {
+     "name": "fires_2012.zip",
+     "mb": 3154.74
+    },
+    {
+     "name": "fires_2013.zip",
+     "mb": 1321.32
+    },
+    {
+     "name": "fires_2015.zip",
+     "mb": 2951.25
+    },
+    {
+     "name": "fires_2014.zip",
+     "mb": 1164.38
+    },
+    {
+     "name": "fires_2016.zip",
+     "mb": 1776.33
+    },
+    {
+     "name": "fires_2017.zip",
+     "mb": 3714.75
+    },
+    {
+     "name": "fires_2018.zip",
+     "mb": 3158.47
+    },
+    {
+     "name": "fires_2019.zip",
+     "mb": 959.38
+    },
+    {
+     "name": "Dataset_README.md",
+     "mb": 0.0
+    },
+    {
+     "name": "manifest.csv",
+     "mb": 1.17
+    }
+   ]
+  },
+  "18200075": {
+   "role": "FireSpread_MedEU, Mediterranean and Europe",
+   "title": "A spatiotemporal wildfire propagation dataset for the Mediterranean and Europe (FireSpread_MedEU)",
+   "license": "cc-by-4.0",
+   "published": "2026-01-09",
+   "files": [
+    {
+     "name": "FireSpread_MedEU.zip",
+     "mb": 2.75
+    }
+   ]
+  },
+  "11453966": {
+   "role": "Controlled burn at Torre do Pinhao, 15-minute UAV video, burned-region polygons",
+   "title": "Spatiotemporal evolution of a controlled forest fire near Torre do Pinh\u00e3o (Portugal)",
+   "license": "cc-by-4.0",
+   "published": "2024-06-03",
+   "files": [
+    {
+     "name": "data_fmtA.json",
+     "mb": 7.15
+    },
+    {
+     "name": "data_FMTB.json",
+     "mb": 10.53
+    },
+    {
+     "name": "goodCorrespondences.png",
+     "mb": 0.15
+    }
+   ]
+  },
+  "7944963": {
+   "role": "BurnedAreaUAV, frames and masks of the same burn",
+   "title": "BurnedAreaUAV Dataset (v1.1)",
+   "license": "cc-by-4.0",
+   "published": "2023-05-11",
+   "files": [
+    {
+     "name": "pinhao_cell_precribed_area.kml",
+     "mb": 0.01
+    },
+    {
+     "name": "BurnedAreaUAV_dataset_v1.rar",
+     "mb": 910.73
+    },
+    {
+     "name": "odm_orthophoto_afterBurning.png",
+     "mb": 1000.45
+    },
+    {
+     "name": "uav_photo_2_metadata.JPG",
+     "mb": 3.89
+    },
+    {
+     "name": "uav_photo_1_metadata.JPG",
+     "mb": 4.04
+    },
+    {
+     "name": "odm_orthophoto_beforeBurning.png",
+     "mb": 1032.66
+    }
+   ]
+  },
+  "13732947": {
+   "role": "FireMan-UAV-RGBT, UAV RGB and thermal segmentation",
+   "title": "FireMan-UAV-RGBT",
+   "license": "cc-by-4.0",
+   "published": "2024-09-09",
+   "files": [
+    {
+     "name": "Binary.zip",
+     "mb": 6350.61
+    },
+    {
+     "name": "Multiclass.zip",
+     "mb": 33044.64
+    },
+    {
+     "name": "FireMan-UAV-RGBT_Labeling.jpg",
+     "mb": 0.51
+    },
+    {
+     "name": "CHANGELOG.txt",
+     "mb": 0.0
+    },
+    {
+     "name": "FireMan-UAV-RGBT_samples.jpg",
+     "mb": 0.53
+    },
+    {
+     "name": "README.txt",
+     "mb": 0.0
+    }
+   ]
+  },
+  "7019770": {
+   "role": "North-west Europe VIIRS fire progression polygons",
+   "title": "Northwestern Europe Wildfire Perimeter Polygons [2012-2022]",
+   "license": "cc-by-4.0",
+   "published": "2022-03-04",
+   "files": [
+    {
+     "name": "NWE_FIRE_PERIMETERS.zip",
+     "mb": 2.06
+    },
+    {
+     "name": "Fire Progression Polygons.zip",
+     "mb": 0.15
+    }
+   ]
+  },
+  "15261836": {
+   "role": "FEDS western US archive",
+   "title": "Fire Event Data Suite Data Western US Archive",
+   "license": "cc-by-nc-4.0",
+   "published": "2025-05-23",
+   "files": [
+    {
+     "name": "feds_western_us_2013_af_postprocessed.parquet",
+     "mb": 195.56
+    },
+    {
+     "name": "feds_western_us_2012_af_postprocessed.parquet",
+     "mb": 243.22
+    },
+    {
+     "name": "feds_western_us_2012_pixels.csv",
+     "mb": 74.73
+    },
+    {
+     "name": "feds_western_us_2014_pixels.csv",
+     "mb": 32.65
+    },
+    {
+     "name": "feds_western_us_2020_af_postprocessed.parquet",
+     "mb": 313.58
+    },
+    {
+     "name": "feds_western_us_2018_af_postprocessed.parquet",
+     "mb": 310.63
+    },
+    {
+     "name": "feds_western_us_2014_af_postprocessed.parquet",
+     "mb": 186.8
+    },
+    {
+     "name": "feds_western_us_2021_af_postprocessed.parquet",
+     "mb": 280.12
+    },
+    {
+     "name": "feds_western_us_2021_pixels.csv",
+     "mb": 111.32
+    },
+    {
+     "name": "Orland_etal_DataGenerationV2.ipynb",
+     "mb": 14.36
+    },
+    {
+     "name": "Orland_etal_DataAnalysisV2.ipynb",
+     "mb": 2.45
+    },
+    {
+     "name": "Orland_etal_postprocess_allfires.ipynb",
+     "mb": 0.0
+    },
+    {
+     "name": "feds_western_us_2016_af_postprocessed.parquet",
+     "mb": 157.1
+    },
+    {
+     "name": "feds_western_us_2016_pixels.csv",
+     "mb": 35.1
+    },
+    {
+     "name": "feds_western_us_2017_af_postprocessed.parquet",
+     "mb": 229.17
+    },
+    {
+     "name": "feds_western_us_2013_pixels.csv",
+     "mb": 37.39
+    },
+    {
+     "name": "feds_western_us_2020_pixels.csv",
+     "mb": 117.08
+    },
+    {
+     "name": "feds_western_us_2015_pixels.csv",
+     "mb": 58.19
+    },
+    {
+     "name": "feds_western_us_2015_af_postprocessed.parquet",
+     "mb": 232.7
+    },
+    {
+     "name": "feds_western_us_2017_pixels.csv",
+     "mb": 81.09
+    },
+    {
+     "name": "Orland_etal_DataValidationV2.ipynb",
+     "mb": 23.55
+    },
+    {
+     "name": "feds_western_us_2018_pixels.csv",
+     "mb": 75.34
+    },
+    {
+     "name": "feds_western_us_2019_af_postprocessed.parquet",
+     "mb": 331.98
+    },
+    {
+     "name": "feds_western_us_2019_pixels.csv",
+     "mb": 28.38
+    }
+   ]
+  },
+  "7824080": {
+   "role": "Fire perimeter rate-of-spread code for overhead video",
+   "title": "Fire Perimeter ROS",
+   "license": "other-open",
+   "published": "2023-04-13",
+   "files": [
+    {
+     "name": "data-kat/fire-perimeter-ros-v1.0.0.zip",
+     "mb": 24.87
+    }
+   ]
+  },
+  "8006177": {
+   "role": "WildfireSpreadTS, daily US sequences",
+   "title": "WildfireSpreadTS: A dataset of multi-modal time series for wildfire spread prediction",
+   "license": "cc-by-4.0",
+   "published": "2023-10-25",
+   "files": [
+    {
+     "name": "WildfireSpreadTS_Documentation.pdf",
+     "mb": 7.84
+    },
+    {
+     "name": "WildfireSpreadTS.zip",
+     "mb": 48359.37
+    }
+   ]
+  }
+ },
+ "goes_fdc_open_bucket": {
+  "bucket": "noaa-goes16 (anonymous)",
+  "product": "ABI-L2-FDCC fire detection, CONUS",
+  "scans_in_one_hour": 12,
+  "scan_starts_utc": [
+   "20202450001169",
+   "20202450006169",
+   "20202450011169",
+   "20202450016169",
+   "20202450021169",
+   "20202450026169",
+   "20202450031169",
+   "20202450036169",
+   "20202450041169",
+   "20202450046169",
+   "20202450051169",
+   "20202450056169"
+  ]
+ }
+}
