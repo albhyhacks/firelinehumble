@@ -1,0 +1,45 @@
+{
+ "coverage": {
+  "affected cells with any reading at/after own arrival": 0.4110056519518868,
+  "affected cells with any reading ever (by k)": 0.6659789811973577,
+  "all cells ever read": 0.5549214680989584
+ },
+ "single_reading_auc": {
+  "burning_vs_unburned": 0.9490223761613841,
+  "burned_vs_unburned": 0.6301398770772081
+ },
+ "v51_by_input": {
+  "actual": {
+   "affected_iou": 0.416,
+   "burning_iou": 0.158,
+   "precision": 0.837,
+   "recall": 0.51,
+   "area_error": 0.598,
+   "fp_rate": 0.102
+  },
+  "clean_values_same_coverage": {
+   "affected_iou": 0.507,
+   "burning_iou": 0.2,
+   "precision": 0.862,
+   "recall": 0.583,
+   "area_error": 0.399,
+   "fp_rate": 0.106
+  },
+  "dense_noisy": {
+   "affected_iou": 0.4,
+   "burning_iou": 0.2,
+   "precision": 0.91,
+   "recall": 0.432,
+   "area_error": 0.522,
+   "fp_rate": 0.043
+  },
+  "dense_clean": {
+   "affected_iou": 0.392,
+   "burning_iou": 0.209,
+   "precision": 0.898,
+   "recall": 0.429,
+   "area_error": 0.533,
+   "fp_rate": 0.081
+  }
+ }
+}

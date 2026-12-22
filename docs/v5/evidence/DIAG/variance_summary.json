@@ -1,0 +1,41 @@
+{
+ "v5": {
+  "affected_iou_mean": 0.456,
+  "seed_sd_within_fire": 0.125,
+  "sd_between_fire_steps_of_seed_means": 0.182,
+  "seed_share_of_total_variance": 0.321,
+  "max_seed_range_one_fire": 0.861,
+  "median_seed_range": 0.147,
+  "burning_iou_seed_sd": 0.052,
+  "single_run_iou": 0.458,
+  "ensemble5_iou_mean": 0.446,
+  "area_error_seed_sd": 0.155
+ },
+ "v51": {
+  "affected_iou_mean": 0.438,
+  "seed_sd_within_fire": 0.119,
+  "sd_between_fire_steps_of_seed_means": 0.18,
+  "seed_share_of_total_variance": 0.305,
+  "max_seed_range_one_fire": 0.596,
+  "median_seed_range": 0.132,
+  "burning_iou_seed_sd": 0.056,
+  "single_run_iou": 0.462,
+  "ensemble5_iou_mean": 0.45,
+  "area_error_seed_sd": 0.323
+ },
+ "v51_minus_v5": {
+  "mean": -0.0184,
+  "sd_of_single_pair_difference": 0.182,
+  "sd_of_5seed_mean_difference_across_fire_steps": 0.106,
+  "fire_steps": 24,
+  "boot95": [
+   -0.0605,
+   0.0234
+  ]
+ },
+ "fires_needed_to_resolve_0.01_at_95pct": 432,
+ "ensemble_gain_over_single": {
+  "v5": -0.012,
+  "v51": -0.012
+ }
+}

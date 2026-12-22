@@ -1,0 +1,27 @@
+{
+ "components": 169,
+ "v5": {
+  "found(>=30% of component)": 0.041,
+  "found | hot reading existed": 0.113,
+  "found | no hot reading": 0.009,
+  "found | size<=5": 0.0,
+  "found | size>5": 0.082,
+  "predicted disconnected pieces": 35,
+  "false pieces(<5% true)": 1,
+  "mostly-true pieces(>=50%)": 31,
+  "median false piece cells": 35.0,
+  "precision of pieces": 0.886
+ },
+ "v51": {
+  "found(>=30% of component)": 0.024,
+  "found | hot reading existed": 0.057,
+  "found | no hot reading": 0.009,
+  "found | size<=5": 0.012,
+  "found | size>5": 0.035,
+  "predicted disconnected pieces": 44,
+  "false pieces(<5% true)": 1,
+  "mostly-true pieces(>=50%)": 43,
+  "median false piece cells": 49.0,
+  "precision of pieces": 0.977
+ }
+}
