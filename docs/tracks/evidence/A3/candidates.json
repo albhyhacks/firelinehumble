@@ -1,0 +1,170 @@
+{
+ "tables": {
+  "present": [
+   0.0,
+   2.0,
+   2.3,
+   2.3,
+   3.3,
+   1.0
+  ],
+  "dry": [
+   0.0,
+   43.9,
+   23.5,
+   25.7,
+   23.2,
+   1.0
+  ]
+ },
+ "present_chance": [
+  0.0,
+  0.475,
+  0.375,
+  0.3,
+  0.35,
+  0.25
+ ],
+ "candidates": [
+  {
+   "speeds": "dry",
+   "speed_scale": 0.25,
+   "chance_scale": 1.0,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.25,
+   "chance_scale": 1.5,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.25,
+   "chance_scale": 2.0,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.35,
+   "chance_scale": 1.0,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.35,
+   "chance_scale": 1.5,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.35,
+   "chance_scale": 2.0,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.5,
+   "chance_scale": 1.0,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.5,
+   "chance_scale": 1.5,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.5,
+   "chance_scale": 2.0,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.65,
+   "chance_scale": 1.0,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.65,
+   "chance_scale": 1.5,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.65,
+   "chance_scale": 2.0,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.8,
+   "chance_scale": 1.0,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.8,
+   "chance_scale": 1.5,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.8,
+   "chance_scale": 2.0,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 1.0,
+   "chance_scale": 1.0,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 1.0,
+   "chance_scale": 1.5,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 1.0,
+   "chance_scale": 2.0,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "present",
+   "speed_scale": 1.0,
+   "chance_scale": 1.5,
+   "speed_max": 100.0
+  },
+  {
+   "speeds": "present",
+   "speed_scale": 1.0,
+   "chance_scale": 2.0,
+   "speed_max": 100.0
+  }
+ ],
+ "selection": "on the other folds: highest mean IoU among settings with median area ratio 0.5 to 2; if there is none, the median area ratio closest to 1",
+ "go": {
+  "iou_gain_95_low_above": 0,
+  "iou_above_disc": true,
+  "median_area_ratio": [
+   0.5,
+   2
+  ],
+  "average_precision_drop_at_most": 0.02,
+  "brier_rise_at_most": 0.005,
+  "p95_runtime_factor_at_most": 2,
+  "invariants": true
+ },
+ "wall_limit_s": 2700,
+ "hashes": {
+  "evaluator": "9366d0540d7b4791aaa28b9fd6ab1dd2ba9ca4c49ea5a1cb23f7a88b614baa46",
+  "engine": "c1a5516a21d36fd8ccce3454e210c3d5dae0b6a8673cee5cc071b04039e4be83",
+  "config": "34960a1d4c4c54a4a91b7e71317b7997bae749304a71d75d87d1815b640807ea",
+  "data": "a8da2586b225050f55ba9657e9fd9bc1310b0c2f5853dbca292b7fad929848c1"
+ }
+}

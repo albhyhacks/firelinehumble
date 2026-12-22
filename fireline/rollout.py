@@ -4,10 +4,13 @@ Cells are flat indices (row * N + col). Direction d runs over the 8 neighbours i
 """
 import heapq
 from copy import copy
+from hashlib import sha256
+from pathlib import Path
 
 import numpy as np
 from numba import njit
 
+from . import engine
 from .engine import BASE, CELL, CHANCE, PARAMS, _random, cross
 from .snapshot import N, STEP
 from .units import CUTTING, TRAVELLING, C, cut_minutes, route
@@ -145,7 +148,7 @@ def _trace(path, k, arrive, parent):
     path.reverse()
 
 
-@njit(cache=True)
+@njit(cache=True, nogil=True)  # nogil: forecasts of different seeds may run side by side
 def _rollout(lit0, cut0, spread, now, t_end, seed, near, odds, minutes, walk, cut_min, burn,
              place0, target0, arrive0, worked0, free0, since0, lines, safety, step, look, capacity, rest):
     """Play fire and crews to `t_end`: (ignition, cut time, did the fire stop spreading)."""
@@ -300,6 +303,20 @@ def _rollout(lit0, cut0, spread, now, t_end, seed, near, odds, minutes, walk, cu
         if t > at and lit[j] == np.inf and cut[j] == np.inf:
             return lit, cut, False
     return lit, cut, True
+
+
+def _drop_stale_cache(*compiled):
+    """numba dates a cached function by its own file only, so an edit to engine.py would leave old physics compiled in here."""
+    stamp = sha256(Path(engine.__file__).read_bytes()).hexdigest()
+    for f in compiled:
+        note = Path(f._cache.cache_path) / f"{f.__name__}.engine"
+        if not note.exists() or note.read_text() != stamp:
+            note.parent.mkdir(parents=True, exist_ok=True)
+            f._cache.flush()
+            note.write_text(stamp)
+
+
+_drop_stale_cache(_tables, _rollout)
 
 
 class Forecast:

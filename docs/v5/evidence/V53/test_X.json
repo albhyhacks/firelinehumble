@@ -1,0 +1,674 @@
+{
+ "seeds": [
+  7200,
+  7239
+ ],
+ "condition": "X",
+ "simulated": true,
+ "mean": {
+  "v4": {
+   "burning_iou": 0.063,
+   "burning_precision": 0.268,
+   "burning_recall": 0.088,
+   "affected_iou": 0.283,
+   "affected_precision": 0.753,
+   "affected_recall": 0.358,
+   "affected_area_error": 3.403,
+   "calibration_affected": 0.163,
+   "fp_global": 0.018,
+   "barrier_excess": 0.003,
+   "fp_near_barrier_zone": 0.02,
+   "fp_elsewhere": 0.017,
+   "spot_recall": 0.005,
+   "barrier_false_alarm": 0.04,
+   "new60_skill": 0.003,
+   "new60_ap": 0.09,
+   "new60_at20_iou": 0.028
+  },
+  "v5": {
+   "burning_iou": 0.169,
+   "burning_precision": 0.406,
+   "burning_recall": 0.236,
+   "affected_iou": 0.451,
+   "affected_precision": 0.8,
+   "affected_recall": 0.541,
+   "affected_area_error": 0.673,
+   "calibration_affected": 0.112,
+   "fp_global": 0.031,
+   "barrier_excess": -0.001,
+   "fp_near_barrier_zone": 0.03,
+   "fp_elsewhere": 0.031,
+   "spot_recall": 0.095,
+   "barrier_false_alarm": 0.055,
+   "new60_skill": 0.051,
+   "new60_ap": 0.139,
+   "new60_at20_iou": 0.044
+  },
+  "v51": {
+   "burning_iou": 0.17,
+   "burning_precision": 0.392,
+   "burning_recall": 0.24,
+   "affected_iou": 0.438,
+   "affected_precision": 0.801,
+   "affected_recall": 0.527,
+   "affected_area_error": 0.803,
+   "calibration_affected": 0.114,
+   "fp_global": 0.031,
+   "barrier_excess": -0.003,
+   "fp_near_barrier_zone": 0.03,
+   "fp_elsewhere": 0.032,
+   "spot_recall": 0.106,
+   "barrier_false_alarm": 0.052,
+   "new60_skill": 0.053,
+   "new60_ap": 0.14,
+   "new60_at20_iou": 0.044
+  },
+  "v52": {
+   "burning_iou": 0.179,
+   "burning_precision": 0.413,
+   "burning_recall": 0.253,
+   "affected_iou": 0.558,
+   "affected_precision": 0.744,
+   "affected_recall": 0.725,
+   "affected_area_error": 2.385,
+   "calibration_affected": 0.093,
+   "fp_global": 0.054,
+   "barrier_excess": 0.004,
+   "fp_near_barrier_zone": 0.057,
+   "fp_elsewhere": 0.053,
+   "spot_recall": 0.341,
+   "barrier_false_alarm": 0.089,
+   "new60_skill": 0.053,
+   "new60_ap": 0.152,
+   "new60_at20_iou": 0.048
+  },
+  "v53": {
+   "burning_iou": 0.167,
+   "burning_precision": 0.4,
+   "burning_recall": 0.237,
+   "affected_iou": 0.532,
+   "affected_precision": 0.77,
+   "affected_recall": 0.67,
+   "affected_area_error": 1.833,
+   "calibration_affected": 0.097,
+   "fp_global": 0.041,
+   "barrier_excess": -0.002,
+   "fp_near_barrier_zone": 0.04,
+   "fp_elsewhere": 0.042,
+   "spot_recall": 0.284,
+   "barrier_false_alarm": 0.062,
+   "new60_skill": 0.055,
+   "new60_ap": 0.148,
+   "new60_at20_iou": 0.046
+  },
+  "union": {
+   "burning_iou": 0.0,
+   "burning_precision": 0.0,
+   "burning_recall": 0.0,
+   "affected_iou": 0.407,
+   "affected_precision": 0.472,
+   "affected_recall": 0.788,
+   "affected_area_error": 26.351,
+   "calibration_affected": 0.226,
+   "fp_global": 0.229,
+   "barrier_excess": 0.012,
+   "fp_near_barrier_zone": 0.238,
+   "fp_elsewhere": 0.226,
+   "spot_recall": 0.597,
+   "barrier_false_alarm": 0.28,
+   "new60_skill": 0.0,
+   "new60_ap": 0.061,
+   "new60_at20_iou": 0.0
+  }
+ },
+ "gain_v53_over_v4": {
+  "burning_iou": [
+   0.1037,
+   0.0835,
+   0.1243,
+   40
+  ],
+  "burning_precision": [
+   0.1316,
+   0.092,
+   0.1753,
+   40
+  ],
+  "burning_recall": [
+   0.1494,
+   0.1174,
+   0.1816,
+   40
+  ],
+  "affected_iou": [
+   0.2497,
+   0.2002,
+   0.3004,
+   40
+  ],
+  "affected_precision": [
+   0.0166,
+   -0.0171,
+   0.0619,
+   40
+  ],
+  "affected_recall": [
+   0.312,
+   0.26,
+   0.3643,
+   40
+  ],
+  "affected_area_error": [
+   -1.5709,
+   -4.1117,
+   -0.2554,
+   40
+  ],
+  "calibration_affected": [
+   -0.0665,
+   -0.0937,
+   -0.0429,
+   40
+  ],
+  "fp_global": [
+   0.0233,
+   0.0162,
+   0.0308,
+   40
+  ],
+  "barrier_excess": [
+   -0.0055,
+   -0.0118,
+   0.0009,
+   40
+  ],
+  "fp_near_barrier_zone": [
+   0.0198,
+   0.0124,
+   0.0281,
+   40
+  ],
+  "fp_elsewhere": [
+   0.0253,
+   0.0174,
+   0.0335,
+   40
+  ],
+  "spot_recall": [
+   0.2793,
+   0.216,
+   0.3432,
+   38
+  ],
+  "barrier_false_alarm": [
+   0.022,
+   0.008,
+   0.037,
+   40
+  ],
+  "new60_skill": [
+   0.0526,
+   0.0383,
+   0.0679,
+   38
+  ],
+  "new60_ap": [
+   0.0579,
+   0.0426,
+   0.0746,
+   38
+  ],
+  "new60_at20_iou": [
+   0.0175,
+   0.0031,
+   0.0337,
+   40
+  ]
+ },
+ "gain_v53_over_v52": {
+  "burning_iou": [
+   -0.0118,
+   -0.0205,
+   -0.0036,
+   40
+  ],
+  "burning_precision": [
+   -0.0133,
+   -0.0341,
+   0.0097,
+   40
+  ],
+  "burning_recall": [
+   -0.0157,
+   -0.028,
+   -0.0039,
+   40
+  ],
+  "affected_iou": [
+   -0.0259,
+   -0.0382,
+   -0.0138,
+   40
+  ],
+  "affected_precision": [
+   0.0257,
+   0.0187,
+   0.0328,
+   40
+  ],
+  "affected_recall": [
+   -0.0545,
+   -0.0675,
+   -0.0415,
+   40
+  ],
+  "affected_area_error": [
+   -0.5524,
+   -1.7304,
+   0.0605,
+   40
+  ],
+  "calibration_affected": [
+   0.004,
+   -0.0017,
+   0.0105,
+   40
+  ],
+  "fp_global": [
+   -0.0124,
+   -0.0163,
+   -0.009,
+   40
+  ],
+  "barrier_excess": [
+   -0.0056,
+   -0.0092,
+   -0.0022,
+   40
+  ],
+  "fp_near_barrier_zone": [
+   -0.0166,
+   -0.0218,
+   -0.012,
+   40
+  ],
+  "fp_elsewhere": [
+   -0.011,
+   -0.0148,
+   -0.0074,
+   40
+  ],
+  "spot_recall": [
+   -0.0574,
+   -0.0777,
+   -0.0383,
+   38
+  ],
+  "barrier_false_alarm": [
+   -0.027,
+   -0.0392,
+   -0.0163,
+   40
+  ],
+  "new60_skill": [
+   0.0026,
+   -0.0034,
+   0.0078,
+   38
+  ],
+  "new60_ap": [
+   -0.0042,
+   -0.0157,
+   0.0064,
+   38
+  ],
+  "new60_at20_iou": [
+   -0.0022,
+   -0.0111,
+   0.0059,
+   40
+  ]
+ },
+ "gain_v53_over_v51": {
+  "burning_iou": [
+   -0.0026,
+   -0.0125,
+   0.0068,
+   40
+  ],
+  "burning_precision": [
+   0.0085,
+   -0.0116,
+   0.0308,
+   40
+  ],
+  "burning_recall": [
+   -0.0027,
+   -0.0173,
+   0.0115,
+   40
+  ],
+  "affected_iou": [
+   0.0941,
+   0.0622,
+   0.1269,
+   40
+  ],
+  "affected_precision": [
+   -0.0308,
+   -0.0514,
+   -0.0142,
+   40
+  ],
+  "affected_recall": [
+   0.1436,
+   0.1006,
+   0.1932,
+   40
+  ],
+  "affected_area_error": [
+   1.0296,
+   -0.1554,
+   3.3232,
+   40
+  ],
+  "calibration_affected": [
+   -0.0169,
+   -0.0239,
+   -0.01,
+   40
+  ],
+  "fp_global": [
+   0.0101,
+   0.0062,
+   0.0138,
+   40
+  ],
+  "barrier_excess": [
+   0.0005,
+   -0.0044,
+   0.0053,
+   40
+  ],
+  "fp_near_barrier_zone": [
+   0.0106,
+   0.0048,
+   0.0163,
+   40
+  ],
+  "fp_elsewhere": [
+   0.0102,
+   0.0061,
+   0.0143,
+   40
+  ],
+  "spot_recall": [
+   0.1781,
+   0.1312,
+   0.2294,
+   38
+  ],
+  "barrier_false_alarm": [
+   0.0099,
+   -0.0022,
+   0.0213,
+   40
+  ],
+  "new60_skill": [
+   0.0028,
+   -0.0023,
+   0.0079,
+   38
+  ],
+  "new60_ap": [
+   0.0085,
+   -0.0007,
+   0.0184,
+   38
+  ],
+  "new60_at20_iou": [
+   0.0017,
+   -0.005,
+   0.0083,
+   40
+  ]
+ },
+ "gain_v53_over_v5": {
+  "burning_iou": [
+   -0.0019,
+   -0.0091,
+   0.0051,
+   40
+  ],
+  "burning_precision": [
+   -0.006,
+   -0.0267,
+   0.0123,
+   40
+  ],
+  "burning_recall": [
+   0.0013,
+   -0.0119,
+   0.0146,
+   40
+  ],
+  "affected_iou": [
+   0.0813,
+   0.0542,
+   0.1109,
+   40
+  ],
+  "affected_precision": [
+   -0.03,
+   -0.049,
+   -0.0132,
+   40
+  ],
+  "affected_recall": [
+   0.129,
+   0.0949,
+   0.1702,
+   40
+  ],
+  "affected_area_error": [
+   1.1595,
+   -0.1287,
+   3.6695,
+   40
+  ],
+  "calibration_affected": [
+   -0.0154,
+   -0.0213,
+   -0.0097,
+   40
+  ],
+  "fp_global": [
+   0.0102,
+   0.0071,
+   0.0133,
+   40
+  ],
+  "barrier_excess": [
+   -0.0008,
+   -0.005,
+   0.0036,
+   40
+  ],
+  "fp_near_barrier_zone": [
+   0.01,
+   0.0054,
+   0.0149,
+   40
+  ],
+  "fp_elsewhere": [
+   0.0108,
+   0.0073,
+   0.0143,
+   40
+  ],
+  "spot_recall": [
+   0.1893,
+   0.1413,
+   0.2393,
+   38
+  ],
+  "barrier_false_alarm": [
+   0.0076,
+   -0.0016,
+   0.0172,
+   40
+  ],
+  "new60_skill": [
+   0.0047,
+   -0.0,
+   0.0097,
+   38
+  ],
+  "new60_ap": [
+   0.0088,
+   0.0008,
+   0.017,
+   38
+  ],
+  "new60_at20_iou": [
+   0.0016,
+   -0.005,
+   0.0086,
+   40
+  ]
+ },
+ "gain_v53_over_union": {
+  "burning_iou": [
+   0.1672,
+   0.1394,
+   0.1936,
+   40
+  ],
+  "burning_precision": [
+   0.4001,
+   0.353,
+   0.4434,
+   40
+  ],
+  "burning_recall": [
+   0.2369,
+   0.193,
+   0.2793,
+   40
+  ],
+  "affected_iou": [
+   0.1252,
+   0.0905,
+   0.1609,
+   40
+  ],
+  "affected_precision": [
+   0.2979,
+   0.263,
+   0.3328,
+   40
+  ],
+  "affected_recall": [
+   -0.1181,
+   -0.1719,
+   -0.0464,
+   40
+  ],
+  "affected_area_error": [
+   -24.5189,
+   -70.6887,
+   -0.6727,
+   40
+  ],
+  "calibration_affected": [
+   -0.1288,
+   -0.1464,
+   -0.112,
+   40
+  ],
+  "fp_global": [
+   -0.1876,
+   -0.202,
+   -0.1738,
+   40
+  ],
+  "barrier_excess": [
+   -0.0138,
+   -0.0271,
+   -0.0006,
+   40
+  ],
+  "fp_near_barrier_zone": [
+   -0.1976,
+   -0.215,
+   -0.1815,
+   40
+  ],
+  "fp_elsewhere": [
+   -0.1838,
+   -0.1985,
+   -0.1696,
+   40
+  ],
+  "spot_recall": [
+   -0.3131,
+   -0.3672,
+   -0.2636,
+   38
+  ],
+  "barrier_false_alarm": [
+   -0.2174,
+   -0.247,
+   -0.1913,
+   40
+  ],
+  "new60_skill": [
+   0.0555,
+   0.0444,
+   0.0675,
+   38
+  ],
+  "new60_ap": [
+   0.0868,
+   0.0724,
+   0.1025,
+   38
+  ],
+  "new60_at20_iou": [
+   0.0459,
+   0.0325,
+   0.0606,
+   40
+  ]
+ },
+ "seconds_per_checkpoint_max_parallel": {
+  "v4": 0.73,
+  "v5": 30.92,
+  "v51": 33.43,
+  "v52": 63.36,
+  "v53": 22.12,
+  "union": 0.02
+ },
+ "v53_serial_seconds": {
+  "max": 18.1,
+  "median": 4.83,
+  "runs": 30
+ },
+ "criteria": {
+  "1_burning_iou_gain_over_v4_above_0": true,
+  "2_affected_iou_gain_over_v4_above_0": true,
+  "3_calibration_not_worse_than_v4_by_0.01": true,
+  "4_spot_recall_up_over_v4_precision_not_down_0.05": true,
+  "5_ORIGINAL_barrier_false_alarm_lower_than_v4": false,
+  "6_new60_skill_not_below_-0.01_vs_v4": true,
+  "7_serial_time_at_most_20s": true,
+  "9_affected_iou_gain_over_v51_above_0": true,
+  "10_affected_iou_gain_over_hot_union_above_0": true,
+  "11_new60_ap_not_below_v51_by_0.01": true,
+  "12_calibration_not_worse_than_v51_by_0.01": true,
+  "13_affected_iou_not_below_v52_by_0.03": false,
+  "14_B1_barrier_excess_not_above_v52": true,
+  "15_global_false_alarm_not_above_v52": true,
+  "16_time_below_v52": true
+ }
+}

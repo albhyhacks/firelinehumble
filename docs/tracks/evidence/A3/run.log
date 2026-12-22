@@ -1,0 +1,241 @@
+0 dry 0.25 1.0 iou 0.0948 area 0.2727 1s
+1 dry 0.25 1.5 iou 0.2086 area 0.6667 1s
+2 dry 0.25 2.0 iou 0.2261 area 1.1404 2s
+3 dry 0.35 1.0 iou 0.1132 area 0.3973 2s
+4 dry 0.35 1.5 iou 0.226 area 1.2 3s
+5 dry 0.35 2.0 iou 0.2269 area 2.1951 4s
+6 dry 0.5 1.0 iou 0.1306 area 0.5429 5s
+7 dry 0.5 1.5 iou 0.2167 area 2.3073 6s
+8 dry 0.5 2.0 iou 0.1897 area 4.0732 8s
+9 dry 0.65 1.0 iou 0.1424 area 0.6143 9s
+10 dry 0.65 1.5 iou 0.1949 area 3.5091 10s
+11 dry 0.65 2.0 iou 0.1536 area 6.0196 13s
+12 dry 0.8 1.0 iou 0.1479 area 0.7404 14s
+13 dry 0.8 1.5 iou 0.1733 area 4.9172 15s
+14 dry 0.8 2.0 iou 0.1278 area 9.1394 18s
+15 dry 1.0 1.0 iou 0.1487 area 0.8214 19s
+16 dry 1.0 1.5 iou 0.1477 area 7.5776 21s
+17 dry 1.0 2.0 iou 0.1026 area 13.6777 25s
+18 present 1.0 1.5 iou 0.098 area 0.1333 25s
+19 present 1.0 2.0 iou 0.1307 area 0.1754 26s
+{
+ "invariants": [
+  {
+   "seeded repeat": true,
+   "non-burnable stays unburned": true,
+   "calm flat ground is symmetric": true,
+   "reversing the wind mirrors the fire": true,
+   "rates are finite": true
+  },
+  {
+   "seeded repeat": true,
+   "non-burnable stays unburned": true,
+   "calm flat ground is symmetric": true,
+   "reversing the wind mirrors the fire": true,
+   "rates are finite": true
+  },
+  {
+   "seeded repeat": true,
+   "non-burnable stays unburned": true,
+   "calm flat ground is symmetric": true,
+   "reversing the wind mirrors the fire": true,
+   "rates are finite": true
+  }
+ ],
+ "label": "development evidence, archived-input replay, held out by spatial fold",
+ "chosen_by_fold": [
+  {
+   "speeds": "dry",
+   "speed_scale": 0.35,
+   "chance_scale": 1.5,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.35,
+   "chance_scale": 2.0,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.35,
+   "chance_scale": 1.5,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.25,
+   "chance_scale": 2.0,
+   "speed_max": 400.0
+  },
+  {
+   "speeds": "dry",
+   "speed_scale": 0.25,
+   "chance_scale": 2.0,
+   "speed_max": 400.0
+  }
+ ],
+ "all": {
+  "candidate": {
+   "fires": 105,
+   "iou": 0.2202,
+   "iou_counting_excluded": 0.2199,
+   "precision": 0.3953,
+   "recall": 0.5108,
+   "average_precision": 0.3613,
+   "brier": 0.0622,
+   "fires_with_precision": 105,
+   "median_area_ratio": 1.289,
+   "median_abs_log_area_ratio": 0.7129
+  },
+  "frozen_engine": {
+   "fires": 105,
+   "iou": 0.0401,
+   "iou_counting_excluded": 0.04,
+   "precision": 0.7279,
+   "recall": 0.0425,
+   "average_precision": 0.2013,
+   "brier": 0.0429,
+   "fires_with_precision": 93,
+   "median_area_ratio": 0.0714,
+   "median_abs_log_area_ratio": 2.6391
+  },
+  "disc_fitted": {
+   "fires": 105,
+   "iou": 0.1406,
+   "iou_counting_excluded": 0.1405,
+   "precision": 0.304,
+   "recall": 0.3138,
+   "average_precision": 0.1169,
+   "brier": 0.0744,
+   "fires_with_precision": 105,
+   "median_area_ratio": 0.7742,
+   "median_abs_log_area_ratio": 0.7472
+  },
+  "iou_gain_over_frozen": 0.1801,
+  "iou_gain_over_frozen_95": [
+   0.1563,
+   0.203
+  ],
+  "iou_gain_over_disc": 0.0796,
+  "iou_gain_over_disc_95": [
+   0.0556,
+   0.1013
+  ],
+  "fires_better_than_frozen": 101,
+  "fires_worse_than_frozen": 4
+ },
+ "tune_2015_2021": {
+  "candidate": {
+   "fires": 57,
+   "iou": 0.2204,
+   "iou_counting_excluded": 0.2203,
+   "precision": 0.4298,
+   "recall": 0.4691,
+   "average_precision": 0.3504,
+   "brier": 0.0743,
+   "fires_with_precision": 57,
+   "median_area_ratio": 0.898,
+   "median_abs_log_area_ratio": 0.7189
+  },
+  "frozen_engine": {
+   "fires": 57,
+   "iou": 0.0381,
+   "iou_counting_excluded": 0.0381,
+   "precision": 0.7695,
+   "recall": 0.041,
+   "average_precision": 0.1933,
+   "brier": 0.0537,
+   "fires_with_precision": 54,
+   "median_area_ratio": 0.0602,
+   "median_abs_log_area_ratio": 2.8094
+  },
+  "disc_fitted": {
+   "fires": 57,
+   "iou": 0.1447,
+   "iou_counting_excluded": 0.1446,
+   "precision": 0.3491,
+   "recall": 0.2985,
+   "average_precision": 0.1303,
+   "brier": 0.091,
+   "fires_with_precision": 57,
+   "median_area_ratio": 0.6078,
+   "median_abs_log_area_ratio": 0.7828
+  },
+  "iou_gain_over_frozen": 0.1823,
+  "iou_gain_over_frozen_95": [
+   0.1502,
+   0.215
+  ],
+  "iou_gain_over_disc": 0.0757,
+  "iou_gain_over_disc_95": [
+   0.0481,
+   0.1049
+  ],
+  "fires_better_than_frozen": 54,
+  "fires_worse_than_frozen": 3
+ },
+ "test_2022_2024": {
+  "candidate": {
+   "fires": 48,
+   "iou": 0.2199,
+   "iou_counting_excluded": 0.2194,
+   "precision": 0.3543,
+   "recall": 0.5602,
+   "average_precision": 0.3742,
+   "brier": 0.0478,
+   "fires_with_precision": 48,
+   "median_area_ratio": 1.731,
+   "median_abs_log_area_ratio": 0.6944
+  },
+  "frozen_engine": {
+   "fires": 48,
+   "iou": 0.0424,
+   "iou_counting_excluded": 0.0422,
+   "precision": 0.6704,
+   "recall": 0.0442,
+   "average_precision": 0.2108,
+   "brier": 0.0301,
+   "fires_with_precision": 39,
+   "median_area_ratio": 0.1016,
+   "median_abs_log_area_ratio": 2.2915
+  },
+  "disc_fitted": {
+   "fires": 48,
+   "iou": 0.1358,
+   "iou_counting_excluded": 0.1355,
+   "precision": 0.2505,
+   "recall": 0.332,
+   "average_precision": 0.101,
+   "brier": 0.0548,
+   "fires_with_precision": 48,
+   "median_area_ratio": 1.0245,
+   "median_abs_log_area_ratio": 0.7107
+  },
+  "iou_gain_over_frozen": 0.1776,
+  "iou_gain_over_frozen_95": [
+   0.1448,
+   0.2099
+  ],
+  "iou_gain_over_disc": 0.0841,
+  "iou_gain_over_disc_95": [
+   0.0426,
+   0.1207
+  ],
+  "fires_better_than_frozen": 47,
+  "fires_worse_than_frozen": 1
+ },
+ "p95_runtime_ms": 121.2,
+ "baseline_p95_runtime_ms": 9.5,
+ "wall_s": 33,
+ "settings_run": 20,
+ "checks": {
+  "1 iou gain over frozen engine is above 0": true,
+  "2 iou above fitted disc": true,
+  "3 median area ratio 0.5 to 2": true,
+  "4a average precision falls at most 0.02": true,
+  "4b brier rises at most 0.005": false,
+  "5 p95 runtime at most twice": false,
+  "6 invariants": true
+ }
+}

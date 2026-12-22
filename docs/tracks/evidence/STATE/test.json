@@ -1,0 +1,269 @@
+{
+ "seeds": [
+  1000,
+  1039
+ ],
+ "simulated": true,
+ "v3": {
+  "burning": {
+   "iou": 0.155,
+   "precision": 0.468,
+   "recall": 0.188,
+   "area_error": 0.64
+  },
+  "affected": {
+   "iou": 0.459,
+   "precision": 0.975,
+   "recall": 0.466,
+   "area_error": 0.52
+  },
+  "distance30": {
+   "skill": 0.019,
+   "expected_over_true": 0.293
+  },
+  "distance60": {
+   "skill": 0.035,
+   "expected_over_true": 0.287
+  }
+ },
+ "v4": {
+  "burning": {
+   "iou": 0.262,
+   "precision": 0.437,
+   "recall": 0.401,
+   "area_error": 0.325
+  },
+  "affected": {
+   "iou": 0.738,
+   "precision": 0.872,
+   "recall": 0.832,
+   "area_error": 0.123
+  },
+  "distance30": {
+   "skill": 0.017,
+   "expected_over_true": 0.263
+  },
+  "distance60": {
+   "skill": 0.033,
+   "expected_over_true": 0.257
+  },
+  "carry30": {
+   "skill": 0.066,
+   "expected_over_true": 0.71
+  },
+  "carry60": {
+   "skill": 0.116,
+   "expected_over_true": 0.718
+  }
+ },
+ "gain_v4_over_v3_mean_low_high": {
+  "burning_iou": [
+   0.1077,
+   0.0831,
+   0.1321
+  ],
+  "affected_iou": [
+   0.2792,
+   0.2241,
+   0.336
+  ],
+  "affected_area_error": [
+   -0.3966,
+   -0.4655,
+   -0.3291
+  ],
+  "distance30_skill": [
+   -0.0028,
+   -0.005,
+   -0.0007
+  ],
+  "distance60_skill": [
+   -0.0022,
+   -0.0062,
+   0.0017
+  ]
+ },
+ "criteria": {
+  "burning_iou_gain_above_0": true,
+  "affected_iou_not_lower": true,
+  "affected_area_error_smaller": true,
+  "distance60_skill_not_lower": true
+ },
+ "passes": true,
+ "groups": {
+  "spot=True": {
+   "fires": 12,
+   "burning_iou": [
+    0.0967,
+    0.0581,
+    0.1338
+   ],
+   "affected_iou": [
+    0.2921,
+    0.2077,
+    0.3892
+   ],
+   "affected_area_error": [
+    -0.4136,
+    -0.5027,
+    -0.3364
+   ],
+   "distance30_skill": [
+    -0.0014,
+    -0.0048,
+    0.0018
+   ],
+   "distance60_skill": [
+    -0.0003,
+    -0.0063,
+    0.0055
+   ]
+  },
+  "spot=False": {
+   "fires": 28,
+   "burning_iou": [
+    0.1124,
+    0.0819,
+    0.1429
+   ],
+   "affected_iou": [
+    0.2736,
+    0.2047,
+    0.3438
+   ],
+   "affected_area_error": [
+    -0.3893,
+    -0.4806,
+    -0.3009
+   ],
+   "distance30_skill": [
+    -0.0034,
+    -0.0062,
+    -0.0007
+   ],
+   "distance60_skill": [
+    -0.0029,
+    -0.0079,
+    0.0019
+   ]
+  },
+  "clustered=True": {
+   "fires": 17,
+   "burning_iou": [
+    0.1098,
+    0.0783,
+    0.1396
+   ],
+   "affected_iou": [
+    0.2946,
+    0.2167,
+    0.3738
+   ],
+   "affected_area_error": [
+    -0.4205,
+    -0.534,
+    -0.3164
+   ],
+   "distance30_skill": [
+    -0.0018,
+    -0.0053,
+    0.0015
+   ],
+   "distance60_skill": [
+    -0.0007,
+    -0.0067,
+    0.0049
+   ]
+  },
+  "clustered=False": {
+   "fires": 23,
+   "burning_iou": [
+    0.1061,
+    0.0712,
+    0.1415
+   ],
+   "affected_iou": [
+    0.2677,
+    0.1926,
+    0.3483
+   ],
+   "affected_area_error": [
+    -0.379,
+    -0.4653,
+    -0.2923
+   ],
+   "distance30_skill": [
+    -0.0036,
+    -0.0064,
+    -0.0007
+   ],
+   "distance60_skill": [
+    -0.0032,
+    -0.0084,
+    0.0019
+   ]
+  },
+  "weak=True": {
+   "fires": 13,
+   "burning_iou": [
+    0.1474,
+    0.1053,
+    0.1908
+   ],
+   "affected_iou": [
+    0.404,
+    0.3252,
+    0.4815
+   ],
+   "affected_area_error": [
+    -0.5334,
+    -0.6289,
+    -0.4351
+   ],
+   "distance30_skill": [
+    0.0028,
+    0.0004,
+    0.0053
+   ],
+   "distance60_skill": [
+    0.0079,
+    0.0038,
+    0.012
+   ]
+  },
+  "weak=False": {
+   "fires": 27,
+   "burning_iou": [
+    0.0886,
+    0.0621,
+    0.1144
+   ],
+   "affected_iou": [
+    0.2191,
+    0.1584,
+    0.285
+   ],
+   "affected_area_error": [
+    -0.3308,
+    -0.4113,
+    -0.2544
+   ],
+   "distance30_skill": [
+    -0.0055,
+    -0.008,
+    -0.0032
+   ],
+   "distance60_skill": [
+    -0.007,
+    -0.0115,
+    -0.0027
+   ]
+  }
+ },
+ "seconds_per_checkpoint_max": 0.56,
+ "code_sha256": {
+  "fire_state.py": "f0f8b35327fc2bc713b75cfe3a7feee86334afe05aa656c72564e8c35697147a",
+  "synthetic_fires.py": "3bfe0d8fb1d452a0be2a4d031d6c215d7b3a8a319c776c6add9e824aa4bee696",
+  "state_eval.py": "5938d229da490cfab8f88b0a982392ea0006f2a541901fa9682543d6e532bc2b"
+ }
+}

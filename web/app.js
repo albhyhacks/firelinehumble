@@ -575,7 +575,7 @@ const scenarioLabel = name => name === "Imported map: ooty" ? "Ooty · Imported 
 function page() {
   const name = location.hash === "#results" ? "results" : "live";
   for (const id of ["live", "results"]) $(id).hidden = id !== name;
-  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.querySelectorAll('nav a[href^="#"]').forEach(a => a.hash === "#" + name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   $("clock").hidden = document.querySelector(".scenario").hidden = name === "results";
   scrollTo(0, 0);
   if (name === "results") { results(); model(); }

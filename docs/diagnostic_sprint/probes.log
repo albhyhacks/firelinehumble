@@ -1,0 +1,12 @@
+{
+  "events": 48,
+  "observed_new_total": 5846,
+  "unreachable_total": 4630,
+  "events_with_unreachable_observed": 47,
+  "median_possible_to_observed_ratio": 0.4644097222222222,
+  "events_possible_below_observed": 36,
+  "wet_observed_total": 0
+}
+edge 0 1 odds 0.2748541825431724 minutes 25.28596940365277 distance_m 100.0 speed_mps 0.06591270597780216
+edge 1 0 odds 0.3662385667694611 minutes 14.956349585665583 distance_m 100.0 speed_mps 0.11143539117753894
+edge 1 1 odds 0.36638413802327174 minutes 19.52330160126458 distance_m 141.4213562373095 speed_mps 0.12072868883009455

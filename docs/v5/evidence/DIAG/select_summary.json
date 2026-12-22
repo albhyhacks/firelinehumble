@@ -1,0 +1,12 @@
+{
+ "fire_steps": 48,
+ "mean_single_run": 0.438,
+ "pick_best_ll_mean": 0.494,
+ "pick_best_ll_max": 0.496,
+ "oracle_best_of_5": 0.528,
+ "worst_of_5": 0.339,
+ "median_within_fire_corr_ll_vs_iou": 0.723,
+ "share_fires_with_positive_corr": 0.9,
+ "mean_area_ratio_pred_over_true": 0.845,
+ "median_area_ratio": 0.639
+}

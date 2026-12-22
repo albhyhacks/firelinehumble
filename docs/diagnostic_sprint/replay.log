@@ -1,0 +1,2 @@
+0 {'nearest': 100, 'fireline': 39, 'contained': 480, 'saved_fireline': 43, 'saved_contained': 530, 'calls': [(120, 'FALL BACK'), (270, 'ATTACK'), (300, 'FALL BACK'), (330, 'ATTACK')], 'sha256': '7e1f12dd61b85ca87b6718f0fd6382cabfccd2ff2ed5ed5a78f9913242dcc28a'}
+1 {'nearest': 100, 'fireline': 39, 'contained': 480, 'saved_fireline': 43, 'saved_contained': 530, 'calls': [(120, 'FALL BACK'), (270, 'ATTACK'), (300, 'FALL BACK'), (330, 'ATTACK')], 'sha256': '7e1f12dd61b85ca87b6718f0fd6382cabfccd2ff2ed5ed5a78f9913242dcc28a'}

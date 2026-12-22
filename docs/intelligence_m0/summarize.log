@@ -1,0 +1,27 @@
+{
+  "synthetic": {
+    "all_seeds": 100,
+    "evaluated": 65,
+    "early_deaths": 35,
+    "nearest_mean_ha": 16.03076923076923,
+    "planner_mean_ha": 12.415384615384616,
+    "mean_gain_ha": 3.6153846153846154,
+    "median_gain_ha": 0.0,
+    "wins": 29,
+    "losses": 11,
+    "ties": 25,
+    "gain_without_largest": 2.453125
+  },
+  "historical": {
+    "unique_incidents": 48,
+    "repeats_per_incident": 200,
+    "years": "2022\u20132024",
+    "median_area_ratio": 0.102,
+    "mean_ap": 0.211,
+    "mean_iou": 0.042,
+    "duration_min_range": [
+      60,
+      705
+    ]
+  }
+}

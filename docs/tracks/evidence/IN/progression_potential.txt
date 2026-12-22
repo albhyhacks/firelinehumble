@@ -1,0 +1,7 @@
+columns: ['latitude', 'longitude', 'bright_ti4', 'scan', 'track', 'acq_date', 'acq_time', 'satellite', 'instrument', 'confidence', 'version', 'bright_ti5', 'frp', 'daynight', 'type']
+7877 detections, 2886 events (within 1 km and 2 days)
+  seen at 1 or more overpass times: 2886 (100%)
+  seen at 2 or more overpass times: 438 (15%)
+  seen at 3 or more overpass times: 173 (6%)
+  seen at 5 or more overpass times: 54 (2%)
+  detections in events seen 3+ times: median 11 max 213

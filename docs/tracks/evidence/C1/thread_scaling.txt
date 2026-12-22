@@ -1,0 +1,15 @@
+72 threads 0 decide+explain median 2.224 same result True
+72 threads 2 decide+explain median 1.7 same result True
+72 threads 3 decide+explain median 1.598 same result True
+72 threads 4 decide+explain median 1.633 same result True
+72 threads 8 decide+explain median 1.564 same result True
+21 threads 0 decide+explain median 1.332 same result True
+21 threads 2 decide+explain median 1.093 same result True
+21 threads 3 decide+explain median 1.063 same result True
+21 threads 4 decide+explain median 1.052 same result True
+21 threads 8 decide+explain median 1.141 same result True
+8 threads 0 decide+explain median 1.904 same result True
+8 threads 2 decide+explain median 1.382 same result True
+8 threads 3 decide+explain median 1.275 same result True
+8 threads 4 decide+explain median 1.255 same result True
+8 threads 8 decide+explain median 1.402 same result True

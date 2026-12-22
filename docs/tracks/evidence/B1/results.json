@@ -1,0 +1,139 @@
+{
+ "years_scored": [
+  2017,
+  2023
+ ],
+ "test_years_loaded": false,
+ "weather_recovery": {
+  "rows": 97251,
+  "rebuilt_within_0.01": 97251,
+  "with_a_previous_day": 97251,
+  "worst_rebuild_error_among_matched": 0.0
+ },
+ "rows_scored": 56682,
+ "fires_scored": 682,
+ "variants": {
+  "full": {
+   "mean_over_years": {
+    "auc": 0.8229,
+    "average_precision": 0.1129,
+    "caught_in_riskiest_5_percent": 0.3744,
+    "same_day_auc": 0.7615
+   },
+   "average_precision_by_year": {
+    "2017": 0.0876,
+    "2018": 0.1051,
+    "2019": 0.1774,
+    "2020": 0.081,
+    "2021": 0.0691,
+    "2022": 0.1235,
+    "2023": 0.1466
+   }
+  },
+  "weather_of_the_day_before": {
+   "mean_over_years": {
+    "auc": 0.8165,
+    "average_precision": 0.1078,
+    "caught_in_riskiest_5_percent": 0.3768,
+    "same_day_auc": 0.766
+   },
+   "average_precision_by_year": {
+    "2017": 0.0808,
+    "2018": 0.0945,
+    "2019": 0.1453,
+    "2020": 0.0938,
+    "2021": 0.0782,
+    "2022": 0.1094,
+    "2023": 0.1524
+   },
+   "full_minus_this_pooled_ap_95_range": [
+    -0.0026,
+    0.0133
+   ]
+  },
+  "history_only": {
+   "mean_over_years": {
+    "auc": 0.7252,
+    "average_precision": 0.0531,
+    "caught_in_riskiest_5_percent": 0.2542,
+    "same_day_auc": 0.7209
+   },
+   "average_precision_by_year": {
+    "2017": 0.0683,
+    "2018": 0.0463,
+    "2019": 0.0684,
+    "2020": 0.0553,
+    "2021": 0.0271,
+    "2022": 0.0376,
+    "2023": 0.069
+   },
+   "full_minus_this_pooled_ap_95_range": [
+    0.0352,
+    0.0789
+   ]
+  },
+  "environment_only": {
+   "mean_over_years": {
+    "auc": 0.7919,
+    "average_precision": 0.0813,
+    "caught_in_riskiest_5_percent": 0.3258,
+    "same_day_auc": 0.7005
+   },
+   "average_precision_by_year": {
+    "2017": 0.0595,
+    "2018": 0.0574,
+    "2019": 0.13,
+    "2020": 0.0587,
+    "2021": 0.0408,
+    "2022": 0.1214,
+    "2023": 0.101
+   },
+   "full_minus_this_pooled_ap_95_range": [
+    0.0198,
+    0.0582
+   ]
+  },
+  "no_past_years": {
+   "mean_over_years": {
+    "auc": 0.7951,
+    "average_precision": 0.0895,
+    "caught_in_riskiest_5_percent": 0.3246,
+    "same_day_auc": 0.7112
+   },
+   "average_precision_by_year": {
+    "2017": 0.0719,
+    "2018": 0.0702,
+    "2019": 0.1224,
+    "2020": 0.0605,
+    "2021": 0.0623,
+    "2022": 0.1114,
+    "2023": 0.1276
+   },
+   "full_minus_this_pooled_ap_95_range": [
+    0.0129,
+    0.0472
+   ]
+  },
+  "history_shuffled": {
+   "mean_over_years": {
+    "auc": 0.7283,
+    "average_precision": 0.0315,
+    "caught_in_riskiest_5_percent": 0.1807,
+    "same_day_auc": 0.6168
+   },
+   "average_precision_by_year": {
+    "2017": 0.028,
+    "2018": 0.0295,
+    "2019": 0.0543,
+    "2020": 0.0237,
+    "2021": 0.0205,
+    "2022": 0.0289,
+    "2023": 0.0358
+   },
+   "full_minus_this_pooled_ap_95_range": [
+    0.0547,
+    0.1005
+   ]
+  }
+ }
+}

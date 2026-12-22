@@ -60,6 +60,41 @@ Copy [data/example/import.yaml](data/example/import.yaml) and change names and u
 Save Excel sheets as CSV first. The importer prints what was wrong, fixed and assumed. Restart the server to see the map.
 For detailed 3D terrain from your own GeoTIFFs, see "Offline 3D terrain" in [data/nilgiris/README.md](data/nilgiris/README.md).
 
+## Research mode (experimental)
+
+Open <http://127.0.0.1:8000/research.html>, or the link at the top of the demo page. It forecasts where a fire may spread in
+1 to 12 hours from timestamped perimeters and weather, falls back to a distance-only model when weather is missing or old,
+and abstains without a usable perimeter. **Not for firefighting.** It learned from Portuguese fires, did not pass its
+qualification rules and is untested in India: [docs/tracks/REPORT.md](docs/tracks/REPORT.md).
+
+With your own map and weather:
+
+```
+.venv/bin/python -m fireline.importer your_settings.yaml --out data/theirs.npz
+.venv/bin/python -m fireline.research --example map:theirs > updates.json
+.venv/bin/python -m fireline.research map:theirs updates.json --horizon 3
+```
+
+`updates.json` holds the records: put in your perimeter cells and weather. Without `gust_ms`, `days_since_rain` and
+`rain_30d_mm` it uses the distance-only fallback. The page has a form for the same values.
+
+## The organisers' wind-shift package
+
+With `PS1_THE_BLACKOUT_Wind_Shift_Datasets.zip` in this folder:
+
+```sh
+PYTHONPATH=. .venv/bin/python tools/ps1.py
+```
+
+It cleans the delayed sensor packets, estimates what is burning, writes forecasts to
+`datasets/processed/ps1v3/predictions.csv` and adds "Imported map: ps1" to research mode. `tools/ps1.py --app` also adds it
+to the simulator (restart the server). Nothing is learned from the package and `calibration_truth.csv` is not read.
+`tools/ps1_score.py` scores against it only with `--owner-approved`. **Forecast accuracy on this data is weak** (one diagnostic on CAL01),
+and the 30-minute figures rest on an assumption: see `docs/tracks/REPORT.md`.
+
+**Experimental** fire-state estimate and front velocity, judged on simulated fires only: `PYTHONPATH=. .venv/bin/python
+tools/state_demo.py`, then open `datasets/processed/state/demo.html`. In the running app: `/state.html`.
+
 ## Check it yourself
 
 ```

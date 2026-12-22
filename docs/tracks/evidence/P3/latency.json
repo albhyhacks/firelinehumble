@@ -1,0 +1,11 @@
+{
+ "model": "V0",
+ "forecasts": 201,
+ "p50_s": 0.084,
+ "p95_s": 0.274,
+ "largest_case_cells": 186373,
+ "largest_case_s": 0.428,
+ "process_peak_mb": 3158,
+ "cores": 8,
+ "load_average_before": 1.81
+}

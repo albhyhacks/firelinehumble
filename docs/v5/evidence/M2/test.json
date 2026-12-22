@@ -1,0 +1,234 @@
+{
+ "seeds": [
+  1000,
+  1029
+ ],
+ "simulated": true,
+ "mean": {
+  "v3": {
+   "burning_iou": 0.104,
+   "burning_precision": 0.297,
+   "burning_recall": 0.137,
+   "affected_iou": 0.418,
+   "affected_precision": 0.938,
+   "affected_recall": 0.436,
+   "affected_area_error": 0.529,
+   "calibration_affected": 0.13,
+   "spot_recall": 0.0,
+   "barrier_false_alarm": 0.001,
+   "new60_skill": -0.014,
+   "new60_ap": 0.101,
+   "new60_at20_iou": 0.0
+  },
+  "v4": {
+   "burning_iou": 0.122,
+   "burning_precision": 0.264,
+   "burning_recall": 0.196,
+   "affected_iou": 0.375,
+   "affected_precision": 0.633,
+   "affected_recall": 0.629,
+   "affected_area_error": 9.631,
+   "calibration_affected": 0.101,
+   "spot_recall": 0.001,
+   "barrier_false_alarm": 0.025,
+   "new60_skill": -0.693,
+   "new60_ap": 0.117,
+   "new60_at20_iou": 0.051
+  },
+  "v5": {
+   "burning_iou": 0.193,
+   "burning_precision": 0.342,
+   "burning_recall": 0.281,
+   "affected_iou": 0.485,
+   "affected_precision": 0.689,
+   "affected_recall": 0.672,
+   "affected_area_error": 1.116,
+   "calibration_affected": 0.07,
+   "spot_recall": 0.057,
+   "barrier_false_alarm": 0.032,
+   "new60_skill": 0.037,
+   "new60_ap": 0.174,
+   "new60_at20_iou": 0.079
+  }
+ },
+ "gain_v5_over_v4_mean_low_high_n": {
+  "burning_iou": [
+   0.0714,
+   0.0389,
+   0.1023,
+   30
+  ],
+  "burning_precision": [
+   0.0783,
+   0.0398,
+   0.1143,
+   30
+  ],
+  "burning_recall": [
+   0.0847,
+   0.0227,
+   0.1431,
+   30
+  ],
+  "affected_iou": [
+   0.1099,
+   0.0476,
+   0.1733,
+   30
+  ],
+  "affected_precision": [
+   0.0558,
+   0.0169,
+   0.0945,
+   30
+  ],
+  "affected_recall": [
+   0.0424,
+   -0.0581,
+   0.1381,
+   30
+  ],
+  "affected_area_error": [
+   -8.5148,
+   -15.8773,
+   -2.278,
+   30
+  ],
+  "calibration_affected": [
+   -0.0304,
+   -0.0538,
+   -0.0102,
+   30
+  ],
+  "spot_recall": [
+   0.056,
+   0.0211,
+   0.0972,
+   22
+  ],
+  "barrier_false_alarm": [
+   0.007,
+   -0.0105,
+   0.0267,
+   30
+  ],
+  "new60_skill": [
+   0.7305,
+   0.0287,
+   2.1055,
+   25
+  ],
+  "new60_ap": [
+   0.0573,
+   0.0306,
+   0.0837,
+   25
+  ],
+  "new60_at20_iou": [
+   0.0273,
+   0.004,
+   0.0506,
+   30
+  ]
+ },
+ "gain_v5_over_v3_mean_low_high_n": {
+  "burning_iou": [
+   0.0893,
+   0.0576,
+   0.1232,
+   30
+  ],
+  "burning_precision": [
+   0.0457,
+   0.0008,
+   0.0984,
+   30
+  ],
+  "burning_recall": [
+   0.144,
+   0.0903,
+   0.2011,
+   30
+  ],
+  "affected_iou": [
+   0.0666,
+   -0.0779,
+   0.2014,
+   30
+  ],
+  "affected_precision": [
+   -0.2491,
+   -0.3667,
+   -0.1432,
+   30
+  ],
+  "affected_recall": [
+   0.236,
+   0.1484,
+   0.3252,
+   30
+  ],
+  "affected_area_error": [
+   0.5874,
+   -0.1291,
+   1.4625,
+   30
+  ],
+  "calibration_affected": [
+   -0.06,
+   -0.0948,
+   -0.0301,
+   30
+  ],
+  "spot_recall": [
+   0.0575,
+   0.0218,
+   0.0991,
+   22
+  ],
+  "barrier_false_alarm": [
+   0.0304,
+   0.01,
+   0.0578,
+   30
+  ],
+  "new60_skill": [
+   0.051,
+   -0.0321,
+   0.1128,
+   25
+  ],
+  "new60_ap": [
+   0.0733,
+   0.046,
+   0.1012,
+   25
+  ],
+  "new60_at20_iou": [
+   0.0785,
+   0.0543,
+   0.1039,
+   30
+  ]
+ },
+ "seconds_per_checkpoint_max_parallel": {
+  "v3": 0.06,
+  "v4": 0.87,
+  "v5": 32.93
+ },
+ "v5_serial_seconds": {
+  "max": 28.83,
+  "median": 3.63,
+  "runs": 30
+ },
+ "fires_with_spot": 22,
+ "criteria": {
+  "1_burning_iou_gain_above_0": true,
+  "2_affected_iou_gain_above_0": true,
+  "3_calibration_not_worse_than_0.01": true,
+  "4_spot_recall_up_precision_not_down_0.05": true,
+  "5_barrier_false_alarm_lower": false,
+  "6_new60_skill_not_below_-0.01": true,
+  "7_serial_time_at_most_20s": false
+ }
+}

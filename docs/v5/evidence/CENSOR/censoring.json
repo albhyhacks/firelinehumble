@@ -1,0 +1,212 @@
+{
+ "cases_by_horizon_h": {
+  "1.0": {
+   "all": 100,
+   "observed": 44,
+   "censored": 56,
+   "censored_with_growth_seen": 3,
+   "observed_with_growth": 40,
+   "observed_fires": 30,
+   "observed_growth_fires": 26
+  },
+  "3.0": {
+   "all": 123,
+   "observed": 37,
+   "censored": 86,
+   "censored_with_growth_seen": 33,
+   "observed_with_growth": 35,
+   "observed_fires": 26,
+   "observed_growth_fires": 25
+  },
+  "6.0": {
+   "all": 139,
+   "observed": 22,
+   "censored": 117,
+   "censored_with_growth_seen": 64,
+   "observed_with_growth": 20,
+   "observed_fires": 11,
+   "observed_growth_fires": 11
+  },
+  "12.0": {
+   "all": 209,
+   "observed": 33,
+   "censored": 176,
+   "censored_with_growth_seen": 123,
+   "observed_with_growth": 32,
+   "observed_fires": 18,
+   "observed_growth_fires": 18
+  }
+ },
+ "models": {
+  "disc": {
+   "1h_all": {
+    "fires": 65,
+    "cases": 100,
+    "growth_cases": 43,
+    "iou": 0.0948,
+    "brier_skill": 0.0082,
+    "average_precision": 0.1931
+   },
+   "1h_observed_only": {
+    "fires": 30,
+    "cases": 44,
+    "growth_cases": 40,
+    "iou": 0.0926,
+    "brier_skill": 0.0398,
+    "average_precision": 0.19
+   },
+   "3h_all": {
+    "fires": 65,
+    "cases": 123,
+    "growth_cases": 68,
+    "iou": 0.11,
+    "brier_skill": -0.0035,
+    "average_precision": 0.1889
+   },
+   "3h_observed_only": {
+    "fires": 26,
+    "cases": 37,
+    "growth_cases": 35,
+    "iou": 0.1211,
+    "brier_skill": 0.0494,
+    "average_precision": 0.1998
+   }
+  },
+  "wind_ellipse": {
+   "1h_all": {
+    "fires": 65,
+    "cases": 100,
+    "growth_cases": 43,
+    "iou": 0.1093,
+    "brier_skill": -0.3821,
+    "average_precision": 0.2698
+   },
+   "1h_observed_only": {
+    "fires": 30,
+    "cases": 44,
+    "growth_cases": 40,
+    "iou": 0.1123,
+    "brier_skill": 0.0337,
+    "average_precision": 0.2721
+   },
+   "3h_all": {
+    "fires": 65,
+    "cases": 123,
+    "growth_cases": 68,
+    "iou": 0.1274,
+    "brier_skill": -0.806,
+    "average_precision": 0.2503
+   },
+   "3h_observed_only": {
+    "fires": 26,
+    "cases": 37,
+    "growth_cases": 35,
+    "iou": 0.171,
+    "brier_skill": 0.0341,
+    "average_precision": 0.2953
+   }
+  },
+  "persistence": {
+   "1h_all": {
+    "fires": 65,
+    "cases": 100,
+    "growth_cases": 43,
+    "iou": 0.0709,
+    "brier_skill": 0.0388,
+    "average_precision": 0.1504
+   },
+   "1h_observed_only": {
+    "fires": 30,
+    "cases": 44,
+    "growth_cases": 40,
+    "iou": 0.0791,
+    "brier_skill": 0.0446,
+    "average_precision": 0.1624
+   },
+   "3h_all": {
+    "fires": 65,
+    "cases": 123,
+    "growth_cases": 68,
+    "iou": 0.0787,
+    "brier_skill": 0.052,
+    "average_precision": 0.1455
+   },
+   "3h_observed_only": {
+    "fires": 26,
+    "cases": 37,
+    "growth_cases": 35,
+    "iou": 0.1014,
+    "brier_skill": 0.0717,
+    "average_precision": 0.1812
+   }
+  },
+  "engine_frozen": {
+   "1h_all": {
+    "fires": 65,
+    "cases": 100,
+    "growth_cases": 43,
+    "iou": 0.119,
+    "brier_skill": -0.3853,
+    "average_precision": 0.1066
+   },
+   "1h_observed_only": {
+    "fires": 30,
+    "cases": 44,
+    "growth_cases": 40,
+    "iou": 0.107,
+    "brier_skill": -0.0923,
+    "average_precision": 0.0917
+   },
+   "3h_all": {
+    "fires": 65,
+    "cases": 123,
+    "growth_cases": 68,
+    "iou": 0.1282,
+    "brier_skill": -0.8081,
+    "average_precision": 0.1455
+   },
+   "3h_observed_only": {
+    "fires": 26,
+    "cases": 37,
+    "growth_cases": 35,
+    "iou": 0.1467,
+    "brier_skill": -0.1545,
+    "average_precision": 0.1133
+   }
+  },
+  "V0": {
+   "1h_all": {
+    "fires": 65,
+    "cases": 100,
+    "growth_cases": 43,
+    "iou": 0.1222,
+    "brier_skill": 0.0622,
+    "average_precision": 0.3301
+   },
+   "1h_observed_only": {
+    "fires": 30,
+    "cases": 44,
+    "growth_cases": 40,
+    "iou": 0.1327,
+    "brier_skill": 0.0957,
+    "average_precision": 0.346
+   },
+   "3h_all": {
+    "fires": 65,
+    "cases": 123,
+    "growth_cases": 68,
+    "iou": 0.1375,
+    "brier_skill": 0.0492,
+    "average_precision": 0.3032
+   },
+   "3h_observed_only": {
+    "fires": 26,
+    "cases": 37,
+    "growth_cases": 35,
+    "iou": 0.1718,
+    "brier_skill": 0.0754,
+    "average_precision": 0.3833
+   }
+  }
+ }
+}

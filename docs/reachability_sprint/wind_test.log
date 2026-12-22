@@ -1,0 +1,37 @@
+map 21: new plan 3.01 s after the wind change
+F
+=================================== FAILURES ===================================
+_______ test_wind_change_while_playing_gives_a_new_plan_within_3_seconds _______
+
+client = <starlette.testclient.TestClient object at 0x7d36417cc4a0>
+
+    def test_wind_change_while_playing_gives_a_new_plan_within_3_seconds(client):
+        with client.websocket_connect("/ws") as ws:
+            for seed in (21, 72, 8):
+                client.post("/api/scenario", json={"seed": seed})
+                client.post("/api/run", json={"playing": True, "speed": 4})
+                for turn in range(2):
+                    state = wait_for(ws, lambda s: s["seed"] == seed and s["now"] >= 150 + 40 * turn)
+                    start = time.perf_counter()
+                    deg = (state["wind"]["from_deg"] + 120) % 360
+                    client.post("/api/wind", json={"from_deg": deg, "speed": 8})
+                    new = wait_for(ws, lambda s: abs(s["wind"]["from_deg"] - deg) <= 1)
+                    took = time.perf_counter() - start
+                    print(f"map {seed}: new plan {took:.2f} s after the wind change")
+>                   assert new["decision"]["now"] == new["now"] and took < 3
+E                   assert (160 == 160 and 3.0105662519999896 < 3)
+
+tests/test_server.py:82: AssertionError
+=============================== warnings summary ===============================
+../../firelinehumble/.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1507
+  /home/visshal/firelinehumble/.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+../../firelinehumble/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/visshal/firelinehumble/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_server.py::test_wind_change_while_playing_gives_a_new_plan_within_3_seconds
+1 failed, 2 warnings in 16.50s

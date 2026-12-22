@@ -150,8 +150,11 @@ def train(final=False, table_path=TABLE, model_path=MODEL, score_path=SCORE):
 def _load():
     if not (MODEL.exists() and INPUTS.exists()):
         return None
+    model = joblib.load(MODEL)
+    if hasattr(model["trees"], "n_jobs"):
+        model["trees"].n_jobs = 1  # threads add the trees in any order, so the last bits would differ between runs
     with np.load(INPUTS, allow_pickle=False) as z:
-        return joblib.load(MODEL), dict(z)
+        return model, dict(z)
 
 
 def predict(snap, wind_speed):

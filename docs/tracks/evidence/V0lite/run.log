@@ -1,0 +1,183 @@
+fold 0 {'setting': {'max_leaf_nodes': 31, 'max_iter': 200, 'columns': 34}, 'threshold': 0.05, 'training_fires': 48}
+fold 1 {'setting': {'max_leaf_nodes': 31, 'max_iter': 200, 'columns': 34}, 'threshold': 0.05, 'training_fires': 56}
+fold 2 {'setting': {'max_leaf_nodes': 15, 'max_iter': 200, 'columns': 34}, 'threshold': 0.05, 'training_fires': 54}
+fold 3 {'setting': {'max_leaf_nodes': 15, 'max_iter': 200, 'columns': 34}, 'threshold': 0.05, 'training_fires': 50}
+fold 4 {'setting': {'max_leaf_nodes': 15, 'max_iter': 200, 'columns': 34}, 'threshold': 0.1, 'training_fires': 49}
+{
+ "columns": [
+  "log_d",
+  "log_d_front",
+  "cos_wind",
+  "side_wind",
+  "cos_front",
+  "wind",
+  "temp",
+  "humidity",
+  "dead_moisture",
+  "log_h",
+  "slope",
+  "rise",
+  "fuel",
+  "density",
+  "path_burnable",
+  "path_cover",
+  "open_share",
+  "burned_500m",
+  "burned_2km",
+  "upwind_300m",
+  "upwind_600m",
+  "upwind_1200m",
+  "upwind_2400m",
+  "log_area",
+  "log_speed",
+  "log_growth",
+  "age_h",
+  "since_burned_h",
+  "log_need"
+ ],
+ "removed": [
+  "gust",
+  "days_since_rain",
+  "rain_30d",
+  "hour_sin",
+  "hour_cos"
+ ],
+ "60_minutes": {
+  "disc": {
+   "fires": 65,
+   "cases": 100,
+   "growth_cases": 43,
+   "iou": 0.0948,
+   "brier": 0.00753,
+   "brier_skill": 0.0082,
+   "average_precision": 0.1931,
+   "median_area_ratio": 0.475,
+   "median_abs_log_area_ratio": 0.965,
+   "calibration_error": 0.00374
+  },
+  "V0": {
+   "fires": 65,
+   "cases": 100,
+   "growth_cases": 43,
+   "iou": 0.1222,
+   "brier": 0.00712,
+   "brier_skill": 0.0622,
+   "average_precision": 0.3301,
+   "median_area_ratio": 0.753,
+   "median_abs_log_area_ratio": 1.106,
+   "calibration_error": 0.00354
+  },
+  "V0lite": {
+   "fires": 65,
+   "cases": 100,
+   "growth_cases": 43,
+   "iou": 0.1159,
+   "brier": 0.00719,
+   "brier_skill": 0.0529,
+   "average_precision": 0.3253,
+   "median_area_ratio": 0.695,
+   "median_abs_log_area_ratio": 1.066,
+   "calibration_error": 0.00423
+  },
+  "gain_of_V0lite_over": {
+   "disc": {
+    "iou_gain": 0.021,
+    "iou_gain_95": [
+     -0.0255,
+     0.0798
+    ],
+    "brier_skill_gain": 0.0447,
+    "brier_skill_gain_95": [
+     -0.0714,
+     0.1768
+    ],
+    "fires_better_iou": 14,
+    "fires_worse_iou": 15
+   },
+   "V0": {
+    "iou_gain": -0.0063,
+    "iou_gain_95": [
+     -0.0345,
+     0.015
+    ],
+    "brier_skill_gain": -0.0092,
+    "brier_skill_gain_95": [
+     -0.1003,
+     0.0814
+    ],
+    "fires_better_iou": 14,
+    "fires_worse_iou": 10
+   }
+  }
+ },
+ "all_horizons": {
+  "disc": {
+   "fires": 75,
+   "cases": 571,
+   "growth_cases": 350,
+   "iou": 0.1004,
+   "brier": 0.01091,
+   "brier_skill": 0.0219,
+   "average_precision": 0.1757,
+   "median_area_ratio": 1.432,
+   "median_abs_log_area_ratio": 1.179,
+   "calibration_error": 0.00407
+  },
+  "V0": {
+   "fires": 75,
+   "cases": 571,
+   "growth_cases": 350,
+   "iou": 0.1441,
+   "brier": 0.00951,
+   "brier_skill": 0.1477,
+   "average_precision": 0.3181,
+   "median_area_ratio": 0.985,
+   "median_abs_log_area_ratio": 1.095,
+   "calibration_error": 0.00505
+  },
+  "V0lite": {
+   "fires": 75,
+   "cases": 571,
+   "growth_cases": 350,
+   "iou": 0.1464,
+   "brier": 0.00976,
+   "brier_skill": 0.1249,
+   "average_precision": 0.3227,
+   "median_area_ratio": 0.912,
+   "median_abs_log_area_ratio": 1.117,
+   "calibration_error": 0.00548
+  },
+  "gain_of_V0lite_over": {
+   "disc": {
+    "iou_gain": 0.0459,
+    "iou_gain_95": [
+     0.0203,
+     0.0727
+    ],
+    "brier_skill_gain": 0.103,
+    "brier_skill_gain_95": [
+     0.0317,
+     0.1882
+    ],
+    "fires_better_iou": 47,
+    "fires_worse_iou": 23
+   },
+   "V0": {
+    "iou_gain": 0.0023,
+    "iou_gain_95": [
+     -0.0093,
+     0.0137
+    ],
+    "brier_skill_gain": -0.0228,
+    "brier_skill_gain_95": [
+     -0.0468,
+     -0.0024
+    ],
+    "fires_better_iou": 41,
+    "fires_worse_iou": 29
+   }
+  }
+ },
+ "passes": false,
+ "model_sha256": "5d2ac1552f588dceaad3ebf563ffd653bc9828f757c6f7a920f1c470b43e6c0e"
+}

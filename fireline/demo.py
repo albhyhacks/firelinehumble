@@ -1,6 +1,8 @@
 """Play the demo fire as the screen does and save what happens, with and without a live wind change.
 
-python -m fireline.demo      writes runs/demo_fire.json
+python -m fireline.demo      writes runs/demo_fire_v2.json
+
+runs/demo_fire.json is the first saved run (43 ha). It is kept as it was: it does not reproduce (runs/demo_fire_versions.md).
 
 The demo fire was chosen to show the difference, so this is not evidence that Fireline works.
 The evidence is the test on unseen fires in runs/gate_6_crews.json.
@@ -13,7 +15,7 @@ from statistics import median
 from .server import DEMO, ROOT, Session
 from .world import END
 
-SEED, OUT = DEMO["scenarios"][0]["seed"], ROOT / "runs" / "demo_fire.json"
+SEED, OUT = DEMO["scenarios"][0]["seed"], ROOT / "runs" / "demo_fire_v2.json"
 CHANGES = list(product((180, 240, 300, 360), range(0, 360, 45), (4, 8)))  # minute, wind from, m/s
 
 

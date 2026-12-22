@@ -1,0 +1,25 @@
+1. Share of single-cell fires that stop by themselves before 100 cells (no wind, flat, 6% moisture, 100 seeds)
+  grass       density 0.50  chance x density 0.24  died 1.00
+  grass       density 0.75  chance x density 0.36  died 0.38
+  grass       density 1.00  chance x density 0.47  died 0.04
+  shrub       density 0.50  chance x density 0.19  died 1.00
+  shrub       density 0.75  chance x density 0.28  died 0.95
+  shrub       density 1.00  chance x density 0.38  died 0.31
+  dry forest  density 0.50  chance x density 0.15  died 1.00
+  dry forest  density 0.75  chance x density 0.22  died 1.00
+  dry forest  density 1.00  chance x density 0.30  died 0.85
+  plantation  density 0.50  chance x density 0.17  died 1.00
+  plantation  density 0.75  chance x density 0.26  died 0.98
+  plantation  density 1.00  chance x density 0.35  died 0.46
+  shola       density 0.50  chance x density 0.12  died 1.00
+  shola       density 0.75  chance x density 0.19  died 1.00
+  shola       density 1.00  chance x density 0.25  died 0.99
+2. Shape of a windless fire on flat ground: radius reached in each direction, spread certain (600 min)
+      0 deg: 7800 m
+   22.5 deg: 7262 m
+     45 deg: 7849 m
+3. Head direction of a wind-driven fire for wind blowing towards a bearing (spread certain)
+  wind towards    90: fire head at 90.0 deg
+  wind towards  67.5: fire head at 84.3 deg
+  wind towards    45: fire head at 45.0 deg
+  wind towards 112.5: fire head at 95.7 deg

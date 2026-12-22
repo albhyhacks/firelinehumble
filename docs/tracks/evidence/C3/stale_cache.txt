@@ -1,0 +1,4 @@
+before the edit:
+planner's compiled table 91.3885 min, engine source 91.3885 min
+after doubling the speed in engine.py, same cache:
+planner's compiled table 91.3885 min, engine source 45.6942 min

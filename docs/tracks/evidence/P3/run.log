@@ -1,0 +1,133 @@
+747 cases, 24178161 candidate cells, 23 s
+disc iou 0.1298 skill 0.0662 area 2.023 30 s
+wind_ellipse iou 0.1743 skill 0.0728 area 1.879 61 s
+persistence iou 0.0754 skill 0.0544 area 1.375 87 s
+engine_frozen iou 0.1379 skill -0.0512 area 0.67 87 s
+V0 iou 0.2247 skill 0.2148 area 1.385 538 s
+== 2026-12-21 13:25:47 run G
+saved disc
+disc iou 0.1298 skill 0.0662 area 2.023 35 s
+saved wind_ellipse
+wind_ellipse iou 0.1743 skill 0.0728 area 1.879 70 s
+saved persistence
+persistence iou 0.0754 skill 0.0544 area 1.375 99 s
+saved engine_frozen
+engine_frozen iou 0.1379 skill -0.0512 area 0.67 99 s
+saved V0
+V0 iou 0.2247 skill 0.2148 area 1.385 23049 s
+saved V1
+V1 iou 0.2239 skill 0.2072 area 1.413 23664 s
+saved V3
+V3 iou 0.2236 skill 0.2146 area 1.641 23685 s
+== 2026-12-21 20:00:40 cache F
+571 cases, 27205689 candidate cells, 24 s
+== 2026-12-21 20:01:05 run F
+saved disc
+disc iou 0.1004 skill 0.0219 area 1.432 36 s
+saved wind_ellipse
+wind_ellipse iou 0.1208 skill -0.3785 area 1.263 73 s
+saved persistence
+persistence iou 0.0631 skill 0.0507 area 1.589 103 s
+saved engine_frozen
+engine_frozen iou 0.1227 skill -0.3135 area 0.971 103 s
+saved V0
+V0 iou 0.1441 skill 0.1477 area 0.985 563 s
+saved V1
+V1 iou 0.1463 skill 0.1672 area 0.866 1072 s
+saved V3
+V3 iou 0.1515 skill 0.1767 area 1.69 1089 s
+saved year2019_V0
+saved year2019_disc
+saved year2019_wind_ellipse
+saved year2019_persistence
+saved year2019_engine_frozen
+saved year2020_V0
+saved year2020_disc
+saved year2020_wind_ellipse
+saved year2020_persistence
+saved year2020_engine_frozen
+saved year2021_V0
+saved year2021_disc
+saved year2021_wind_ellipse
+saved year2021_persistence
+saved year2021_engine_frozen
+saved year2022_V0
+saved year2022_disc
+saved year2022_wind_ellipse
+saved year2022_persistence
+saved year2022_engine_frozen
+saved year2023_V0
+saved year2023_disc
+saved year2023_wind_ellipse
+saved year2023_persistence
+saved year2023_engine_frozen
+saved year2024_V0
+saved year2024_disc
+saved year2024_wind_ellipse
+saved year2024_persistence
+saved year2024_engine_frozen
+saved band40.8_V0
+saved band40.8_disc
+saved band40.8_wind_ellipse
+saved band40.8_persistence
+saved band40.8_engine_frozen
+saved band39.2_V0
+saved band39.2_disc
+saved band39.2_wind_ellipse
+saved band39.2_persistence
+saved band39.2_engine_frozen
+saved band-90_V0
+saved band-90_disc
+saved band-90_wind_ellipse
+saved band-90_persistence
+saved band-90_engine_frozen
+saved buffer30_V0
+saved buffer30_disc
+saved buffer30_wind_ellipse
+saved buffer30_persistence
+saved buffer30_engine_frozen
+{
+ "adopted": "V0",
+ "go_checks": {
+  "brier range above 0 over each simple model (F)": true,
+  "iou range above 0 over each simple model (F)": false,
+  "brier range above 0 over each simple model (G)": true,
+  "iou range above 0 over each simple model (G)": true,
+  "median expected area ratio 0.67 to 1.5": true,
+  "both gains above 0 forward in time": false
+ },
+ "wall_s": 2315
+}
+== 2026-12-21 20:39:43 latency (run while nothing else of ours is running)
+{
+ "model": "V0",
+ "forecasts": 201,
+ "p50_s": 0.129,
+ "p95_s": 0.538,
+ "largest_case_cells": 186373,
+ "largest_case_s": 0.477,
+ "process_peak_mb": 3157,
+ "cores": 8,
+ "load_average_before": 5.02
+}
+== 2026-12-21 20:40:41 full test suite, offline
+ 20:40:41 up 2 days,  5:47,  1 user,  load average: 5.31, 4.40, 4.56
+  /home/visshal/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=2261675) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/test_importer.py::test_random_damage_never_crashes
+tests/test_importer.py::test_random_damage_never_crashes
+tests/test_importer.py::test_random_damage_never_crashes
+tests/test_importer.py::test_random_damage_never_crashes
+tests/test_importer.py::test_random_damage_never_crashes
+  /home/visshal/humblehack/firelinehumble/fireline/geo.py:104: RuntimeWarning: invalid value encountered in cast
+    out[r:r + h, c:c + w] = part[:high - r, :wide - c]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_demo.py::test_the_saved_demo_fire_plays_the_same_again - As...
+1 failed, 218 passed, 1 skipped, 30 warnings in 272.76s (0:04:32)
+== 2026-12-21 20:45:14 research-environment tests
+...............                                                          [100%]
+15 passed in 0.84s
+== 2026-12-21 20:45:16 finished

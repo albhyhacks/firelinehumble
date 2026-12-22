@@ -1,0 +1,18 @@
+{
+  "incidents": 48,
+  "duration_min": [
+    60,
+    705
+  ],
+  "initial_mask_mismatch_events": 0,
+  "nonburnable_observed_events": 7,
+  "boundary_touch_events": 0,
+  "boundary_touch_cells": 0,
+  "start_boundary_events": 0,
+  "area_ratio_median_all": 0.10155,
+  "area_ratio_median_no_boundary_touch": 0.10155,
+  "min_max_start_cells": [
+    1,
+    9
+  ]
+}

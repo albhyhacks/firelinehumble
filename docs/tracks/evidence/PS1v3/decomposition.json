@@ -1,0 +1,6 @@
+{
+ "share_of_60min_forecast_on_cells_truly_already_affected": 0.539,
+ "share_of_true_new_cells_estimated_already_affected": 0.011,
+ "true_affected_missed_by_estimate": 3331,
+ "true_affected": 6930
+}

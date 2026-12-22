@@ -1,0 +1,286 @@
+P4 fold 0 threshold 0.1 53 s
+P4 fold 1 threshold 0.05 102 s
+P4 fold 2 threshold 0.1 159 s
+P4 fold 3 threshold 0.1 201 s
+P4 fold 4 threshold 0.2 255 s
+P4_no_area fold 0 threshold 0.1 291 s
+P4_no_area fold 1 threshold 0.05 328 s
+P4_no_area fold 2 threshold 0.1 360 s
+P4_no_area fold 3 threshold 0.1 393 s
+P4_no_area fold 4 threshold 0.05 428 s
+year 2019 461 s
+year 2020 507 s
+year 2021 554 s
+year 2022 610 s
+year 2023 666 s
+year 2024 727 s
+{
+ "primary": {
+  "disc": {
+   "fires": 74,
+   "cases": 550,
+   "growth_cases": 350,
+   "iou": 0.1004,
+   "brier": 0.01131,
+   "brier_skill": 0.023,
+   "average_precision": 0.1757,
+   "median_area_ratio": 1.432,
+   "median_abs_log_area_ratio": 1.179,
+   "calibration_error": 0.00412,
+   "missed_growth": 0.032,
+   "quiet_cases": 200,
+   "false_alarm_share": 0.95,
+   "quiet_median_expected_ha": 352.2,
+   "growth_auc": 0.528,
+   "new_under_20ha": {
+    "cases": 33,
+    "iou": 0.054,
+    "median_expected_over_mapped": 18.7
+   }
+  },
+  "wind_ellipse": {
+   "fires": 74,
+   "cases": 550,
+   "growth_cases": 350,
+   "iou": 0.1208,
+   "brier": 0.01584,
+   "brier_skill": -0.368,
+   "average_precision": 0.2377,
+   "median_area_ratio": 1.263,
+   "median_abs_log_area_ratio": 1.257,
+   "calibration_error": 0.01281,
+   "missed_growth": 0.002,
+   "quiet_cases": 200,
+   "false_alarm_share": 0.97,
+   "quiet_median_expected_ha": 315.2,
+   "growth_auc": 0.54,
+   "new_under_20ha": {
+    "cases": 33,
+    "iou": 0.0316,
+    "median_expected_over_mapped": 17.7
+   }
+  },
+  "persistence": {
+   "fires": 74,
+   "cases": 550,
+   "growth_cases": 350,
+   "iou": 0.0631,
+   "brier": 0.011,
+   "brier_skill": 0.0501,
+   "average_precision": 0.1359,
+   "median_area_ratio": 1.589,
+   "median_abs_log_area_ratio": 1.168,
+   "calibration_error": 0.00208,
+   "missed_growth": 0.323,
+   "quiet_cases": 200,
+   "false_alarm_share": 0.57,
+   "quiet_median_expected_ha": 128.3,
+   "growth_auc": 0.711,
+   "new_under_20ha": {
+    "cases": 33,
+    "iou": 0.0162,
+    "median_expected_over_mapped": 13.1
+   }
+  },
+  "engine_frozen": {
+   "fires": 74,
+   "cases": 550,
+   "growth_cases": 350,
+   "iou": 0.1227,
+   "brier": 0.01527,
+   "brier_skill": -0.3192,
+   "average_precision": 0.1353,
+   "median_area_ratio": 0.971,
+   "median_abs_log_area_ratio": 1.357,
+   "calibration_error": 0.01625,
+   "missed_growth": 0.0,
+   "quiet_cases": 200,
+   "false_alarm_share": 1.0,
+   "quiet_median_expected_ha": 214.2,
+   "growth_auc": 0.518,
+   "new_under_20ha": {
+    "cases": 33,
+    "iou": 0.069,
+    "median_expected_over_mapped": 5.7
+   }
+  },
+  "V0": {
+   "fires": 74,
+   "cases": 550,
+   "growth_cases": 350,
+   "iou": 0.1441,
+   "brier": 0.00989,
+   "brier_skill": 0.1457,
+   "average_precision": 0.3181,
+   "median_area_ratio": 0.985,
+   "median_abs_log_area_ratio": 1.095,
+   "calibration_error": 0.00529,
+   "missed_growth": 0.043,
+   "quiet_cases": 200,
+   "false_alarm_share": 0.75,
+   "quiet_median_expected_ha": 34.8,
+   "growth_auc": 0.83,
+   "new_under_20ha": {
+    "cases": 33,
+    "iou": 0.0395,
+    "median_expected_over_mapped": 6.9
+   }
+  },
+  "P4": {
+   "fires": 74,
+   "cases": 550,
+   "growth_cases": 350,
+   "iou": 0.1361,
+   "brier": 0.01181,
+   "brier_skill": -0.0201,
+   "average_precision": 0.3322,
+   "median_area_ratio": 1.161,
+   "median_abs_log_area_ratio": 1.29,
+   "calibration_error": 0.00749,
+   "missed_growth": 0.102,
+   "quiet_cases": 200,
+   "false_alarm_share": 0.68,
+   "quiet_median_expected_ha": 75.0,
+   "growth_auc": 0.71,
+   "new_under_20ha": {
+    "cases": 33,
+    "iou": 0.0418,
+    "median_expected_over_mapped": 10.4
+   },
+   "growth_chance": {
+    "auc": 0.778,
+    "brier": 0.1934,
+    "brier_of_base_rate": 0.2314
+   }
+  },
+  "P4_no_area": {
+   "fires": 74,
+   "cases": 550,
+   "growth_cases": 350,
+   "iou": 0.1551,
+   "brier": 0.00969,
+   "brier_skill": 0.1632,
+   "average_precision": 0.3322,
+   "median_area_ratio": 0.971,
+   "median_abs_log_area_ratio": 1.113,
+   "calibration_error": 0.00436,
+   "missed_growth": 0.08,
+   "quiet_cases": 200,
+   "false_alarm_share": 0.77,
+   "quiet_median_expected_ha": 56.9,
+   "growth_auc": 0.794,
+   "new_under_20ha": {
+    "cases": 33,
+    "iou": 0.0478,
+    "median_expected_over_mapped": 6.7
+   },
+   "growth_chance": {
+    "auc": 0.778,
+    "brier": 0.1934,
+    "brier_of_base_rate": 0.2314
+   }
+  }
+ },
+ "gain_of_P4_over": {
+  "disc": {
+   "iou_gain": 0.0356,
+   "iou_gain_95": [
+    0.0087,
+    0.0629
+   ],
+   "brier_skill_gain": -0.0431,
+   "brier_skill_gain_95": [
+    -0.2473,
+    0.1138
+   ],
+   "fires_better_iou": 41,
+   "fires_worse_iou": 29
+  },
+  "wind_ellipse": {
+   "iou_gain": 0.0153,
+   "iou_gain_95": [
+    -0.0086,
+    0.039
+   ],
+   "brier_skill_gain": 0.3479,
+   "brier_skill_gain_95": [
+    -0.1094,
+    1.0312
+   ],
+   "fires_better_iou": 36,
+   "fires_worse_iou": 34
+  },
+  "persistence": {
+   "iou_gain": 0.0729,
+   "iou_gain_95": [
+    0.0471,
+    0.1008
+   ],
+   "brier_skill_gain": -0.0702,
+   "brier_skill_gain_95": [
+    -0.266,
+    0.0839
+   ],
+   "fires_better_iou": 54,
+   "fires_worse_iou": 16
+  },
+  "engine_frozen": {
+   "iou_gain": 0.0134,
+   "iou_gain_95": [
+    -0.0105,
+    0.0385
+   ],
+   "brier_skill_gain": 0.2991,
+   "brier_skill_gain_95": [
+    0.1124,
+    0.4652
+   ],
+   "fires_better_iou": 33,
+   "fires_worse_iou": 37
+  },
+  "V0": {
+   "iou_gain": -0.008,
+   "iou_gain_95": [
+    -0.0242,
+    0.0087
+   ],
+   "brier_skill_gain": -0.1658,
+   "brier_skill_gain_95": [
+    -0.3533,
+    -0.0281
+   ],
+   "fires_better_iou": 36,
+   "fires_worse_iou": 33
+  },
+  "P4_no_area": {
+   "iou_gain": -0.0191,
+   "iou_gain_95": [
+    -0.0371,
+    -0.0021
+   ],
+   "brier_skill_gain": -0.1832,
+   "brier_skill_gain_95": [
+    -0.3707,
+    -0.0493
+   ],
+   "fires_better_iou": 29,
+   "fires_worse_iou": 40
+  }
+ },
+ "gates": {
+  "1 brier gain over V0, range above 0": false,
+  "2 iou gain over V0 at least 0": false,
+  "3 above every simple baseline, ranges above 0": false,
+  "4 area ratio 0.67 to 1.5": true,
+  "5 fewer false alarms, not much more missed": false,
+  "6 calibration error no higher than V0": false,
+  "7 forward in time, both gains above 0": false,
+  "8 p95 latency under 5 s": true
+ },
+ "verdict": "NO-GO",
+ "latency_s": {
+  "p50": 0.134,
+  "p95": 0.335
+ },
+ "wall_s": 765
+}

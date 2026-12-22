@@ -1,0 +1,17 @@
+{
+  "head": "984b1a668ae866e97b096eb73347e65487e54aac",
+  "models": {
+    "general": {
+      "test_rows": 19686,
+      "detected_events": 386,
+      "ap": 0.04915581224667187,
+      "roc_auc": 0.7030553840371553
+    },
+    "ooty": {
+      "test_rows": 16244,
+      "detected_events": 244,
+      "ap": 0.09701340609001607,
+      "roc_auc": 0.8330062756147542
+    }
+  }
+}

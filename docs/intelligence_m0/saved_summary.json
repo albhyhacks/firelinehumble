@@ -1,0 +1,317 @@
+{
+  "synthetic": {
+    "all_seeds": 100,
+    "evaluated": 65,
+    "early_deaths": 35,
+    "nearest_mean_ha": 16.03076923076923,
+    "planner_mean_ha": 12.415384615384616,
+    "mean_gain_ha": 3.6153846153846154,
+    "median_gain_ha": 0.0,
+    "wins": 29,
+    "losses": 11,
+    "ties": 25,
+    "gain_without_largest": 2.453125
+  },
+  "historical": {
+    "unique_incidents": 48,
+    "repeats_per_incident": 200,
+    "years": "2022\u20132024",
+    "median_area_ratio": 0.102,
+    "mean_ap": 0.211,
+    "mean_iou": 0.042,
+    "duration_min_range": [
+      60,
+      705
+    ],
+    "area_ratio_by_incident": [
+      {
+        "name": "Abrantes_29082023",
+        "area_ratio": 0.4286,
+        "minutes": 90,
+        "new_ha": 14
+      },
+      {
+        "name": "Almodovar_26072023",
+        "area_ratio": 0.0417,
+        "minutes": 250,
+        "new_ha": 120
+      },
+      {
+        "name": "Alvaiazere_11092024",
+        "area_ratio": 0.2759,
+        "minutes": 100,
+        "new_ha": 29
+      },
+      {
+        "name": "Arouca_28052024",
+        "area_ratio": 0.0465,
+        "minutes": 80,
+        "new_ha": 43
+      },
+      {
+        "name": "Baiao_16092024",
+        "area_ratio": 0.126,
+        "minutes": 180,
+        "new_ha": 127
+      },
+      {
+        "name": "CarrazedaAnsiaes_07072022",
+        "area_ratio": 0.0433,
+        "minutes": 705,
+        "new_ha": 878
+      },
+      {
+        "name": "CarrazedaAnsiaes_14082023",
+        "area_ratio": 0.28,
+        "minutes": 150,
+        "new_ha": 75
+      },
+      {
+        "name": "CarrazedaAnsiaes_21082023",
+        "area_ratio": 0.125,
+        "minutes": 120,
+        "new_ha": 24
+      },
+      {
+        "name": "Cascais_25072023",
+        "area_ratio": 0.092,
+        "minutes": 220,
+        "new_ha": 163
+      },
+      {
+        "name": "CasteloBranco_04082023",
+        "area_ratio": 0.0862,
+        "minutes": 90,
+        "new_ha": 58
+      },
+      {
+        "name": "Chaves_29082022",
+        "area_ratio": 0.0556,
+        "minutes": 135,
+        "new_ha": 54
+      },
+      {
+        "name": "Covilha_06082022",
+        "area_ratio": 1.1034,
+        "minutes": 390,
+        "new_ha": 29
+      },
+      {
+        "name": "Covilha_11082023",
+        "area_ratio": 0.0645,
+        "minutes": 90,
+        "new_ha": 62
+      },
+      {
+        "name": "Covilha_19072023",
+        "area_ratio": 0.1905,
+        "minutes": 85,
+        "new_ha": 21
+      },
+      {
+        "name": "Fundao_13092024",
+        "area_ratio": 0.2941,
+        "minutes": 130,
+        "new_ha": 17
+      },
+      {
+        "name": "Fundao_25082023",
+        "area_ratio": 0.08,
+        "minutes": 60,
+        "new_ha": 25
+      },
+      {
+        "name": "Guarda_02072022",
+        "area_ratio": 0.0308,
+        "minutes": 160,
+        "new_ha": 130
+      },
+      {
+        "name": "Leiria_05082023",
+        "area_ratio": 0.046,
+        "minutes": 195,
+        "new_ha": 326
+      },
+      {
+        "name": "Leiria_07082023",
+        "area_ratio": 0.141,
+        "minutes": 205,
+        "new_ha": 78
+      },
+      {
+        "name": "Leiria_18082023",
+        "area_ratio": 0.0732,
+        "minutes": 105,
+        "new_ha": 41
+      },
+      {
+        "name": "Melgaco_04092024",
+        "area_ratio": 0.0121,
+        "minutes": 135,
+        "new_ha": 494
+      },
+      {
+        "name": "Murca_17072022",
+        "area_ratio": 0.0822,
+        "minutes": 60,
+        "new_ha": 73
+      },
+      {
+        "name": "Nelas_16092024",
+        "area_ratio": 0.0311,
+        "minutes": 160,
+        "new_ha": 547
+      },
+      {
+        "name": "Nelas_23082023",
+        "area_ratio": 0.0258,
+        "minutes": 100,
+        "new_ha": 194
+      },
+      {
+        "name": "OliveiradeAzemeis_14092024",
+        "area_ratio": 0.3333,
+        "minutes": 100,
+        "new_ha": 18
+      },
+      {
+        "name": "Ourem_03082023",
+        "area_ratio": 0.2,
+        "minutes": 80,
+        "new_ha": 35
+      },
+      {
+        "name": "Ourem_05092024",
+        "area_ratio": 0.4,
+        "minutes": 90,
+        "new_ha": 15
+      },
+      {
+        "name": "Ourem_06082023",
+        "area_ratio": 0.16,
+        "minutes": 100,
+        "new_ha": 25
+      },
+      {
+        "name": "Ourem_23082023",
+        "area_ratio": 0.0294,
+        "minutes": 100,
+        "new_ha": 102
+      },
+      {
+        "name": "PenalvadoCastelo_15092024",
+        "area_ratio": 0.1538,
+        "minutes": 95,
+        "new_ha": 13
+      },
+      {
+        "name": "PenalvadoCastelo_16092024",
+        "area_ratio": 0.1396,
+        "minutes": 645,
+        "new_ha": 394
+      },
+      {
+        "name": "Penamacor_25082023",
+        "area_ratio": 0.1613,
+        "minutes": 65,
+        "new_ha": 31
+      },
+      {
+        "name": "Pombal_12092024",
+        "area_ratio": 0.1429,
+        "minutes": 102,
+        "new_ha": 49
+      },
+      {
+        "name": "Pombal_17072024",
+        "area_ratio": 0.25,
+        "minutes": 115,
+        "new_ha": 28
+      },
+      {
+        "name": "Seixal_11092024",
+        "area_ratio": 0.0351,
+        "minutes": 150,
+        "new_ha": 57
+      },
+      {
+        "name": "SeverdoVouga_15092024",
+        "area_ratio": 0.2571,
+        "minutes": 180,
+        "new_ha": 35
+      },
+      {
+        "name": "SeverdoVouga_15092024_2",
+        "area_ratio": 0.087,
+        "minutes": 400,
+        "new_ha": 46
+      },
+      {
+        "name": "Silves_12072023",
+        "area_ratio": 0.1636,
+        "minutes": 120,
+        "new_ha": 55
+      },
+      {
+        "name": "Silves_25072022",
+        "area_ratio": 0.1923,
+        "minutes": 180,
+        "new_ha": 104
+      },
+      {
+        "name": "Tabuaco_29082024",
+        "area_ratio": 0.1111,
+        "minutes": 135,
+        "new_ha": 27
+      },
+      {
+        "name": "TerrasBouro_05092024",
+        "area_ratio": 0.55,
+        "minutes": 490,
+        "new_ha": 20
+      },
+      {
+        "name": "VilaFlor_29082024",
+        "area_ratio": 0.0182,
+        "minutes": 235,
+        "new_ha": 55
+      },
+      {
+        "name": "VilaNovaPaiva_27082023",
+        "area_ratio": 0.0476,
+        "minutes": 65,
+        "new_ha": 21
+      },
+      {
+        "name": "VilaPoucaAguiar_16092024_1",
+        "area_ratio": 0.1406,
+        "minutes": 90,
+        "new_ha": 64
+      },
+      {
+        "name": "VilaPoucaAguiar_16092024_2",
+        "area_ratio": 0.0591,
+        "minutes": 295,
+        "new_ha": 635
+      },
+      {
+        "name": "VilaPoucaAguiar_27072022",
+        "area_ratio": 0.0312,
+        "minutes": 135,
+        "new_ha": 80
+      },
+      {
+        "name": "Vimioso_10082023",
+        "area_ratio": 0.0753,
+        "minutes": 205,
+        "new_ha": 146
+      },
+      {
+        "name": "Vinhais_01092024",
+        "area_ratio": 0.0651,
+        "minutes": 100,
+        "new_ha": 169
+      }
+    ]
+  }
+}

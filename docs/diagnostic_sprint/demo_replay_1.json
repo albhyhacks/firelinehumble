@@ -1,0 +1,89 @@
+{
+  "nearest_ha": 100,
+  "fireline_ha": 39,
+  "nearest_contained_at": null,
+  "fireline_contained_at": 480,
+  "crews_caught": [
+    0,
+    0
+  ],
+  "calls": [
+    {
+      "minute": 120,
+      "call": "FALL BACK",
+      "reason": "Fall back and cut a line 400 m out, on the north-east side: about 42 ha burned after 6 hours, against 63 ha with no action."
+    },
+    {
+      "minute": 270,
+      "call": "ATTACK",
+      "reason": "Attack the fire edge directly: about 36 ha burned after 6 hours, against 79 ha with no action."
+    },
+    {
+      "minute": 300,
+      "call": "FALL BACK",
+      "reason": "Fall back and cut a line 400 m out, on the south-west side: about 55 ha burned after 6 hours, against 103 ha with no action."
+    },
+    {
+      "minute": 330,
+      "call": "ATTACK",
+      "reason": "Attack the fire edge directly: about 40 ha burned after 6 hours, against 57 ha with no action."
+    }
+  ],
+  "minute_nearest_fireline_ha": [
+    [
+      120,
+      11,
+      11
+    ],
+    [
+      180,
+      19,
+      19
+    ],
+    [
+      240,
+      30,
+      30
+    ],
+    [
+      300,
+      42,
+      38
+    ],
+    [
+      360,
+      58,
+      39
+    ],
+    [
+      420,
+      62,
+      39
+    ],
+    [
+      480,
+      80,
+      39
+    ],
+    [
+      540,
+      90,
+      39
+    ],
+    [
+      600,
+      96,
+      39
+    ],
+    [
+      660,
+      100,
+      39
+    ],
+    [
+      720,
+      100,
+      39
+    ]
+  ]
+}
