@@ -66,12 +66,13 @@ def one(task):
     keep = np.tile(fire["burnable"].ravel(), len(CUTS))
     near_barrier = binary_dilation(fire["barrier"], np.ones((7, 7))) & fire["burnable"] & ~np.isfinite(fire["arrival"])
     got = {m: {key: [] for key in ("burning", "affected", "new60")} for m in MODELS}
-    want = {key: [] for key in ("burning", "affected", "new60", "spot", "near_barrier")}
+    want = {key: [] for key in ("burning", "affected", "new60", "spot", "near_barrier", "notyet", "nearzone")}
     seconds = {m: 0.0 for m in MODELS}
     for k in CUTS:
         burning, affected, _, new6 = sim2.truth(fire, k)
         for key, value in (("burning", burning), ("affected", affected), ("new60", new6),
-                           ("spot", disconnected(affected, fire["ignition"])), ("near_barrier", near_barrier)):
+                           ("spot", disconnected(affected, fire["ignition"])), ("near_barrier", near_barrier),
+                           ("notyet", ~affected & fire["burnable"]), ("nearzone", binary_dilation(fire["barrier"], np.ones((7, 7))))):
             want[key].append(value.ravel())
         for m in MODELS:
             start = time.time()
@@ -90,6 +91,9 @@ def one(task):
             r["spot_recall"] = float(((v["affected"] >= 0.5) & want["spot"]).sum() / want["spot"].sum())
         nb = want["near_barrier"]
         r["barrier_false_alarm"] = float((v["affected"][nb] >= 0.5).mean()) if nb.any() else None
+        ny, nz = want["notyet"], want["nearzone"]               # not gated: false alarms next to barriers against false alarms elsewhere
+        r["fp_near_barrier_zone"] = float((v["affected"][ny & nz] >= 0.5).mean()) if (ny & nz).any() else None
+        r["fp_elsewhere"] = float((v["affected"][ny & ~nz] >= 0.5).mean()) if (ny & ~nz).any() else None
         y, p = want["new60"][keep], v["new60"][keep]
         zero = float(y.mean())                      # a fire with no new cells has no skill to measure: left out (None)
         r["new60"] = {"skill": 1 - float(np.mean((p - y) ** 2)) / zero if zero > 0 else None, "ap": float(average_precision_score(y, p)) if y.any() else None,
@@ -143,7 +147,7 @@ def summary(rows):
     paths = {"burning_iou": ("burning", "iou"), "burning_precision": ("burning", "precision"), "burning_recall": ("burning", "recall"),
              "affected_iou": ("affected", "iou"), "affected_precision": ("affected", "precision"), "affected_recall": ("affected", "recall"),
              "affected_area_error": ("affected", "area_error"), "calibration_affected": ("calibration_affected",),
-             "spot_recall": ("spot_recall",), "barrier_false_alarm": ("barrier_false_alarm",),
+             "fp_near_barrier_zone": ("fp_near_barrier_zone",), "fp_elsewhere": ("fp_elsewhere",), "spot_recall": ("spot_recall",), "barrier_false_alarm": ("barrier_false_alarm",),
              "new60_skill": ("new60", "skill"), "new60_ap": ("new60", "ap"), "new60_at20_iou": ("new60", "at20_iou")}
     out = {"mean": {m: {k: None if not [pick(r, m, p) for r in rows if pick(r, m, p) is not None] else
                         round(float(np.mean([pick(r, m, p) for r in rows if pick(r, m, p) is not None])), 3) for k, p in paths.items()} for m in MODELS}}
