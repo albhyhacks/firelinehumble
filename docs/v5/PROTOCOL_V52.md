@@ -14,7 +14,7 @@ Not trained: no independent data exists that could train it (`PHASE1_AUDIT.md`);
 
 **Tests (fresh seeds, each run once on frozen code).** World X seeds 7000-7059 (60 fires); base world seeds 7100-7129 (30 fires,
 conditions v5 met before); stress seeds 8000-8007 (8 fires per case; the five M2 cases). Checkpoints 18, 30, 42, 54, 66.
-Models: v3, v4, v5, v5.1, v5.2, and the **hot-union baseline** (hot readings, 2 or more none, dilated 2 cells, as in the diagnostics).
+Models: v3, v4, v5, v5.1, v5.2, and the **hot-union baseline** (any hot reading, dilated 2 cells, no minimum count, as in the diagnostics).
 Metrics as before (IoU, precision, recall, area error, 8-bin calibration error, AP and Brier skill of the 60-minute new-area chance).
 
 **Pass (world X; paired over fires; 95% ranges by resampling fires). Existing gates unchanged:**

@@ -281,3 +281,9 @@ and `requirements.txt` installed once.
 
 `datasets/` is not in git. It is rebuilt by `tools/build_progressions.py` and `tools/benchmark.py cache F`
 (`PROTOCOL_P3.md`); the P3 step files it loads come from `tools/benchmark.py run F`, which takes hours.
+
+## v5 programme status (22 Dec 2026; simulated results unless stated)
+- Frozen release `fireline-frozen` (c91f303) and v4 are unchanged. v5 (`tools/arrival.py`), v5.1 (`arrival51.py`) and v5.2 (`arrival52.py`) are experimental research code; none is qualified, none is integrated or the default.
+- v5.2 (evidence first, then the model): on 60 fresh simulated fires, affected-area IoU 0.544 against v4 0.242, v5.1 0.383 and a hot-union baseline 0.394; spot recall 0.31; it fails the barrier false-alarm gate (0.102 against 0.040) and the 20 s one-process gate (36.7 s). Details: `docs/v5/V52_RESULTS.md`.
+- What limits accuracy (simulated): sensor noise about 0.09 of IoU, sensor coverage about 0.13, model false alarms the rest; complete clean data gives 0.78, not 0.9. Real data: none pairs sensor readings with 30/60-minute progression for enough incidents (44 observed 60-minute cases from 30 fires; 50 incidents needed), so nothing was trained (`docs/v5/PHASE1_AUDIT.md`, `docs/v5/CENSORING.md`).
+- No real forecasting improvement is claimed. 90% is not reached.

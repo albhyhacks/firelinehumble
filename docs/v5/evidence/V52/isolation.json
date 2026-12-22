@@ -1,0 +1,50 @@
+{
+ "actual": {
+  "v51": {
+   "iou": 0.416,
+   "precision": 0.837,
+   "recall": 0.51
+  },
+  "v52": {
+   "iou": 0.546,
+   "precision": 0.784,
+   "recall": 0.694
+  }
+ },
+ "clean_values_same_coverage": {
+  "v51": {
+   "iou": 0.507,
+   "precision": 0.862,
+   "recall": 0.583
+  },
+  "v52": {
+   "iou": 0.639,
+   "precision": 0.852,
+   "recall": 0.735
+  }
+ },
+ "dense_noisy": {
+  "v51": {
+   "iou": 0.4,
+   "precision": 0.91,
+   "recall": 0.432
+  },
+  "v52": {
+   "iou": 0.766,
+   "precision": 0.863,
+   "recall": 0.871
+  }
+ },
+ "dense_clean": {
+  "v51": {
+   "iou": 0.392,
+   "precision": 0.898,
+   "recall": 0.429
+  },
+  "v52": {
+   "iou": 0.78,
+   "precision": 0.862,
+   "recall": 0.893
+  }
+ }
+}
